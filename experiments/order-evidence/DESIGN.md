@@ -22,7 +22,7 @@ numbers as its predictions. It also serves the companion paper on migrations and
 the passage of a circle dance makes the outcome independent of the schedule, and the study measures
 what that independence leaves open about the history the outcome rests on.
 
-The base paper (version 7, https://doi.org/10.5281/zenodo.25579819) is the reference for the
+The base paper (version 8; all versions: https://doi.org/10.5281/zenodo.20474341) is the reference for the
 execution model: R2 (§4.2) recomputes every judgment from the whole record; Lemma 8 (§6.9) says which
 events a successor must keep. This study assumes the events are kept and complete, and asks only
 about their order relative to one invocation.
@@ -138,3 +138,7 @@ version 0.1.5; since that release `ztes/` changed only in a docstring, and `exam
   cfc8627). Nothing in the design changed. `examples/payment` and `examples/passage/snapshot` here
   are copies, unchanged, of release 0.1.5 of ZTES Minimal, which this repository installs; the stored
   results, computed again with them, are the same.
+
+* **24 December 2026, a change of citation only; the question, the definitions, the predictions and the
+  results are unchanged.** The base paper is cited by version 8 (all versions: https://doi.org/10.5281/zenodo.20474341),
+  whose labels from version 7 are unchanged.

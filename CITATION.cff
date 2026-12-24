@@ -49,7 +49,7 @@ references:
     notes: "The substrate; the systems in examples/ are copies of this release."
   - type: article
     title: "A Calculus of Execution for Interacting Binary Relations"
-    doi: "10.5281/zenodo.25579819"
+    doi: "10.5281/zenodo.20474341"
     authors:
       - family-names: "Škarić"
         given-names: "Milan"
@@ -63,4 +63,4 @@ references:
         given-names: "Aleksandra"
       - family-names: "Radenković"
         given-names: "Božidar"
-    notes: "The base paper, version 7 of the preprint."
+    notes: "The base paper (the DOI covers all versions); references are to version 8."
