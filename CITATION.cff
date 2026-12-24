@@ -1,0 +1,66 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "OEE Blockchain: admission and evidence of event order for machine-to-machine payments"
+type: software
+version: 0.1.0
+license:
+  - MIT
+  - CC-BY-4.0
+repository-code: "https://github.com/ztes-team/oee-blockchain"
+authors:
+  - name: "ZTES team"
+    website: "https://github.com/ztes-team"
+abstract: >-
+  The executable supplement of the paper in preparation "Deterministic Admission and Minimal
+  Evidence of Event Order for M2M Payments on Blockchains with Evolving Rules". A payment is
+  admitted by the rule in force and recorded once by ZTES Minimal, the substrate of the OEE
+  calculus. A registered study measures how many confirmations of order a verifier that holds the
+  complete local streams of a record needs for the outcome of one admission and for the history it
+  rests on, on the systems payment (168 and 136 orders) and passage/snapshot (46 placements).
+keywords:
+  - OEE calculus
+  - Zero Tier Execution Substrate (ZTES)
+  - blockchain
+  - machine-to-machine payments
+  - deterministic admission
+  - evidence of order
+  - certificate complexity
+  - linear extensions
+  - verification replay
+  - reproducible research
+references:
+  - type: software
+    title: "ZTES: a minimal Zero Tier Execution Substrate for the OEE calculus"
+    version: 0.1.5
+    doi: "10.5281/zenodo.25577484"
+    authors:
+      - family-names: "Škarić"
+        given-names: "Milan"
+      - family-names: "Ivanović"
+        given-names: "Aleksandar"
+      - family-names: "Radenković"
+        given-names: "Miloš"
+      - family-names: "Prokhorov"
+        given-names: "Sergei"
+      - family-names: "Labus"
+        given-names: "Aleksandra"
+      - family-names: "Radenković"
+        given-names: "Božidar"
+    notes: "The substrate; the systems in examples/ are copies of this release."
+  - type: article
+    title: "A Calculus of Execution for Interacting Binary Relations"
+    doi: "10.5281/zenodo.25579819"
+    authors:
+      - family-names: "Škarić"
+        given-names: "Milan"
+      - family-names: "Ivanović"
+        given-names: "Aleksandar"
+      - family-names: "Radenković"
+        given-names: "Miloš"
+      - family-names: "Prokhorov"
+        given-names: "Sergei"
+      - family-names: "Labus"
+        given-names: "Aleksandra"
+      - family-names: "Radenković"
+        given-names: "Božidar"
+    notes: "The base paper, version 7 of the preprint."

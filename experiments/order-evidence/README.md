@@ -13,6 +13,9 @@ whose reported numbers are its registered predictions.
 - [`run.py`](run.py): executes every order on a new record (a phase-3 step that invokes the
   abstractions in that order), verifies every record by R2, reads the intersection of each order
   from its record, and finds every cost by exhaustive search over sets of confirmations.
+- [`../../examples`](../../examples/README.md): the two systems it executes, copies of ZTES Minimal
+  0.1.5. The study was registered and first run in ZTES Minimal, as its study X4, and moved here
+  with its history (DESIGN.md, Changes).
 
 ```bash
 python experiments/order-evidence/run.py            # a few seconds; writes results/

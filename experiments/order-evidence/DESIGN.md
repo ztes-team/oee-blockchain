@@ -133,4 +133,8 @@ version 0.1.5; since that release `ztes/` changed only in a docstring, and `exam
 
 ## Changes
 
-None.
+* **24 December 2026, after the first run: the study moved to OEE Blockchain.** It was registered
+  in ZTES Minimal (commit 41947c1 there; the first commit here) and first run there (commit
+  cfc8627). Nothing in the design changed. `examples/payment` and `examples/passage/snapshot` here
+  are copies, unchanged, of release 0.1.5 of ZTES Minimal, which this repository installs; the stored
+  results, computed again with them, are the same.
