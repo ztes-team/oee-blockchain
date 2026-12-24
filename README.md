@@ -18,6 +18,7 @@ Evidence of Event Order for M2M Payments on Blockchains with Evolving Rules*, an
 | See the systems the study executes | [Systems](examples/README.md) |
 | Run everything again | [Run it](#run-it) |
 | Find the substrate and the other applications | [Related repositories](#related-repositories) |
+| See what changed | [Changelog](CHANGELOG.md) |
 
 ## Run it
 
