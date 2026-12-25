@@ -97,6 +97,7 @@ companion; both give their stored results again on ZTES Minimal 0.1.5.
   [debit under a changing rule](systems/debit-rule-change/DESIGN.md) of §4.8.
 * [Verification on Hyperledger Fabric](fabric/README.md): the same contract as chaincode, executed on
   characteristic cases, with the committed blocks kept and checked by a verifier that needs no Fabric.
+  Its design and predictions are registered as study X23 ([`DESIGN.md`](fabric/DESIGN.md)).
 
 ## Related repositories
 

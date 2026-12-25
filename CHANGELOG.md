@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+* `fabric/DESIGN.md`: the registered design of study X23, verification on Hyperledger Fabric, written
+  before any code and before the first run: three chaincodes (`consent`, `payment`, `debit`), the cases
+  C1–C6 with their expected values, the predictions F1–F9, the verifier and the negative controls.
 * `checks/review-v1.25`: the three independent programs of the internal review of manuscript 1.25,
   unchanged with their tables and digests, which check the statements added in manuscript 1.26
   (Lemma 5, Propositions 8′, 9′ and 10′, the construction of linear size for Theorem 7). `checks/run.py`

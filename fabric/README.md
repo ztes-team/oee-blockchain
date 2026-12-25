@@ -1,6 +1,7 @@
 # Verification on Hyperledger Fabric
 
-**Status: planned. This page describes the structure; nothing has been executed on Fabric yet.**
+**Status: registered, not yet executed. The design with its predictions, study X23, is in
+[`DESIGN.md`](DESIGN.md), written before any code of the study and before the first run on Fabric.**
 
 **ZTES Minimal executes the paper's payment contract and tells which evidence of order suffices for the
 outcome and for the history it rests on. Here the same contract, fully specified, is written as
@@ -75,8 +76,8 @@ fabric/
   verify.py          the independent verifier (standard library only)
 ```
 
-The design will be registered as a study in the team's shared numbering (the next free number is
-X23), with its predictions written before the first run, as for the other registered studies.
+The design is registered as study X23 in the team's shared numbering: [`DESIGN.md`](DESIGN.md) states
+the three chaincodes, the cases, the predictions F1–F9 and how the verifier decides them.
 
 ## Setting up Fabric on Windows 11
 
