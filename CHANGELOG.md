@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+* `checks/review-v1.31`: `audit_formal.py`, the finite checks of the statements added in manuscript
+  version 1.31 (Theorems 8 and 9, Propositions 12–15), with its stored results and a README;
+  `tests/test_formal.py` runs it in CI and checks that a broken reduction is noticed. PAPER.md maps
+  version 1.31 and states what §4.3.16 of version 1.30 had wrong.
 * Studies X24 and X25, registered before any code (`experiments/purpose-limitation/DESIGN.md`,
   `experiments/fabric-disclosure/DESIGN.md`) and run on 25 December 2026. X24: on the 170 pairs of
   Table 13 every shortest proof of Q is either within its purpose or ready for audit, never both; in six

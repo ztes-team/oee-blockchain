@@ -7,7 +7,7 @@ two experiments of §4.9 on ZTES Minimal 0.1.5.**
 The checks are the supplement of manuscript version 1.25 (in preparation), then titled *Deterministic
 Admission and Minimal Evidence of Event Order for M2M Payments on Blockchains with Evolving Rules* and
 from version 1.28 *Minimal Evidence of Event Order for Deterministic Agents under Evolving Rules*.
-Sections and tables below are numbered as in versions 1.28–1.30; the supplement's own README keeps the
+Sections and tables below are numbered as in versions 1.28–1.31; the supplement's own README keeps the
 numbers of version 1.25, and [`PAPER.md`](../PAPER.md) gives both. The
 programs, their results and the tables of single cases are in [`supplement-v1.25/`](supplement-v1.25),
 unchanged: the content of the archive `Admission_Semantics_M2M_Blockchain_v1.25_provera.zip`
@@ -20,6 +20,10 @@ Manuscript version 1.26 uses the same twelve programs and adds statements that c
 review: Lemma 5, Propositions 8′, 9′ and 10′, and a construction of linear size for Theorem 7. Three
 independent programs of that review check them; they are in [`review-v1.25/`](review-v1.25), unchanged,
 with their own `SHA256SUMS` and their [README](review-v1.25/README.md), in Serbian ([below](#checks-of-the-statements-added-in-manuscript-126)).
+
+Manuscript version 1.31 adds Theorems 8 and 9 and Propositions 12–15, on complexity, purpose limitation
+and three extensions of the model; [`review-v1.31/`](review-v1.31/README.md) checks them on small cases
+with one program of its own.
 
 ## Run it
 

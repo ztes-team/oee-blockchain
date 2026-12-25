@@ -30,7 +30,7 @@ REVIEW = HERE / "review-v1.25"
 PIN = "f322459a95062d5c5587058584c4009d8eedc51f"
 
 # name, arguments, stored output its JSON must equal (None: the program compares by itself and
-# stops with an error on any difference), needs ZTES Minimal, sections of the manuscript (versions 1.28–1.30)
+# stops with an error on any difference), needs ZTES Minimal, sections of the manuscript (versions 1.28–1.31)
 PROGRAMS = [
     ("verify", ["verify.py"], "results.json", False, "§§4.7.1–4.7.6, B.1–B.2"),
     ("audit", ["audit.py", "results.json"], "audit-results.json", False, "Theorem 3, Lemma 3, B.3"),

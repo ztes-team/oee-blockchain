@@ -70,7 +70,7 @@ python experiments/cold-chain/check.py --ztes .ztes-minimal
 | Path | Contents |
 |---|---|
 | [`experiments/order-evidence/`](experiments/order-evidence/README.md) | the study: its registered design, the driver `run.py`, the stored results and their digests |
-| [`checks/`](checks/README.md) | the finite checks of the paper: the twelve programs of its supplement and the three that check the statements added in manuscript 1.26, each unchanged with its results and tables, and a driver that runs them again |
+| [`checks/`](checks/README.md) | the finite checks of the paper: the twelve programs of its supplement and the three that check the statements added in manuscript 1.26, each unchanged with its results and tables, a driver that runs them again, and one program for the statements added in manuscript 1.31 |
 | [`experiments/cold-chain/`](experiments/cold-chain/README.md) | an exploratory probe: a wrong maximum temperature, admitted or refused depending on what the record keeps |
 | [`examples/`](examples/README.md) | `payment` and `passage/snapshot`, copied unchanged from ZTES Minimal 0.1.5, with their digests |
 | [`fabric/`](fabric/README.md) | the same contract on Hyperledger Fabric (study X23): chaincodes, client, scripts, six cases, the recorded ledgers and an independent verifier; every prediction holds on both recordings (cloud and laptop) |
@@ -104,7 +104,9 @@ All 16 predictions, registered before the first run, hold. The numbers are in th
   and 81 refuse it in every completion; in 15 of the 74 the version of the rule in force stays
   undetermined. All 182 admissible combinations of least and greatest total costs up to b = 5 are
   realised, the statements added in manuscript 1.26 hold on every case checked, and every program
-  gives its stored result again ([the checks](checks/README.md)).
+  gives its stored result again ([the checks](checks/README.md)). Theorems 8 and 9 and Propositions
+  12–15 of manuscript 1.31 hold on every small case tried
+  ([their checks](checks/review-v1.31/README.md)).
 * **A debit under a changing rule** (§4.8). The system executes the trace of Table 14 event by event:
   three debits admitted, a repeated number and an order without cover refused with no event of their
   own, the change of rule carried by a governing event ([the system](systems/debit-rule-change/DESIGN.md)).
@@ -125,7 +127,7 @@ companion; both give their stored results again on ZTES Minimal 0.1.5.
 The verification on Hyperledger Fabric, study X23, was registered, executed and recorded twice on
 25 December 2026, in the cloud workspace of the authors' session and on their laptop
 ([results](fabric/README.md#results)). Studies X24 and X25 were registered and run the same day, for
-manuscript version 1.30.
+manuscript version 1.30. The checks of the statements added in version 1.31 followed on the same day.
 
 ## Planned
 

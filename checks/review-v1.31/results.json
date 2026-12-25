@@ -1,0 +1,66 @@
+{
+  "Theorem 8(a): auxiliary sources": {
+    "families": 119,
+    "violations": 0
+  },
+  "Theorem 8(b): nondecreasing rules": {
+    "rules": 3134,
+    "violations": 0
+  },
+  "Theorem 8(c): arbitrary rules": {
+    "formulas": 828,
+    "true": 415,
+    "violations": 0
+  },
+  "Theorem 8(d): additive rules": {
+    "instances": 4000,
+    "without_a_proof": 866,
+    "violations": 0
+  },
+  "Theorem 9: choice of the first proof": {
+    "pairs_of_graphs": 68,
+    "true": 54,
+    "violations": 0
+  },
+  "Proposition 12: purpose and audit": {
+    "proofs_of_Q": 417401,
+    "violations_a": 0,
+    "violations_b": 0,
+    "failures_without_the_condition": 512,
+    "example_without_the_condition": {
+      "R": "0b1",
+      "Z": "0b110",
+      "cuts": [
+        "0b1",
+        "0b10",
+        "0b100"
+      ],
+      "actual": "0b1",
+      "F": {
+        "1": 0,
+        "2": 0,
+        "4": 0
+      },
+      "S": "0b100",
+      "r": 1,
+      "d": 2
+    }
+  },
+  "Proposition 13: weights": {
+    "cases": 3384,
+    "violations": 0,
+    "K_min_above_b_with_free_weights": 55,
+    "greatest_K_min_over_b": 1.8889
+  },
+  "Proposition 14: partial orders": {
+    "orders": 241,
+    "partially_ordered_histories": 3305,
+    "violations": 0
+  },
+  "Proposition 15: two decisions": {
+    "cases": 18150,
+    "violations": 0,
+    "joint_proof_shorter_than_the_sum": 4368,
+    "joint_proof_shorter_than_one_direct_proof": 1
+  }
+}
