@@ -1,9 +1,9 @@
 # Verification on Hyperledger Fabric
 
-**Status: registered, not yet executed. The design with its predictions, study X23, is in
-[`DESIGN.md`](DESIGN.md), written before any code of the study and before the first run on Fabric. The
-three chaincodes are written, with unit tests on a minimal ledger ([`chaincode/`](chaincode/README.md));
-the client, the network scripts and the verifier come next.**
+**Status: executed once, in the cloud workspace of the authors' session on 25 December 2026, on
+Fabric 2.5.17 without Docker; every prediction F1–F9 holds ([results](#results)). The run on the
+laptop, on the Docker test network, is next. The design with its predictions, study X23, is in
+[`DESIGN.md`](DESIGN.md), written before any code of the study and before the first run on Fabric.**
 
 **ZTES Minimal executes the paper's payment contract and tells which evidence of order suffices for the
 outcome and for the history it rests on. Here the same contract, fully specified, is written as
@@ -39,7 +39,7 @@ expected values are read from files already in this repository.
 
 | Case | What it shows | Expected values from |
 |---|---|---|
-| C1. The same order, two grounds (§1.1) | A rule change just before or just after an order of 30: the same debit, a different ground (the recipient's signature required or not). | the manuscript, §1.1 |
+| C1. The same order, two grounds (§1.1) | A rule change just before or just after an order of 30: the same debit, a different ground (a recorded consent act required or not). | the manuscript, §1.1 |
 | C2. Renewal of consent (§§4.5, 4.7.7) | Acts a < c, a < D; only the position of c with respect to D decides which act is in force (orders aDc and acD). | [`obnova.csv`](../checks/supplement-v1.25/obnova.csv), experiment `obnova` |
 | C3. The choice of the first proof (Table 13) | Order AC GH, cut ACG: of two equally short proofs of Q, one also proves B and the other needs one more comparison. | [`dopune.csv`](../checks/supplement-v1.25/dopune.csv), [`dokazi_011.csv`](../checks/supplement-v1.25/dokazi_011.csv) |
 | C4. The second transfer (§4.9.1, Table 15) | One order for each of the six cuts of `payment`: the outcome needs one confirmation, the history two or three. | [`payment_168.csv`](../checks/supplement-v1.25/ztes_podaci/payment_168.csv), [`payment_6.csv`](../checks/supplement-v1.25/ztes_podaci/payment_6.csv) |
@@ -57,28 +57,31 @@ layers:
 2. **The recorded ledgers** (`ledgers/`): for each case, the committed blocks, raw (`.block`) and decoded
    (`.json`), with their digests, and the versions of Fabric, Go and the images used.
 3. **The verifier** (`verify.py`): Python with the standard library only. It reads the recorded
-   ledgers, checks V1–V6 against the expected values in `cases/`, and stops at the first difference. It
+   ledgers, checks V1–V6 against the expected values in `cases/`, and reports every difference. It
    runs in CI on every push, with no Fabric.
 
-The runs are made on the same laptop that runs ZTES Minimal. A manual CI workflow can later bring up the
-same test network on a GitHub runner and record the ledgers again, so that the run itself does not
-depend on one machine.
+The runs are made on the same laptop that runs ZTES Minimal, on the Docker test network of
+fabric-samples, and, where there is no Docker, on its nano test network of native processes; the first
+recording was made that way. A manual CI workflow can later bring up the same test network on a GitHub
+runner and record the ledgers again, so that the run itself does not depend on one machine.
 
 ## Layout
-
-Written so far: `DESIGN.md` and `chaincode/`. The rest is planned.
 
 ```
 fabric/
   README.md          this page
   DESIGN.md          the design with its predictions, registered before the first run on Fabric
-  VERSIONS.md        Fabric, Fabric CA, Go, Docker images and the operating system of each run
+  VERSIONS.md        Fabric, Go, the network and the operating system of each recording
   chaincode/         the contracts in Go: consent (C1-C3, C5), payment (C4), debit (C6)
-  network/           up, deploy, run one case, fetch and decode its blocks, down
-  cases/             one JSON file per case: its transactions in order, and the expected values with their source
-  ledgers/           the recorded blocks of each case, raw and decoded, with SHA256SUMS
+  client/            the client in Go (Fabric Gateway): runs the steps of a case and fetches its blocks
+  network/x23.sh     up, run one case or all, down; one channel per run
+  cases/             one JSON file per case: its runs, the steps of each in order, the expected values
+  ledgers/<tag>/     the recorded blocks of each run, raw and decoded, with SHA256SUMS
   verify.py          the independent verifier (standard library only)
 ```
+
+[`chaincode/README.md`](chaincode/README.md) describes the contracts and their unit tests,
+[`VERSIONS.md`](VERSIONS.md) the environments of the recordings.
 
 The design is registered as study X23 in the team's shared numbering: [`DESIGN.md`](DESIGN.md) states
 the three chaincodes, the cases, the predictions F1–F9 and how the verifier decides them.
@@ -87,26 +90,65 @@ the three chaincodes, the cases, the predictions F1–F9 and how the verifier de
 
 The same laptop that runs ZTES Minimal. Done once.
 
-1. **WSL 2 with Ubuntu.** In PowerShell as administrator: `wsl --install -d Ubuntu-22.04`, restart,
-   and create the Ubuntu user.
-2. **Docker Desktop.** Install it, then in *Settings → Resources → WSL Integration* turn on
-   Ubuntu-22.04 and choose *Apply & Restart*.
-3. **Tools in Ubuntu.** `sudo apt update && sudo apt install -y git curl jq build-essential python3`,
-   and Go in the version the Fabric prerequisites name.
+1. **WSL 2 with Ubuntu.** In PowerShell as administrator: `wsl --install`, restart, and create the
+   Ubuntu user.
+2. **Docker Desktop.** Install it with the WSL 2 back end, then in *Settings → Resources → WSL
+   Integration* turn on Ubuntu and choose *Apply & Restart*.
+3. **Tools in Ubuntu.** `sudo apt update && sudo apt install -y git curl jq build-essential python3 golang-go`;
+   the chaincodes need Go 1.21 or newer, the client Go 1.24 or newer.
 4. **Fabric at a pinned version.** The long-term support line is 2.5. Install binaries, samples and
-   images of one patch release, for example:
+   images of one patch release; with Docker Engine 29 or newer it must be 2.5.15 or newer:
 
    ```bash
    mkdir -p ~/oee-fabric && cd ~/oee-fabric
    curl -sSLO https://raw.githubusercontent.com/hyperledger/fabric/main/scripts/install-fabric.sh
    chmod +x install-fabric.sh
-   ./install-fabric.sh --fabric-version 2.5.14 docker samples binary
+   ./install-fabric.sh --fabric-version 2.5.17 docker samples binary
    ```
 
    Without `--fabric-version` the script installs the newest release, which can differ from the LTS
    line. Record what `peer version` reports in `VERSIONS.md`.
 5. **A first test.** In `fabric-samples/test-network`: `./network.sh up createChannel -c mychannel`,
    then `./network.sh down`.
+
+## Running the cases
+
+In Ubuntu, with the repository in the home folder (not on `C:`) and the binaries of fabric-samples on
+`PATH`:
+
+```bash
+cd ~/oee-blockchain
+fabric/network/x23.sh up         # the test network, the client, the three chaincodes on one peer of each organization
+fabric/network/x23.sh run all    # C1-C6, one channel per run; about a minute per run
+python3 fabric/verify.py fabric/ledgers/testnet-$(date +%Y-%m-%d)
+fabric/network/x23.sh down
+```
+
+`up` needs network access once, for the Go modules (`go mod tidy`). Without Docker, `X23_NET=nano`
+uses the nano test network of fabric-samples, with Fabric as native processes and chaincode built by
+its external Go builder. The recording goes to `fabric/ledgers/<network>-<date>/`; the script's header
+lists its settings.
+
+## Results
+
+The verifier decides every prediction from the recorded ledgers alone; `tests/test_fabric.py` runs it in
+CI and also checks that it rejects altered copies (a changed byte of a block, a wrong expected value, a
+client record that disagrees with the ledger).
+
+**`ledgers/cloud-2026-12-25`** (nano test network, native processes, [`VERSIONS.md`](VERSIONS.md)): 15 runs
+of six cases, 313 checks, none failed.
+
+| | Prediction | Result |
+|---|---|---|
+| F1 | C1: equal write sets, different read sets | holds: both payments admitted with `BAL = 10` and the same order record; in (i) the payment read `RULE` written by `Activate(d2)` and `CONSENT` written by A, in (ii) `RULE` written by `InitLedger` and no `CONSENT` |
+| F2 | C2: renewal | holds: aDc read the act a, acD the act c; Q is determined with no confirmation, B needs the confirmation of c against D, the confirmation of a does not suffice |
+| F3 | C3: the choice of the first proof | holds: on cut ACG the shortest proofs of Q are {AD, DH, GD} and {CD, DH, GD}, of B {CD, DH, GD}, d = 1, the supplement costs 1 and 0; on cut AG, {AD, DH, GD} and {AD, DC, DH, GD} |
+| F4 | C4: the second transfer | holds for all six orders: the outcomes of Table 15, the proof of Q {O}, a, b, d and K as in `payment_6.csv` |
+| F5 | C5: one block, a late change | holds: (a) the payment and the change in block 6, the payment at index 0, reading the initial `RULE`; (b) the first submission `MVCC_READ_CONFLICT`, the second valid, reading `RULE` from `Activate(d2)` and judged under d2 |
+| F6 | C6: the trace of Table 14 | holds: seven committed transactions with balances 100, 40, 40, 10, 10, 60, 40; the repeated number 1, number 3 without cover and the change by Org1 refused at endorsement |
+| F7 | Replay | holds for all 23 committed judged attempts: the rule evaluated on the values the read set names gives the recorded outcome, and reads exactly the keys of the read set |
+| F8 | Negative controls | holds: one altered byte in a block fails the chain check in every run; without any one confirmation of a shortest proof of B, B is undetermined (C2, C3) |
+| F9 | Portability | holds: the verifier uses the standard library only and checks the recording in CI |
 
 ## Notes on the first draft
 

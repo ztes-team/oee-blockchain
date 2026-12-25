@@ -12,3 +12,6 @@ venv/
 keys/
 # a checkout of ZTES Minimal for the checks that execute systems (checks/README.md)
 .ztes-minimal/
+# the working files of fabric/network/x23.sh and the vendored modules of the chaincodes
+fabric/network/.work/
+fabric/chaincode/*/vendor/

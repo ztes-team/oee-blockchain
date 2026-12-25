@@ -67,5 +67,6 @@ and the same in `payment` and `debit`. To deploy one on the test network of `fab
 ./network.sh deployCC -ccn consent -ccp <path to>/fabric/chaincode/consent -ccl go
 ```
 
-`deployCC` vendors the modules before packaging. The scripts in `network/` will pass the cases in
-order; until they exist the functions can be invoked with `peer chaincode invoke`.
+`deployCC` vendors the modules before packaging. For the cases, [`network/x23.sh`](../network/x23.sh)
+packages and installs all three, approves and commits the one of a case on its own channel, and runs
+the steps of the case through the client in [`client/`](../client/main.go).

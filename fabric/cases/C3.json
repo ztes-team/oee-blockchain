@@ -1,0 +1,196 @@
+{
+ "case": "C3",
+ "title": "The choice of the first proof (Table 13, rule of experiment 011)",
+ "chaincode": "consent",
+ "predictions": [
+  "F3",
+  "F7",
+  "F8"
+ ],
+ "sources": {
+  "expected values": "checks/supplement-v1.25/dopune.csv, rows with P = AC GH; fabric/DESIGN.md, sections 4 and 5"
+ },
+ "extract": {
+  "window": [
+   "A",
+   "C",
+   "G",
+   "H",
+   "D"
+  ],
+  "judged": "D",
+  "streams": {
+   "consent": [
+    "A",
+    "C"
+   ],
+   "activation": [
+    "G",
+    "H"
+   ]
+  },
+  "known": []
+ },
+ "runs": {
+  "ACGDH": {
+   "steps": [
+    {
+     "label": "init",
+     "org": "Org1",
+     "fn": "InitLedger",
+     "args": [
+      "40"
+     ]
+    },
+    {
+     "label": "A",
+     "org": "Org1",
+     "fn": "Grant",
+     "args": [
+      "A"
+     ]
+    },
+    {
+     "label": "C",
+     "org": "Org1",
+     "fn": "Grant",
+     "args": [
+      "C"
+     ]
+    },
+    {
+     "label": "G",
+     "org": "Org2",
+     "fn": "Activate",
+     "args": [
+      "d2"
+     ]
+    },
+    {
+     "label": "D",
+     "org": "Org1",
+     "fn": "Pay",
+     "args": [
+      "w1",
+      "30",
+      "c"
+     ]
+    },
+    {
+     "label": "H",
+     "org": "Org2",
+     "fn": "Activate",
+     "args": [
+      "d3"
+     ]
+    }
+   ],
+   "expect": {
+    "outcome": {
+     "D": true
+    },
+    "reads": {
+     "D": {
+      "ORDER_w1": null,
+      "RULE": "G",
+      "BAL": "init",
+      "CONSENT": "C"
+     }
+    },
+    "extract": {
+     "Q_proofs": [
+      "AD DH GD",
+      "CD DH GD"
+     ],
+     "B_proofs": [
+      "CD DH GD"
+     ],
+     "d": 1,
+     "supplements": {
+      "AD DH GD": 1,
+      "CD DH GD": 0
+     }
+    }
+   }
+  },
+  "AGDCH": {
+   "steps": [
+    {
+     "label": "init",
+     "org": "Org1",
+     "fn": "InitLedger",
+     "args": [
+      "40"
+     ]
+    },
+    {
+     "label": "A",
+     "org": "Org1",
+     "fn": "Grant",
+     "args": [
+      "A"
+     ]
+    },
+    {
+     "label": "G",
+     "org": "Org2",
+     "fn": "Activate",
+     "args": [
+      "d2"
+     ]
+    },
+    {
+     "label": "D",
+     "org": "Org1",
+     "fn": "Pay",
+     "args": [
+      "w1",
+      "30",
+      "c"
+     ]
+    },
+    {
+     "label": "C",
+     "org": "Org1",
+     "fn": "Grant",
+     "args": [
+      "C"
+     ]
+    },
+    {
+     "label": "H",
+     "org": "Org2",
+     "fn": "Activate",
+     "args": [
+      "d3"
+     ]
+    }
+   ],
+   "expect": {
+    "outcome": {
+     "D": true
+    },
+    "reads": {
+     "D": {
+      "ORDER_w1": null,
+      "RULE": "G",
+      "BAL": "init",
+      "CONSENT": "A"
+     }
+    },
+    "extract": {
+     "Q_proofs": [
+      "AD DH GD"
+     ],
+     "B_proofs": [
+      "AD DC DH GD"
+     ],
+     "d": 1,
+     "supplements": {
+      "AD DH GD": 1
+     }
+    }
+   }
+  }
+ }
+}

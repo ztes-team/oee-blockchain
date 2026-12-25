@@ -1,0 +1,84 @@
+{
+  "chaincode": "consent",
+  "channel": "x23-c2-adc-120941",
+  "steps": [
+    {
+      "label": "init",
+      "org": "Org1",
+      "fn": "InitLedger",
+      "args": [
+        "40"
+      ],
+      "mode": "submit",
+      "endorsed": true,
+      "tx_id": "21008686a70f370e8db8287c1e8e6581a1fa3694c4444ad6dfaa4b647d83afcc",
+      "submitted": true,
+      "code": "VALID",
+      "valid": true,
+      "block": 4
+    },
+    {
+      "label": "G",
+      "org": "Org2",
+      "fn": "Activate",
+      "args": [
+        "d2"
+      ],
+      "mode": "submit",
+      "endorsed": true,
+      "tx_id": "965d17ce1cef043515d244ffb7c0bc1322c2f198ba57ef170b8eb0fa65225bd2",
+      "submitted": true,
+      "code": "VALID",
+      "valid": true,
+      "block": 5
+    },
+    {
+      "label": "a",
+      "org": "Org1",
+      "fn": "Grant",
+      "args": [
+        "a"
+      ],
+      "mode": "submit",
+      "endorsed": true,
+      "tx_id": "29872436b01b61e9f803714f7e198fe28ef67fbfc0211ffd0127c88776154f5e",
+      "submitted": true,
+      "code": "VALID",
+      "valid": true,
+      "block": 6
+    },
+    {
+      "label": "D",
+      "org": "Org1",
+      "fn": "Pay",
+      "args": [
+        "w1",
+        "30",
+        "c"
+      ],
+      "mode": "submit",
+      "endorsed": true,
+      "tx_id": "c0e7071b55319def7ba0322cd61c839d3109e9d153155867c9f244d937704d8d",
+      "result": "{\"amount\":30,\"to\":\"c\",\"admitted\":true}",
+      "submitted": true,
+      "code": "VALID",
+      "valid": true,
+      "block": 7
+    },
+    {
+      "label": "c",
+      "org": "Org1",
+      "fn": "Grant",
+      "args": [
+        "c"
+      ],
+      "mode": "submit",
+      "endorsed": true,
+      "tx_id": "0e126aa76fad8bf51d77d290eea00ce23f2ce03d30aac5f749dafddaddc5687c",
+      "submitted": true,
+      "code": "VALID",
+      "valid": true,
+      "block": 8
+    }
+  ]
+}

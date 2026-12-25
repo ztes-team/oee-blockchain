@@ -174,3 +174,41 @@ changes.
 4. **Unit tests.** Each chaincode has tests that run its cases on a minimal ledger without Fabric (no
    endorsement policy, ordering or multiversion check). They check the contracts, not the predictions:
    C5, the read sets with versions and F1-F9 are decided only on Fabric, by `verify.py`.
+
+Made while writing the client, the scripts and the verifier, and with the first run, on 25 December
+2026. No case, expected value or prediction changes.
+
+5. **The first recording was made in the cloud workspace of the authors' session**, before the run on
+   the laptop: Fabric 2.5.17 from the official release binaries (the commit of the laptop's
+   installation), on the nano test network of fabric-samples, as native processes, because the
+   workspace has no Docker. That network has three Raft ordering nodes, not one (section 9); one peer of
+   each organization joins the channel of a run. The laptop run, on the Docker test network, stays
+   planned, with the same cases and predictions. [`VERSIONS.md`](VERSIONS.md) records both
+   environments.
+6. **One channel per run.** Each run starts from an empty ledger on its own channel, on which the
+   chaincode of the case is approved by both organizations and committed with the endorsement policy
+   `AND('Org1MSP.peer','Org2MSP.peer')`, the same definition on both networks. The blocks of the
+   channel before the first step of the case (its genesis block, the approvals and the commit of the
+   definition) are recorded with it.
+7. **The client** (`client/`) uses the Fabric Gateway (fabric-gateway v1.10.0). C5(a) endorses both
+   transactions and then submits them without waiting, so that they are ordered into one block; C5(b)
+   endorses the payment, commits the change and then submits the endorsed payment. The blocks are
+   fetched from a peer, with its validation codes.
+8. **The check of the verifier on hand-made ledgers (section 8, step 2)** is made on the recorded
+   ledgers and on altered copies of them (`tests/test_fabric.py`): a changed byte in a block, a changed
+   expected value and a client record that disagrees with the ledger each make it fail. It also checks
+   that every valid transaction read the current versions and that the invalid payment of C5(b) read a
+   stale one.
+9. **The extract.** Hypothetical cuts take the writes of the window's events as the ledger recorded
+   them, which holds for these contracts: each event of a local stream writes the same value whatever
+   its position relative to the judged attempt. B is the activation with the prefixes of the streams
+   whose keys the rule reads; for C2 and C3 this is the history of `obnova.csv` and `dopune.csv`, for C4
+   the whole cut, as in `payment_6.csv`.
+10. **Values checked beyond the predictions:** for cut AG of C3, d = 1 and the supplement 1 after
+    {AD, DH, GD}, from `dopune.csv`; in C6 the refused change by Org1 is placed before the change by
+    Org2.
+
+## Results
+
+All predictions F1-F9 hold on the first recording, `ledgers/cloud-2026-12-25` (313 checks, none
+failed); the table is in the [README](README.md#results).

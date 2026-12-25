@@ -1,0 +1,147 @@
+{
+  "chaincode": "payment",
+  "channel": "x23-c4-cut1-121244",
+  "steps": [
+    {
+      "label": "R1",
+      "org": "Org1",
+      "fn": "Request",
+      "args": [
+        "1"
+      ],
+      "mode": "submit",
+      "endorsed": true,
+      "tx_id": "77443c2ced78819b883248395aa5f1ea7dd6be546231c21d47328a361a601dac",
+      "submitted": true,
+      "code": "VALID",
+      "valid": true,
+      "block": 4
+    },
+    {
+      "label": "R2",
+      "org": "Org1",
+      "fn": "Request",
+      "args": [
+        "2"
+      ],
+      "mode": "submit",
+      "endorsed": true,
+      "tx_id": "8ed142d292def01906e76bae95f6c063bfb1ee32a4235ebbfe3b06bf39872e89",
+      "submitted": true,
+      "code": "VALID",
+      "valid": true,
+      "block": 5
+    },
+    {
+      "label": "F1",
+      "org": "Org1",
+      "fn": "Check",
+      "args": [
+        "1"
+      ],
+      "mode": "submit",
+      "endorsed": true,
+      "tx_id": "8f2d875ea807bc7c47da93979651d494505cc155c7f688524ec599eabc7f69d2",
+      "result": "{\"id\":1,\"passed\":true}",
+      "submitted": true,
+      "code": "VALID",
+      "valid": true,
+      "block": 6
+    },
+    {
+      "label": "F2",
+      "org": "Org1",
+      "fn": "Check",
+      "args": [
+        "2"
+      ],
+      "mode": "submit",
+      "endorsed": true,
+      "tx_id": "0681b78c2b995e20cc198cdb00a563bd4914dbdb735b4eb8a56f95c4e23578da",
+      "result": "{\"id\":2,\"passed\":false}",
+      "submitted": true,
+      "code": "VALID",
+      "valid": true,
+      "block": 7
+    },
+    {
+      "label": "T",
+      "org": "Org1",
+      "fn": "Transfer",
+      "args": [
+        "1"
+      ],
+      "mode": "submit",
+      "endorsed": true,
+      "tx_id": "5c9e53c32c3d64479a39cf2e00baf107382f339797833f0e618c46b9331a28bb",
+      "result": "{\"id\":1,\"from\":\"a\",\"to\":\"b\",\"amount\":50,\"admitted\":true}",
+      "submitted": true,
+      "code": "VALID",
+      "valid": true,
+      "block": 8
+    },
+    {
+      "label": "D",
+      "org": "Org1",
+      "fn": "Transfer",
+      "args": [
+        "2"
+      ],
+      "mode": "submit",
+      "endorsed": true,
+      "tx_id": "868413d96610b64157ef6a0b2d6a106cfd7aa8639bea55a401e7544a3d633db6",
+      "result": "{\"id\":2,\"from\":\"a\",\"to\":\"b\",\"amount\":50,\"admitted\":false}",
+      "submitted": true,
+      "code": "VALID",
+      "valid": true,
+      "block": 9
+    },
+    {
+      "label": "R3",
+      "org": "Org1",
+      "fn": "Request",
+      "args": [
+        "3"
+      ],
+      "mode": "submit",
+      "endorsed": true,
+      "tx_id": "8757099fd35a3bf0cd9917e1f0e1e4f3d0c11c111613c435075403aeef0e61b6",
+      "submitted": true,
+      "code": "VALID",
+      "valid": true,
+      "block": 10
+    },
+    {
+      "label": "F3",
+      "org": "Org1",
+      "fn": "Check",
+      "args": [
+        "3"
+      ],
+      "mode": "submit",
+      "endorsed": true,
+      "tx_id": "eaeb90022bb06729e38feaef2ff6f49a33788163fd5156dba8294f160ce6777b",
+      "result": "{\"id\":3,\"passed\":false}",
+      "submitted": true,
+      "code": "VALID",
+      "valid": true,
+      "block": 11
+    },
+    {
+      "label": "O",
+      "org": "Org1",
+      "fn": "Override",
+      "args": [
+        "2",
+        "supervisor-1"
+      ],
+      "mode": "submit",
+      "endorsed": true,
+      "tx_id": "4b73e6d0ab8e9226ced89494f6fb975390007db8a8dfdacb4a50e500983f74fc",
+      "submitted": true,
+      "code": "VALID",
+      "valid": true,
+      "block": 12
+    }
+  ]
+}

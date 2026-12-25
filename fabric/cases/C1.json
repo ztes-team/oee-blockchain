@@ -1,0 +1,144 @@
+{
+ "case": "C1",
+ "title": "The same order, two grounds (§1.1)",
+ "chaincode": "consent",
+ "predictions": [
+  "F1",
+  "F7"
+ ],
+ "sources": {
+  "order and expected values": "manuscript §1.1; fabric/DESIGN.md, sections 4 and 5"
+ },
+ "runs": {
+  "i": {
+   "steps": [
+    {
+     "label": "init",
+     "org": "Org1",
+     "fn": "InitLedger",
+     "args": [
+      "40"
+     ]
+    },
+    {
+     "label": "A",
+     "org": "Org1",
+     "fn": "Grant",
+     "args": [
+      "A"
+     ]
+    },
+    {
+     "label": "G",
+     "org": "Org2",
+     "fn": "Activate",
+     "args": [
+      "d2"
+     ]
+    },
+    {
+     "label": "D",
+     "org": "Org1",
+     "fn": "Pay",
+     "args": [
+      "w1",
+      "30",
+      "c"
+     ]
+    }
+   ],
+   "expect": {
+    "outcome": {
+     "D": true
+    },
+    "reads": {
+     "D": {
+      "ORDER_w1": null,
+      "RULE": "G",
+      "BAL": "init",
+      "CONSENT": "A"
+     }
+    },
+    "writes": {
+     "D": {
+      "BAL": "10",
+      "ORDER_w1": {
+       "amount": 30,
+       "to": "c",
+       "admitted": true
+      }
+     }
+    }
+   }
+  },
+  "ii": {
+   "steps": [
+    {
+     "label": "init",
+     "org": "Org1",
+     "fn": "InitLedger",
+     "args": [
+      "40"
+     ]
+    },
+    {
+     "label": "A",
+     "org": "Org1",
+     "fn": "Grant",
+     "args": [
+      "A"
+     ]
+    },
+    {
+     "label": "D",
+     "org": "Org1",
+     "fn": "Pay",
+     "args": [
+      "w1",
+      "30",
+      "c"
+     ]
+    },
+    {
+     "label": "G",
+     "org": "Org2",
+     "fn": "Activate",
+     "args": [
+      "d2"
+     ]
+    }
+   ],
+   "expect": {
+    "outcome": {
+     "D": true
+    },
+    "reads": {
+     "D": {
+      "ORDER_w1": null,
+      "RULE": "init",
+      "BAL": "init"
+     }
+    },
+    "writes": {
+     "D": {
+      "BAL": "10",
+      "ORDER_w1": {
+       "amount": 30,
+       "to": "c",
+       "admitted": true
+      }
+     }
+    }
+   }
+  }
+ },
+ "expect": {
+  "equal_writes": {
+   "label": "D",
+   "runs": [
+    "i",
+    "ii"
+   ]
+  }
+ }
+}

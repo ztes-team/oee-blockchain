@@ -1,0 +1,161 @@
+{
+ "case": "C6",
+ "title": "Debit with a change of rule (§4.8, Table 14)",
+ "chaincode": "debit",
+ "predictions": [
+  "F6",
+  "F7"
+ ],
+ "sources": {
+  "expected values": "manuscript §4.8, Table 14; systems/debit-rule-change; fabric/DESIGN.md, sections 4 and 5"
+ },
+ "runs": {
+  "trace": {
+   "steps": [
+    {
+     "label": "init",
+     "org": "Org1",
+     "fn": "InitLedger",
+     "args": []
+    },
+    {
+     "label": "e3",
+     "org": "Org1",
+     "fn": "Credit",
+     "args": [
+      "a",
+      "100",
+      "authority"
+     ]
+    },
+    {
+     "label": "e4",
+     "org": "Org1",
+     "fn": "Debit",
+     "args": [
+      "1",
+      "60",
+      "b",
+      "true",
+      "true"
+     ]
+    },
+    {
+     "label": "x1",
+     "org": "Org1",
+     "fn": "Debit",
+     "args": [
+      "1",
+      "30",
+      "c",
+      "true",
+      "true"
+     ],
+     "expect": "refused"
+    },
+    {
+     "label": "x0",
+     "org": "Org1",
+     "fn": "Activate",
+     "args": [
+      "d2"
+     ],
+     "expect": "refused"
+    },
+    {
+     "label": "e5",
+     "org": "Org2",
+     "fn": "Activate",
+     "args": [
+      "d2"
+     ]
+    },
+    {
+     "label": "e6",
+     "org": "Org1",
+     "fn": "Debit",
+     "args": [
+      "2",
+      "30",
+      "c",
+      "true",
+      "true"
+     ]
+    },
+    {
+     "label": "x2",
+     "org": "Org1",
+     "fn": "Debit",
+     "args": [
+      "3",
+      "20",
+      "b",
+      "true",
+      "true"
+     ],
+     "expect": "refused"
+    },
+    {
+     "label": "e7",
+     "org": "Org1",
+     "fn": "Report",
+     "args": [
+      "3",
+      "20",
+      "b",
+      "1",
+      "2",
+      "cover"
+     ]
+    },
+    {
+     "label": "e8",
+     "org": "Org1",
+     "fn": "Credit",
+     "args": [
+      "a",
+      "50",
+      "S"
+     ]
+    },
+    {
+     "label": "e9",
+     "org": "Org1",
+     "fn": "Debit",
+     "args": [
+      "3",
+      "20",
+      "b",
+      "true",
+      "true"
+     ]
+    }
+   ],
+   "expect": {
+    "committed": [
+     "e3",
+     "e4",
+     "e5",
+     "e6",
+     "e7",
+     "e8",
+     "e9"
+    ],
+    "refused": [
+     "x1",
+     "x0",
+     "x2"
+    ],
+    "balance_after": {
+     "e3": 100,
+     "e4": 40,
+     "e5": 40,
+     "e6": 10,
+     "e7": 10,
+     "e8": 60,
+     "e9": 40
+    }
+   }
+  }
+ }
+}

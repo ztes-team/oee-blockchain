@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+* Study X23 executed: `fabric/client` (a Fabric Gateway client that runs the steps of a case and fetches
+  its blocks), `fabric/network/x23.sh` (up, one channel per run, run one case or all, down; the Docker
+  test network or the nano test network of native processes), `fabric/cases` (C1-C6 with their
+  expected values and sources), `fabric/verify.py` (the independent verifier, standard library only)
+  and the first recording, `fabric/ledgers/cloud-2026-12-25`, made on Fabric 2.5.17 in the cloud
+  workspace of the session. Every prediction F1-F9 holds (313 checks). `tests/test_fabric.py` runs the
+  verifier in CI and checks that it rejects altered ledgers and expected values; CI also builds the
+  client. `fabric/VERSIONS.md` records the environments; the decisions made are under Changes in
+  `fabric/DESIGN.md`. The install instructions now name Fabric 2.5.17, since Docker Engine 29 needs
+  2.5.15 or newer.
 * `fabric/chaincode/`: the three chaincodes of study X23 in Go, `consent` (C1-C3, C5), `payment` (C4)
   and `debit` (C6), each its own module with `fabric-contract-api-go/v2` v2.2.0, and unit tests that run
   the cases on a minimal ledger without Fabric; the decisions made while writing them are recorded

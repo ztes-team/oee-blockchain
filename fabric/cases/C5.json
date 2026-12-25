@@ -1,0 +1,158 @@
+{
+ "case": "C5",
+ "title": "One block and a late change (§4.5)",
+ "chaincode": "consent",
+ "predictions": [
+  "F5",
+  "F7"
+ ],
+ "sources": {
+  "expected values": "manuscript §4.5; fabric/DESIGN.md, sections 4 and 5"
+ },
+ "runs": {
+  "a": {
+   "steps": [
+    {
+     "label": "init",
+     "org": "Org1",
+     "fn": "InitLedger",
+     "args": [
+      "40"
+     ]
+    },
+    {
+     "label": "A",
+     "org": "Org1",
+     "fn": "Grant",
+     "args": [
+      "A"
+     ]
+    },
+    {
+     "label": "DG",
+     "mode": "together",
+     "steps": [
+      {
+       "label": "D",
+       "org": "Org1",
+       "fn": "Pay",
+       "args": [
+        "w1",
+        "30",
+        "c"
+       ]
+      },
+      {
+       "label": "G",
+       "org": "Org2",
+       "fn": "Activate",
+       "args": [
+        "d2"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": {
+    "outcome": {
+     "D": true
+    },
+    "same_block": [
+     [
+      "D",
+      "G"
+     ]
+    ],
+    "before": [
+     [
+      "D",
+      "G"
+     ]
+    ],
+    "reads": {
+     "D": {
+      "ORDER_w1": null,
+      "RULE": "init",
+      "BAL": "init"
+     }
+    }
+   }
+  },
+  "b": {
+   "steps": [
+    {
+     "label": "init",
+     "org": "Org1",
+     "fn": "InitLedger",
+     "args": [
+      "40"
+     ]
+    },
+    {
+     "label": "A",
+     "org": "Org1",
+     "fn": "Grant",
+     "args": [
+      "A"
+     ]
+    },
+    {
+     "label": "D1",
+     "org": "Org1",
+     "fn": "Pay",
+     "args": [
+      "w1",
+      "30",
+      "c"
+     ],
+     "mode": "endorse",
+     "hold": "P"
+    },
+    {
+     "label": "G",
+     "org": "Org2",
+     "fn": "Activate",
+     "args": [
+      "d2"
+     ]
+    },
+    {
+     "label": "D1",
+     "mode": "submit-held",
+     "hold": "P"
+    },
+    {
+     "label": "D2",
+     "org": "Org1",
+     "fn": "Pay",
+     "args": [
+      "w1",
+      "30",
+      "c"
+     ]
+    }
+   ],
+   "expect": {
+    "invalid": {
+     "D1": "MVCC_READ_CONFLICT"
+    },
+    "outcome": {
+     "D2": true
+    },
+    "reads": {
+     "D1": {
+      "ORDER_w1": null,
+      "RULE": "init",
+      "BAL": "init"
+     },
+     "D2": {
+      "ORDER_w1": null,
+      "RULE": "G",
+      "BAL": "init",
+      "CONSENT": "A"
+     }
+    }
+   }
+  }
+ }
+}

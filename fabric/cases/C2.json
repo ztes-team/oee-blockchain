@@ -1,0 +1,187 @@
+{
+ "case": "C2",
+ "title": "Renewal of consent (experiment obnova)",
+ "chaincode": "consent",
+ "predictions": [
+  "F2",
+  "F7",
+  "F8"
+ ],
+ "sources": {
+  "expected values": "checks/supplement-v1.25/obnova.csv (ogled obnova); fabric/DESIGN.md, sections 4 and 5"
+ },
+ "extract": {
+  "window": [
+   "a",
+   "c",
+   "D"
+  ],
+  "judged": "D",
+  "streams": {
+   "consent": [
+    "a",
+    "c"
+   ]
+  },
+  "known": [
+   [
+    "a",
+    "D"
+   ]
+  ]
+ },
+ "runs": {
+  "aDc": {
+   "steps": [
+    {
+     "label": "init",
+     "org": "Org1",
+     "fn": "InitLedger",
+     "args": [
+      "40"
+     ]
+    },
+    {
+     "label": "G",
+     "org": "Org2",
+     "fn": "Activate",
+     "args": [
+      "d2"
+     ]
+    },
+    {
+     "label": "a",
+     "org": "Org1",
+     "fn": "Grant",
+     "args": [
+      "a"
+     ]
+    },
+    {
+     "label": "D",
+     "org": "Org1",
+     "fn": "Pay",
+     "args": [
+      "w1",
+      "30",
+      "c"
+     ]
+    },
+    {
+     "label": "c",
+     "org": "Org1",
+     "fn": "Grant",
+     "args": [
+      "c"
+     ]
+    }
+   ],
+   "expect": {
+    "outcome": {
+     "D": true
+    },
+    "reads": {
+     "D": {
+      "ORDER_w1": null,
+      "RULE": "G",
+      "BAL": "init",
+      "CONSENT": "a"
+     }
+    },
+    "extract": {
+     "Q_cost": 0,
+     "B_cost": 1,
+     "Q_sufficient": [
+      "∅"
+     ],
+     "B_not_sufficient": [
+      "∅",
+      "a"
+     ],
+     "B_sufficient": [
+      "c"
+     ],
+     "B_proofs": [
+      "Dc"
+     ]
+    }
+   }
+  },
+  "acD": {
+   "steps": [
+    {
+     "label": "init",
+     "org": "Org1",
+     "fn": "InitLedger",
+     "args": [
+      "40"
+     ]
+    },
+    {
+     "label": "G",
+     "org": "Org2",
+     "fn": "Activate",
+     "args": [
+      "d2"
+     ]
+    },
+    {
+     "label": "a",
+     "org": "Org1",
+     "fn": "Grant",
+     "args": [
+      "a"
+     ]
+    },
+    {
+     "label": "c",
+     "org": "Org1",
+     "fn": "Grant",
+     "args": [
+      "c"
+     ]
+    },
+    {
+     "label": "D",
+     "org": "Org1",
+     "fn": "Pay",
+     "args": [
+      "w1",
+      "30",
+      "c"
+     ]
+    }
+   ],
+   "expect": {
+    "outcome": {
+     "D": true
+    },
+    "reads": {
+     "D": {
+      "ORDER_w1": null,
+      "RULE": "G",
+      "BAL": "init",
+      "CONSENT": "c"
+     }
+    },
+    "extract": {
+     "Q_cost": 0,
+     "B_cost": 1,
+     "Q_sufficient": [
+      "∅"
+     ],
+     "B_not_sufficient": [
+      "∅",
+      "a"
+     ],
+     "B_sufficient": [
+      "c"
+     ],
+     "B_proofs": [
+      "cD"
+     ]
+    }
+   }
+  }
+ }
+}
