@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+* `checks/review-v1.36`: Proposition 12′, on checking the ground of a decision without the contents of the events,
+  and the statements of §5.2 on branches and finality. Both ideas come from the first full draft of the paper (1.16).
+  PAPER.md maps manuscript version 1.36, which keeps every number of version 1.35 and adds these statements.
 * Corrections after an independent review of manuscript 1.34 and of this repository; PAPER.md maps manuscript
   version 1.35.
   * `experiments/fabric-read-set`, study X28: the block of a decision on Fabric holds the versions of the keys it

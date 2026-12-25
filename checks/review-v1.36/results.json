@@ -1,0 +1,21 @@
+{
+  "Proposition 12', proofs of B and the evaluation": {
+    "cases": 3000,
+    "outcome_proofs_differ": 1564,
+    "accepted_only_differs": 1237
+  },
+  "Proposition 12', renaming": {
+    "cases": 3000
+  },
+  "Section 5.2, branches": {
+    "cases": 3000,
+    "pairs_of_branches": 21812,
+    "same_length_and_weight_other_Q": 16753,
+    "proofs_of_B_from_direct_sources": 41239,
+    "proof_of_Q_fails_though_Q_is_the_same": 5059
+  },
+  "Section 5.2, final block of the decision": {
+    "orders": 872,
+    "largest_number_of_events": 5
+  }
+}

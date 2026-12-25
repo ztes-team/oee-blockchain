@@ -79,7 +79,7 @@ python experiments/cold-chain/check.py --ztes .ztes-minimal
 |---|---|
 | [`experiments/order-evidence/`](experiments/order-evidence/README.md) | the study: its registered design, the driver `run.py`, the stored results and their digests |
 | [`elaborations/`](elaborations/README.md) | the elaborations of the paper: nine pages with every table and case behind the results, an index of all sixteen, and the four figures with their generator |
-| [`checks/`](checks/README.md) | the finite checks of the paper: the twelve programs of its supplement and the three that check the statements added in manuscript 1.26, each unchanged with its results and tables, a driver that runs them again, and one program each for the statements added in manuscripts 1.31 and 1.35 |
+| [`checks/`](checks/README.md) | the finite checks of the paper: the twelve programs of its supplement and the three that check the statements added in manuscript 1.26, each unchanged with its results and tables, a driver that runs them again, and one program each for the statements added in manuscripts 1.31, 1.35 and 1.36 |
 | [`experiments/cold-chain/`](experiments/cold-chain/README.md) | an exploratory probe: a wrong maximum temperature, admitted or refused depending on what the record keeps |
 | [`examples/`](examples/README.md) | `payment` and `passage/snapshot`, copied unchanged from ZTES Minimal 0.1.5, with their digests |
 | [`fabric/`](fabric/README.md) | the same contract on Hyperledger Fabric (study X23): chaincodes, client, scripts, six cases, the recorded ledgers, an independent verifier and a check of the signatures; every prediction holds on both recordings (cloud and laptop) |
@@ -122,7 +122,8 @@ All 16 predictions, registered before the first run, hold. The numbers are in th
   gives its stored result again ([the checks](checks/README.md)). Theorems 8 and 9 and Propositions
   12–15 of manuscript 1.31 hold on every small case tried
   ([their checks](checks/review-v1.31/README.md)), and so do Proposition 7′ and Theorem 9 under H2 of
-  manuscript 1.35 ([their checks](checks/review-v1.35/README.md)).
+  manuscript 1.35 ([their checks](checks/review-v1.35/README.md)) and Proposition 12′ of manuscript 1.36, on checking
+  the ground of a decision without the contents of the events ([its checks](checks/review-v1.36/README.md)).
 * **A debit under a changing rule.** The system executes the trace of the paper's example event by event:
   three debits admitted, a repeated number and an order without cover refused with no event of their
   own, the change of rule carried by a governing event ([the system](systems/debit-rule-change/DESIGN.md)).
@@ -146,7 +147,8 @@ The verification on Hyperledger Fabric, study X23, was registered, executed and 
 manuscript version 1.30. The checks of the statements added in version 1.31 followed on the same day.
 
 An independent review of manuscript 1.34 and of this repository found one error in study X25 and several gaps.
-Studies X28 and X29, the check of the signatures and the checks of manuscript 1.35 answer it.
+Studies X28 and X29, the check of the signatures and the checks of manuscript 1.35 answer it. Manuscript 1.36
+returns three ideas of the first full draft (1.16) in the terms of the present model.
 
 ## Related repositories
 
