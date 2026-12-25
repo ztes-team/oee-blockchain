@@ -1,6 +1,6 @@
 # Elaboration 2. Outcome, activation and history
 
-*Paper: §§4.6 and 4.7.2. The paper gives the distribution of costs for four goals and explains why, in the
+*The paper gives the distribution of costs for four goals and explains why, in the
 payment model, the proofs of Q and of B coincide. This page adds the division by outcome, the difference
 between a value and its proof, and every cut of the model with a control stream.
 [All elaborations](README.md).*
@@ -50,7 +50,7 @@ different histories give the same Q. Yet every set of true comparisons with D th
 also leaves s = 1, and with it a positive outcome. The value of Q and a proof of Q carry different
 information.
 
-## The control stream of §4.6
+## The example with a control stream
 
 In the model with two streams, auxiliary sources never lower the least number for B, because every source
 is already relevant. A third stream changes that. X confirms that the notices of G and A were received, Y
@@ -78,7 +78,7 @@ the sets that attain it.
 For the cut {G, A, X} the direct proof takes four comparisons and the control stream reduces it to two:
 X before D and D before Y. This is the example of Figure 2 of the paper.
 
-![The boundaries M and N in the example of §4.6](figures/figure-2-boundaries.svg)
+![The boundaries M and N in the example with a control stream](figures/figure-2-boundaries.svg)
 
 The two comparisons are extra confirmations only. The control events and their relations to the others are
 part of the extract in both variants; if they had to be introduced for the sake of audit, forming,

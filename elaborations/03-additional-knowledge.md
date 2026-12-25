@@ -1,6 +1,6 @@
 # Elaboration 3. What a verifier may know besides the order
 
-*Paper: §§3.9 and 4.7.3. The paper states how a confirmed admission lowers the cost of the history, when the
+*The paper states how a confirmed admission lowers the cost of the history, when the
 weaker condition H2′ still holds, and why no comparison repairs a coarse time stamp. This page adds the
 counts behind each statement and the example in full. [All elaborations](README.md).*
 
@@ -25,7 +25,7 @@ and the position of G tells them apart. On the reduced family every set that fix
 therefore fixes B, and conversely; the check agrees on all 475 pairs and 7,600 choices. If both histories
 remain, one comparison separates them; if one remains, the cost is zero.
 
-Only the positive outcome is known here, so the cost is the b of §4.3.6 of the paper, computed on the
+Only the positive outcome is known here, so the cost is the b of Theorem 6, computed on the
 admitted completions. To compute d, the activation would have to be known as well.
 
 This calculation answers a dispute about which obligation applied, when correct admission is confirmed

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+* PAPER.md maps manuscript version 1.33, which explains every claim in one place: §4.6 joined §4.3.2, §§4.7–4.10
+  became §§4.6–4.9 and §§5.1–5.4 became §§5.1 and 5.2. Statements, tables, figures, equations and elaborations keep
+  their numbers. Only PAPER.md and the index of elaborations now give section numbers of the current manuscript.
 * `elaborations/`: the elaborations of the paper. Manuscript version 1.32 keeps the definitions, statements,
   proofs and main numbers, and refers by number to fourteen elaborations; nine are new pages here, with the
   tables and cases that left §4.7 and Appendix B, and five are pages that already existed (the checks of 1.31, the

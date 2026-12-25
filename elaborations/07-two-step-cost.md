@@ -1,6 +1,6 @@
 # Elaboration 7. The cost of proving in two steps
 
-*Paper: §§4.3.5 and 4.3.6, proofs in Appendices A.5 and A.6. The paper states the sharp bounds of the total cost
+*The paper states the sharp bounds of the total cost
 K(S) and which least and greatest costs occur together. This page adds the smallest instances of every
 construction and the ranges in which the statements were checked. [All elaborations](README.md).*
 

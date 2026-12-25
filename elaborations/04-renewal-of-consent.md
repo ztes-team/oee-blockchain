@@ -1,6 +1,6 @@
 # Elaboration 4. Renewal of consent
 
-*Paper: §4.7.4. The paper shows that a renewed consent changes the history without changing the outcome, and
+*The paper shows that a renewed consent changes the history without changing the outcome, and
 counts what the shortest proofs of the outcome leave open. This page adds every order of the four small
 variants, the full division of the 170 pairs and what a known rule of choice would change.
 [All elaborations](README.md).*

@@ -2,7 +2,7 @@
 
 **The paper's results on orders and costs are proved for every finite order. These programs check
 them, and the constructions that attain their bounds, on every case of bounded size, and compute the
-two experiments of §4.9 on ZTES Minimal 0.1.5.**
+two experiments of the paper on ZTES Minimal 0.1.5.**
 
 The checks are the supplement of manuscript version 1.25 (in preparation), then titled *Deterministic
 Admission and Minimal Evidence of Event Order for M2M Payments on Blockchains with Evolving Rules* and
@@ -56,8 +56,8 @@ program by hand, unpack the supplement anywhere and follow its README, for examp
 | `sharpness.py` | the cost of choosing the first proof, the sharp bounds and the bounds after an independent confirmation of admission | Proposition 7, Theorems 4–6; 7 | `sharpness-results.json`, `konstrukcije.csv`, `trojke.csv`, `prihvaceni.csv` |
 | `joint_prices.py` | which least and greatest total costs occur together; one unavailable governing comparison | Theorem 5, Proposition 8; 7 | `nove_provere/` |
 | `cost_sets.py` | the number of shortest first proofs by cost, and which sets of total costs one order and one statement can have | Proposition 9, Theorem 7; 7, [8](../elaborations/08-sets-of-costs.md) | `skupovi/` |
-| `ztes_m2m.py` | the second transfer of `payment` in 168 orders and ten prefixes of `passage/snapshot`, executed on ZTES Minimal | §4.9; [9](../elaborations/09-executed-on-ztes.md) | `ztes_podaci/` |
-| `ztes_order.py` | the same with the visibility of the order varied, and 136 orders under a rule of the scheduler | §4.9; 9 | `nove_provere/` |
+| `ztes_m2m.py` | the second transfer of `payment` in 168 orders and ten prefixes of `passage/snapshot`, executed on ZTES Minimal | the experiments; [9](../elaborations/09-executed-on-ztes.md) | `ztes_podaci/` |
+| `ztes_order.py` | the same with the visibility of the order varied, and 136 orders under a rule of the scheduler | the experiments; 9 | `nove_provere/` |
 | `cut_families.py` | which families of cuts force an unavoidable excess for the second transfer | Proposition 10; 9 | `porodice/` |
 
 The first nine need only the standard library of Python 3.10 or later. The last three execute the
@@ -107,7 +107,7 @@ The enumerations check the model and the constructions; the statements for every
 the proofs in the manuscript. The numbers do not measure throughput, the cost of a transaction or the
 reliability of a network.
 
-The data of §4.9 are also reached, independently, by the registered study
+The data of the two experiments are also reached, independently, by the registered study
 [X4](../experiments/order-evidence/README.md), with the same orders, placements and costs.
 
 ## Glossary

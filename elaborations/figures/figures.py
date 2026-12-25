@@ -6,7 +6,7 @@
     python elaborations/figures/figures.py --data     # prints the numbers the figures show, draws nothing
 
 Figure 1: two histories with the same outcome and a different ground (§1.1).
-Figure 2: the boundaries M and N of the actual cut in the example of §4.6, and the confirmations that
+Figure 2: the boundaries M and N of the actual cut in the example with a control stream, and the confirmations that
           fix the history from direct and from auxiliary sources (Theorem 3).
 Figure 3: how many shortest first proofs of the outcome give each total cost, for a = b = d = 5:
           direct sources (Proposition 9) and two sets of costs with auxiliary sources (Theorem 7).
@@ -53,7 +53,7 @@ TEXT = {
     },
 }
 
-# ---------------------------------------------------------------- the example of §4.6
+# ---------------------------------------------------------------- the example with a control stream
 EDGES = [("G", "X"), ("A", "X"), ("X", "Y"), ("Y", "H"), ("Y", "B")]
 CUT, REQUIRED = {"G", "A", "X"}, {"G", "H", "A", "B"}
 

@@ -1,6 +1,6 @@
 # Elaboration 1. The payment model and its 355 orders
 
-*Paper: §4.7.1. The paper gives the model, the number of orders and the statement that every order is
+*The paper gives the model, the number of orders and the statement that every order is
 realisable. This page adds the argument for that statement, the procedure of the enumeration and what
 varies from order to order. [All elaborations](README.md).*
 
@@ -40,7 +40,7 @@ The extract of that execution publishes the local names and contents of G, H, A 
 attempt with the same order, and chosen true relations of P. It does not disclose the full address, the
 outcome, the last balance or the duration. All completions in L(P) therefore give the same extract, and
 H2 holds for the basic experiment. This is a construction in the semantic model: for a concrete report
-format, visibility has to be checked again (paper, §3.5).
+format, visibility has to be checked again.
 
 ## The enumeration
 
@@ -55,7 +55,7 @@ realised cut; with the 16 subsets of {G, H, A, B} as sets of confirmations, 15,9
 | 2 | For each acyclic order keep the permutations that agree with it. | The test of the conjunction (Lemma 1); for every observation that varies, an adjacent swap that changes it. |
 | 3 | Group permutations with the same cut only after their observations are found equal. | For every actual cut, equality of histories against equality of the cuts on R (Theorem 1). |
 | 4 | For each set S keep the cuts that agree with the actual one on S; when admission is known, drop the refusals. | Constancy of B against the covering of M and N (Theorem 3); for S inside R, the necessity of each boundary event. |
-| 5 | By increasing size find all shortest proofs of B and the least size for F. | The inequality of costs; the same for the additional events X and Y of §4.6. |
+| 5 | By increasing size find all shortest proofs of B and the least size for F. | The inequality of costs; the same for the additional events X and Y of the control stream. |
 
 `verify.py` reads the changes in their order; `audit.py` builds the orders by a different procedure and
 reaches the same numbers without importing it.

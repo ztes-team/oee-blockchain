@@ -1,6 +1,6 @@
 # Elaboration 5. A change of the rule over the same histories
 
-*Paper: §4.7.5. The paper states in how many pairs of an order and a rule the proofs of Q and of B coincide.
+*The paper states in how many pairs of an order and a rule the proofs of Q and of B coincide.
 This page gives the distribution over the eight rules, derives the count from the parity condition and checks
 the boundary for monotone rules. [All elaborations](README.md).*
 

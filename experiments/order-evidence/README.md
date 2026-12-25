@@ -1,6 +1,6 @@
 # Order evidence for one admission: the outcome and the history it rests on (X4)
 
-*The registered study behind §4.9 of the paper; the controls and the other tables of that section are in
+*The registered study behind the two experiments of the paper on ZTES Minimal; their controls and other tables are in
 [Elaboration 9](../../elaborations/09-executed-on-ztes.md).*
 
 A verifier that holds the complete local streams of a record, but not their order, may know the
@@ -8,8 +8,8 @@ outcome of a judgment and the rule that made it, and still not know on which his
 This study counts how many confirmations of order ("x before D" or "D before x", for one decision D)
 such a verifier needs for two goals: **Q**, the activation in force and the outcome, and **B**, the
 historical ground (the activation and the exact prefixes of the streams the contract names). It
-repeats, on the unchanged examples `payment` and `passage/snapshot`, the measurements of Section 4.9
-of the manuscript in preparation *Minimal Evidence of Event Order for Deterministic Agents under
+repeats, on the unchanged examples `payment` and `passage/snapshot`, the measurements reported
+in the manuscript in preparation *Minimal Evidence of Event Order for Deterministic Agents under
 Evolving Rules* ([`PAPER.md`](../../PAPER.md)), whose reported numbers are its registered predictions.
 
 - [`DESIGN.md`](DESIGN.md): the definitions and the predictions, registered before the first run.

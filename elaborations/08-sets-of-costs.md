@@ -1,6 +1,6 @@
 # Elaboration 8. Sets of total costs
 
-*Paper: §4.3.7, proofs in Appendix A.7. The paper determines which sets of total costs one order and one
+*The paper determines which sets of total costs one order and one
 statement can have, and how many shortest first proofs they need. This page adds the counts of the sets, the
 chains, the example with a gap and the sizes of the constructions. [All elaborations](README.md).*
 

@@ -1,6 +1,6 @@
 # Purpose limitation and readiness for audit (X24)
 
-*Elaboration 13 of the paper (§5.5). [All elaborations](../../elaborations/README.md).*
+*Elaboration 13 of the paper. [All elaborations](../../elaborations/README.md).*
 
 A verifier first asks for **Q**, the activation in force and the outcome, and may later ask for **B**, the
 activation and the exact prefixes of the streams the contract names. A proof of Q that also proves B

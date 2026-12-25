@@ -1,6 +1,6 @@
 # Elaboration 9. Executed on ZTES Minimal
 
-*Paper: §4.9, proof of Proposition 10 in Appendix A.9. The paper gives the costs for the second transfer, for the ten
+*The paper gives the costs for the second transfer, for the ten
 prefixes of the passage and for a rule of the scheduler. This page adds the controls of what the verifier sees, all
 63 subfamilies of cuts and the return of single orders. [All elaborations](README.md).*
 

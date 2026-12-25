@@ -1,6 +1,6 @@
 # Verification on Hyperledger Fabric
 
-*Elaboration 12 of the paper (§4.10). The paper gives the six cases and what both recordings confirm; this page adds the
+*Elaboration 12 of the paper. The paper gives the six cases and what both recordings confirm; this page adds the
 chaincodes, the networks, the predictions and the verifier. [All elaborations](../elaborations/README.md).*
 
 **Status: executed twice on 25 December 2026, on Fabric 2.5.17: in the cloud workspace of the authors'
@@ -17,7 +17,7 @@ results of ZTES and of the finite checks.**
 Fabric records exactly the objects of the paper. The ordering service fixes the position of every
 transaction, by block and by index within the block, and every valid transaction carries its read set:
 the version, by block and index, of each key it read. A judged payment therefore names the version of
-the rule and of the consent it read. Section 4.5 of the paper states what a consortium blockchain
+the rule and of the consent it read. The paper states, beside Table 4, what a consortium blockchain
 gives a verifier: full positions make the cost of additional comparisons zero, two events in one block
 are not ordered by the height of the block, and a change of a relevant input between preparation and
 recording calls for a new judgment. On Fabric these statements can be checked on a real ledger, and
@@ -29,10 +29,10 @@ not to one substrate.
 | | Check | Agreement means |
 |---|---|---|
 | V1 | **Outcome.** Each case is executed as a sequence of Fabric transactions. | The validity of the judged payment, its writes and the activation it read equal the outcome and activation that ZTES and the finite checks give for the same order. |
-| V2 | **History from the read set.** The verifier resolves the versions in the read set of the judged payment to the transactions that wrote them. | The rule and the consent act they name are the history B of the paper; with all positions confirmed, no further comparison is needed (§4.5). |
+| V2 | **History from the read set.** The verifier resolves the versions in the read set of the judged payment to the transactions that wrote them. | The rule and the consent act they name are the history B of the paper; with all positions confirmed, no further comparison is needed. |
 | V3 | **A selective extract.** The verifier receives only the local streams of the rule and of the consent, the judged payment, and chosen confirmations of position taken from the ledger. | Which sets of confirmations determine Q and B, and the least numbers a and b, equal those of the finite checks. |
 | V4 | **One block, two events.** The change of rule and the payment are committed in the same block. | The verifier orders them by index within the block, not by height. |
-| V5 | **A change between endorsement and commit.** The rule changes after the payment was endorsed and before it is committed. | The payment is invalidated by the multiversion check (`MVCC_READ_CONFLICT`) and, submitted again, judged under the new rule: a new judgment, as in §4.5. |
+| V5 | **A change between endorsement and commit.** The rule changes after the payment was endorsed and before it is committed. | The payment is invalidated by the multiversion check (`MVCC_READ_CONFLICT`) and, submitted again, judged under the new rule: a new judgment, as the paper requires. |
 | V6 | **Replay.** The verifier evaluates the rule again from the values its read set names. | The result equals the recorded outcome, without relying on what the chaincode wrote about itself. |
 
 ## Characteristic cases
@@ -42,12 +42,12 @@ expected values are read from files already in this repository.
 
 | Case | What it shows | Expected values from |
 |---|---|---|
-| C1. The same order, two grounds (§1.1) | A rule change just before or just after an order of 30: the same debit, a different ground (a recorded consent act required or not). | the manuscript, §1.1 |
-| C2. Renewal of consent (§§4.5, 4.7.7) | Acts a < c, a < D; only the position of c with respect to D decides which act is in force (orders aDc and acD). | [`obnova.csv`](../checks/supplement-v1.25/obnova.csv), experiment `obnova` |
-| C3. The choice of the first proof (Table 13) | Order AC GH, cut ACG: of two equally short proofs of Q, one also proves B and the other needs one more comparison. | [`dopune.csv`](../checks/supplement-v1.25/dopune.csv), [`dokazi_011.csv`](../checks/supplement-v1.25/dokazi_011.csv) |
-| C4. The second transfer (§4.9.1, Table 15) | One order for each of the six cuts of `payment`: the outcome needs one confirmation, the history two or three. | [`payment_168.csv`](../checks/supplement-v1.25/ztes_podaci/payment_168.csv), [`payment_6.csv`](../checks/supplement-v1.25/ztes_podaci/payment_6.csv) |
-| C5. One block and a late change (§4.5) | V4 and V5 on the contract of C1. | §4.5; the outcome under each rule from C1 |
-| C6. Debit with a change of rule (§4.8) | The trace e₁–e₉: a repeated number refused, a change of rule, a refusal for lack of cover with its diagnostic report, a new attempt admitted. | [`systems/debit-rule-change`](../systems/debit-rule-change/DESIGN.md) |
+| C1. The same order, two grounds | A rule change just before or just after an order of 30: the same debit, a different ground (a recorded consent act required or not). | the manuscript, Figure 1 |
+| C2. Renewal of consent ([Elaboration 4](../elaborations/04-renewal-of-consent.md)) | Acts a < c, a < D; only the position of c with respect to D decides which act is in force (orders aDc and acD). | [`obnova.csv`](../checks/supplement-v1.25/obnova.csv), experiment `obnova` |
+| C3. The choice of the first proof (Elaboration 4) | Order AC GH, cut ACG: of two equally short proofs of Q, one also proves B and the other needs one more comparison. | [`dopune.csv`](../checks/supplement-v1.25/dopune.csv), [`dokazi_011.csv`](../checks/supplement-v1.25/dokazi_011.csv) |
+| C4. The second transfer ([Elaboration 9](../elaborations/09-executed-on-ztes.md)) | One order for each of the six cuts of `payment`: the outcome needs one confirmation, the history two or three. | [`payment_168.csv`](../checks/supplement-v1.25/ztes_podaci/payment_168.csv), [`payment_6.csv`](../checks/supplement-v1.25/ztes_podaci/payment_6.csv) |
+| C5. One block and a late change | V4 and V5 on the contract of C1. | the manuscript, beside Table 4; the outcome under each rule from C1 |
+| C6. Debit with a change of rule ([Elaboration 11](../systems/debit-rule-change/DESIGN.md)) | The trace e₁–e₉: a repeated number refused, a change of rule, a refusal for lack of cover with its diagnostic report, a new attempt admitted. | [`systems/debit-rule-change`](../systems/debit-rule-change/DESIGN.md) |
 
 ## How the verification stays portable
 
@@ -159,7 +159,7 @@ and write sets and every result are the same. The table cites the cloud recordin
 | F3 | C3: the choice of the first proof | holds: on cut ACG the shortest proofs of Q are {AD, DH, GD} and {CD, DH, GD}, of B {CD, DH, GD}, d = 1, the supplement costs 1 and 0; on cut AG, {AD, DH, GD} and {AD, DC, DH, GD} |
 | F4 | C4: the second transfer | holds for all six orders: the outcomes of the six cuts in [Elaboration 9](../elaborations/09-executed-on-ztes.md), the proof of Q {O}, a, b, d and K as in `payment_6.csv` |
 | F5 | C5: one block, a late change | holds: (a) the payment and the change in block 6, the payment at index 0, reading the initial `RULE`; (b) the first submission `MVCC_READ_CONFLICT`, the second valid, reading `RULE` from `Activate(d2)` and judged under d2 |
-| F6 | C6: the trace of §4.8 | holds: seven committed transactions with balances 100, 40, 40, 10, 10, 60, 40; the repeated number 1, number 3 without cover and the change by Org1 refused at endorsement |
+| F6 | C6: the trace of the debit | holds: seven committed transactions with balances 100, 40, 40, 10, 10, 60, 40; the repeated number 1, number 3 without cover and the change by Org1 refused at endorsement |
 | F7 | Replay | holds for all 23 committed judged attempts: the rule evaluated on the values the read set names gives the recorded outcome, and reads exactly the keys of the read set |
 | F8 | Negative controls | holds: one altered byte in a block fails the chain check in every run; without any one confirmation of a shortest proof of B, B is undetermined (C2, C3) |
 | F9 | Portability | holds: the verifier uses the standard library only and checks the recording in CI |

@@ -1,6 +1,6 @@
 # Elaboration 6. The least proof and the comparison of goals
 
-*Paper: §§4.1–4.3.4. The paper proves the statements; this page says on which finite cases each was checked, by
+*The paper proves the statements; this page says on which finite cases each was checked, by
 which procedure, and what the counts are. [All elaborations](README.md).*
 
 *Programs: `audit.py`, `criteria.py`, `evidence.py`, `extensions.py`, `bounds.py`. Data: the file
@@ -90,7 +90,7 @@ were checked.
 
 ### The example with seven events
 
-The order of the last example of §4.3.4, x, y < z, x, u < a and y, v < b with everything before D, has 34
+The order of the last example after Proposition 6, x, y < z, x, u < a and y, v < b with everything before D, has 34
 realisable cuts. The only shortest proof of Q is {z}, the only shortest proof of B is {a, b}, and after {z} two
 more confirmations are needed: a = 1, b = 2, d = 2, r = 2. Even the least numbers a and b do not show that the
 two-step cost is 3.

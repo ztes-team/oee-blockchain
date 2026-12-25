@@ -1,6 +1,7 @@
 # A debit under a changing rule: design (step 0)
 
-*Elaboration 11 of the paper (§4.8; its Table 8 was Table 14 up to version 1.31, the number used below).
+*Elaboration 11 of the paper. The numbers below, §4.8 and Table 14, are those of version 1.31; they are §4.7 and Table 8
+in version 1.33.
 [All elaborations](../../elaborations/README.md). Tags: [C] epistemic, [ω] ontological, [τ] eschatological. The system follows
 this design, with the changes listed at the end.*
 

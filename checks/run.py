@@ -41,8 +41,8 @@ PROGRAMS = [
     ("sharpness", ["sharpness.py", "--compare", "."], "sharpness-results.json", False, "Proposition 7, Theorems 4–6; Elaboration 7"),
     ("joint_prices", ["joint_prices.py", "--compare", "nove_provere"], None, False, "Theorem 5, Proposition 8; Elaboration 7"),
     ("cost_sets", ["cost_sets.py", "--compare", "skupovi"], None, False, "Proposition 9, Theorem 7; Elaboration 8"),
-    ("ztes_m2m", ["ztes_m2m.py", "{ztes}", "--compare", "ztes_podaci"], None, True, "the second transfer and the passage (§4.9); Elaboration 9"),
-    ("ztes_order", ["ztes_order.py", "{ztes}", "--compare", "nove_provere"], None, True, "visibility and a rule of the scheduler (§4.9); Elaboration 9"),
+    ("ztes_m2m", ["ztes_m2m.py", "{ztes}", "--compare", "ztes_podaci"], None, True, "the second transfer and the passage; Elaboration 9"),
+    ("ztes_order", ["ztes_order.py", "{ztes}", "--compare", "nove_provere"], None, True, "visibility and a rule of the scheduler; Elaboration 9"),
     ("cut_families", ["cut_families.py", "{ztes}", "--compare", "porodice"], None, True, "Proposition 10; Elaboration 9"),
 ]
 

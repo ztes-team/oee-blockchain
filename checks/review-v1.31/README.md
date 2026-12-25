@@ -1,6 +1,6 @@
 # Checks of the statements added in manuscript 1.31
 
-*Elaboration 10 of the paper (§§4.3.8, 5.5 and 5.6; proofs in Appendix A.8).
+*Elaboration 10 of the paper (computational complexity, purpose and audit, generalisations).
 [All elaborations](../../elaborations/README.md).*
 
 **`audit_formal.py` tests Theorems 8 and 9 and Propositions 12–15 on every small case, straight from the
@@ -36,7 +36,7 @@ It needs only Python 3.10 or later. Without `--check` it writes [`results.json`]
 
 Two of the numbers show that a condition is needed rather than that a statement holds. Without the
 condition of Proposition 12(b) monotonicity fails in 512 cases, and `results.json` keeps the first
-counterexample, the one given in §5.5. Without the condition of Proposition 13(c) the least total cost
+counterexample, the one given after the proof. Without the condition of Proposition 13(c) the least total cost
 exceeds b in 55 cases.
 
 Random instances use fixed seeds. The checks test statements and reductions on small cases; they do not
