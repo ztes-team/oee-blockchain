@@ -1,0 +1,41 @@
+{
+  "Proposition 7', any family of cuts": {
+    "cases": 20000,
+    "with_an_excess": 28,
+    "excess_until_the_last_step": 0
+  },
+  "Proposition 7', construction (ii)": {
+    "choices_of_a_b_d_E": 120,
+    "largest_b": 4
+  },
+  "Proposition 7', construction (i), E = {m}, under H2": {
+    "triples": 84,
+    "largest_b": 8,
+    "also_by_exhaustive_search": 33
+  },
+  "Theorem 9 under H2": [
+    {
+      "pairs_of_graphs": 4,
+      "positive": 3,
+      "vertices": 2
+    },
+    {
+      "pairs_of_graphs": 16,
+      "positive": 11,
+      "vertices": 3
+    }
+  ],
+  "Theorem 8(a), every source": {
+    "families": 80
+  },
+  "Proposition 12, the example of equal supplements": {
+    "empty": {
+      "possible_grounds": 5,
+      "supplement": 2
+    },
+    "x1 < D": {
+      "possible_grounds": 4,
+      "supplement": 2
+    }
+  }
+}
