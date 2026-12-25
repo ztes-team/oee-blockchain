@@ -30,7 +30,7 @@ Evidence of Event Order for M2M Payments on Blockchains with Evolving Rules*, an
 pip install -r requirements.txt                       # Python 3.12 or later; installs ZTES Minimal 0.1.5
 python experiments/order-evidence/run.py --check      # computes every result again and compares (a few seconds)
 python -m pytest -q                                   # the checks of the systems, the study and the finite checks
-python checks/run.py                                  # the nine finite checks that need only Python (about 30 s)
+python checks/run.py                                  # the twelve finite checks that need only Python (about 40 s)
 ```
 
 The three finite checks that execute systems, and the cold-chain probe, read an unmodified checkout of
@@ -39,7 +39,7 @@ ZTES Minimal 0.1.5:
 ```bash
 git clone https://github.com/ztes-team/ztes-minimal .ztes-minimal
 git -C .ztes-minimal checkout f322459a95062d5c5587058584c4009d8eedc51f
-python checks/run.py --ztes .ztes-minimal             # all twelve finite checks (about 40 s)
+python checks/run.py --ztes .ztes-minimal             # all fifteen finite checks (about 50 s)
 python experiments/cold-chain/check.py --ztes .ztes-minimal
 ```
 
@@ -48,7 +48,7 @@ python experiments/cold-chain/check.py --ztes .ztes-minimal
 | Path | Contents |
 |---|---|
 | [`experiments/order-evidence/`](experiments/order-evidence/README.md) | the study: its registered design, the driver `run.py`, the stored results and their digests |
-| [`checks/`](checks/README.md) | the finite checks of the paper: twelve programs with their results and tables, the supplement of manuscript 1.25 unchanged, and a driver that runs them again |
+| [`checks/`](checks/README.md) | the finite checks of the paper: the twelve programs of its supplement and the three that check the statements added in manuscript 1.26, each unchanged with its results and tables, and a driver that runs them again |
 | [`experiments/cold-chain/`](experiments/cold-chain/README.md) | an exploratory probe: a wrong maximum temperature, admitted or refused depending on what the record keeps |
 | [`examples/`](examples/README.md) | `payment` and `passage/snapshot`, copied unchanged from ZTES Minimal 0.1.5, with their digests |
 | [`fabric/`](fabric/README.md) | planned: the same contract on Hyperledger Fabric, characteristic cases, recorded ledgers and an independent verifier |
@@ -72,7 +72,8 @@ All 16 predictions, registered before the first run, hold. The numbers are in th
 * **The finite checks.** Of 355 orders of the payment model, 74 admit the order in every completion
   and 81 refuse it in every completion; in 15 of the 74 the version of the rule in force stays
   undetermined. All 182 admissible combinations of least and greatest total costs up to b = 5 are
-  realised, and every program gives its stored result again ([the checks](checks/README.md)).
+  realised, the statements added in manuscript 1.26 hold on every case checked, and every program
+  gives its stored result again ([the checks](checks/README.md)).
 * **A debit under a changing rule** (§4.8). The system executes the trace of Table 14 event by event:
   three debits admitted, a repeated number and an order without cover refused with no event of their
   own, the change of rule carried by a governing event ([the system](systems/debit-rule-change/DESIGN.md)).

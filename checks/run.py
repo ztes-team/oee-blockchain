@@ -1,11 +1,13 @@
 """Runs the finite checks of the manuscript again and compares them with the stored results.
 
-The twelve programs and their tables are in supplement-v1.25/, unchanged. This driver copies that
-folder to a temporary directory, checks its digests, runs every program there with the options its
-README gives, and compares each output with the stored one. Nothing in the repository is written.
+The twelve programs and their tables are in supplement-v1.25/, unchanged; the three programs that
+check the statements added in manuscript 1.26 are in review-v1.25/, unchanged. This driver copies
+both folders to a temporary directory, checks their digests, runs every program there with the
+options its README gives, and compares each output with the stored one. Nothing in the repository is
+written.
 
-    python checks/run.py                          # the nine programs that need only Python
-    python checks/run.py --ztes PATH              # all twelve; PATH is a ZTES Minimal 0.1.5 checkout
+    python checks/run.py                          # the twelve programs that need only Python
+    python checks/run.py --ztes PATH              # all fifteen; PATH is a ZTES Minimal 0.1.5 checkout
 
 PATH must be an unmodified checkout of ZTES Minimal at revision f322459a (release 0.1.5):
 
@@ -24,6 +26,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SUPPLEMENT = HERE / "supplement-v1.25"
+REVIEW = HERE / "review-v1.25"
 PIN = "f322459a95062d5c5587058584c4009d8eedc51f"
 
 # name, arguments, stored output its JSON must equal (None: the program compares by itself and
@@ -41,6 +44,14 @@ PROGRAMS = [
     ("ztes_m2m", ["ztes_m2m.py", "{ztes}", "--compare", "ztes_podaci"], None, True, "§§4.9.1–4.9.2 (Table 15), B.9"),
     ("ztes_order", ["ztes_order.py", "{ztes}", "--compare", "nove_provere"], None, True, "§§4.9.1–4.9.3 (Table 16), B.9"),
     ("cut_families", ["cut_families.py", "{ztes}", "--compare", "porodice"], None, True, "Proposition 10 (§4.9.4), B.10"),
+]
+
+# the independent checks of the statements added in manuscript 1.26: name, output folder, the tables
+# it must write byte for byte as stored in review-v1.25/test, statements
+REVIEW_PROGRAMS = [
+    ("audit7", "t7", ["T7.csv", "T7_ideals.csv"], "Theorem 7 (both constructions), the linear construction, Proposition 8′, B.11"),
+    ("audit9", "t9", ["T9.csv", "T9_two_max.csv"], "Proposition 9, Proposition 9′, B.11"),
+    ("audit10", "t10", ["T10_counts.csv", "T10_grid.csv"], "Propositions 10 and 10′, B.11"),
 ]
 
 
@@ -85,10 +96,14 @@ def main():
 
     n = check_digests(SUPPLEMENT)
     print(f"supplement-v1.25: {n} files match SHA256SUMS")
-    failed, skipped = [], []
+    n = check_digests(REVIEW)
+    print(f"review-v1.25: {n} files match SHA256SUMS")
+    failed, skipped, ran = [], [], 0
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp) / "supplement"
         shutil.copytree(SUPPLEMENT, work)
+        review = Path(tmp) / "review"
+        shutil.copytree(REVIEW, review)
         for name, argv, stored, needs_ztes, sections in PROGRAMS:
             if args.only and name not in args.only:
                 continue
@@ -105,13 +120,29 @@ def main():
                 ok = json.loads(run.stdout) == json.loads((work / stored).read_text(encoding="utf-8"))
             verdict = "agrees" if ok else "DIFFERS"
             print(f"  {name:13} {verdict:8} {secs:6.1f} s   {sections}")
+            ran += 1
+            if not ok:
+                failed.append(name)
+                sys.stderr.write(run.stderr[-2000:])
+        for name, out, tables, sections in REVIEW_PROGRAMS:
+            if args.only and name not in args.only:
+                continue
+            cmd = [sys.executable, "-I", "-B", f"{name}.py", out, "--paper", str(work)]
+            t0 = time.monotonic()
+            run = subprocess.run(cmd, cwd=review, capture_output=True, text=True, encoding="utf-8")
+            secs = time.monotonic() - t0
+            ok = run.returncode == 0 and all(
+                (review / out / t).read_bytes() == (review / "test" / t).read_bytes() for t in tables)
+            verdict = "agrees" if ok else "DIFFERS"
+            print(f"  {name:13} {verdict:8} {secs:6.1f} s   {sections}")
+            ran += 1
             if not ok:
                 failed.append(name)
                 sys.stderr.write(run.stderr[-2000:])
     if failed:
         raise SystemExit(f"failed: {', '.join(failed)}")
-    ran = [name for name, *_ in PROGRAMS if (not args.only or name in args.only) and name not in skipped]
-    done = "all twelve programs agree" if len(ran) == len(PROGRAMS) else f"the {len(ran)} programs run agree"
+    total = len(PROGRAMS) + len(REVIEW_PROGRAMS)
+    done = f"all {total} programs agree" if ran == total else f"the {ran} programs run agree"
     print(done + (f"; skipped {', '.join(skipped)}" if skipped else ""))
 
 

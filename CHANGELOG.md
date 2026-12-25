@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+* `checks/review-v1.25`: the three independent programs of the internal review of manuscript 1.25,
+  unchanged with their tables and digests, which check the statements added in manuscript 1.26
+  (Lemma 5, Propositions 8′, 9′ and 10′, the construction of linear size for Theorem 7). `checks/run.py`
+  runs them with the other twelve and compares their six tables byte for byte; `tests/test_checks.py`
+  checks the digests of both folders.
 * `fabric/README.md`: the planned verification on Hyperledger Fabric, its checks (V1–V6), its
   characteristic cases (C1–C6) with the sources of their expected values, its layout, the setup on
   Windows 11 and notes on the first draft. Nothing is executed on Fabric yet.

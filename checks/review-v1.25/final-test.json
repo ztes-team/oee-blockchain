@@ -1,0 +1,62 @@
+{
+  "verify": {
+    "status": 0,
+    "expected": true,
+    "note": ""
+  },
+  "audit": {
+    "status": 0,
+    "expected": true,
+    "note": "Matched the payment, accepted-family, marker and temporal cases."
+  },
+  "criteria": {
+    "status": 0,
+    "expected": true,
+    "note": ""
+  },
+  "evidence": {
+    "status": 0,
+    "expected": true,
+    "note": "Verified 997 cost rows, 2840 policy rows and 80 renewal rows."
+  },
+  "extensions": {
+    "status": 0,
+    "expected": true,
+    "note": "Matched 1420 monotone policy cases and all shortest certificates for 170 cases."
+  },
+  "bounds": {
+    "status": 0,
+    "expected": true,
+    "note": "Svih 170 zapisa i zbirne vrednosti se slažu."
+  },
+  "sharpness": {
+    "status": 0,
+    "expected": true,
+    "note": "All selected aggregates, constructions and 170 rows agree.\nAll checks agree with the accompanying tables."
+  },
+  "ztes_m2m": {
+    "status": 0,
+    "expected": true,
+    "note": "Deterministic controls agree.\nPayment: {'admitted': 100, 'false': 68} cuts: 6 snapshot: 10 H3 deletions: 16"
+  },
+  "joint_prices": {
+    "status": 0,
+    "expected": true,
+    "note": "{\"quintuples\": 182, \"by_b\": {\"0\": 1, \"1\": 4, \"2\": 11, \"3\": 25, \"4\": 50, \"5\": 91}, \"max_cuts\": 56268, \"governance_tests\": 12}\nAll generated files agree with nove_provere"
+  },
+  "ztes_order": {
+    "status": 0,
+    "expected": true,
+    "note": "{\"payment\": {\"conditional\": 136, \"conditional_admitted\": 100, \"common_pairs\": 23, \"runs\": 168, \"admitted\": 100, \"cuts\": 6}, \"snapshot\": {\"positions\": 46, \"primary\": 10, \"cuts\": 10}}\nAll generated files agree with nove_provere"
+  },
+  "cost_sets": {
+    "status": 0,
+    "expected": true,
+    "note": "B.8 336 16\nProp. 9 28149 Thm. 7 283 direct tests 9707\nb=4 {'a': 3, 'b': 4, 'd': 4, 'E': '3', 'nData': 7, 'prices': '7', 'r_counts': '4:1', 'before': 144, 'accepted': 121, 'choices': 1, 'K_min': 7, 'K_max': 7, 'G_a': 1, 'G_b': 4, 'G_K_min': 5, 'G_K_max': 5}\nCounts per b [{'b': 0, 'triples': 1, 'endpoints': 1, 'sets': 1, 'gaps': 0, 'choices': 1}, {'b': 1, 'triples': 3, 'endpoints': 4, 'sets': 4, 'gaps': 0, 'choices': 5}, {'b': 2, 'triples': 6, 'endpoints': 11, 'sets': 12, 'gaps': 1, 'choices': 18}, {'b': 3, 'triples': 10, 'endpoints': 25, 'sets': 31, 'gaps': 6, 'choices': 55}, {'b': 4, 'triples': 15, 'endpoints': 50, 'sets': 73, 'gaps': 23, 'choices': 152}, {'b': 5, 'triples': 21, 'endpoints': 91, 'sets': 162, 'gaps': 71, 'choices': 393}]\nbrojevi.csv 6 OK\njedan_znak.csv 16 OK\nlanci.csv 9 OK\nmonotono_G.csv 283 OK\nmonotono_primer.csv 7 OK\nneposredni.csv 5 OK\npetorke.csv 336 OK\npomocni.csv 283 OK\npraznina.csv 256 OK"
+  },
+  "cut_families": {
+    "status": 0,
+    "expected": true,
+    "note": "Kmin>b [('L+ L- M+ H+ H-', 'M+', 136), ('L+ L- M- H+ H-', 'M-', 138)] Kmax>b 46\nMatches 304 11 192 2\ncene_prenosa.csv 11 OK\nprovera_prenosa.csv 304 OK\nsve_potporodice.csv 192 OK\nvracanje.csv 32 OK"
+  }
+}

@@ -1,0 +1,29 @@
+Ponavljanje posle raspakivanja, 2026-12-25T06:19Z, Python 3.13.18
+Prilog rukopisa: Admission_Semantics_M2M_Blockchain_v1.25_provera.zip, SHA-256 e19b2bca83a2cc99c50f5ce0a44f5aa6cc99964f5be914a7b8a1611a2ba7025b
+
+$ python -I -B audit7.py t7 --paper ../prilog
+T7 {'original': 629, 'linear': 629, 'hidden': 629, 'cuts': 675452} direct subset checks 212 ideals 51731 masks 192626
+T7 direct by construction Counter({'original': 119, 'linear': 93}) max n 84 46
+izlazni status 0
+
+$ python -I -B audit9.py t9 --paper ../prilog
+T9 [[0, 1, 1, 1, 1, 0, 0, 0], [1, 1, 2, 4, 4, 0, 0, 0], [2, 2, 7, 44, 64, 2, 0, 1], [3, 7, 40, 1792, 7344, 298, 0, 1], [4, 40, 357, 737232, 49367556, 533656, 779, 2]] groups 739073 labelled 49374969
+izlazni status 0
+
+$ python -I -B audit10.py t10 --paper ../prilog
+Orders Counter({'H+': 63, 'M-': 32, 'M+': 30, 'H-': 21, 'L-': 15, 'L+': 7})
+Grid 1 [3, 4, 4, 0, 0]
+Grid 2 [15, 32, 28, 4, 0]
+Grid 3 [63, 192, 146, 44, 2]
+Grid 4 [255, 1024, 704, 284, 36]
+Grid 5 [1023, 5120, 3294, 1468, 358]
+Grid 6 [4095, 24576, 15132, 6780, 2664]
+Grid 7 [16383, 114688, 68506, 29436, 16746]
+izlazni status 0
+
+T7.csv: jednako
+T7_ideals.csv: jednako
+T9.csv: jednako
+T9_two_max.csv: jednako
+T10_counts.csv: jednako
+T10_grid.csv: jednako

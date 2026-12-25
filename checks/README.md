@@ -1,8 +1,8 @@
 # Finite checks of the manuscript
 
-**The paper's results on orders and costs are proved for every finite order. These twelve programs
-check them, and the constructions that attain their bounds, on every case of bounded size, and
-compute the two experiments of §4.9 on ZTES Minimal 0.1.5.**
+**The paper's results on orders and costs are proved for every finite order. These programs check
+them, and the constructions that attain their bounds, on every case of bounded size, and compute the
+two experiments of §4.9 on ZTES Minimal 0.1.5.**
 
 The checks are the supplement of manuscript version 1.25 of *Deterministic Admission and Minimal
 Evidence of Event Order for M2M Payments on Blockchains with Evolving Rules* (in preparation). The
@@ -13,14 +13,19 @@ unchanged: the content of the archive `Admission_Semantics_M2M_Blockchain_v1.25_
 full description; this page is a guide in English, with a [glossary](#glossary) of the labels. All
 inputs are synthetic.
 
+Manuscript version 1.26 uses the same twelve programs and adds statements that came from its internal
+review: Lemma 5, Propositions 8′, 9′ and 10′, and a construction of linear size for Theorem 7. Three
+independent programs of that review check them; they are in [`review-v1.25/`](review-v1.25), unchanged,
+with their own `SHA256SUMS` and their [README](review-v1.25/README.md), in Serbian ([below](#checks-of-the-statements-added-in-manuscript-126)).
+
 ## Run it
 
 ```bash
-python checks/run.py                    # the nine programs that need only Python 3.10+ (about 30 s)
+python checks/run.py                    # the twelve programs that need only Python 3.10+ (about 40 s)
 
 git clone https://github.com/ztes-team/ztes-minimal .ztes-minimal
 git -C .ztes-minimal checkout f322459a95062d5c5587058584c4009d8eedc51f
-python checks/run.py --ztes .ztes-minimal   # all twelve (about 40 s)
+python checks/run.py --ztes .ztes-minimal   # all fifteen (about 50 s)
 ```
 
 [`run.py`](run.py) checks the digests, copies the supplement to a temporary directory, runs each
@@ -52,6 +57,18 @@ systems `payment` and `passage/snapshot` and need an unmodified checkout of ZTES
 0.1.5 (revision `f322459a`) with NumPy; they also check the published digests of its experiments
 `inheritance` and `passage`.
 
+## Checks of the statements added in manuscript 1.26
+
+| Program | What it checks | Manuscript | Compared with |
+|---|---|---|---|
+| `audit7.py` | both constructions of Theorem 7 and the construction of linear size for all 629 choices (a, b, d, E) up to b = 6 (283 up to b = 5); 675,452 initial cuts of construction (ii); 212 small systems searched directly, with 51,731 ideals and 192,626 sets of signs; the costs when the comparison of G is available | Theorem 7, the remark on the linear construction (§4.3.14), Proposition 8′ (§4.3.15), B.11 | `test/T7.csv`, `test/T7_ideals.csv`; with `--paper`, also `skupovi/` of the supplement |
+| `audit9.py` | Proposition 9 on every naturally labelled order of up to four points: 739,073 groups and 49,374,969 weighted equivalents, reproducing the 28,149 cases of the supplement; the sharpness of Proposition 9′ on chains up to U = 9 | Proposition 9, Lemma 5, Proposition 9′ (§4.3.13), B.11 | `test/T9.csv`, `test/T9_two_max.csv` |
+| `audit10.py` | the 168 and 136 orders of the second transfer, the classification 146 + 44 + 2 of the 192 pairs, and the criterion and counting formulas for n = 1 to 7 positions (145,636 pairs) | Propositions 10 and 10′ (§4.9.4), B.11 | `test/T10_counts.csv`, `test/T10_grid.csv` |
+
+The three programs use only the standard library and import nothing from the supplement or from ZTES
+Minimal. `run.py` runs each with a new output folder and `--paper` pointing at the copy of the
+supplement, and requires its six tables to equal the stored ones byte for byte.
+
 ## The results in brief
 
 * **Outcome and history.** Of 355 orders of the payment model, 74 admit the order of 30 in every
@@ -72,6 +89,11 @@ systems `payment` and `passage/snapshot` and need an unmodified checkout of ZTES
   into six cuts; a rule of the scheduler leaves 136 orders; `passage/snapshot` is executed at 46
   placements of the passage, ten of them in the primary series. Of the 192 pairs of a nonempty
   subfamily of the six cuts and its actual cut, two force a total cost above b.
+
+* **The statements of manuscript 1.26.** When two shortest first proofs have the greatest cost, at
+  least 3·2^(U−1) first proofs are needed, and the bound is attained (Proposition 9′). The criterion
+  for an unavoidable excess holds for any number n of positions of the decision; for n = 3 it gives 2
+  and 46 pairs, as for the second transfer, and for n = 4, 36 and 320 of 1,024 (Proposition 10′).
 
 The enumerations check the model and the constructions; the statements for every finite order rest on
 the proofs in the manuscript. The numbers do not measure throughput, the cost of a transaction or the
