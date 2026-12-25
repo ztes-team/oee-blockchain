@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+* `fabric/REVIEWING.md`: the reviewer's guide to the Fabric results: checking the recordings with
+  Python alone (3.9 or newer), and the local conditions and steps for running the cases again; linked
+  from the README, whose list of planned work no longer names the Fabric verification.
 * `fabric/ledgers/testnet-2026-12-25`: the second recording of study X23, made on the authors' laptop
   on the Docker test network (Fabric 2.5.17, Docker Engine 29.10.2, WSL 2). Every prediction F1-F9
   holds on it too (313 checks); `tests/test_fabric.py` checks both recordings.

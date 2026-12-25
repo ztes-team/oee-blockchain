@@ -20,6 +20,8 @@ Evidence of Event Order for M2M Payments on Blockchains with Evolving Rules*, an
 | Check the paper's results on orders and costs | [The finite checks](checks/README.md) |
 | See the debit of §4.8 under a changing rule, executed | [The system and its design](systems/debit-rule-change/DESIGN.md) |
 | See whether a consignee can detect a wrong temperature report | [The cold-chain probe](experiments/cold-chain/README.md) |
+| See the same contract executed on Hyperledger Fabric | [Verification on Fabric](fabric/README.md) |
+| Check the Fabric results as a reviewer | [The reviewer's guide](fabric/REVIEWING.md) |
 | Run everything again | [Run it](#run-it) |
 | Find the substrate and the other applications | [Related repositories](#related-repositories) |
 | See what changed | [Changelog](CHANGELOG.md) |
@@ -91,13 +93,14 @@ The finite checks and the cold-chain probe were added on 25 December 2026 from t
 of the paper's authors: the checks are the supplement of manuscript version 1.25, the probe its
 companion; both give their stored results again on ZTES Minimal 0.1.5.
 
+The verification on Hyperledger Fabric, study X23, was registered, executed and recorded twice on
+25 December 2026, in the cloud workspace of the authors' session and on their laptop
+([results](fabric/README.md#results)).
+
 ## Planned
 
 * A system for the renewal of consent (§§4.5 and 4.7.7 of the paper), beside the
   [debit under a changing rule](systems/debit-rule-change/DESIGN.md) of §4.8.
-* [Verification on Hyperledger Fabric](fabric/README.md): the same contract as chaincode, executed on
-  characteristic cases, with the committed blocks kept and checked by a verifier that needs no Fabric.
-  Its design and predictions are registered as study X23 ([`DESIGN.md`](fabric/DESIGN.md)).
 
 ## Related repositories
 

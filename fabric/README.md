@@ -113,6 +113,9 @@ The same laptop that runs ZTES Minimal. Done once.
 
 ## Running the cases
 
+Reviewers: [`REVIEWING.md`](REVIEWING.md) lists the local conditions and the steps for checking the
+recordings, with Python alone, and for running the cases again.
+
 In Ubuntu, with the repository in the home folder (not on `C:`) and the binaries of fabric-samples on
 `PATH`:
 
