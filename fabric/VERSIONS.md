@@ -27,7 +27,7 @@ committed one.
 | System | Windows 11; WSL 3.0.5.0 (kernel 6.18.58.1-1, WSLg 1.0.79); Ubuntu 26.04.1 LTS |
 | Docker | Docker Desktop, Docker Engine 29.10.2 |
 | Fabric | 2.5.17, `peer` commit `432ca1e`, built with Go 1.27.5; images `fabric-peer`, `fabric-orderer`, `fabric-ccenv`, `fabric-baseos` 2.5.17; `fabric-ca` 1.5.17, which the test network does not use |
-| Network | `test-network` of fabric-samples (Docker; commit not recorded): one ordering node, `peer0.org1` and `peer0.org2`, which join the channel of each run |
+| Network | `test-network` of fabric-samples (Docker), commit `5789681b4f4d24e58fa40f19a69f5496892374b6`, the same as in the cloud recording: one ordering node, `peer0.org1` and `peer0.org2`, which join the channel of each run |
 | Chaincode | built in `fabric-ccenv` 2.5.17 with Go 1.27.5 |
 | Client | Go 1.26.8; `fabric-gateway` v1.10.0 |
 
