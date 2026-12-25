@@ -1,19 +1,35 @@
-# OEE Blockchain: admission and evidence of event order for machine-to-machine payments
+# OEE Blockchain: minimal evidence of event order for deterministic agents under evolving rules
 
-**A payment is admitted by the rule in force and recorded once. A machine that receives the complete
-local streams of a record, but not their order, may know the outcome of the judgment and still not
-know the history it rests on. This repository measures how much evidence of order such a machine
-needs, on systems executed by the OEE calculus, and checks the paper's results on orders and costs
-on every case of bounded size.**
+**An agent's decision is admitted by the rule in force and recorded once. A verifier that receives
+the complete local streams of a record, but not their order, may know the outcome of the decision and
+still not know the history it rests on. This repository measures how much evidence of order such a
+verifier needs, on systems executed by the OEE calculus and on Hyperledger Fabric, and checks the
+paper's results on orders and costs on every case of bounded size. The worked domain is
+machine-to-machine payment on a blockchain; the results do not depend on it.**
 
-It is the executable supplement of a paper in preparation, *Deterministic Admission and Minimal
-Evidence of Event Order for M2M Payments on Blockchains with Evolving Rules*, and runs on
+It is the executable supplement of a paper in preparation, *Minimal Evidence of Event Order for
+Deterministic Agents under Evolving Rules* (titled *Deterministic Admission and Minimal Evidence of
+Event Order for M2M Payments on Blockchains with Evolving Rules* up to version 1.27), and runs on
 [ZTES Minimal](#related-repositories), the substrate of the calculus, at a pinned release.
+[`PAPER.md`](PAPER.md) maps the sections and tables of the current manuscript to the code.
+
+## Beyond payments
+
+The model needs five properties of the system in which an agent decides: a deterministic criterion
+admits proposals into a shared record (the proposal itself may come from a nondeterministic agent,
+such as a language model, if the judged proposal is recorded); rules change only by admitted
+governing events; events belong to named local streams; a contract or policy names the prefixes a
+decision rests on; and the verifier knows only part of the order between streams. Access control
+under changing policies, compliance monitoring and tool-using agents have them as well (§§1.4 and
+5.5 of the manuscript, Table 18). The least number of confirmations a goal needs measures how much
+order information its purpose requires, a technical measure of the data minimisation principle of
+the GDPR, Art. 5(1)(c); it is not a claim of legal compliance.
 
 ## Start here
 
 | What would you like to do? | Where to start |
 |---|---|
+| Find the code behind a section or table of the paper | [`PAPER.md`](PAPER.md) |
 | See the question, the results and what they show | [The order-evidence study](experiments/order-evidence/README.md) |
 | See the design, registered before the first run | [`DESIGN.md`](experiments/order-evidence/DESIGN.md) |
 | See the systems the study executes | [Systems](examples/README.md) |
@@ -56,6 +72,7 @@ python experiments/cold-chain/check.py --ztes .ztes-minimal
 | [`fabric/`](fabric/README.md) | the same contract on Hyperledger Fabric (study X23): chaincodes, client, scripts, six cases, the recorded ledgers and an independent verifier; every prediction holds on both recordings (cloud and laptop) |
 | [`systems/`](systems/debit-rule-change/DESIGN.md) | systems of this repository: a debit under a changing rule (§4.8, Table 14), executed on ZTES Minimal |
 | `tests/` | the copies match their digests, each system meets its expected end and replays, every prediction of the study holds, the finite checks give their stored results |
+| [`PAPER.md`](PAPER.md) | the map from the sections and tables of the current manuscript to the code, and the table numbers of earlier versions |
 
 ## The results in brief
 

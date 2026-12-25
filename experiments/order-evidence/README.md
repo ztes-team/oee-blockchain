@@ -6,8 +6,8 @@ This study counts how many confirmations of order ("x before D" or "D before x",
 such a verifier needs for two goals: **Q**, the activation in force and the outcome, and **B**, the
 historical ground (the activation and the exact prefixes of the streams the contract names). It
 repeats, on the unchanged examples `payment` and `passage/snapshot`, the measurements of Section 4.9
-of a manuscript in preparation on minimal evidence of event order for machine-to-machine payments,
-whose reported numbers are its registered predictions.
+of the manuscript in preparation *Minimal Evidence of Event Order for Deterministic Agents under
+Evolving Rules* ([`PAPER.md`](../../PAPER.md)), whose reported numbers are its registered predictions.
 
 - [`DESIGN.md`](DESIGN.md): the definitions and the predictions, registered before the first run.
 - [`run.py`](run.py): executes every order on a new record (a phase-3 step that invokes the

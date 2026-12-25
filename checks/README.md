@@ -4,8 +4,11 @@
 them, and the constructions that attain their bounds, on every case of bounded size, and compute the
 two experiments of §4.9 on ZTES Minimal 0.1.5.**
 
-The checks are the supplement of manuscript version 1.25 of *Deterministic Admission and Minimal
-Evidence of Event Order for M2M Payments on Blockchains with Evolving Rules* (in preparation). The
+The checks are the supplement of manuscript version 1.25 (in preparation), then titled *Deterministic
+Admission and Minimal Evidence of Event Order for M2M Payments on Blockchains with Evolving Rules* and
+from version 1.28 *Minimal Evidence of Event Order for Deterministic Agents under Evolving Rules*.
+Sections and tables below are numbered as in version 1.28; the supplement's own README keeps the
+numbers of version 1.25, and [`PAPER.md`](../PAPER.md) gives both. The
 programs, their results and the tables of single cases are in [`supplement-v1.25/`](supplement-v1.25),
 unchanged: the content of the archive `Admission_Semantics_M2M_Blockchain_v1.25_provera.zip`
 (SHA-256 `e19b2bca83a2cc99c50f5ce0a44f5aa6cc99964f5be914a7b8a1611a2ba7025b`), with its own
@@ -46,11 +49,11 @@ program by hand, unpack the supplement anywhere and follow its README, for examp
 | `extensions.py` | monotone rules, the same proofs for any choice of sources, the cost of supplementing a given proof | Corollary 2, Lemma 4, Propositions 5–6, B.6 | `extensions-results.json`, `politike.csv`, `dokazi_011.csv` |
 | `bounds.py` | the sharp bounds (5) of the two-step cost and construction (6) | Theorem 4, B.7 | `bounds-results.json`, `dopune.csv` |
 | `sharpness.py` | the cost of choosing the first proof, the sharp bounds and the bounds after an independent confirmation of admission | Proposition 7, Theorems 4–6, B.8 | `sharpness-results.json`, `konstrukcije.csv`, `trojke.csv`, `prihvaceni.csv` |
-| `joint_prices.py` | which least and greatest total costs occur together; one unavailable governing comparison | Theorem 5 (Table 19), Proposition 8, B.8 | `nove_provere/` |
-| `cost_sets.py` | the number of shortest first proofs by cost, and which sets of total costs one order and one statement can have | Proposition 9, Theorem 7 (Table 20), B.10 | `skupovi/` |
+| `joint_prices.py` | which least and greatest total costs occur together; one unavailable governing comparison | Theorem 5 (Table 21), Proposition 8, B.8 | `nove_provere/` |
+| `cost_sets.py` | the number of shortest first proofs by cost, and which sets of total costs one order and one statement can have | Proposition 9, Theorem 7 (Table 22), B.10 | `skupovi/` |
 | `ztes_m2m.py` | the second transfer of `payment` in 168 orders and ten prefixes of `passage/snapshot`, executed on ZTES Minimal | §§4.9.1–4.9.2 (Table 15), B.9 | `ztes_podaci/` |
 | `ztes_order.py` | the same with the visibility of the order varied, and 136 orders under a rule of the scheduler | §§4.9.1–4.9.3 (Table 16), B.9 | `nove_provere/` |
-| `cut_families.py` | which families of cuts force an unavoidable excess for the second transfer | Proposition 10 (§4.9.4), B.10 | `porodice/` |
+| `cut_families.py` | which families of cuts force an unavoidable excess for the second transfer | Proposition 10 (§4.9.4, Table 23), B.10 | `porodice/` |
 
 The first nine need only the standard library of Python 3.10 or later. The last three execute the
 systems `payment` and `passage/snapshot` and need an unmodified checkout of ZTES Minimal at release

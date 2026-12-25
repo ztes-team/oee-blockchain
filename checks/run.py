@@ -30,7 +30,7 @@ REVIEW = HERE / "review-v1.25"
 PIN = "f322459a95062d5c5587058584c4009d8eedc51f"
 
 # name, arguments, stored output its JSON must equal (None: the program compares by itself and
-# stops with an error on any difference), needs ZTES Minimal, sections of the manuscript
+# stops with an error on any difference), needs ZTES Minimal, sections of the manuscript (version 1.28)
 PROGRAMS = [
     ("verify", ["verify.py"], "results.json", False, "§§4.7.1–4.7.6, B.1–B.2"),
     ("audit", ["audit.py", "results.json"], "audit-results.json", False, "Theorem 3, Lemma 3, B.3"),
@@ -39,11 +39,11 @@ PROGRAMS = [
     ("extensions", ["extensions.py", "--compare", "."], "extensions-results.json", False, "Corollary 2, Lemma 4, Propositions 5–6, B.6"),
     ("bounds", ["bounds.py", "--compare", "."], "bounds-results.json", False, "Theorem 4, B.7"),
     ("sharpness", ["sharpness.py", "--compare", "."], "sharpness-results.json", False, "Proposition 7, Theorems 4–6, B.8"),
-    ("joint_prices", ["joint_prices.py", "--compare", "nove_provere"], None, False, "Theorem 5 (Table 19), Proposition 8, B.8"),
-    ("cost_sets", ["cost_sets.py", "--compare", "skupovi"], None, False, "Proposition 9, Theorem 7 (Table 20), B.10"),
+    ("joint_prices", ["joint_prices.py", "--compare", "nove_provere"], None, False, "Theorem 5 (Table 21), Proposition 8, B.8"),
+    ("cost_sets", ["cost_sets.py", "--compare", "skupovi"], None, False, "Proposition 9, Theorem 7 (Table 22), B.10"),
     ("ztes_m2m", ["ztes_m2m.py", "{ztes}", "--compare", "ztes_podaci"], None, True, "§§4.9.1–4.9.2 (Table 15), B.9"),
     ("ztes_order", ["ztes_order.py", "{ztes}", "--compare", "nove_provere"], None, True, "§§4.9.1–4.9.3 (Table 16), B.9"),
-    ("cut_families", ["cut_families.py", "{ztes}", "--compare", "porodice"], None, True, "Proposition 10 (§4.9.4), B.10"),
+    ("cut_families", ["cut_families.py", "{ztes}", "--compare", "porodice"], None, True, "Proposition 10 (§4.9.4, Table 23), B.10"),
 ]
 
 # the independent checks of the statements added in manuscript 1.26: name, output folder, the tables
