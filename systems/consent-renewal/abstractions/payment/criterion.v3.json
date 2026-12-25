@@ -1,0 +1,5 @@
+{
+  "note": "[τ] d3: this kind of payment is suspended",
+  "inputs": {"context": ["payments"], "candidate": {"name": "w", "type": "Order"}},
+  "body": {"result": "valid(w, BALANCE, payments) and False"}
+}

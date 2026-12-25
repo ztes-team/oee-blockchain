@@ -1,0 +1,6 @@
+{
+  "note": "[ω] the next signed act of the register; ⊥ when none is left",
+  "inputs": {"context": ["acts"]},
+  "returns": "Act",
+  "body": {"result": "ACTS[len(acts)] if len(acts) < len(ACTS) else None"}
+}

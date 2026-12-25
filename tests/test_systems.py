@@ -11,7 +11,7 @@ from conftest import ROOT
 SYSTEMS = ROOT / "systems"
 
 
-@pytest.mark.parametrize("name", ["debit-rule-change"])
+@pytest.mark.parametrize("name", ["debit-rule-change", "consent-renewal"])
 def test_the_system_meets_its_expected_end_and_replays(name):
     r = subprocess.run([sys.executable, "-m", "ztes", "run", str(SYSTEMS / name)],
                        capture_output=True, text=True, timeout=600)

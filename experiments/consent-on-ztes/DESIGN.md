@@ -65,4 +65,5 @@ a test of an open prediction.
 
 ## Changes
 
-None yet.
+1. *When the program was written.* The criterion also declares the stream `payment` itself, for the free
+   number. No payment precedes D in any execution, so this stream is left out of the required streams of §3.

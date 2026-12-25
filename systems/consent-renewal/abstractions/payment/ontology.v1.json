@@ -1,0 +1,6 @@
+{
+  "note": "[ω] the order W until it is recorded; ⊥ afterwards",
+  "inputs": {"context": ["payments"]},
+  "returns": "Order",
+  "body": {"result": "W if W not in payments else None"}
+}

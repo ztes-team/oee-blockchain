@@ -1,0 +1,5 @@
+{
+  "note": "[τ] d1: a free number, cover and the owner's signature",
+  "inputs": {"context": ["payments"], "candidate": {"name": "w", "type": "Order"}},
+  "body": {"result": "valid(w, BALANCE, payments)"}
+}

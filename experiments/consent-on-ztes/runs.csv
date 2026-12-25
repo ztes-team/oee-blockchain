@@ -1,0 +1,70 @@
+variant,order,activation,activated_by,admitted,cut,ground,last_act,cut_equals_order,others_admitted,events,replayed
+revocation,G H A B D,d3,H,False,A B G H,G H,B,True,True,11,True
+revocation,G H A D B,d3,H,False,A G H,G H,A,True,True,11,True
+revocation,G H D A B,d3,H,False,G H,G H,none,True,True,11,True
+revocation,G A H B D,d3,H,False,A B G H,G H,B,True,True,11,True
+revocation,G A H D B,d3,H,False,A G H,G H,A,True,True,11,True
+revocation,G A B H D,d3,H,False,A B G H,G H,B,True,True,11,True
+revocation,G A B D H,d2,G,False,A B G,A B G,B,True,True,11,True
+revocation,G A D H B,d2,G,True,A G,A G,A,True,True,12,True
+revocation,G A D B H,d2,G,True,A G,A G,A,True,True,12,True
+revocation,G D H A B,d2,G,False,G,G,none,True,True,11,True
+revocation,G D A H B,d2,G,False,G,G,none,True,True,11,True
+revocation,G D A B H,d2,G,False,G,G,none,True,True,11,True
+revocation,A G H B D,d3,H,False,A B G H,G H,B,True,True,11,True
+revocation,A G H D B,d3,H,False,A G H,G H,A,True,True,11,True
+revocation,A G B H D,d3,H,False,A B G H,G H,B,True,True,11,True
+revocation,A G B D H,d2,G,False,A B G,A B G,B,True,True,11,True
+revocation,A G D H B,d2,G,True,A G,A G,A,True,True,12,True
+revocation,A G D B H,d2,G,True,A G,A G,A,True,True,12,True
+revocation,A B G H D,d3,H,False,A B G H,G H,B,True,True,11,True
+revocation,A B G D H,d2,G,False,A B G,A B G,B,True,True,11,True
+revocation,A B D G H,d1,initial,True,A B,∅,B,True,True,12,True
+revocation,A D G H B,d1,initial,True,A,∅,A,True,True,12,True
+revocation,A D G B H,d1,initial,True,A,∅,A,True,True,12,True
+revocation,A D B G H,d1,initial,True,A,∅,A,True,True,12,True
+revocation,D G H A B,d1,initial,True,∅,∅,none,True,True,12,True
+revocation,D G A H B,d1,initial,True,∅,∅,none,True,True,12,True
+revocation,D G A B H,d1,initial,True,∅,∅,none,True,True,12,True
+revocation,D A G H B,d1,initial,True,∅,∅,none,True,True,12,True
+revocation,D A G B H,d1,initial,True,∅,∅,none,True,True,12,True
+revocation,D A B G H,d1,initial,True,∅,∅,none,True,True,12,True
+renewal,G H A C D,d3,H,False,A C G H,G H,C,True,True,11,True
+renewal,G H A D C,d3,H,False,A G H,G H,A,True,True,11,True
+renewal,G H D A C,d3,H,False,G H,G H,none,True,True,11,True
+renewal,G A H C D,d3,H,False,A C G H,G H,C,True,True,11,True
+renewal,G A H D C,d3,H,False,A G H,G H,A,True,True,11,True
+renewal,G A C H D,d3,H,False,A C G H,G H,C,True,True,11,True
+renewal,G A C D H,d2,G,True,A C G,A C G,C,True,True,12,True
+renewal,G A D H C,d2,G,True,A G,A G,A,True,True,12,True
+renewal,G A D C H,d2,G,True,A G,A G,A,True,True,12,True
+renewal,G D H A C,d2,G,False,G,G,none,True,True,11,True
+renewal,G D A H C,d2,G,False,G,G,none,True,True,11,True
+renewal,G D A C H,d2,G,False,G,G,none,True,True,11,True
+renewal,A G H C D,d3,H,False,A C G H,G H,C,True,True,11,True
+renewal,A G H D C,d3,H,False,A G H,G H,A,True,True,11,True
+renewal,A G C H D,d3,H,False,A C G H,G H,C,True,True,11,True
+renewal,A G C D H,d2,G,True,A C G,A C G,C,True,True,12,True
+renewal,A G D H C,d2,G,True,A G,A G,A,True,True,12,True
+renewal,A G D C H,d2,G,True,A G,A G,A,True,True,12,True
+renewal,A C G H D,d3,H,False,A C G H,G H,C,True,True,11,True
+renewal,A C G D H,d2,G,True,A C G,A C G,C,True,True,12,True
+renewal,A C D G H,d1,initial,True,A C,∅,C,True,True,12,True
+renewal,A D G H C,d1,initial,True,A,∅,A,True,True,12,True
+renewal,A D G C H,d1,initial,True,A,∅,A,True,True,12,True
+renewal,A D C G H,d1,initial,True,A,∅,A,True,True,12,True
+renewal,D G H A C,d1,initial,True,∅,∅,none,True,True,12,True
+renewal,D G A H C,d1,initial,True,∅,∅,none,True,True,12,True
+renewal,D G A C H,d1,initial,True,∅,∅,none,True,True,12,True
+renewal,D A G H C,d1,initial,True,∅,∅,none,True,True,12,True
+renewal,D A G C H,d1,initial,True,∅,∅,none,True,True,12,True
+renewal,D A C G H,d1,initial,True,∅,∅,none,True,True,12,True
+d2: renewal,G a c D,d2,G,True,G a c,G a c,c,True,True,11,True
+d2: renewal,G a D c,d2,G,True,G a,G a,a,True,True,11,True
+"d2: revocation, renewal",G a b c D,d2,G,True,G a b c,G a b c,c,True,True,12,True
+"d2: revocation, renewal",G a b D c,d2,G,False,G a b,G a b,b,True,True,11,True
+"d2: revocation, renewal",G a D b c,d2,G,True,G a,G a,a,True,True,12,True
+"d2: renewal, revocation",G a c e D,d2,G,False,G a c e,G a c e,e,True,True,11,True
+"d2: renewal, revocation",G a c D e,d2,G,True,G a c,G a c,c,True,True,12,True
+"d2: renewal, revocation",G a D c e,d2,G,True,G a,G a,a,True,True,12,True
+"d2: renewal, revocation",G D a c e,d2,G,False,G,G,none,True,True,11,True

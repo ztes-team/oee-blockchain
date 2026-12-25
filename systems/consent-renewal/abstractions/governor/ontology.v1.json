@@ -1,0 +1,6 @@
+{
+  "note": "[ω] the event carrying the next version of the rule: d2, then d3; ⊥ when none is left",
+  "inputs": {"context": ["changes"]},
+  "returns": "Change",
+  "body": {"result": "{'by': GOV, 'specifications': [D2, D3][len(changes)]} if len(changes) < 2 else None"}
+}

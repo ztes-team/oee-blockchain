@@ -1,0 +1,8 @@
+{
+  "note": "[τ] the governing authority puts the next version of the payment rule in force",
+  "inputs": {"context": ["changes"], "candidate": {"name": "w", "type": "Change"}},
+  "body": {
+    "carried": "[(s['abstraction'], s['role'], s['version']) for s in w['specifications']]",
+    "result": "w['by'] == GOV and carried == [('payment', 'criterion', 2 + len(changes))]"
+  }
+}

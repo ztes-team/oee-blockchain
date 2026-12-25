@@ -1,0 +1,122 @@
+{
+  "revocation": {
+    "executions": 30,
+    "admitted": 14,
+    "partial_orders": 355,
+    "pairs": 997,
+    "least_for_Q": {
+      "0": 179,
+      "1": 574,
+      "2": 188,
+      "3": 52,
+      "4": 4
+    },
+    "least_for_B": {
+      "0": 179,
+      "1": 574,
+      "2": 188,
+      "3": 52,
+      "4": 4
+    },
+    "pairs_with_the_same_sufficient_sets": 997,
+    "d": {
+      "0": 925,
+      "1": 72
+    },
+    "supplement_where_d_is_1": {
+      "B, always 0": 36,
+      "none, always 0": 36
+    }
+  },
+  "renewal": {
+    "executions": 30,
+    "admitted": 17,
+    "partial_orders": 355,
+    "pairs": 997,
+    "least_for_Q": {
+      "0": 199,
+      "1": 605,
+      "2": 166,
+      "3": 27
+    },
+    "least_for_B": {
+      "0": 179,
+      "1": 574,
+      "2": 188,
+      "3": 52,
+      "4": 4
+    },
+    "pairs_with_the_same_sufficient_sets": 827,
+    "d": {
+      "0": 827,
+      "1": 170
+    },
+    "supplement_where_d_is_1": {
+      "A, always 1": 68,
+      "A, depends": 17,
+      "C, always 0": 6,
+      "C, always 1": 36,
+      "C, depends": 43
+    }
+  },
+  "d2: renewal": {
+    "executions": 2,
+    "least_for_Q_and_B": {
+      "G a c D": [
+        0,
+        1
+      ],
+      "G a D c": [
+        0,
+        1
+      ]
+    }
+  },
+  "d2: revocation, renewal": {
+    "executions": 3,
+    "least_for_Q_and_B": {
+      "G a b c D": [
+        1,
+        1
+      ],
+      "G a b D c": [
+        2,
+        2
+      ],
+      "G a D b c": [
+        1,
+        1
+      ]
+    }
+  },
+  "d2: renewal, revocation": {
+    "executions": 4,
+    "least_for_Q_and_B": {
+      "G a c e D": [
+        1,
+        1
+      ],
+      "G a c D e": [
+        2,
+        2
+      ],
+      "G a D c e": [
+        2,
+        2
+      ],
+      "G D a c e": [
+        1,
+        1
+      ]
+    }
+  },
+  "executions": 69,
+  "expected": {
+    "W1": true,
+    "W2": true,
+    "W3": true,
+    "W4": true,
+    "W5": true,
+    "W6": true
+  }
+}

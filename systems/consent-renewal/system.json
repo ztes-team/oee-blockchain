@@ -1,0 +1,44 @@
+{
+  "system": "consent-renewal",
+  "title": "Consent under a changing rule (the payment model of the paper)",
+  "abstractions": ["governor", "consent", "payment"],
+  "types": {
+    "Act": {"record": {"act": "text", "kind": "text", "order": "integer", "by": "text"}},
+    "Order": {"record": {"no": "integer", "amount": "integer", "to": "text", "sig_owner": "boolean"}},
+    "Change": {"record": {"by": "text", "specifications": {"list": "specification"}}}
+  },
+  "constants": {
+    "BALANCE": 40,
+    "LIMIT": 50,
+    "W": {"no": 1, "amount": 30, "to": "c", "sig_owner": true},
+    "ACTS": [
+      {"act": "A", "kind": "grant", "order": 1, "by": "payee"},
+      {"act": "C", "kind": "grant", "order": 1, "by": "payee"}
+    ],
+    "GOV": "governor-1",
+    "D2": {"$specifications": ["payment/criterion.v2"]},
+    "D3": {"$specifications": ["payment/criterion.v3"]}
+  },
+  "bindings": {
+    "changes": {"note": "the governing events; each puts the next version of the rule in force", "from": "governor", "select": "all", "type": "json"},
+    "acts": {"note": "the signed acts for the order, in the order of the register", "from": "consent", "select": "all", "type": "Act"},
+    "payments": {"note": "the admitted payments of account a", "from": "payment", "select": "all", "type": "Order"}
+  },
+  "plan": [
+    {"phase": 1},
+    {"phase": 2},
+    {"phase": 3},
+    {"kpi": true, "note": "execution indicators, once, at the end"}
+  ],
+  "expect": {
+    "events": 15,
+    "states": {"governor": "wait", "consent": "wait", "payment": "wait"},
+    "values": {
+      "consent": [
+        {"act": "A", "kind": "grant", "order": 1, "by": "payee"},
+        {"act": "C", "kind": "grant", "order": 1, "by": "payee"}
+      ],
+      "payment": [{"no": 1, "amount": 30, "to": "c", "sig_owner": true}]
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "note": "[τ] d2: d1, and also an amount of at most 50 and a consent in force: the last act for the order is a grant",
+  "inputs": {"context": ["payments", "acts"], "candidate": {"name": "w", "type": "Order"}},
+  "body": {"result": "valid(w, BALANCE, payments) and w['amount'] <= LIMIT and in_force(w, acts)"}
+}
