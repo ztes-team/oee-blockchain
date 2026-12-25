@@ -1,0 +1,99 @@
+{
+  "chaincode": "consent",
+  "channel": "x23-c3-agdch-164344",
+  "steps": [
+    {
+      "label": "init",
+      "org": "Org1",
+      "fn": "InitLedger",
+      "args": [
+        "40"
+      ],
+      "mode": "submit",
+      "endorsed": true,
+      "tx_id": "1810c6d3c6ae319e200bb5e9618c9f41259e29caabf05ef737ca506bcdec9625",
+      "submitted": true,
+      "code": "VALID",
+      "valid": true,
+      "block": 6
+    },
+    {
+      "label": "A",
+      "org": "Org1",
+      "fn": "Grant",
+      "args": [
+        "A"
+      ],
+      "mode": "submit",
+      "endorsed": true,
+      "tx_id": "0885a0fe6314b001f9ba40286f88034627a89eff866fabc455c8dd4a88d93f84",
+      "submitted": true,
+      "code": "VALID",
+      "valid": true,
+      "block": 7
+    },
+    {
+      "label": "G",
+      "org": "Org2",
+      "fn": "Activate",
+      "args": [
+        "d2"
+      ],
+      "mode": "submit",
+      "endorsed": true,
+      "tx_id": "375d2d385ba9aa5fd42f092207a54cb959978a19d53c01e18d62602a7fa081df",
+      "submitted": true,
+      "code": "VALID",
+      "valid": true,
+      "block": 8
+    },
+    {
+      "label": "D",
+      "org": "Org1",
+      "fn": "Pay",
+      "args": [
+        "w1",
+        "30",
+        "c"
+      ],
+      "mode": "submit",
+      "endorsed": true,
+      "tx_id": "7933be3e3fa61b0ce9e97a64e9d06a9f1bdbe683a789dbb701ab251525ad4486",
+      "result": "{\"amount\":30,\"to\":\"c\",\"admitted\":true}",
+      "submitted": true,
+      "code": "VALID",
+      "valid": true,
+      "block": 9
+    },
+    {
+      "label": "C",
+      "org": "Org1",
+      "fn": "Grant",
+      "args": [
+        "C"
+      ],
+      "mode": "submit",
+      "endorsed": true,
+      "tx_id": "d3045c80633a546c4181dc19cfa4c74e5d10eeca31ea1dcfc9bc8df040e88321",
+      "submitted": true,
+      "code": "VALID",
+      "valid": true,
+      "block": 10
+    },
+    {
+      "label": "H",
+      "org": "Org2",
+      "fn": "Activate",
+      "args": [
+        "d3"
+      ],
+      "mode": "submit",
+      "endorsed": true,
+      "tx_id": "ce6558b880200ecb198c643e31623d8dfea416d24c76d1a94d8c6a422459cf37",
+      "submitted": true,
+      "code": "VALID",
+      "valid": true,
+      "block": 11
+    }
+  ]
+}

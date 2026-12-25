@@ -208,7 +208,11 @@ Made while writing the client, the scripts and the verifier, and with the first 
     {AD, DH, GD}, from `dopune.csv`; in C6 the refused change by Org1 is placed before the change by
     Org2.
 
+11. **The laptop run** was made by the authors on 25 December 2026, on the Docker test network with
+    Fabric 2.5.17 (`ledgers/testnet-2026-12-25`), with the committed scripts, client and chaincodes.
+
 ## Results
 
-All predictions F1-F9 hold on the first recording, `ledgers/cloud-2026-12-25` (313 checks, none
-failed); the table is in the [README](README.md#results).
+All predictions F1-F9 hold on both recordings, `ledgers/cloud-2026-12-25` and
+`ledgers/testnet-2026-12-25` (313 checks each, none failed); the table is in the
+[README](README.md#results).

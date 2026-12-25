@@ -1,0 +1,198 @@
+{
+  "chaincode": "debit",
+  "channel": "x23-c6-trace-164842",
+  "steps": [
+    {
+      "label": "init",
+      "org": "Org1",
+      "fn": "InitLedger",
+      "args": [],
+      "mode": "submit",
+      "endorsed": true,
+      "tx_id": "a3370cf190ab057f54150babb2f60707f02599210321a0d5c2cdb1fe74b67283",
+      "submitted": true,
+      "code": "VALID",
+      "valid": true,
+      "block": 6
+    },
+    {
+      "label": "e3",
+      "org": "Org1",
+      "fn": "Credit",
+      "args": [
+        "a",
+        "100",
+        "authority"
+      ],
+      "mode": "submit",
+      "endorsed": true,
+      "tx_id": "723a4d1e106405b296d5dbe79d009d4eff2c592a0f35cbd80eb3a496cce4031f",
+      "submitted": true,
+      "code": "VALID",
+      "valid": true,
+      "block": 7
+    },
+    {
+      "label": "e4",
+      "org": "Org1",
+      "fn": "Debit",
+      "args": [
+        "1",
+        "60",
+        "b",
+        "true",
+        "true"
+      ],
+      "mode": "submit",
+      "endorsed": true,
+      "tx_id": "e03770ea14295a66d9e03f28b848db17303f04496488c40ecbda68fe79e86228",
+      "result": "{\"no\":1,\"amount\":60,\"to\":\"b\",\"sig_owner\":true,\"sig_recipient\":true}",
+      "submitted": true,
+      "code": "VALID",
+      "valid": true,
+      "block": 8
+    },
+    {
+      "label": "x1",
+      "org": "Org1",
+      "fn": "Debit",
+      "args": [
+        "1",
+        "30",
+        "c",
+        "true",
+        "true"
+      ],
+      "mode": "submit",
+      "endorsed": false,
+      "error": "endorse error: rpc error: code = Aborted desc = failed to endorse transaction, see attached details for more info\nDetails:\n  - Address: peer0.org1.example.com:7051\n    MspId: Org1MSP\n    Message: chaincode response 500, refused: number 1 is taken | address:\"peer0.org1.example.com:7051\"  msp_id:\"Org1MSP\"  message:\"chaincode response 500, refused: number 1 is taken\"",
+      "tx_id": "9375629921ca903529032eb42410f1cd8fec43ae15b0b5b56f7fbb2ad0e625c7",
+      "submitted": false,
+      "valid": false
+    },
+    {
+      "label": "x0",
+      "org": "Org1",
+      "fn": "Activate",
+      "args": [
+        "d2"
+      ],
+      "mode": "submit",
+      "endorsed": false,
+      "error": "endorse error: rpc error: code = Aborted desc = failed to endorse transaction, see attached details for more info\nDetails:\n  - Address: peer0.org1.example.com:7051\n    MspId: Org1MSP\n    Message: chaincode response 500, only Org2MSP may change the rule, not Org1MSP | address:\"peer0.org1.example.com:7051\"  msp_id:\"Org1MSP\"  message:\"chaincode response 500, only Org2MSP may change the rule, not Org1MSP\"",
+      "tx_id": "9f7cc906526d2257e10cbd3f66676f783062da8ce68d1219c17a8f589cf65150",
+      "submitted": false,
+      "valid": false
+    },
+    {
+      "label": "e5",
+      "org": "Org2",
+      "fn": "Activate",
+      "args": [
+        "d2"
+      ],
+      "mode": "submit",
+      "endorsed": true,
+      "tx_id": "7bcdc4a568f6c9dc6628f8494db1b74bc8a1eab01f4172f04603a8d1c94ca198",
+      "submitted": true,
+      "code": "VALID",
+      "valid": true,
+      "block": 9
+    },
+    {
+      "label": "e6",
+      "org": "Org1",
+      "fn": "Debit",
+      "args": [
+        "2",
+        "30",
+        "c",
+        "true",
+        "true"
+      ],
+      "mode": "submit",
+      "endorsed": true,
+      "tx_id": "d7943440d83dcdd33ffc8464b956d0db33e3f68f1d1ad965bf83da85d319ff97",
+      "result": "{\"no\":2,\"amount\":30,\"to\":\"c\",\"sig_owner\":true,\"sig_recipient\":true}",
+      "submitted": true,
+      "code": "VALID",
+      "valid": true,
+      "block": 10
+    },
+    {
+      "label": "x2",
+      "org": "Org1",
+      "fn": "Debit",
+      "args": [
+        "3",
+        "20",
+        "b",
+        "true",
+        "true"
+      ],
+      "mode": "submit",
+      "endorsed": false,
+      "error": "endorse error: rpc error: code = Aborted desc = failed to endorse transaction, see attached details for more info\nDetails:\n  - Address: peer0.org1.example.com:7051\n    MspId: Org1MSP\n    Message: chaincode response 500, refused: no cover for 20 (balance 10) | address:\"peer0.org1.example.com:7051\"  msp_id:\"Org1MSP\"  message:\"chaincode response 500, refused: no cover for 20 (balance 10)\"",
+      "tx_id": "9a6f10285c26a3fee6208a87e22b6ae66ae9663efdf833f33391138a0e51b236",
+      "submitted": false,
+      "valid": false
+    },
+    {
+      "label": "e7",
+      "org": "Org1",
+      "fn": "Report",
+      "args": [
+        "3",
+        "20",
+        "b",
+        "1",
+        "2",
+        "cover"
+      ],
+      "mode": "submit",
+      "endorsed": true,
+      "tx_id": "4208299b970d15392c5df93aa152a718a8e1a746c793278f3788fe7ef939fa3b",
+      "submitted": true,
+      "code": "VALID",
+      "valid": true,
+      "block": 11
+    },
+    {
+      "label": "e8",
+      "org": "Org1",
+      "fn": "Credit",
+      "args": [
+        "a",
+        "50",
+        "S"
+      ],
+      "mode": "submit",
+      "endorsed": true,
+      "tx_id": "5ec53f01a44dad20d8e621a9bb44b02cb2ac9a5f3b7289b17de036385ea0a6da",
+      "submitted": true,
+      "code": "VALID",
+      "valid": true,
+      "block": 12
+    },
+    {
+      "label": "e9",
+      "org": "Org1",
+      "fn": "Debit",
+      "args": [
+        "3",
+        "20",
+        "b",
+        "true",
+        "true"
+      ],
+      "mode": "submit",
+      "endorsed": true,
+      "tx_id": "91934ea2bd984a066b73742db51c3b8c3d12632c967f3a395563ce8ebf169af3",
+      "result": "{\"no\":3,\"amount\":20,\"to\":\"b\",\"sig_owner\":true,\"sig_recipient\":true}",
+      "submitted": true,
+      "code": "VALID",
+      "valid": true,
+      "block": 13
+    }
+  ]
+}

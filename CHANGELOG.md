@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+* `fabric/ledgers/testnet-2026-12-25`: the second recording of study X23, made on the authors' laptop
+  on the Docker test network (Fabric 2.5.17, Docker Engine 29.10.2, WSL 2). Every prediction F1-F9
+  holds on it too (313 checks); `tests/test_fabric.py` checks both recordings.
 * Study X23 executed: `fabric/client` (a Fabric Gateway client that runs the steps of a case and fetches
   its blocks), `fabric/network/x23.sh` (up, one channel per run, run one case or all, down; the Docker
   test network or the nano test network of native processes), `fabric/cases` (C1-C6 with their

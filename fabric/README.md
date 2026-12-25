@@ -1,8 +1,8 @@
 # Verification on Hyperledger Fabric
 
-**Status: executed once, in the cloud workspace of the authors' session on 25 December 2026, on
-Fabric 2.5.17 without Docker; every prediction F1–F9 holds ([results](#results)). The run on the
-laptop, on the Docker test network, is next. The design with its predictions, study X23, is in
+**Status: executed twice on 25 December 2026, on Fabric 2.5.17: in the cloud workspace of the authors'
+session, without Docker, and on the authors' laptop, on the Docker test network. Every prediction F1–F9
+holds on both recordings ([results](#results)). The design with its predictions, study X23, is in
 [`DESIGN.md`](DESIGN.md), written before any code of the study and before the first run on Fabric.**
 
 **ZTES Minimal executes the paper's payment contract and tells which evidence of order suffices for the
@@ -135,8 +135,16 @@ The verifier decides every prediction from the recorded ledgers alone; `tests/te
 CI and also checks that it rejects altered copies (a changed byte of a block, a wrong expected value, a
 client record that disagrees with the ledger).
 
-**`ledgers/cloud-2026-12-25`** (nano test network, native processes, [`VERSIONS.md`](VERSIONS.md)): 15 runs
-of six cases, 313 checks, none failed.
+Two recordings, made independently on different networks ([`VERSIONS.md`](VERSIONS.md)), each 15 runs of
+six cases and 313 checks, none failed:
+
+* **`ledgers/cloud-2026-12-25`**: the nano test network, native processes, three Raft ordering nodes;
+* **`ledgers/testnet-2026-12-25`**: the Docker test network on the laptop (Windows 11, WSL 2, Docker
+  Engine 29.10.2), one ordering node, chaincode built in `fabric-ccenv`.
+
+The block numbers differ between them (the Docker test network adds two configuration blocks for the
+anchor peers, so each case starts at block 6 instead of 4); the order of the transactions, their read
+and write sets and every result are the same. The table cites the cloud recording.
 
 | | Prediction | Result |
 |---|---|---|
