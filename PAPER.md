@@ -65,8 +65,8 @@ of elaborations give section numbers of the current manuscript.
 
 ### Sections
 
-Version 1.34 harmonises the terms of the paper and changes no number ([the
-terms](elaborations/README.md#terms-of-the-paper)). Version 1.33 explains every claim in one place and
+Version 1.34 harmonises the terms of the paper and changes no number
+([the terms](elaborations/README.md#terms-of-the-paper)). Version 1.33 explains every claim in one place and
 leaves short references elsewhere. The example of §4.6 moved into §4.3.2, so §§4.7–4.10 became §§4.6–4.9,
 and §§5.1–5.4 were joined into §§5.1 and 5.2. The five properties of a system, (S1)–(S5) in Proposition
 11 of versions 1.30–1.32, are (i)–(v) in §1.4. Version 1.32 joined the subsections of §§4.3 and 4.7 and
