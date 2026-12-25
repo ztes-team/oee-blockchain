@@ -9,7 +9,8 @@
   proofs agree with the supplement row by row. X25: positions, pairs, blocks and bytes a verifier
   receives from the recorded Fabric ledgers with a shortest proof; M1–M3 hold after one correction of
   the program, recorded under Changes in its design. Tests in `tests/test_purpose_limitation.py` and
-  `tests/test_fabric_disclosure.py`; README, PAPER.md and the CI list them.
+  `tests/test_fabric_disclosure.py`; README, PAPER.md and the CI list them. PAPER.md maps manuscript
+  version 1.30, which adds Theorem 8, Proposition 11, Corollary 4 and Table 26.
 * Harmonised with manuscript versions 1.28 and 1.29, now titled *Minimal Evidence of Event Order for
   Deterministic Agents under Evolving Rules*. New `PAPER.md`: the map from the sections and tables of
   the current manuscript to the code, and the table numbers of earlier versions. The README states the
