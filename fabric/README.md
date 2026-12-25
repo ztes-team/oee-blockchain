@@ -1,7 +1,9 @@
 # Verification on Hyperledger Fabric
 
 **Status: registered, not yet executed. The design with its predictions, study X23, is in
-[`DESIGN.md`](DESIGN.md), written before any code of the study and before the first run on Fabric.**
+[`DESIGN.md`](DESIGN.md), written before any code of the study and before the first run on Fabric. The
+three chaincodes are written, with unit tests on a minimal ledger ([`chaincode/`](chaincode/README.md));
+the client, the network scripts and the verifier come next.**
 
 **ZTES Minimal executes the paper's payment contract and tells which evidence of order suffices for the
 outcome and for the history it rests on. Here the same contract, fully specified, is written as
@@ -62,14 +64,16 @@ The runs are made on the same laptop that runs ZTES Minimal. A manual CI workflo
 same test network on a GitHub runner and record the ledgers again, so that the run itself does not
 depend on one machine.
 
-## Layout (planned)
+## Layout
+
+Written so far: `DESIGN.md` and `chaincode/`. The rest is planned.
 
 ```
 fabric/
   README.md          this page
   DESIGN.md          the design with its predictions, registered before the first run on Fabric
   VERSIONS.md        Fabric, Fabric CA, Go, Docker images and the operating system of each run
-  chaincode/         the payment contract in Go: rule activations, consent, debit, diagnostics
+  chaincode/         the contracts in Go: consent (C1-C3, C5), payment (C4), debit (C6)
   network/           up, deploy, run one case, fetch and decode its blocks, down
   cases/             one JSON file per case: its transactions in order, and the expected values with their source
   ledgers/           the recorded blocks of each case, raw and decoded, with SHA256SUMS

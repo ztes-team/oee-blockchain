@@ -157,4 +157,20 @@ completeness and the authenticity of the confirmations rest on the protocol that
 
 ## Changes
 
-None yet.
+Made while writing the chaincodes, before any run on Fabric. No case, expected value or prediction
+changes.
+
+1. **`Init` is named `InitLedger`** in `consent` and `debit`, as in the samples of Fabric, so that it is
+   not taken for the initialization of the chaincode's lifecycle; a second call is refused.
+2. **`payment`: a refused transfer may be judged again.** After an override it is evaluated again and
+   admitted, as the agenda of ZTES Minimal evaluates `transfer` again; the earlier refusal stays in the
+   ledger as a valid transaction. In C4 the attempt D is judged once, so its expected values are those
+   of section 4.
+3. **`debit`: the list of orders stays with the client.** In the ZTES system the constant `O` fixes the
+   current order of P; on Fabric the client submits the orders. `Report` admits a report that names the
+   present prefix (the numbers of credits and debits, read by range queries), whose number is free, whose
+   amount the balance does not cover and that no earlier report names. The balance is kept in the key
+   `BAL`, as in `consent`.
+4. **Unit tests.** Each chaincode has tests that run its cases on a minimal ledger without Fabric (no
+   endorsement policy, ordering or multiversion check). They check the contracts, not the predictions:
+   C5, the read sets with versions and F1-F9 are decided only on Fabric, by `verify.py`.

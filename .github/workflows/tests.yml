@@ -20,3 +20,16 @@ jobs:
           git -C .ztes-minimal checkout --quiet f322459a95062d5c5587058584c4009d8eedc51f
       - run: python checks/run.py --ztes .ztes-minimal --only ztes_m2m ztes_order cut_families
       - run: python experiments/cold-chain/check.py --ztes .ztes-minimal
+  chaincode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.21"
+          cache: false
+      # go.sum is not committed; go mod tidy writes it, checked against the Go checksum database
+      - run: |
+          for d in consent payment debit; do
+            (cd fabric/chaincode/$d && go mod tidy && go vet ./... && go test ./...)
+          done

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+* `fabric/chaincode/`: the three chaincodes of study X23 in Go, `consent` (C1-C3, C5), `payment` (C4)
+  and `debit` (C6), each its own module with `fabric-contract-api-go/v2` v2.2.0, and unit tests that run
+  the cases on a minimal ledger without Fabric; the decisions made while writing them are recorded
+  under Changes in `fabric/DESIGN.md`. CI vets and tests them with Go. Nothing is executed on Fabric yet.
 * `fabric/DESIGN.md`: the registered design of study X23, verification on Hyperledger Fabric, written
   before any code and before the first run: three chaincodes (`consent`, `payment`, `debit`), the cases
   C1–C6 with their expected values, the predictions F1–F9, the verifier and the negative controls.
