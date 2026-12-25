@@ -1,0 +1,120 @@
+{
+  "runs": 20,
+  "further_blocks": {
+    "C2": {
+      "Q": {
+        "sides_only": [
+          0
+        ],
+        "with_block_numbers": [
+          0
+        ],
+        "with_read_sets": [
+          0
+        ]
+      },
+      "B": {
+        "sides_only": [
+          1
+        ],
+        "with_block_numbers": [
+          1
+        ],
+        "with_read_sets": [
+          1
+        ]
+      }
+    },
+    "C3": {
+      "Q": {
+        "sides_only": [
+          3
+        ],
+        "with_block_numbers": [
+          2
+        ],
+        "with_read_sets": [
+          0
+        ]
+      },
+      "B": {
+        "sides_only": [
+          3,
+          4
+        ],
+        "with_block_numbers": [
+          2
+        ],
+        "with_read_sets": [
+          1
+        ]
+      }
+    },
+    "C4": {
+      "Q": {
+        "sides_only": [
+          1
+        ],
+        "with_block_numbers": [
+          1
+        ],
+        "with_read_sets": [
+          0
+        ]
+      },
+      "B": {
+        "sides_only": [
+          2,
+          3
+        ],
+        "with_block_numbers": [
+          1,
+          2
+        ],
+        "with_read_sets": [
+          0
+        ]
+      }
+    }
+  },
+  "bytes": {
+    "Q": [
+      5099,
+      5274
+    ],
+    "B": [
+      5226,
+      10136
+    ]
+  },
+  "share_of_ledger_bytes": {
+    "Q": {
+      "min": 0.0407,
+      "max": 0.0801
+    },
+    "B": {
+      "min": 0.0407,
+      "max": 0.158
+    }
+  },
+  "share_of_ledger_bytes_without_config": {
+    "Q": {
+      "min": 0.0852,
+      "max": 0.1262
+    },
+    "B": {
+      "min": 0.0852,
+      "max": 0.2488
+    }
+  },
+  "runs_where_B_needs_fewer_blocks_than_in_X25": 16,
+  "runs_where_Q_needs_fewer_blocks_than_in_X25": 16,
+  "expected": {
+    "V1": false,
+    "V1 corrected": true,
+    "V2": true,
+    "V3": true,
+    "V4": true,
+    "V5": true
+  }
+}

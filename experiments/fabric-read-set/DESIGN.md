@@ -80,4 +80,12 @@ Signatures are checked by a separate program.
 
 ## Changes
 
-None yet.
+1. *After the first run, 25 December 2026.* **V1 fails as it was written.** With the read sets ignored,
+   but the block numbers known, the least numbers are lower than a and b in 10 of the 20 runs for B and in
+   the four runs of C3 for Q. The cause is in the ledger, not in the program: two consecutive blocks show
+   that nothing lies between them, which no comparison with D says. A block number is therefore more than
+   the comparison of the model. The control now takes what a block shows in three steps: only the side of D
+   on which the event lies, the block numbers, and the block numbers with the read sets. The first step
+   gives a and b, and exactly the same least proofs, in all 20 runs (`V1 corrected`). `results.json` keeps
+   both lines. A fourth column repeats the last step without the use of consecutive blocks; it changes no
+   number.

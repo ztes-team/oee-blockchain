@@ -2,6 +2,13 @@
 
 *Elaboration 14 of the paper. [All elaborations](../../elaborations/README.md).*
 
+> **Corrected by study [X28](../fabric-read-set/README.md).** The block of the decision D also holds the
+> versions of the keys that D read, and this study left them out. The numbers of blocks and bytes below are
+> what the *confirmations of the model* cost on Fabric. They are not the least proofs there: with the read
+> set, B needs one or two blocks, not two to five, and in the six orders of C4 the block of D alone
+> determines Q and B. The sentence that in every run a shortest proof of Q leaves B open holds for the
+> confirmations of the model only.
+
 The paper counts the comparisons with the decision D that a proof of Q or of B needs. On the two
 recorded ledgers of study X23 this study measures what the verifier actually receives when it is given
 the extract and a shortest proof: positions, pairs of events whose order becomes fixed, blocks and

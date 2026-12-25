@@ -76,3 +76,8 @@ themselves be personal data.
    one with the fewest bytes, and among those the first in sorted order. For Q in the run ACGDH of C3
    (both recordings) this is the proof that also proves B; a shortest proof of Q that leaves B open has
    the same size and almost the same bytes. The column `shortest_Q_not_proving_B_exists` records it.
+3. *Correction, 25 December 2026.* An independent review of manuscript 1.34 found that §3 is wrong in one
+   point: the envelope of D holds the read set with versions, so the extract does not consist of "contents,
+   not positions", and the proofs measured here are not the least ones on Fabric. The design, the program
+   and the results stay as they were; study [X28](../fabric-read-set/README.md) measures again with the read
+   sets in what the verifier knows.
