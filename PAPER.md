@@ -4,7 +4,7 @@ This page maps the current manuscript to the repository and keeps the numbers of
 the one place to update when the manuscript gets a new version. The other pages refer to statements
 (theorems, propositions) and to [elaborations](elaborations/README.md), whose numbers do not change.
 
-**Current manuscript:** version 1.36 (26 December 2026), *Minimal Evidence of Event Order for
+**Current manuscript:** version 1.37 (26 December 2026), *Minimal Evidence of Event Order for
 Deterministic Agents under Evolving Rules*, in preparation, in Serbian. Versions up to 1.27 were titled
 *Deterministic Admission and Minimal Evidence of Event Order for M2M Payments on Blockchains with
 Evolving Rules*. The base paper is cited by version 8 (all versions:
@@ -34,7 +34,7 @@ of the GDPR, Art. 5(1)(c); the paper does not claim legal compliance.
 
 ## From the paper to the repository
 
-| Manuscript 1.36 | What it states | Where in this repository |
+| Manuscript 1.37 | What it states | Where in this repository |
 |---|---|---|
 | §1.1, Figure 1 | One order, two grounds with the same outcome | [figure](elaborations/figures/figure-1-two-histories.svg); Fabric case C1: [`fabric/cases/C1.json`](fabric/cases/C1.json), chaincode `consent` |
 | §3, Figure 2 | The model of the check and the method | [figure](elaborations/figures/figure-2-method.svg) |
@@ -72,6 +72,9 @@ of elaborations give section numbers of the current manuscript.
 
 ### Sections
 
+Version 1.37 is a copyedit of the Serbian text of version 1.36; no statement, number or formula changes. It is the
+Serbian text from which the English translation is made.
+
 Version 1.36 keeps every number of version 1.35. It adds Proposition 12′ in §5.3 and, in §§2.3 and 5.2, paragraphs
 on payments without a total order and on branches of a chain, three ideas of the first full draft (1.16).
 
@@ -87,7 +90,7 @@ and §§5.1–5.4 were joined into §§5.1 and 5.2. The five properties of a sys
 moved the proofs of §§4.3.8–4.3.15 and of Proposition 10 to Appendix A. Version 1.28 added §1.4, so §§1.4
 and 1.5 of earlier versions became §§1.5 and 1.6. Every other section keeps its number.
 
-| Versions 1.25–1.31 | Version 1.32 | Versions 1.33–1.36 |
+| Versions 1.25–1.31 | Version 1.32 | Versions 1.33–1.37 |
 |---|---|---|
 | 3.1, 3.2, 3.4 | the same | 3.1, 3.2, 3.4; from 1.35 Appendices C.1–C.3, in short 3.1 |
 | 3.3; 3.5–3.9 | the same | 3.3; 3.5–3.9; from 1.35 3.2; 3.3–3.7 |
@@ -124,7 +127,7 @@ and 1.5 of earlier versions became §§1.5 and 1.6. Every other section keeps it
 
 ### Tables
 
-| 1.25, 1.26 | 1.27 | 1.28–1.31 | 1.32–1.36 | Table |
+| 1.25, 1.26 | 1.27 | 1.28–1.31 | 1.32–1.37 | Table |
 |---|---|---|---|---|
 | 1–6 | 1–6 | 1–6 | 1–6 | unchanged |
 | 7 | 7 | 7 | Elaboration 2 | When the history costs more than the outcome |

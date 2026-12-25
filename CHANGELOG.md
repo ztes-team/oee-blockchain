@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+* PAPER.md and the index of elaborations map manuscript version 1.37, a copyedit of the Serbian text of 1.36 that changes
+  no statement or number.
 * `checks/review-v1.36`: Proposition 12′, on checking the ground of a decision without the contents of the events,
   and the statements of §5.2 on branches and finality. Both ideas come from the first full draft of the paper (1.16).
   PAPER.md maps manuscript version 1.36, which keeps every number of version 1.35 and adds these statements.

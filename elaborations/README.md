@@ -10,7 +10,7 @@ example "Razrada 4". The numbers are stable: they stay the same when sections an
 are renumbered. Table 13 of the paper is this list; [`PAPER.md`](../PAPER.md) maps the sections and
 tables of every version.
 
-| No. | Elaboration | Paper (1.36) | What it adds |
+| No. | Elaboration | Paper (1.37) | What it adds |
 |---|---|---|---|
 | 1 | [The payment model and its 355 orders](01-payment-model.md) | §4.6.1 | why every order is realisable, how the orders are enumerated, what varies |
 | 2 | [Outcome, activation and history](02-outcome-and-history.md) | §§4.3.2, 4.6.2 | costs by outcome, why Q and B share their proofs, the control stream |
@@ -67,7 +67,7 @@ The paper is in Serbian; these pages use the following English words for its ter
 **Letters.** Since version 1.35 the paper gives every letter one meaning. The programs, their data, the recorded ledgers
 and the older pages keep their letters; the two sets correspond as follows.
 
-| Paper (1.36) | Programs, data and pages 1–9 | What it is |
+| Paper (1.37) | Programs, data and pages 1–9 | What it is |
 |---|---|---|
 | A, A′, Ā | A, C, B; in the variants with a known activation a, c, b or e | the act that gives consent, its renewal, its revocation |
 | z₁, z₂, z₃; p₁, p₂, p₃; t; O | R₁, R₂, R₃; F₁, F₂, F₃; T; O | requests, checks, the first transfer and the override of the second transfer |
@@ -83,7 +83,7 @@ counts describe the cases enumerated and are not estimates of frequencies in rea
 The four figures of the paper are drawn by [`figures/figures.py`](figures/figures.py); the fourth reads
 its numbers from the stored results.
 
-| Figure | Paper (1.36) | What it shows |
+| Figure | Paper (1.37) | What it shows |
 |---|---|---|
 | [1](figures/figure-1-two-histories.svg) | §1.1 | two histories with the same outcome and a different ground |
 | [2](figures/figure-2-method.svg) | §3 | what the verifier receives and establishes, and the five steps by which the results were obtained and checked |
