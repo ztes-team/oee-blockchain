@@ -33,6 +33,15 @@ that is, 313 checks; the exit status is 0 when none fails and 1 otherwise. `--qu
 summary and the failures, `--json report.json` writes every check. On Windows without WSL, use `py`
 in place of `python3`.
 
+**Signatures.** `verify.py` checks how the blocks are linked, not who signed them. The signatures of clients, endorsers
+and ordering nodes, and the certificates of the signers, are checked by
+
+```bash
+python3 fabric/signatures.py fabric/ledgers/cloud-2026-12-25 fabric/ledgers/testnet-2026-12-25
+```
+
+which takes about three seconds and reports 553 and 613 valid signatures and no problem.
+
 **What the verifier does.** It decodes the raw blocks (`*.block`) from the protobuf wire format and
 checks the chain of block hashes; it resolves every version in a read set to the transaction that
 wrote it and evaluates the rule of the contract again on those values; it builds the selective extract

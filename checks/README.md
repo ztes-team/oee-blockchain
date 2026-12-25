@@ -24,7 +24,8 @@ with their own `SHA256SUMS` and their [README](review-v1.25/README.md), in Serbi
 
 Manuscript version 1.31 adds Theorems 8 and 9 and Propositions 12–15, on complexity, purpose limitation
 and three extensions of the model; [`review-v1.31/`](review-v1.31/README.md) checks them on small cases
-with one program of its own.
+with one program of its own. Version 1.35 adds Proposition 7′ and strengthens Theorems 8(a) and 9;
+[`review-v1.35/`](review-v1.35/README.md) checks them.
 
 ## Run it
 

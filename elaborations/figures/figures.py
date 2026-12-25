@@ -1,4 +1,4 @@
-"""The three figures of the paper, drawn from the model and, for the third, from stored results.
+"""The four figures of the paper, drawn from the model and, for the fourth, from stored results.
 
     python elaborations/figures/figures.py            # writes the English figures beside this file
     python elaborations/figures/figures.py --lang sr  # the Serbian labels of the manuscript
@@ -6,12 +6,14 @@
     python elaborations/figures/figures.py --data     # prints the numbers the figures show, draws nothing
 
 Figure 1: two histories with the same outcome and a different ground (§1.1).
-Figure 2: the boundaries M and N of the actual cut in the example with a control stream, and the confirmations that
+Figure 2: the method: how the verifier gets from the extract to Q and to B, and how the results were
+          obtained and checked (§3).
+Figure 3: the boundaries M and N of the actual cut in the example with a control stream, and the confirmations that
           fix the history from direct and from auxiliary sources (Theorem 3).
-Figure 3: how many shortest first proofs of the outcome give each total cost, for a = b = d = 5:
+Figure 4: how many shortest first proofs of the outcome give each total cost, for a = b = d = 5:
           direct sources (Proposition 9) and two sets of costs with auxiliary sources (Theorem 7).
 
-The numbers of Figure 2 are computed here from the order; those of Figure 3 are read from the tables of
+The numbers of Figure 3 are computed here from the order; those of Figure 4 are read from the tables of
 the supplement (checks/supplement-v1.25/skupovi). Drawing needs Matplotlib; --data does not.
 """
 import argparse
@@ -31,6 +33,16 @@ TEXT = {
         "h": ["History 1", "History 2"], "G": "change of\nrule d1 → d2", "D": "order of 30",
         "same": "Outcome: admitted, balance 40 → 10", "g1": "Ground: d2, the payee's\nsignature was required",
         "g2": "Ground: d1, the payee's\nsignature was not required", "ask": "The extract shows the content of both events. One comparison tells the histories apart: G < D or D < G.",
+        "ma": "(a) What the verifier receives and what it establishes",
+        "issuer": "Issuer", "issuer2": "has the record,\nknows order $h_0$", "verifier": "Verifier", "verifier2": "knows only what\nit has received",
+        "run": "the criterion judges\na proposal: D", "possible": "every order in $\\mathcal{H}$\nis possible", "q": "Q = (g, F)\nestablished",
+        "bb": "ground B\nestablished", "m1": "extract:\nstreams and P", "m2": "first proof S:\na comparisons", "m3": "request\nfor B",
+        "m4": "supplement:\nr(S) comparisons", "total": "total cost K(S) = a + r(S)",
+        "mb": "(b) How the results were obtained and checked",
+        "steps": [("1  Model", "definitions and\nassumptions H1–H5", "§3"), ("2  Proofs", "theorems for every\nfinite order", "§§4.1–4.3, App. A"),
+                  ("3  Enumeration", "small cases,\nseparate programs", "§4.6, App. B"), ("4  Execution", "ZTES Minimal,\nchosen orders", "§§4.6–4.8"),
+                  ("5  Real ledger", "Hyperledger Fabric,\nfrom its blocks", "§4.9")],
+        "back": "in steps 4 and 5 expected values are written before the program; a departure leads back to the model or the program",
         "lanes": ["Rule", "Control", "Consent"], "cut": "decision D",
         "p1": "(a) Direct sources: four comparisons", "p2": "(b) Control stream admitted: two comparisons",
         "M": "M: last required events before D", "N": "N: first required events after D",
@@ -43,6 +55,16 @@ TEXT = {
         "h": ["Istorija 1", "Istorija 2"], "G": "promena\npravila d1 → d2", "D": "nalog od 30",
         "same": "Ishod: prihvaćen, saldo 40 → 10", "g1": "Osnov: d2, potpis primaoca\nbio je obavezan",
         "g2": "Osnov: d1, potpis primaoca\nnije bio obavezan", "ask": "Izvod pokazuje sadržaj obe pojave. Istorije razlikuje jedno poređenje: G < D ili D < G.",
+        "ma": "(a) Šta proveravač dobija i šta utvrđuje",
+        "issuer": "Izdavalac", "issuer2": "ima ceo zapis,\nzna red $h_0$", "verifier": "Proveravač", "verifier2": "zna samo ono\nšto je primio",
+        "run": "kriterijum ocenjuje\npredlog agenta: D", "possible": "moguće su sve\nistorije iz $\\mathcal{H}$", "q": "utvrđeno\nQ = (g, F)",
+        "bb": "utvrđen\nosnov B", "m1": "izvod:\ntokovi i P", "m2": "prvi dokaz S:\na poređenja", "m3": "zahtev\nza B",
+        "m4": "dopuna:\nr(S) poređenja", "total": "ukupna cena K(S) = a + r(S)",
+        "mb": "(b) Kako su rezultati dobijeni i provereni",
+        "steps": [("1  Model", "definicije i\npretpostavke H1–H5", "§3"), ("2  Dokazi", "teoreme za svaki\nkonačan poredak", "§§4.1–4.3, Dodatak A"),
+                  ("3  Nabrajanje", "mali slučajevi,\nzasebni programi", "§4.6, Dodatak B"), ("4  Izvršavanje", "ZTES Minimal,\nzadati redosledi", "§§4.6–4.8"),
+                  ("5  Stvarna knjiga", "Hyperledger Fabric,\niz njegovih blokova", "§4.9")],
+        "back": "u koracima 4 i 5 očekivane vrednosti zapisuju se pre programa; odstupanje vraća na model ili na program",
         "lanes": ["Pravilo", "Kontrola", "Saglasnost"], "cut": "odluka D",
         "p1": "(a) Neposredni izvori: četiri poređenja", "p2": "(b) Priznat kontrolni tok: dva poređenja",
         "M": "M: poslednje potrebne pojave pre D", "N": "N: prve potrebne pojave posle D",
@@ -54,8 +76,9 @@ TEXT = {
 }
 
 # ---------------------------------------------------------------- the example with a control stream
-EDGES = [("G", "X"), ("A", "X"), ("X", "Y"), ("Y", "H"), ("Y", "B")]
-CUT, REQUIRED = {"G", "A", "X"}, {"G", "H", "A", "B"}
+REVOKE = "Ā"          # the revocation of consent; B in the programs and tables of the elaborations
+EDGES = [("G", "X"), ("A", "X"), ("X", "Y"), ("Y", "H"), ("Y", REVOKE)]
+CUT, REQUIRED = {"G", "A", "X"}, {"G", "H", "A", REVOKE}
 
 
 def closure(edges):
@@ -87,7 +110,7 @@ def boundaries():
     return {"M": sorted(m), "N": sorted(n), "direct": least(REQUIRED), "all": least(events)}
 
 
-# ---------------------------------------------------------------- the stored numbers of Figure 3
+# ---------------------------------------------------------------- the stored numbers of Figure 4
 def rows(name):
     with open(SETS / name, encoding="utf-8-sig", newline="") as f:
         return list(csv.DictReader(f))
@@ -117,7 +140,7 @@ def setup():
     plt.rcParams.update({
         "font.family": "sans-serif", "font.sans-serif": ["TeX Gyre Heros", "Arial", "Helvetica", "DejaVu Sans"],
         "font.size": 9, "text.color": INK, "axes.labelcolor": INK, "xtick.color": SOFT, "ytick.color": SOFT,
-        "svg.fonttype": "path", "svg.hashsalt": "oee-blockchain", "savefig.facecolor": "white"})
+        "svg.fonttype": "path", "mathtext.fontset": "stix", "svg.hashsalt": "oee-blockchain", "savefig.facecolor": "white"})
     return plt
 
 
@@ -152,11 +175,60 @@ def figure1(plt, t):
     return fig
 
 
+def box(ax, x, y, w, h, face="#f3f4f6", edge="none", lw=1.0):
+    from matplotlib.patches import FancyBboxPatch
+    ax.add_patch(FancyBboxPatch((x + 0.05, y + 0.05), w - 0.1, h - 0.1, boxstyle="round,pad=0.05", facecolor=face,
+                                edgecolor=edge, linewidth=lw, zorder=2))
+
+
 def figure2(plt, t):
+    W, H = 6.6, 3.78
+    fig = plt.figure(figsize=(W, H))
+    ax = fig.add_axes((0, 0, 1, 1))
+    ax.set(xlim=(0, W), ylim=(0, H), aspect="equal")
+    ax.axis("off")
+    small = dict(ha="center", va="center", fontsize=8, linespacing=1.2, zorder=4)
+    # (a) the exchange between the issuer and the verifier
+    ax.text(0.05, H - 0.14, t["ma"], fontsize=9, fontweight="bold", va="center")
+    top, low, bh = 3.14, 1.92, 0.48
+    for y, name, what in ((top, "issuer", "issuer2"), (low, "verifier", "verifier2")):
+        ax.plot([1.02, W - 0.05], [y, y], color=LINE, lw=1.2, zorder=1)
+        ax.text(0.05, y + 0.18, t[name], fontsize=9, fontweight="bold", va="center")
+        ax.text(0.05, y - 0.11, t[what], fontsize=8, va="center", color=SOFT, linespacing=1.15)
+    box(ax, 1.05, top - bh / 2, 1.2, bh)
+    ax.text(1.65, top, t["run"], **small)
+    for x, key, w in ((2.2, "possible", 1.06), (3.62, "q", 0.96), (6.02, "bb", 0.96)):
+        box(ax, x, low - bh / 2, w if x < 6 else W - 0.05 - x + 0.42, bh) if x < 6 else box(ax, W - 1.0, low - bh / 2, 0.95, bh)
+        ax.text(x + w / 2 if x < 6 else W - 0.525, low, t[key], **small)
+    # the messages, numbered in time from left to right
+    for x, key, down in ((2.73, "m1", True), (4.1, "m2", True), (4.95, "m3", False), (W - 0.525, "m4", True)):
+        start, end = ((x, top), (x, low + bh / 2)) if down else ((x, low), (x, top))
+        ax.annotate("", xy=end, xytext=start, zorder=3,
+                    arrowprops=dict(arrowstyle="-|>", color=BLUE if down else ORANGE, lw=1.8, shrinkA=0, shrinkB=1,
+                                    mutation_scale=11))
+        ax.text(x - 0.07, (top + low + bh / 2) / 2, t[key], ha="right", va="center", fontsize=8, linespacing=1.2)
+    ax.text(W - 0.05, low - 0.42, t["total"], ha="right", va="center", fontsize=8.5, fontweight="bold")
+    # (b) the five steps of the method
+    ax.text(0.05, 1.24, t["mb"], fontsize=9, fontweight="bold", va="center")
+    gap, w, y, h = 0.13, (W - 0.1 - 4 * 0.13) / 5, 0.3, 0.8
+    for i, (name, what, where) in enumerate(t["steps"]):
+        x = 0.05 + i * (w + gap)
+        box(ax, x, y, w, h)
+        ax.text(x + 0.09, y + h - 0.15, name, fontsize=8.5, fontweight="bold", va="center", zorder=4)
+        ax.text(x + 0.09, y + h - 0.40, what, fontsize=7.6, va="center", linespacing=1.15, zorder=4)
+        ax.text(x + 0.09, y + 0.12, where, fontsize=7.4, va="center", color=SOFT, zorder=4)
+        if i:
+            ax.annotate("", xy=(x + 0.01, y + h / 2), xytext=(x - gap - 0.01, y + h / 2), zorder=3,
+                        arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.2, shrinkA=0, shrinkB=0, mutation_scale=9))
+    ax.text(W / 2, 0.12, t["back"], ha="center", va="center", fontsize=8, color=SOFT)
+    return fig
+
+
+def figure3(plt, t):
     fig, axes = plt.subplots(1, 2, figsize=(6.6, 2.85))
     fig.subplots_adjust(left=0.085, right=0.995, top=0.88, bottom=0.17, wspace=0.05)
     b = boundaries()
-    pos = {"G": (0.35, 2), "A": (0.35, 0), "X": (1.15, 1), "Y": (2.25, 1), "H": (3.05, 2), "B": (3.05, 0)}
+    pos = {"G": (0.35, 2), "A": (0.35, 0), "X": (1.15, 1), "Y": (2.25, 1), "H": (3.05, 2), REVOKE: (3.05, 0)}
     d = 1.7
     for ax, title, chosen in ((axes[0], t["p1"], set(b["M"]) | set(b["N"])), (axes[1], t["p2"], set("XY"))):
         ax.set(xlim=(0, 3.4), ylim=(-0.45, 2.75), aspect="equal")
@@ -192,7 +264,7 @@ def figure2(plt, t):
     return fig
 
 
-def figure3(plt, t):
+def figure4(plt, t):
     data = sets_of_costs()
     fig, axes = plt.subplots(1, 3, figsize=(6.6, 2.35), sharey=True)
     fig.subplots_adjust(left=0.075, right=0.995, top=0.80, bottom=0.175, wspace=0.09)
@@ -224,12 +296,12 @@ def main(argv=None):
     ap.add_argument("--data", action="store_true", help="print the numbers and draw nothing")
     args = ap.parse_args(argv)
     if args.data:
-        print(json.dumps({"figure 2": boundaries(), "figure 3": sets_of_costs()}, indent=2))
+        print(json.dumps({"figure 3": boundaries(), "figure 4": sets_of_costs()}, indent=2))
         return 0
     plt = setup()
     args.out.mkdir(parents=True, exist_ok=True)
-    names = ("two-histories", "boundaries", "sets-of-costs")
-    for k, (draw, name) in enumerate(zip((figure1, figure2, figure3), names), 1):
+    names = ("two-histories", "method", "boundaries", "sets-of-costs")
+    for k, (draw, name) in enumerate(zip((figure1, figure2, figure3, figure4), names), 1):
         fig = draw(plt, TEXT[args.lang])
         stem = f"figure-{k}-{name}" + ("" if args.lang == "en" else f"-{args.lang}")
         fig.savefig(args.out / f"{stem}.svg", metadata={"Date": None})

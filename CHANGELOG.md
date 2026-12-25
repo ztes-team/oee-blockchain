@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+* Corrections after an independent review of manuscript 1.34 and of this repository; PAPER.md maps manuscript
+  version 1.35.
+  * `experiments/fabric-read-set`, study X28: the block of a decision on Fabric holds the versions of the keys it
+    read, which study X25 had left out. With them the outcome needs no further block and the history none or one.
+    One expected value of the design failed and is recorded: block numbers are more than comparisons. X25 keeps its
+    results and says what they mean.
+  * `fabric/signatures.py`: the signatures and certificates in the recorded blocks, 1,166 in all, with the standard
+    library only. A changed signature with repaired hashes, which `verify.py` cannot see, is found.
+  * `systems/consent-renewal` and `experiments/consent-on-ztes`, study X29: the payment model with revocation and
+    renewal of consent executed on ZTES Minimal in every order, 69 executions; the counts of the paper follow from the
+    records.
+  * `checks/review-v1.35`: Proposition 7′ (a longer first proof), Theorem 9 under H2, Theorem 8(a) with every source.
+  * `elaborations/figures`: a new Figure 2, the method; Figures 2 and 3 became 3 and 4. The index of elaborations lists
+    Elaborations 15 and 16 and the letters of version 1.35.
 * PAPER.md maps manuscript version 1.34, a pass of harmonisation that changes no number. The index of
   elaborations lists the Serbian terms of the paper with the English words used here. `.zenodo.json` and
   `CITATION.cff` name studies X24 and X25, the checks of 1.31 and the elaborations. Elaboration 2 gives the exact

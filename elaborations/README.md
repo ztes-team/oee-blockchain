@@ -10,22 +10,24 @@ example "Razrada 4". The numbers are stable: they stay the same when sections an
 are renumbered. Table 13 of the paper is this list; [`PAPER.md`](../PAPER.md) maps the sections and
 tables of every version.
 
-| No. | Elaboration | Paper (1.34) | What it adds |
+| No. | Elaboration | Paper (1.35) | What it adds |
 |---|---|---|---|
 | 1 | [The payment model and its 355 orders](01-payment-model.md) | §4.6.1 | why every order is realisable, how the orders are enumerated, what varies |
 | 2 | [Outcome, activation and history](02-outcome-and-history.md) | §§4.3.2, 4.6.2 | costs by outcome, why Q and B share their proofs, the control stream |
-| 3 | [What a verifier may know besides the order](03-additional-knowledge.md) | §§3.9, 4.6.3 | confirmed admission, the weaker condition H2′, the resolution of time |
+| 3 | [What a verifier may know besides the order](03-additional-knowledge.md) | §§3.7, 4.6.3 | confirmed admission, the weaker condition H2′, the resolution of time |
 | 4 | [Renewal of consent](04-renewal-of-consent.md) | §4.6.4 | renewal, revocation, the supplement in all 170 pairs, a known rule of choice |
 | 5 | [A change of the rule over the same histories](05-change-of-rule.md) | §4.6.5 | the eight rules, the count 2,232 from parity, monotone rules |
 | 6 | [The least proof and the comparison of goals](06-least-proof-and-criteria.md) | §§4.1–4.3.4 | checks of Theorems 2 and 3, Lemmas 3 and 4, Propositions 1–6 |
 | 7 | [The cost of proving in two steps](07-two-step-cost.md) | §§4.3.5, 4.3.6 | checks of Theorems 4–6 and Propositions 7 and 8, the smallest instances |
 | 8 | [Sets of total costs](08-sets-of-costs.md) | §4.3.7 | how many sets there are, both constructions of Theorem 7, chains |
 | 9 | [Executed on ZTES Minimal](09-executed-on-ztes.md) | §4.8 | the second transfer and the passage, the controls, all 63 subfamilies |
-| 10 | [Complexity, disclosure and generalisations](../checks/review-v1.31/README.md) | §§4.3.8, 5.3, 5.4 | checks of Theorems 8 and 9 and Propositions 12–15 |
+| 10 | [Complexity, disclosure and generalisations](../checks/review-v1.31/README.md), with [the statements added in 1.35](../checks/review-v1.35/README.md) | §§4.3.5, 4.3.8, 5.3, 5.4 | checks of Theorems 8 and 9 and Propositions 7′ and 12–15 |
 | 11 | [A debit under a changing rule](../systems/debit-rule-change/DESIGN.md) | §4.7 | the design of the system and its record |
 | 12 | [Verification on Hyperledger Fabric](../fabric/README.md) | §4.9 | chaincodes, cases, recordings, verifier; [the reviewer's guide](../fabric/REVIEWING.md) |
 | 13 | [Purpose limitation and readiness for audit (X24)](../experiments/purpose-limitation/README.md) | §5.3 | the registered study |
-| 14 | [Disclosure on Fabric (X25)](../experiments/fabric-disclosure/README.md) | §4.9 | the registered study |
+| 14 | [Blocks for the comparisons on Fabric (X25)](../experiments/fabric-disclosure/README.md) | §4.9 | positions, blocks and bytes without the read sets; completed and corrected by Elaboration 15 |
+| 15 | [What the block of the decision discloses (X28)](../experiments/fabric-read-set/README.md) | §4.9 | comparisons, block numbers and read sets in the 20 recorded runs |
+| 16 | [Consent on ZTES Minimal (X29)](../experiments/consent-on-ztes/README.md) | §4.6.6 | the payment model executed in every order, the counts from the records |
 
 ## How to read them
 
@@ -62,17 +64,28 @@ The paper is in Serbian; these pages use the following English words for its ter
 | cena, ukupna cena, višak | cost, total cost, excess over b | a, b, d; K(S); K(S) − b |
 | ograničen na svrhu, spreman za reviziju | within its purpose, ready for audit | β(S) |
 
+**Letters.** Version 1.35 of the paper gives every letter one meaning. The programs, their data, the recorded ledgers
+and the older pages keep their letters; the two sets correspond as follows.
+
+| Paper (1.35) | Programs, data and pages 1–9 | What it is |
+|---|---|---|
+| A, A′, Ā | A, C, B; in the variants with a known activation a, c, b or e | the act that gives consent, its renewal, its revocation |
+| z₁, z₂, z₃; p₁, p₂, p₃; t; O | R₁, R₂, R₃; F₁, F₂, F₃; T; O | requests, checks, the first transfer and the override of the second transfer |
+| positions 1, 2, 3 with + or − | L, M, H with + or − | the place of D in the second transfer, and the side of O |
+| acc₁, acc₂, acc₃ | a, b, c | accounts |
+
 **Limits.** All inputs are synthetic. The enumerations test the model, the statements and the
 constructions on small cases; statements for every finite order rest on the proofs in the paper. The
 counts describe the cases enumerated and are not estimates of frequencies in real payments.
 
 ## Figures
 
-The three figures of the paper are drawn by [`figures/figures.py`](figures/figures.py); the third reads
+The four figures of the paper are drawn by [`figures/figures.py`](figures/figures.py); the fourth reads
 its numbers from the stored results.
 
-| Figure | Paper (1.34) | What it shows |
+| Figure | Paper (1.35) | What it shows |
 |---|---|---|
 | [1](figures/figure-1-two-histories.svg) | §1.1 | two histories with the same outcome and a different ground |
-| [2](figures/figure-2-boundaries.svg) | §4.3.2 | the boundaries M and N, and the shortest proofs of the history from direct and from all sources |
-| [3](figures/figure-3-sets-of-costs.svg) | §4.3.7 | the number of shortest first proofs by total cost, for a = b = d = 5 |
+| [2](figures/figure-2-method.svg) | §3 | what the verifier receives and establishes, and the five steps by which the results were obtained and checked |
+| [3](figures/figure-3-boundaries.svg) | §4.3.2 | the boundaries M and N, and the shortest proofs of the history from direct and from all sources |
+| [4](figures/figure-4-sets-of-costs.svg) | §4.3.7 | the number of shortest first proofs by total cost, for a = b = d = 5 |

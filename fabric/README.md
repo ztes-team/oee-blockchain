@@ -34,6 +34,7 @@ not to one substrate.
 | V4 | **One block, two events.** The change of rule and the payment are committed in the same block. | The verifier orders them by index within the block, not by height. |
 | V5 | **A change between endorsement and commit.** The rule changes after the payment was endorsed and before it is committed. | The payment is invalidated by the multiversion check (`MVCC_READ_CONFLICT`) and, submitted again, judged under the new rule: a new judgment, as the paper requires. |
 | V6 | **Replay.** The verifier evaluates the rule again from the values its read set names. | The result equals the recorded outcome, without relying on what the chaincode wrote about itself. |
+| V7 | **Signatures.** [`signatures.py`](signatures.py) checks the signatures of the clients, the endorsers and the ordering nodes, and that each signer's certificate comes from its organisation. Added after the first recordings. | The blocks were made by the parties they name, and are not only linked by hashes. |
 
 ## Characteristic cases
 
@@ -81,6 +82,7 @@ fabric/
   cases/             one JSON file per case: its runs, the steps of each in order, the expected values
   ledgers/<tag>/     the recorded blocks of each run, raw and decoded, with SHA256SUMS
   verify.py          the independent verifier (standard library only)
+  signatures.py      the signatures and certificates in the recorded blocks (standard library only)
 ```
 
 [`chaincode/README.md`](chaincode/README.md) describes the contracts and their unit tests,
@@ -163,6 +165,13 @@ and write sets and every result are the same. The table cites the cloud recordin
 | F7 | Replay | holds for all 23 committed judged attempts: the rule evaluated on the values the read set names gives the recorded outcome, and reads exactly the keys of the read set |
 | F8 | Negative controls | holds: one altered byte in a block fails the chain check in every run; without any one confirmation of a shortest proof of B, B is undetermined (C2, C3) |
 | F9 | Portability | holds: the verifier uses the standard library only and checks the recording in CI |
+
+**Signatures.** `signatures.py` finds 1,166 signatures in the two recordings (322 of clients, 524 endorsements, 320 of
+ordering nodes) and all are valid. The root certificates are read from the first block of each channel, so whoever
+wants to rely on them must obtain them from the organisations. The program does not evaluate the endorsement policy.
+
+**What a block discloses.** The block of a decision holds its read set, so it already shows most of the history the
+decision rests on; study [X28](../experiments/fabric-read-set/README.md) counts the blocks a proof needs.
 
 ## Notes on the first draft
 

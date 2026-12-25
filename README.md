@@ -17,11 +17,12 @@ the paper uses. [`PAPER.md`](PAPER.md) maps the sections and tables of every ver
 
 ## Beyond payments
 
-The model needs five properties of the system in which an agent decides: a deterministic criterion
+The model needs six properties of the system in which an agent decides: a deterministic criterion
 admits proposals into a shared record (the proposal itself may come from a nondeterministic agent,
 such as a language model, if the judged proposal is recorded); rules change only by admitted
 governing events; events belong to named local streams; a contract or policy names the prefixes a
-decision rests on; and the verifier knows only part of the order between streams. Access control
+decision rests on; the verifier knows only part of the order between streams; and it concludes only from
+the content of the confirmations, not from which were chosen. Access control
 under changing policies, compliance monitoring and tool-using agents have them as well (Proposition 11
 of the manuscript). The least number of confirmations a goal needs measures how much
 order information its purpose requires, a technical measure of the data minimisation principle of
@@ -42,7 +43,8 @@ the GDPR, Art. 5(1)(c); it is not a claim of legal compliance.
 | See the same contract executed on Hyperledger Fabric | [Verification on Fabric](fabric/README.md) |
 | Check the Fabric results as a reviewer | [The reviewer's guide](fabric/REVIEWING.md) |
 | See whether a proof can stay within its purpose and still be ready for audit | [Purpose limitation (X24)](experiments/purpose-limitation/README.md) |
-| See what a verifier receives from a Fabric ledger, in blocks and bytes | [Disclosure on Fabric (X25)](experiments/fabric-disclosure/README.md) |
+| See what the block of a decision on Fabric already discloses | [The read set of the decision (X28)](experiments/fabric-read-set/README.md) |
+| See the payment model executed in every order, with consent revoked or renewed | [Consent on ZTES Minimal (X29)](experiments/consent-on-ztes/README.md) |
 | Run everything again | [Run it](#run-it) |
 | Find the substrate and the other applications | [Related repositories](#related-repositories) |
 | See what changed | [Changelog](CHANGELOG.md) |
@@ -56,6 +58,9 @@ python -m pytest -q                                   # the checks of the system
 python checks/run.py                                  # the twelve finite checks that need only Python (about 40 s)
 python experiments/purpose-limitation/run.py --check  # study X24 (under a second)
 python experiments/fabric-disclosure/run.py --check   # study X25, on the recorded ledgers (under a second)
+python experiments/fabric-read-set/run.py --check     # study X28, on the recorded ledgers (under a second)
+python experiments/consent-on-ztes/run.py --check     # study X29, 69 executions (about 2 s)
+python fabric/signatures.py fabric/ledgers/*          # the signatures in the recorded blocks (about 3 s)
 ```
 
 The three finite checks that execute systems, and the cold-chain probe, read an unmodified checkout of
@@ -73,14 +78,16 @@ python experiments/cold-chain/check.py --ztes .ztes-minimal
 | Path | Contents |
 |---|---|
 | [`experiments/order-evidence/`](experiments/order-evidence/README.md) | the study: its registered design, the driver `run.py`, the stored results and their digests |
-| [`elaborations/`](elaborations/README.md) | the elaborations of the paper: nine pages with every table and case behind the results, an index of all fourteen, and the three figures with their generator |
-| [`checks/`](checks/README.md) | the finite checks of the paper: the twelve programs of its supplement and the three that check the statements added in manuscript 1.26, each unchanged with its results and tables, a driver that runs them again, and one program for the statements added in manuscript 1.31 |
+| [`elaborations/`](elaborations/README.md) | the elaborations of the paper: nine pages with every table and case behind the results, an index of all sixteen, and the four figures with their generator |
+| [`checks/`](checks/README.md) | the finite checks of the paper: the twelve programs of its supplement and the three that check the statements added in manuscript 1.26, each unchanged with its results and tables, a driver that runs them again, and one program each for the statements added in manuscripts 1.31 and 1.35 |
 | [`experiments/cold-chain/`](experiments/cold-chain/README.md) | an exploratory probe: a wrong maximum temperature, admitted or refused depending on what the record keeps |
 | [`examples/`](examples/README.md) | `payment` and `passage/snapshot`, copied unchanged from ZTES Minimal 0.1.5, with their digests |
-| [`fabric/`](fabric/README.md) | the same contract on Hyperledger Fabric (study X23): chaincodes, client, scripts, six cases, the recorded ledgers and an independent verifier; every prediction holds on both recordings (cloud and laptop) |
+| [`fabric/`](fabric/README.md) | the same contract on Hyperledger Fabric (study X23): chaincodes, client, scripts, six cases, the recorded ledgers, an independent verifier and a check of the signatures; every prediction holds on both recordings (cloud and laptop) |
 | [`experiments/purpose-limitation/`](experiments/purpose-limitation/README.md) | study X24: whether a shortest proof of the outcome discloses the history beyond its purpose, and what purpose limitation costs if the history is asked for later |
-| [`experiments/fabric-disclosure/`](experiments/fabric-disclosure/README.md) | study X25: positions, pairs, blocks and bytes a verifier receives from the recorded Fabric ledgers with a shortest proof |
-| [`systems/`](systems/debit-rule-change/DESIGN.md) | systems of this repository: a debit under a changing rule, executed on ZTES Minimal |
+| [`experiments/fabric-disclosure/`](experiments/fabric-disclosure/README.md) | study X25: positions, pairs, blocks and bytes that the comparisons of the model cost on the recorded Fabric ledgers, without the read sets; corrected by X28 |
+| [`experiments/fabric-read-set/`](experiments/fabric-read-set/README.md) | study X28: what the block of the decision itself discloses, and the least number of blocks that prove the outcome and the history |
+| [`experiments/consent-on-ztes/`](experiments/consent-on-ztes/README.md) | study X29: the payment model with revocation and renewal of consent, executed in every order; the counts of the paper from the records |
+| `systems/` | systems of this repository, executed on ZTES Minimal: [a debit under a changing rule](systems/debit-rule-change/DESIGN.md) and [consent under a changing rule](systems/consent-renewal/DESIGN.md) |
 | `tests/` | the copies match their digests, each system meets its expected end and replays, every prediction of the study holds, the finite checks give their stored results, and every table of the elaborations equals the stored numbers |
 | [`PAPER.md`](PAPER.md) | the map from the sections and tables of the current manuscript to the repository, and the numbers of earlier versions |
 
@@ -90,8 +97,12 @@ python experiments/cold-chain/check.py --ztes .ztes-minimal
   within its purpose or ready for audit, never both; in 6 pairs every shortest proof discloses the
   consent act, and a proof that does not is one comparison longer. Keeping the first proof within its
   purpose costs 0, 1 or 2 comparisons later (104, 60 and 6 pairs).
-* **Disclosure on Fabric** (X25). Each disclosed position costs the whole block that holds it (about
-  5 KB here); a proof of the history needs 2–5 blocks, 10–25 KB.
+* **What a decision on Fabric discloses** (X28). A position is shown by a whole block, and the block of the
+  decision also holds the versions of what it read. With them the outcome needs no further block and the
+  history none or one (5–10 KB in all). The costs of the model hold for an extract without read sets. Study
+  X25, which left the read set out, gave two to five blocks.
+* **Consent on ZTES Minimal** (X29). In 69 executions, 30 for each register with the activation unknown, every
+  order is realisable, and the values read from the records give the paper's counts for 355 orders and 997 pairs.
 * **The second transfer** (`payment`, 168 orders of the surrounding events). The outcome needs one
   confirmation, the override; the history it rests on needs two or three.
 * **A rule of the scheduler** (136 orders). Known to the verifier, it cheapens the direct proof of the
@@ -110,7 +121,8 @@ All 16 predictions, registered before the first run, hold. The numbers are in th
   realised, the statements added in manuscript 1.26 hold on every case checked, and every program
   gives its stored result again ([the checks](checks/README.md)). Theorems 8 and 9 and Propositions
   12–15 of manuscript 1.31 hold on every small case tried
-  ([their checks](checks/review-v1.31/README.md)).
+  ([their checks](checks/review-v1.31/README.md)), and so do Proposition 7′ and Theorem 9 under H2 of
+  manuscript 1.35 ([their checks](checks/review-v1.35/README.md)).
 * **A debit under a changing rule.** The system executes the trace of the paper's example event by event:
   three debits admitted, a repeated number and an order without cover refused with no event of their
   own, the change of rule carried by a governing event ([the system](systems/debit-rule-change/DESIGN.md)).
@@ -133,10 +145,8 @@ The verification on Hyperledger Fabric, study X23, was registered, executed and 
 ([results](fabric/README.md#results)). Studies X24 and X25 were registered and run the same day, for
 manuscript version 1.30. The checks of the statements added in version 1.31 followed on the same day.
 
-## Planned
-
-* A system for the renewal of consent on ZTES Minimal ([Elaboration 4](elaborations/04-renewal-of-consent.md);
-  executed so far only on Fabric), beside the [debit under a changing rule](systems/debit-rule-change/DESIGN.md).
+An independent review of manuscript 1.34 and of this repository found one error in study X25 and several gaps.
+Studies X28 and X29, the check of the signatures and the checks of manuscript 1.35 answer it.
 
 ## Related repositories
 

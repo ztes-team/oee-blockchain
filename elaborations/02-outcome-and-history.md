@@ -78,7 +78,9 @@ the sets that attain it.
 For the cut {G, A, X} the direct proof takes four comparisons and the control stream reduces it to two:
 X before D and D before Y. This is the example of Figure 2 of the paper.
 
-![The boundaries M and N in the example with a control stream](figures/figure-2-boundaries.svg)
+![The boundaries M and N in the example with a control stream](figures/figure-3-boundaries.svg)
+
+In the figure, as in the paper, the revocation of consent is Ā; on this page and in the data it is B.
 
 The two comparisons are extra confirmations only. The control events and their relations to the others are
 part of the extract in both variants; if they had to be introduced for the sake of audit, forming,

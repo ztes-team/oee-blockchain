@@ -260,8 +260,8 @@ def test_the_figures_show_the_stored_numbers():
                        encoding="utf-8")
     assert r.returncode == 0, r.stderr
     d = json.loads(r.stdout)
-    assert d["figure 2"] == {"M": ["A", "G"], "N": ["B", "H"], "direct": [4, ["ABGH"]], "all": [2, ["XY"]]}
-    direct, every, gaps = d["figure 3"]
+    assert d["figure 3"] == {"M": ["A", "G"], "N": ["H", "Ā"], "direct": [4, ["AGHĀ"]], "all": [2, ["XY"]]}
+    direct, every, gaps = d["figure 4"]
     assert list(direct.values()) == [1, 5, 10, 10, 5, 1] and set(every.values()) == {1} and len(every) == 6
     assert gaps == {"5": 1, "7": 1, "10": 1}
 
@@ -269,7 +269,7 @@ def test_the_figures_show_the_stored_numbers():
 def test_the_index_lists_every_page_and_the_paper_can_find_it():
     index = (PAGES / "README.md").read_text(encoding="utf-8")
     listed = re.findall(r"^\| (\d+) \| \[[^\]]+\]\(([^)]+)\)", index, re.M)
-    assert [int(k) for k, _ in listed] == list(range(1, 15))
+    assert [int(k) for k, _ in listed] == list(range(1, 17))
     assert {p.name for p in PAGES.glob("[0-9]*.md")} == {p for _, p in listed if "/" not in p}
     for number, page in listed:
         if "/" not in page:

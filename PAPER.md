@@ -4,7 +4,7 @@ This page maps the current manuscript to the repository and keeps the numbers of
 the one place to update when the manuscript gets a new version. The other pages refer to statements
 (theorems, propositions) and to [elaborations](elaborations/README.md), whose numbers do not change.
 
-**Current manuscript:** version 1.34 (25 December 2026), *Minimal Evidence of Event Order for
+**Current manuscript:** version 1.35 (26 December 2026), *Minimal Evidence of Event Order for
 Deterministic Agents under Evolving Rules*, in preparation, in Serbian. Versions up to 1.27 were titled
 *Deterministic Admission and Minimal Evidence of Event Order for M2M Payments on Blockchains with
 Evolving Rules*. The base paper is cited by version 8 (all versions:
@@ -25,7 +25,8 @@ The paper asks how much evidence of event order a verifier needs to establish on
 decision was made. The results do not depend on the kind of decision. They hold for any system in
 which a deterministic criterion admits proposals into a shared record, rules change only by admitted
 governing events, events belong to named local streams, a contract names the prefixes a decision
-rests on, and the verifier knows only part of the order between streams (manuscript §1.4). Machine-to-
+rests on, the verifier knows only part of the order between streams, and it concludes only from the content
+of the confirmations, not from which were chosen (manuscript §1.4). Machine-to-
 machine payment on a blockchain is the worked domain; Table 12 (§5.3) maps the elements of the model
 to access control and to tool-using agents. The least cost of a goal measures how much order
 information its purpose requires, which gives a technical measure of the data minimisation principle
@@ -33,25 +34,28 @@ of the GDPR, Art. 5(1)(c); the paper does not claim legal compliance.
 
 ## From the paper to the repository
 
-| Manuscript 1.34 | What it states | Where in this repository |
+| Manuscript 1.35 | What it states | Where in this repository |
 |---|---|---|
 | §1.1, Figure 1 | One order, two grounds with the same outcome | [figure](elaborations/figures/figure-1-two-histories.svg); Fabric case C1: [`fabric/cases/C1.json`](fabric/cases/C1.json), chaincode `consent` |
-| §§3.9, 4.6.3 | What a verifier may know besides the order | [Elaboration 3](elaborations/03-additional-knowledge.md) |
-| §§4.1–4.3.4, Figure 2 | Sufficiency of an extract, Theorems 1–3, Propositions 1–6; the example with a control stream (§4.3.2) | [Elaborations 6](elaborations/06-least-proof-and-criteria.md) and [2](elaborations/02-outcome-and-history.md) |
-| §§4.3.5, 4.3.6, Appendices A.5, A.6 | The cost of proving in two steps, Theorems 4–6, Propositions 7 and 8 | [Elaboration 7](elaborations/07-two-step-cost.md) |
-| §4.3.7, Figure 3, Appendix A.7 | Sets of total costs, Theorem 7, Propositions 8′, 9 and 9′ | [Elaboration 8](elaborations/08-sets-of-costs.md) |
-| §4.3.8, Appendix A.8, Table 18 | Computational complexity, Theorems 8 and 9 | [Elaboration 10](checks/review-v1.31/README.md) |
+| §3, Figure 2 | The model of the check and the method | [figure](elaborations/figures/figure-2-method.svg) |
+| §§3.7, 4.6.3 | What a verifier may know besides the order | [Elaboration 3](elaborations/03-additional-knowledge.md) |
+| §§4.1–4.3.4, Figure 3 | Sufficiency of an extract, Theorems 1–3, Propositions 1–6; the example with a control stream (§4.3.2) | [Elaborations 6](elaborations/06-least-proof-and-criteria.md) and [2](elaborations/02-outcome-and-history.md) |
+| §§4.3.5, 4.3.6, Appendices A.5–A.7 | The cost of proving in two steps, Theorems 4–6, Propositions 7, 7′ and 8 | [Elaboration 7](elaborations/07-two-step-cost.md); Proposition 7′ in [Elaboration 10](checks/review-v1.35/README.md) |
+| §4.3.7, Figure 4, Appendix A.7 | Sets of total costs, Theorem 7, Propositions 8′, 9 and 9′ | [Elaboration 8](elaborations/08-sets-of-costs.md) |
+| §4.3.8, Appendix A.8, Table 18 | Computational complexity, Theorems 8 and 9 | [Elaboration 10](checks/review-v1.31/README.md); Theorem 9 under H2 and Theorem 8(a) with every source in [`checks/review-v1.35`](checks/review-v1.35/README.md) |
 | §4.5, Table 4 | Forming and checking the extract; the same block and a late change of rule | Fabric case C5 |
 | §§4.6.1, 4.6.2, Tables 5, 6 | The payment model: 355 orders, 997 pairs | [Elaborations 1](elaborations/01-payment-model.md) and [2](elaborations/02-outcome-and-history.md) |
 | §4.6.4, Table 7 | Renewal of consent, the supplement in 170 pairs | [Elaboration 4](elaborations/04-renewal-of-consent.md); Fabric cases C2 and C3 |
 | §4.6.5 | A change of the rule over the same histories | [Elaboration 5](elaborations/05-change-of-rule.md) |
-| §§3.3, 4.7, Table 8 | The debit contract and a change of rule carried by an event | [Elaboration 11](systems/debit-rule-change/DESIGN.md); Fabric case C6, chaincode `debit` |
+| §4.6.6 | The payment model executed on ZTES Minimal in every order | [Elaboration 16](experiments/consent-on-ztes/README.md) (study X29), system [`consent-renewal`](systems/consent-renewal/DESIGN.md) |
+| §§3.2, 4.7, Table 8 | The debit contract and a change of rule carried by an event | [Elaboration 11](systems/debit-rule-change/DESIGN.md); Fabric case C6, chaincode `debit` |
 | §4.8, Tables 9, 10, Appendix A.9 | Two experiments on ZTES Minimal, Propositions 10 and 10′ | [Elaboration 9](elaborations/09-executed-on-ztes.md); the registered study [X4](experiments/order-evidence/README.md); Fabric case C4 |
-| §4.9, Table 11 | Verification on Hyperledger Fabric; what a verifier receives from the ledger | [Elaborations 12](fabric/README.md) (study X23, [guide for reviewers](fabric/REVIEWING.md)) and [14](experiments/fabric-disclosure/README.md) (study X25) |
+| §4.9, Table 11 | Verification on Hyperledger Fabric; what a verifier receives from the ledger | [Elaborations 12](fabric/README.md) (study X23, [guide for reviewers](fabric/REVIEWING.md)) [14](experiments/fabric-disclosure/README.md) (study X25) and [15](experiments/fabric-read-set/README.md) (study X28, which corrects X25) |
 | §§1.4, 5.3, Table 12, Proposition 11 | Transfer to other domains | text only; the [cold-chain probe](experiments/cold-chain/README.md) is a small example outside payments, not part of the paper |
-| §5.3, Proposition 12, Corollary 4 | Purpose limitation and readiness for audit | [Elaborations 13](experiments/purpose-limitation/README.md) (study X24, d = 1) and [10](checks/review-v1.31/README.md) |
+| §5.3, Proposition 12 | Purpose limitation and readiness for audit | [Elaborations 13](experiments/purpose-limitation/README.md) (study X24, d = 1) and [10](checks/review-v1.31/README.md) |
 | §5.4, Propositions 13–15 | Weighted costs, a partial order of admission, several decisions | [Elaboration 10](checks/review-v1.31/README.md) |
 | Appendix B, Tables 13, 14 | The list of elaborations; statements, programs and extent of the checks | [`elaborations/README.md`](elaborations/README.md), [`checks/README.md`](checks/README.md) |
+| Appendix C, Table 15 | The execution model of the base paper and its use here | text only |
 | Appendix D, Tables 16, 17 | Notation; the assumptions of each result | text only |
 
 ## Numbers in earlier versions
@@ -60,11 +64,16 @@ Frozen material keeps the numbers of the version it was written for: the supplem
 (`checks/supplement-v1.25`, `checks/review-v1.25`), the registered designs (`experiments/*/DESIGN.md`,
 `fabric/DESIGN.md`), the Fabric cases and chaincodes (`fabric/cases`, `fabric/chaincode`) and the debit
 under a changing rule (`systems/debit-rule-change`, §4.8 up to version 1.32). The numbers of theorems,
-propositions, lemmas and corollaries have never changed. Since version 1.33 only this page and the index
+propositions, lemmas and corollaries have never changed; Corollary 4 of versions 1.30–1.34 is a sentence after
+Proposition 12 since version 1.35. Since version 1.33 only this page and the index
 of elaborations give section numbers of the current manuscript.
 
 ### Sections
 
+Version 1.35 corrects the paper after an independent review. The account of the execution model in §§3.1, 3.2 and
+3.4 moved to Appendix C, and a short §3.1 took its place, so §§3.3, 3.5, 3.6, 3.7, 3.8 and 3.9 became §§3.2–3.7. New
+are §4.6.6, Figure 2 (Figures 2 and 3 became 3 and 4), Proposition 7′ and property (vi) in §1.4; Theorem 9 also
+holds under H2. The letters changed as listed under [the terms](elaborations/README.md#terms-of-the-paper).
 Version 1.34 harmonises the terms of the paper and changes no number
 ([the terms](elaborations/README.md#terms-of-the-paper)). Version 1.33 explains every claim in one place and
 leaves short references elsewhere. The example of §4.6 moved into §4.3.2, so §§4.7–4.10 became §§4.6–4.9,
@@ -73,8 +82,10 @@ and §§5.1–5.4 were joined into §§5.1 and 5.2. The five properties of a sys
 moved the proofs of §§4.3.8–4.3.15 and of Proposition 10 to Appendix A. Version 1.28 added §1.4, so §§1.4
 and 1.5 of earlier versions became §§1.5 and 1.6. Every other section keeps its number.
 
-| Versions 1.25–1.31 | Version 1.32 | Versions 1.33, 1.34 |
+| Versions 1.25–1.31 | Version 1.32 | Versions 1.33–1.35 |
 |---|---|---|
+| 3.1, 3.2, 3.4 | the same | 3.1, 3.2, 3.4; from 1.35 Appendices C.1–C.3, in short 3.1 |
+| 3.3; 3.5–3.9 | the same | 3.3; 3.5–3.9; from 1.35 3.2; 3.3–3.7 |
 | 4.3.1, 4.3.2, 4.3.3 | 4.3.1 | the same |
 | 4.3.4 | 4.3.2 | the same |
 | 4.3.5 | 4.3.3 | the same |
@@ -108,7 +119,7 @@ and 1.5 of earlier versions became §§1.5 and 1.6. Every other section keeps it
 
 ### Tables
 
-| 1.25, 1.26 | 1.27 | 1.28–1.31 | 1.32–1.34 | Table |
+| 1.25, 1.26 | 1.27 | 1.28–1.31 | 1.32–1.35 | Table |
 |---|---|---|---|---|
 | 1–6 | 1–6 | 1–6 | 1–6 | unchanged |
 | 7 | 7 | 7 | Elaboration 2 | When the history costs more than the outcome |

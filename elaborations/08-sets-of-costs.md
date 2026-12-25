@@ -8,7 +8,7 @@ chains, the example with a gap and the sizes of the constructions. [All elaborat
 [`checks/review-v1.25`](../checks/review-v1.25/README.md), written independently of it. Data:
 [`skupovi/`](../checks/supplement-v1.25/skupovi) and `review-v1.25/test`.*
 
-![Shortest first proofs by total cost for a = b = d = 5](figures/figure-3-sets-of-costs.svg)
+![Shortest first proofs by total cost for a = b = d = 5](figures/figure-4-sets-of-costs.svg)
 
 ## How many sets there are
 

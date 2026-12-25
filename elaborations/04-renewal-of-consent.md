@@ -6,7 +6,8 @@ variants, the full division of the 170 pairs and what a known rule of choice wou
 [All elaborations](README.md).*
 
 *Programs: `criteria.py`, `evidence.py`, `extensions.py`, `bounds.py`. Data: `obnova.csv`, `obnova_011.csv`,
-`dokazi_011.csv`, `dopune.csv`. Also executed on Fabric, cases C2 and C3
+`dokazi_011.csv`, `dopune.csv`. Executed in every order on ZTES Minimal
+([Elaboration 16](../experiments/consent-on-ztes/README.md)) and on Fabric in cases C2 and C3
 ([Elaboration 12](../fabric/README.md)); disclosure in [Elaboration 13](../experiments/purpose-limitation/README.md).*
 
 ## Four variants with a known activation
