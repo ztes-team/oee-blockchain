@@ -51,6 +51,7 @@ python experiments/cold-chain/check.py --ztes .ztes-minimal
 | [`experiments/cold-chain/`](experiments/cold-chain/README.md) | an exploratory probe: a wrong maximum temperature, admitted or refused depending on what the record keeps |
 | [`examples/`](examples/README.md) | `payment` and `passage/snapshot`, copied unchanged from ZTES Minimal 0.1.5, with their digests |
 | [`fabric/`](fabric/README.md) | planned: the same contract on Hyperledger Fabric, characteristic cases, recorded ledgers and an independent verifier |
+| [`systems/`](systems/debit-rule-change/DESIGN.md) | systems of this repository: the design of the debit under a changing rule (§4.8), not yet written |
 | `tests/` | the copies match their digests, each system meets its expected end and replays, every prediction of the study holds, the finite checks give their stored results |
 
 ## The results in brief
@@ -88,7 +89,8 @@ companion; both give their stored results again on ZTES Minimal 0.1.5.
 ## Planned
 
 * Systems for the payment contract with a change of rule and a renewal of consent (§4.8 of the
-  paper), whose trace the paper gives event by event.
+  paper), whose trace the paper gives event by event; the [design](systems/debit-rule-change/DESIGN.md)
+  of the first is written.
 * [Verification on Hyperledger Fabric](fabric/README.md): the same contract as chaincode, executed on
   characteristic cases, with the committed blocks kept and checked by a verifier that needs no Fabric.
 
