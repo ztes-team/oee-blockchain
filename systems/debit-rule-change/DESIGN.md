@@ -1,7 +1,7 @@
 # A debit under a changing rule: design (step 0)
 
-*Paper: §4.8, Table 14. Status: design only; the system is not written yet. Tags: [C] epistemic,
-[ω] ontological, [τ] eschatological.*
+*Paper: §4.8, Table 14. Tags: [C] epistemic, [ω] ontological, [τ] eschatological. The system follows
+this design, with the changes listed at the end.*
 
 **What this system adds.** The complete example of §4.8 of the paper as a system that ZTES Minimal
 executes: a payment agent debits account a under rule d1, a repeated number is refused, the rule is
@@ -36,8 +36,8 @@ judged by different rules. The rule is read from the record, as the version acti
 |---|---|---|---|---|
 | `credit` | Credit | the next credit of CR whose trigger holds (the first at once, the second after a recorded report) | the credit is in the list of authorized credits AUTHC, in order | `credit`, `diagnosis` |
 | `governor` | Govern | once a debit is recorded and d₂ is not yet active: a candidate carrying `debit/criterion.v2` | the proposer is the governing authority GOV and the carried version follows the active one | `governor`, `debit` |
-| `debit` | Debit | the current order of P: the first order of O for the active regime that is not yet recorded | v1 (d₁): free number, cover, owner's signature; v2 (d₂): also amount ≤ 50 and recipient's signature | `debit`, `credit` |
-| `diagnosis` | Report | for the current order, when it fails for lack of cover and is not yet reported: the order, the prefix length n and the reason | the order is the current one, its number is free, the balance on Cⁿ is below its amount, no earlier report names it | `diagnosis`, `debit`, `credit` |
+| `debit` | Debit | the current order of P: the first order of O for the active regime that is not yet recorded | v1 (d₁): a positive amount, a free number, cover, the owner's signature; v2 (d₂): also amount ≤ 50 and the recipient's signature | `debit`, `credit`, `governor` |
+| `diagnosis` | Report | for the current order, when it fails for lack of cover and is not yet reported: the order, the prefix it fails on (the numbers of credits and debits read) and the reason | the order is the current one, the prefix is the present one, its number is free, the balance is below its amount, no earlier report names it | `diagnosis`, `debit`, `credit`, `governor` |
 
 Each order of O names the regime in which P submits it: the first two under d₁, the last two under
 d₂. The repeated number 1 therefore expires with d₁, as in the paper, where P moves on to number 2.
@@ -98,20 +98,39 @@ needs evidence that e₅ was admitted before the decision and no later change of
 it; with the governing stream through e₉ confirmed, the comparison of e₅ with the judgment of e₆ is the
 only further evidence needed. A later step computes this with the method of the order-evidence study.
 
-## 7. Files (planned)
+## 7. Files
 
 ```
-system.json                                    types Credit, Order, Report; constants CR, AUTHC, O, GOV; bindings; expect
+system.json                                    types Credit, Order, Report, Change; constants CR, O, GOV, LIMIT, D2; bindings; expect
+lib.py                                         payload, balance, key_free, current, next_credit, reported
 DESIGN.md
 abstractions/credit/{criterion, ontology}.v1.json
-abstractions/governor/{criterion, ontology}.v1.json      the ontology carries debit/criterion.v2
+abstractions/governor/{criterion, ontology}.v1.json      the ontology carries debit/criterion.v2 (constant D2)
 abstractions/debit/{criterion.v1, criterion.v2, ontology.v1}.json
 abstractions/diagnosis/{criterion, ontology}.v1.json
 ```
 
-If ZTES Minimal requires the ontology to be bound again to d₂, `governor` carries `debit/ontology.v2`
-with the body of o₁, and the change is recorded below.
+`tests/test_systems.py` runs the system to its expected end, checks that the two refusals leave no
+event, and judges both versions of the debit rule on the inputs of the checks of the cause.
 
 ## Changes
 
-None yet.
+Made when the system was written, 25 December 2026.
+
+1. **Horizons.** `debit` and `diagnosis` also read `governor`: the number of governing events gives
+   the active regime, and with it P's current order.
+2. **The rule only.** The criterion of `debit` checks the rule (a positive amount, a free number,
+   cover, the signatures and, under d₂, the limit), not that the order is one of P's. The ontology
+   proposes only P's orders, and the checks of the cause can judge orders that P did not submit.
+3. **The prefix of a report.** A body cannot read a global position, so the report names the prefix
+   it fails on by the numbers of credits and debits it read; the criterion admits it only on that
+   prefix.
+4. **The order of the run.** Under the agenda the report on number 3 is admitted (C¹³) before the
+   refused invocation of `debit` on number 3 (C¹⁴); the record is the same in either order, because
+   no refusal is recorded. The refusal of the repeated number comes before the governing event, as in
+   Table 14. The record is the same under every fair schedule: each admitted event needs the one
+   before it in the table (a debit needs cover, the change needs a debit, number 2 needs d₂, the report
+   needs number 2 recorded, the credit of 50 needs the report, number 3 needs the credit).
+5. **The counts.** The record has 19 events: eight specification events of phases 1 and 2, the seven
+   events e₃–e₉, and four of the KPI step. The ontology o₁ stays in use under d₂, as the design
+   expected; nothing had to be bound again.

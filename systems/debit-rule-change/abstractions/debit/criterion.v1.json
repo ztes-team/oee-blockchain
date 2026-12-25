@@ -1,0 +1,16 @@
+{
+  "note": "[τ] d1: a positive amount, a free number, cover and the owner's signature; the recipient's signature is allowed, not required",
+  "inputs": {
+    "context": [
+      "credits",
+      "debits"
+    ],
+    "candidate": {
+      "name": "w",
+      "type": "Order"
+    }
+  },
+  "body": {
+    "result": "w['amount'] > 0 and key_free(w['no'], debits) and balance(credits, debits) >= w['amount'] and w['sig_owner']"
+  }
+}

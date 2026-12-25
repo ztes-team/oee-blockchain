@@ -1,0 +1,6 @@
+{
+  "note": "[ω] o1: P's current order, the first order of the active regime that is not yet recorded; ⊥ when none is left",
+  "inputs": {"context": ["debits", "changes"]},
+  "returns": "Order",
+  "body": {"result": "current(O, debits, 1 + len(changes))"}
+}

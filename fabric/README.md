@@ -41,7 +41,7 @@ expected values are read from files already in this repository.
 | C3. The choice of the first proof (Table 13) | Order AC GH, cut ACG: of two equally short proofs of Q, one also proves B and the other needs one more comparison. | [`dopune.csv`](../checks/supplement-v1.25/dopune.csv), [`dokazi_011.csv`](../checks/supplement-v1.25/dokazi_011.csv) |
 | C4. The second transfer (§4.9.1, Table 15) | One order for each of the six cuts of `payment`: the outcome needs one confirmation, the history two or three. | [`payment_168.csv`](../checks/supplement-v1.25/ztes_podaci/payment_168.csv), [`payment_6.csv`](../checks/supplement-v1.25/ztes_podaci/payment_6.csv) |
 | C5. One block and a late change (§4.5) | V4 and V5 on the contract of C1. | §4.5; the outcome under each rule from C1 |
-| C6. Debit with a change of rule (§4.8, Table 14) | The trace e₁–e₉: a repeated number refused, a change of rule, a refusal for lack of cover with its diagnostic report, a new attempt admitted. | the system for §4.8, once it exists in [`examples/`](../examples/README.md) |
+| C6. Debit with a change of rule (§4.8, Table 14) | The trace e₁–e₉: a repeated number refused, a change of rule, a refusal for lack of cover with its diagnostic report, a new attempt admitted. | [`systems/debit-rule-change`](../systems/debit-rule-change/DESIGN.md) |
 
 ## How the verification stays portable
 

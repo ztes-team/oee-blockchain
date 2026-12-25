@@ -1,0 +1,17 @@
+{
+  "note": "[τ] d2: d1, and also an amount of at most 50 and the recipient's signature",
+  "inputs": {
+    "context": [
+      "credits",
+      "debits"
+    ],
+    "candidate": {
+      "name": "w",
+      "type": "Order"
+    }
+  },
+  "body": {
+    "d1": "w['amount'] > 0 and key_free(w['no'], debits) and balance(credits, debits) >= w['amount'] and w['sig_owner']",
+    "result": "d1 and w['amount'] <= LIMIT and w['sig_recipient']"
+  }
+}

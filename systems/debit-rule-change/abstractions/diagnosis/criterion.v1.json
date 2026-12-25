@@ -1,0 +1,10 @@
+{
+  "note": "[τ] the report names P's current order and the present prefix, the number is free, the balance is below the amount, and no earlier report names the order",
+  "inputs": {"context": ["credits", "debits", "changes", "reports"], "candidate": {"name": "w", "type": "Report"}},
+  "body": {
+    "o": "current(O, debits, 1 + len(changes))",
+    "named": "o is not None and [w['no'], w['amount'], w['to']] == [o['no'], o['amount'], o['to']]",
+    "prefix": "w['credits'] == len(credits) and w['debits'] == len(debits)",
+    "result": "named and prefix and w['reason'] == 'cover' and key_free(w['no'], debits) and balance(credits, debits) < w['amount'] and not reported(w, reports)"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "note": "[τ] the governing authority in force: GOV may carry the next version of the debit criterion, once",
+  "inputs": {"context": ["changes"], "candidate": {"name": "w", "type": "Change"}},
+  "body": {
+    "carried": "[(s['abstraction'], s['role'], s['version']) for s in w['specifications']]",
+    "result": "w['by'] == GOV and not changes and carried == [('debit', 'criterion', 2)]"
+  }
+}

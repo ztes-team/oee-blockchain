@@ -18,6 +18,7 @@ Evidence of Event Order for M2M Payments on Blockchains with Evolving Rules*, an
 | See the design, registered before the first run | [`DESIGN.md`](experiments/order-evidence/DESIGN.md) |
 | See the systems the study executes | [Systems](examples/README.md) |
 | Check the paper's results on orders and costs | [The finite checks](checks/README.md) |
+| See the debit of §4.8 under a changing rule, executed | [The system and its design](systems/debit-rule-change/DESIGN.md) |
 | See whether a consignee can detect a wrong temperature report | [The cold-chain probe](experiments/cold-chain/README.md) |
 | Run everything again | [Run it](#run-it) |
 | Find the substrate and the other applications | [Related repositories](#related-repositories) |
@@ -51,7 +52,7 @@ python experiments/cold-chain/check.py --ztes .ztes-minimal
 | [`experiments/cold-chain/`](experiments/cold-chain/README.md) | an exploratory probe: a wrong maximum temperature, admitted or refused depending on what the record keeps |
 | [`examples/`](examples/README.md) | `payment` and `passage/snapshot`, copied unchanged from ZTES Minimal 0.1.5, with their digests |
 | [`fabric/`](fabric/README.md) | planned: the same contract on Hyperledger Fabric, characteristic cases, recorded ledgers and an independent verifier |
-| [`systems/`](systems/debit-rule-change/DESIGN.md) | systems of this repository: the design of the debit under a changing rule (§4.8), not yet written |
+| [`systems/`](systems/debit-rule-change/DESIGN.md) | systems of this repository: a debit under a changing rule (§4.8, Table 14), executed on ZTES Minimal |
 | `tests/` | the copies match their digests, each system meets its expected end and replays, every prediction of the study holds, the finite checks give their stored results |
 
 ## The results in brief
@@ -72,6 +73,9 @@ All 16 predictions, registered before the first run, hold. The numbers are in th
   and 81 refuse it in every completion; in 15 of the 74 the version of the rule in force stays
   undetermined. All 182 admissible combinations of least and greatest total costs up to b = 5 are
   realised, and every program gives its stored result again ([the checks](checks/README.md)).
+* **A debit under a changing rule** (§4.8). The system executes the trace of Table 14 event by event:
+  three debits admitted, a repeated number and an order without cover refused with no event of their
+  own, the change of rule carried by a governing event ([the system](systems/debit-rule-change/DESIGN.md)).
 * **The cold-chain probe.** A gateway that reports a wrong maximum temperature leaves a record identical
   to that of a correct report, and both replay; keeping the samples and checking the maximum against
   them refuses the report ([the probe](experiments/cold-chain/README.md)).
@@ -88,9 +92,8 @@ companion; both give their stored results again on ZTES Minimal 0.1.5.
 
 ## Planned
 
-* Systems for the payment contract with a change of rule and a renewal of consent (§4.8 of the
-  paper), whose trace the paper gives event by event; the [design](systems/debit-rule-change/DESIGN.md)
-  of the first is written.
+* A system for the renewal of consent (§§4.5 and 4.7.7 of the paper), beside the
+  [debit under a changing rule](systems/debit-rule-change/DESIGN.md) of §4.8.
 * [Verification on Hyperledger Fabric](fabric/README.md): the same contract as chaincode, executed on
   characteristic cases, with the committed blocks kept and checked by a verifier that needs no Fabric.
 

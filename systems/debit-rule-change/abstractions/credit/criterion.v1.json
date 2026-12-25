@@ -1,0 +1,5 @@
+{
+  "note": "[τ] the credit is the next one in the list of authorized credits, and its trigger is in the record",
+  "inputs": {"context": ["credits", "reports"], "candidate": {"name": "w", "type": "Credit"}},
+  "body": {"result": "w == next_credit(CR, credits, reports)"}
+}

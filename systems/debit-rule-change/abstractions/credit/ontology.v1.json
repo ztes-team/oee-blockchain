@@ -1,0 +1,6 @@
+{
+  "note": "[ω] the next authorized credit of account a: 100 by the authority at once, 50 by S after a recorded report",
+  "inputs": {"context": ["credits", "reports"]},
+  "returns": "Credit",
+  "body": {"result": "next_credit(CR, credits, reports)"}
+}

@@ -1,0 +1,6 @@
+{
+  "note": "[ω] once a debit is recorded and d2 is not yet active: a candidate carrying debit/criterion.v2",
+  "inputs": {"context": ["debits", "changes"]},
+  "returns": "Change",
+  "body": {"result": "{'by': GOV, 'specifications': D2} if debits and not changes else None"}
+}

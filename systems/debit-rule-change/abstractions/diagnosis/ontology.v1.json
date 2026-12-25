@@ -1,0 +1,10 @@
+{
+  "note": "[ω] for P's current order, when it fails for lack of cover and is not yet reported: the order, the prefix it fails on (counts of credits and debits) and the reason",
+  "inputs": {"context": ["credits", "debits", "changes", "reports"]},
+  "returns": "Report",
+  "body": {
+    "o": "current(O, debits, 1 + len(changes))",
+    "fails": "o is not None and key_free(o['no'], debits) and balance(credits, debits) < o['amount'] and not reported(o, reports)",
+    "result": "{'no': o['no'], 'amount': o['amount'], 'to': o['to'], 'credits': len(credits), 'debits': len(debits), 'reason': 'cover'} if fails else None"
+  }
+}

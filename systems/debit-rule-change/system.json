@@ -1,0 +1,200 @@
+{
+  "system": "debit-rule-change",
+  "title": "A debit under a changing rule (§4.8, Table 14)",
+  "abstractions": [
+    "credit",
+    "governor",
+    "debit",
+    "diagnosis"
+  ],
+  "types": {
+    "Credit": {
+      "record": {
+        "to": "text",
+        "amount": "integer",
+        "by": "text"
+      }
+    },
+    "Order": {
+      "record": {
+        "no": "integer",
+        "amount": "integer",
+        "to": "text",
+        "sig_owner": "boolean",
+        "sig_recipient": "boolean"
+      }
+    },
+    "Report": {
+      "record": {
+        "no": "integer",
+        "amount": "integer",
+        "to": "text",
+        "credits": "integer",
+        "debits": "integer",
+        "reason": "text"
+      }
+    },
+    "Change": {
+      "record": {
+        "by": "text",
+        "specifications": {
+          "list": "specification"
+        }
+      }
+    }
+  },
+  "constants": {
+    "CR": [
+      {
+        "to": "a",
+        "amount": 100,
+        "by": "authority",
+        "after_reports": 0
+      },
+      {
+        "to": "a",
+        "amount": 50,
+        "by": "S",
+        "after_reports": 1
+      }
+    ],
+    "O": [
+      {
+        "no": 1,
+        "amount": 60,
+        "to": "b",
+        "sig_owner": true,
+        "sig_recipient": true,
+        "regime": 1
+      },
+      {
+        "no": 1,
+        "amount": 30,
+        "to": "c",
+        "sig_owner": true,
+        "sig_recipient": true,
+        "regime": 1
+      },
+      {
+        "no": 2,
+        "amount": 30,
+        "to": "c",
+        "sig_owner": true,
+        "sig_recipient": true,
+        "regime": 2
+      },
+      {
+        "no": 3,
+        "amount": 20,
+        "to": "b",
+        "sig_owner": true,
+        "sig_recipient": true,
+        "regime": 2
+      }
+    ],
+    "GOV": "governor-1",
+    "LIMIT": 50,
+    "D2": {
+      "$specifications": [
+        "debit/criterion.v2"
+      ]
+    }
+  },
+  "bindings": {
+    "credits": {
+      "note": "the admitted credits of account a",
+      "from": "credit",
+      "select": "all",
+      "type": "Credit"
+    },
+    "debits": {
+      "note": "the admitted debits of account a",
+      "from": "debit",
+      "select": "all",
+      "type": "Order"
+    },
+    "reports": {
+      "note": "the admitted reports of refusals",
+      "from": "diagnosis",
+      "select": "all",
+      "type": "Report"
+    },
+    "changes": {
+      "note": "the governing events; each starts a new regime of the debit rule",
+      "from": "governor",
+      "select": "all",
+      "type": "json"
+    }
+  },
+  "plan": [
+    {
+      "phase": 1
+    },
+    {
+      "phase": 2
+    },
+    {
+      "phase": 3
+    },
+    {
+      "kpi": true,
+      "note": "execution indicators, once, at the end"
+    }
+  ],
+  "expect": {
+    "events": 19,
+    "states": {
+      "credit": "wait",
+      "governor": "wait",
+      "debit": "wait",
+      "diagnosis": "wait"
+    },
+    "values": {
+      "credit": [
+        {
+          "to": "a",
+          "amount": 100,
+          "by": "authority"
+        },
+        {
+          "to": "a",
+          "amount": 50,
+          "by": "S"
+        }
+      ],
+      "debit": [
+        {
+          "no": 1,
+          "amount": 60,
+          "to": "b",
+          "sig_owner": true,
+          "sig_recipient": true
+        },
+        {
+          "no": 2,
+          "amount": 30,
+          "to": "c",
+          "sig_owner": true,
+          "sig_recipient": true
+        },
+        {
+          "no": 3,
+          "amount": 20,
+          "to": "b",
+          "sig_owner": true,
+          "sig_recipient": true
+        }
+      ],
+      "diagnosis": [
+        {
+          "no": 3,
+          "amount": 20,
+          "to": "b",
+          "credits": 1,
+          "debits": 2,
+          "reason": "cover"
+        }
+      ]
+    }
+  }
+}
