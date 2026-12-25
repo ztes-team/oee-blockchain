@@ -1,5 +1,8 @@
 # Order evidence for one admission: the outcome and the history it rests on (X4)
 
+*The registered study behind §4.9 of the paper; the controls and the other tables of that section are in
+[Elaboration 9](../../elaborations/09-executed-on-ztes.md).*
+
 A verifier that holds the complete local streams of a record, but not their order, may know the
 outcome of a judgment and the rule that made it, and still not know on which history it was made.
 This study counts how many confirmations of order ("x before D" or "D before x", for one decision D)

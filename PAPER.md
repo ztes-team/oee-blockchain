@@ -1,18 +1,23 @@
 # The paper and this repository
 
-This page maps the current manuscript to the code. It is the one place to update when the manuscript
-gets a new version; the other pages describe the code and refer to sections by number.
+This page maps the current manuscript to the repository and keeps the numbers of earlier versions. It is
+the one place to update when the manuscript gets a new version. The other pages refer to statements
+(theorems, propositions) and to [elaborations](elaborations/README.md), whose numbers do not change.
 
-**Current manuscript:** version 1.31 (25 December 2026), *Minimal Evidence of Event Order for
-Deterministic Agents under Evolving Rules*, in preparation, in Serbian. Versions 1.29 to 1.31
-keep every section and table number of version 1.28. Version 1.30 added §4.3.16 (computational
-complexity), Proposition 11 and Corollary 4 in §5.5, and Table 26 in Appendix D. Version 1.31 rewrites
-§4.3.16 ([what was wrong](#a-correction-in-version-131)) and adds Theorem 9, Proposition 12 in §5.5,
-§5.6 (Propositions 13–15), §5.7 (open questions), Appendices A.5 and B.12 and Table 27. Versions up to
-1.27 were titled
+**Current manuscript:** version 1.32 (25 December 2026), *Minimal Evidence of Event Order for
+Deterministic Agents under Evolving Rules*, in preparation, in Serbian. Versions up to 1.27 were titled
 *Deterministic Admission and Minimal Evidence of Event Order for M2M Payments on Blockchains with
 Evolving Rules*. The base paper is cited by version 8 (all versions:
 https://doi.org/10.5281/zenodo.20474341).
+
+## How the paper and the repository divide the work
+
+The paper holds every definition, statement and proof, and describes each model and experiment with its
+main numbers. The repository holds the elaboration: complete tables, single cases, programs and data.
+The paper refers to it by number ("Razrada 4" is Elaboration 4), and its Table 13 is the list in
+[`elaborations/README.md`](elaborations/README.md). In the other direction each elaboration names the section it
+belongs to and says what the paper states and what the page adds. `tests/test_elaborations.py` recomputes the
+tables of the elaborations from the stored results.
 
 ## Scope
 
@@ -21,59 +26,104 @@ decision was made. The results do not depend on the kind of decision. They hold 
 which a deterministic criterion admits proposals into a shared record, rules change only by admitted
 governing events, events belong to named local streams, a contract names the prefixes a decision
 rests on, and the verifier knows only part of the order between streams (manuscript §1.4). Machine-to-
-machine payment on a blockchain is the worked domain; Table 18 (§5.5) maps the elements of the model
+machine payment on a blockchain is the worked domain; Table 12 (§5.5) maps the elements of the model
 to access control and to tool-using agents. The least cost of a goal measures how much order
 information its purpose requires, which gives a technical measure of the data minimisation principle
 of the GDPR, Art. 5(1)(c); the paper does not claim legal compliance.
 
-## Sections and tables
+## From the paper to the repository
 
-| Manuscript 1.28–1.31 | What it states | Where in this repository |
+| Manuscript 1.32 | What it states | Where in this repository |
 |---|---|---|
-| §1.1 | One order, two grounds with the same outcome | Fabric case C1: [`fabric/cases/C1.json`](fabric/cases/C1.json), chaincode `consent` |
-| §§3.3, 4.8, Table 14 | The debit contract and a change of rule carried by an event | [`systems/debit-rule-change`](systems/debit-rule-change/DESIGN.md); Fabric case C6, chaincode `debit` |
-| §§4.2–4.3 | Sufficiency of an extract, least costs, the two-step cost | [`checks/`](checks/README.md): `evidence.py`, `extensions.py`, `audit.py`, `bounds.py`, `sharpness.py`, `joint_prices.py`, `cost_sets.py`, `audit7.py`, `audit9.py` |
-| §4.5 | Forming and checking the extract; the same block and a late change of rule | Fabric case C5 |
-| §§4.7.1–4.7.9 | Exhaustive check of the payment model (355 orders) | `checks/`: `verify.py`, `criteria.py`, `evidence.py` |
-| §4.7.7 | Renewal of consent for the same order | `criteria.py`; Fabric case C2 |
-| Table 13 | Cost of supplementing the shortest proofs of Q, 170 pairs with d = 1 | the supplement's README, section *Kako ponoviti Tabelu 13*; Fabric case C3 |
-| §§4.9.1–4.9.4, Tables 15, 16, 23 | The two experiments on ZTES Minimal and which families of cuts force an excess | [`experiments/order-evidence`](experiments/order-evidence/README.md) (study X4); `checks/`: `ztes_m2m.py`, `ztes_order.py`, `cut_families.py`, `audit10.py`; Fabric case C4 (Table 15) |
-| §4.10, Table 17 | Verification on Hyperledger Fabric | [`fabric/`](fabric/README.md) (study X23), [`fabric/REVIEWING.md`](fabric/REVIEWING.md) |
-| Appendix B, Table 19 | Reproducibility of the finite checks | [`checks/README.md`](checks/README.md), `verify.py` |
-| Table 20 | Four orders that attain the upper bounds at b = 4 | `sharpness.py` (`trojke.csv`) |
-| Table 21 | The six pairs of extreme costs for a = 3, b = 5, d = 4 (Theorem 5) | `joint_prices.py` |
-| Table 22 | Realisable sets of costs for b from 0 to 5 (Theorem 7) | `cost_sets.py` (`brojevi.csv`), `audit7.py` |
-| §5.5, Table 18 | Transfer to other domains | text only; the [cold-chain probe](experiments/cold-chain/README.md) is a small example outside payments, not part of the paper |
-| §4.3.16, Theorems 8 and 9, Appendix A.5, Table 27 | Computational complexity of the least proofs and of the choice of the first proof | [`checks/review-v1.31`](checks/review-v1.31/README.md): `audit_formal.py` checks the reductions and the dynamic program on small cases |
-| §5.5, Proposition 11, Table 26 | Transfer to any system with the properties of §1.4; the assumptions of each result | text only |
-| §5.5, Proposition 12, Corollary 4 | Purpose limitation and readiness for audit | `audit_formal.py`; [`experiments/purpose-limitation`](experiments/purpose-limitation/README.md) (study X24, d = 1) |
-| §5.6, Propositions 13–15 | Weighted costs, a partial order of admission, several decisions | `audit_formal.py` |
-| §§4.10, 5.4 | What a verifier receives from a Fabric ledger | [`experiments/fabric-disclosure`](experiments/fabric-disclosure/README.md) (study X25) |
-| Data statement | Where the archive, the Fabric recordings and the reviewer's guide are | this repository |
+| §1.1, Figure 1 | One order, two grounds with the same outcome | [figure](elaborations/figures/figure-1-two-histories.svg); Fabric case C1: [`fabric/cases/C1.json`](fabric/cases/C1.json), chaincode `consent` |
+| §§3.9, 4.7.3 | What a verifier may know besides the order | [Elaboration 3](elaborations/03-additional-knowledge.md) |
+| §§4.1–4.3.4, Figure 2 | Sufficiency of an extract, Theorems 1–3, Propositions 1–6 | [Elaboration 6](elaborations/06-least-proof-and-criteria.md) |
+| §§4.3.5, 4.3.6, Appendices A.5, A.6 | The cost of proving in two steps, Theorems 4–6, Propositions 7 and 8 | [Elaboration 7](elaborations/07-two-step-cost.md) |
+| §4.3.7, Figure 3, Appendix A.7 | Sets of total costs, Theorem 7, Propositions 8′, 9 and 9′ | [Elaboration 8](elaborations/08-sets-of-costs.md) |
+| §4.3.8, Appendix A.8, Table 18 | Computational complexity, Theorems 8 and 9 | [Elaboration 10](checks/review-v1.31/README.md) |
+| §4.5, Table 4 | Forming and checking the extract; the same block and a late change of rule | Fabric case C5 |
+| §4.6 | The number of comparisons and the choice of sources | [Elaboration 2](elaborations/02-outcome-and-history.md) |
+| §§4.7.1, 4.7.2, Tables 5, 6 | The payment model: 355 orders, 997 pairs | [Elaborations 1](elaborations/01-payment-model.md) and [2](elaborations/02-outcome-and-history.md) |
+| §4.7.4, Table 7 | Renewal of consent, the supplement in 170 pairs | [Elaboration 4](elaborations/04-renewal-of-consent.md); Fabric cases C2 and C3 |
+| §4.7.5 | A change of the rule over the same histories | [Elaboration 5](elaborations/05-change-of-rule.md) |
+| §§3.3, 4.8, Table 8 | The debit contract and a change of rule carried by an event | [Elaboration 11](systems/debit-rule-change/DESIGN.md); Fabric case C6, chaincode `debit` |
+| §4.9, Tables 9, 10, Appendix A.9 | Two experiments on ZTES Minimal, Propositions 10 and 10′ | [Elaboration 9](elaborations/09-executed-on-ztes.md); the registered study [X4](experiments/order-evidence/README.md); Fabric case C4 |
+| §4.10, Table 11 | Verification on Hyperledger Fabric; what a verifier receives from the ledger | [Elaborations 12](fabric/README.md) (study X23, [guide for reviewers](fabric/REVIEWING.md)) and [14](experiments/fabric-disclosure/README.md) (study X25) |
+| §5.5, Table 12, Proposition 11 | Transfer to other domains | text only; the [cold-chain probe](experiments/cold-chain/README.md) is a small example outside payments, not part of the paper |
+| §5.5, Proposition 12, Corollary 4 | Purpose limitation and readiness for audit | [Elaborations 13](experiments/purpose-limitation/README.md) (study X24, d = 1) and [10](checks/review-v1.31/README.md) |
+| §5.6, Propositions 13–15 | Weighted costs, a partial order of admission, several decisions | [Elaboration 10](checks/review-v1.31/README.md) |
+| Appendix B, Tables 13, 14 | The list of elaborations; statements, programs and extent of the checks | [`elaborations/README.md`](elaborations/README.md), [`checks/README.md`](checks/README.md) |
+| Appendix D, Tables 16, 17 | Notation; the assumptions of each result | text only |
 
-## Table numbers in earlier versions
+## Numbers in earlier versions
 
 Frozen material keeps the numbers of the version it was written for: the supplement and its review
-(`checks/supplement-v1.25`, `checks/review-v1.25`), and the registered designs
-(`experiments/order-evidence/DESIGN.md`, `fabric/DESIGN.md`).
+(`checks/supplement-v1.25`, `checks/review-v1.25`), the registered designs
+(`experiments/*/DESIGN.md`, `fabric/DESIGN.md`), the Fabric cases and chaincodes (`fabric/cases`,
+`fabric/chaincode`) and the system of §4.8 (`systems/debit-rule-change`). The numbers of theorems,
+propositions, lemmas and corollaries have never changed.
 
-| Versions 1.25 and 1.26 | Version 1.27 | Versions 1.28–1.31 | Table |
-|---|---|---|---|
-| 1–16 | 1–16 | 1–16 | unchanged |
-| — | 17 | 17 | Cases executed on Hyperledger Fabric |
-| — | — | 18 | Elements of the model in three domains |
-| 17 | 18 | 19 | Procedure of the exhaustive check for the basic model |
-| 18 | 19 | 20 | Four orders that attain the upper bounds at b = 4 |
-| 19 | 20 | 21 | The six pairs of extreme costs (Theorem 5) |
-| 20 | 21 | 22 | Realisable sets of costs (Theorem 7) |
-| 21 | 22 | 23 | Cost of checking the second transfer by the number of admitted cuts |
-| 22 | 23 | 24 | From the conditions of execution to the check of one debit (Appendix C) |
-| — | — | 25 | Notation (Appendix D) |
-| — | — | 26 (from 1.30) | The assumptions of the main results (Appendix D) |
-| — | — | 27 (from 1.31) | Complexity of the least proofs (Appendix D) |
+### Sections
 
-Version 1.28 also added §1.4 (scope and domain independence), so §§1.4 and 1.5 of earlier versions
-are now §§1.5 and 1.6; every other section keeps its number.
+Version 1.32 joined the subsections of §§4.3 and 4.7 and moved the proofs of §§4.3.8–4.3.15 and of
+Proposition 10 to Appendix A. Version 1.28 added §1.4, so §§1.4 and 1.5 of earlier versions became §§1.5 and
+1.6. Every other section keeps its number.
+
+| Versions 1.25–1.31 | Version 1.32 |
+|---|---|
+| 4.3.1, 4.3.2, 4.3.3 | 4.3.1 |
+| 4.3.4 | 4.3.2 |
+| 4.3.5 | 4.3.3 |
+| 4.3.6, 4.3.7 | 4.3.4 |
+| 4.3.8, 4.3.9, 4.3.10 | 4.3.5, proofs in A.5 |
+| 4.3.11, 4.3.12 | 4.3.6, proofs in A.6 |
+| 4.3.13, 4.3.14, 4.3.15 | 4.3.7, proofs in A.7 |
+| 4.3.16 (from 1.30) | 4.3.8 |
+| 4.7.1, 4.7.2 | 4.7.1; Elaboration 1 |
+| 4.7.3 | 4.7.2; Elaboration 2 |
+| 4.7.4, 4.7.5, 4.7.6 | 4.7.3; Elaboration 3 |
+| 4.7.7, 4.7.9 | 4.7.4; Elaboration 4 |
+| 4.7.8 | 4.7.5; Elaboration 5 |
+| A.5 (from 1.31) | A.8 |
+| B.1, B.2 | Elaborations 1 and 2 |
+| B.3–B.6 | Elaboration 6 |
+| B.7, B.8 | Elaborations 6 and 7 |
+| B.9 | Elaboration 9 |
+| B.10 | Elaborations 8 and 9; the proof of Proposition 10 in A.9 |
+| B.11 | Elaborations 8 and 9 |
+| B.12 (from 1.31) | Elaboration 10 |
+
+### Tables
+
+| 1.25, 1.26 | 1.27 | 1.28–1.31 | 1.32 | Table |
+|---|---|---|---|---|
+| 1–6 | 1–6 | 1–6 | 1–6 | unchanged |
+| 7 | 7 | 7 | Elaboration 2 | When the history costs more than the outcome |
+| 8, 9 | 8, 9 | 8, 9 | Elaboration 3 | Additional knowledge; the weaker condition |
+| 10, 11 | 10, 11 | 10, 11 | Elaboration 4 | Renewal and revocation |
+| 12 | 12 | 12 | Elaboration 5 | Three tests on 2,840 pairs |
+| 13 | 13 | 13 | 7 | Supplement of the shortest proofs of Q in 170 pairs |
+| 14 | 14 | 14 | 8 | The trace of §4.8 |
+| 15 | 15 | 15 | 9 | Six cuts of the second transfer |
+| 16 | 16 | 16 | 10 | The same 30 transfers under a rule of the scheduler |
+| — | 17 | 17 | 11 | Cases executed on Hyperledger Fabric |
+| — | — | 18 | 12 | Elements of the model in three domains |
+| 17 | 18 | 19 | Elaboration 1 | Procedure of the exhaustive check |
+| 18 | 19 | 20 | Elaboration 7 | Four orders that attain the upper bounds at b = 4 |
+| 19 | 20 | 21 | Elaboration 7 | The six pairs of extreme costs (Theorem 5) |
+| 20 | 21 | 22 | Elaboration 8 | Realisable sets of costs (Theorem 7) |
+| 21 | 22 | 23 | Elaboration 9 | The second transfer by the number of admitted cuts |
+| — | — | — | 13 | Sections of the paper and their elaborations |
+| — | — | — | 14 | Statements, programs and extent of the checks |
+| 22 | 23 | 24 | 15 | From the conditions of execution to the check of one debit (Appendix C) |
+| — | — | 25 | 16 | Notation (Appendix D) |
+| — | — | 26 (from 1.30) | 17 | The assumptions of the main results |
+| — | — | 27 (from 1.31) | 18 | Complexity of the least proofs |
+
+### Equations
+
+Up to version 1.31 the order of Theorem 4 was (6) and the formula of Theorem 7 (14). In version 1.32 they are (A1) and
+(A2) in Appendix A; (7)–(13) became (6)–(12) and (15) became (13). Equations (1)–(5) keep their numbers.
 
 ## A correction in version 1.31
 
@@ -81,6 +131,5 @@ Version 1.30 said in §4.3.16 that finding a least proof is hard only when the h
 list, and that monotone rules have a direct formula by Corollary 2. Both were wrong. With auxiliary
 sources the least proof of B is already NP-hard when every order allowed by P is realisable (Appendix
 A.3), and for monotone rules the least proof of Q is NP-hard as well; Corollary 2 only says when the
-proofs of Q and B coincide. Theorem 8 of version 1.31 states each case, and the sentences
-that repeated the claim are corrected. No statement of versions up to 1.29, no number and no program was
-affected.
+proofs of Q and B coincide. Theorem 8 of version 1.31 states each case, and the sentences that repeated
+the claim are corrected. No statement of versions up to 1.29, no number and no program was affected.

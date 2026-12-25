@@ -1,11 +1,13 @@
 # Purpose limitation and readiness for audit (X24)
 
+*Elaboration 13 of the paper (§5.5). [All elaborations](../../elaborations/README.md).*
+
 A verifier first asks for **Q**, the activation in force and the outcome, and may later ask for **B**, the
 activation and the exact prefixes of the streams the contract names. A proof of Q that also proves B
 makes the later audit free, but it discloses which consent act was in force, which the purpose Q does
 not require. The data minimisation principle (GDPR, Art. 5(1)(b) and (c)) and readiness for audit ask
-for different first proofs. This study measures the conflict on the 170 pairs of Table 13 of the
-paper, the only pairs of the payment model in which a proof of Q can leave B open.
+for different first proofs. This study measures the conflict on the 170 pairs of
+[Elaboration 4](../../elaborations/04-renewal-of-consent.md), the only pairs of the payment model in which a proof of Q can leave B open.
 
 - [`DESIGN.md`](DESIGN.md): the definitions and the predictions P1–P5, registered before any code.
 - [`run.py`](run.py): enumerates the 355 orders and their 997 cuts, computes for each pair a, b, d, the

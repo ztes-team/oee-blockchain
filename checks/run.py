@@ -30,28 +30,28 @@ REVIEW = HERE / "review-v1.25"
 PIN = "f322459a95062d5c5587058584c4009d8eedc51f"
 
 # name, arguments, stored output its JSON must equal (None: the program compares by itself and
-# stops with an error on any difference), needs ZTES Minimal, sections of the manuscript (versions 1.28–1.31)
+# stops with an error on any difference), needs ZTES Minimal, statements of the paper and elaborations
 PROGRAMS = [
-    ("verify", ["verify.py"], "results.json", False, "§§4.7.1–4.7.6, B.1–B.2"),
-    ("audit", ["audit.py", "results.json"], "audit-results.json", False, "Theorem 3, Lemma 3, B.3"),
-    ("criteria", ["criteria.py", "results.json"], "criteria-results.json", False, "Propositions 1–2, §§4.7.3, 4.7.7–4.7.8, B.4"),
-    ("evidence", ["evidence.py", "--compare", "."], "evidence-results.json", False, "§§4.2.2–4.2.6, 4.3.6, 4.7.8–4.7.9, A.4, B.5"),
-    ("extensions", ["extensions.py", "--compare", "."], "extensions-results.json", False, "Corollary 2, Lemma 4, Propositions 5–6, B.6"),
-    ("bounds", ["bounds.py", "--compare", "."], "bounds-results.json", False, "Theorem 4, B.7"),
-    ("sharpness", ["sharpness.py", "--compare", "."], "sharpness-results.json", False, "Proposition 7, Theorems 4–6, B.8"),
-    ("joint_prices", ["joint_prices.py", "--compare", "nove_provere"], None, False, "Theorem 5 (Table 21), Proposition 8, B.8"),
-    ("cost_sets", ["cost_sets.py", "--compare", "skupovi"], None, False, "Proposition 9, Theorem 7 (Table 22), B.10"),
-    ("ztes_m2m", ["ztes_m2m.py", "{ztes}", "--compare", "ztes_podaci"], None, True, "§§4.9.1–4.9.2 (Table 15), B.9"),
-    ("ztes_order", ["ztes_order.py", "{ztes}", "--compare", "nove_provere"], None, True, "§§4.9.1–4.9.3 (Table 16), B.9"),
-    ("cut_families", ["cut_families.py", "{ztes}", "--compare", "porodice"], None, True, "Proposition 10 (§4.9.4, Table 23), B.10"),
+    ("verify", ["verify.py"], "results.json", False, "the payment model; Elaborations 1–3"),
+    ("audit", ["audit.py", "results.json"], "audit-results.json", False, "Theorem 3, Lemma 3; Elaborations 1–3, 6"),
+    ("criteria", ["criteria.py", "results.json"], "criteria-results.json", False, "Propositions 1–2; Elaborations 2, 4–6"),
+    ("evidence", ["evidence.py", "--compare", "."], "evidence-results.json", False, "Theorem 2, Propositions 1–4; Elaborations 4–6"),
+    ("extensions", ["extensions.py", "--compare", "."], "extensions-results.json", False, "Corollary 2, Lemma 4, Propositions 5–6; Elaborations 4–6"),
+    ("bounds", ["bounds.py", "--compare", "."], "bounds-results.json", False, "Theorem 4; Elaborations 4, 6, 7"),
+    ("sharpness", ["sharpness.py", "--compare", "."], "sharpness-results.json", False, "Proposition 7, Theorems 4–6; Elaboration 7"),
+    ("joint_prices", ["joint_prices.py", "--compare", "nove_provere"], None, False, "Theorem 5, Proposition 8; Elaboration 7"),
+    ("cost_sets", ["cost_sets.py", "--compare", "skupovi"], None, False, "Proposition 9, Theorem 7; Elaboration 8"),
+    ("ztes_m2m", ["ztes_m2m.py", "{ztes}", "--compare", "ztes_podaci"], None, True, "the second transfer and the passage (§4.9); Elaboration 9"),
+    ("ztes_order", ["ztes_order.py", "{ztes}", "--compare", "nove_provere"], None, True, "visibility and a rule of the scheduler (§4.9); Elaboration 9"),
+    ("cut_families", ["cut_families.py", "{ztes}", "--compare", "porodice"], None, True, "Proposition 10; Elaboration 9"),
 ]
 
 # the independent checks of the statements added in manuscript 1.26: name, output folder, the tables
 # it must write byte for byte as stored in review-v1.25/test, statements
 REVIEW_PROGRAMS = [
-    ("audit7", "t7", ["T7.csv", "T7_ideals.csv"], "Theorem 7 (both constructions), the linear construction, Proposition 8′, B.11"),
-    ("audit9", "t9", ["T9.csv", "T9_two_max.csv"], "Proposition 9, Proposition 9′, B.11"),
-    ("audit10", "t10", ["T10_counts.csv", "T10_grid.csv"], "Propositions 10 and 10′, B.11"),
+    ("audit7", "t7", ["T7.csv", "T7_ideals.csv"], "Theorem 7 (both constructions), the linear construction, Proposition 8′; Elaboration 8"),
+    ("audit9", "t9", ["T9.csv", "T9_two_max.csv"], "Proposition 9, Proposition 9′; Elaboration 8"),
+    ("audit10", "t10", ["T10_counts.csv", "T10_grid.csv"], "Propositions 10 and 10′; Elaboration 9"),
 ]
 
 

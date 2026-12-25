@@ -1,5 +1,8 @@
 # Verification on Hyperledger Fabric
 
+*Elaboration 12 of the paper (§4.10). The paper gives the six cases and what both recordings confirm; this page adds the
+chaincodes, the networks, the predictions and the verifier. [All elaborations](../elaborations/README.md).*
+
 **Status: executed twice on 25 December 2026, on Fabric 2.5.17: in the cloud workspace of the authors'
 session, without Docker, and on the authors' laptop, on the Docker test network. Every prediction F1–F9
 holds on both recordings ([results](#results)). The design with its predictions, study X23, is in
@@ -44,7 +47,7 @@ expected values are read from files already in this repository.
 | C3. The choice of the first proof (Table 13) | Order AC GH, cut ACG: of two equally short proofs of Q, one also proves B and the other needs one more comparison. | [`dopune.csv`](../checks/supplement-v1.25/dopune.csv), [`dokazi_011.csv`](../checks/supplement-v1.25/dokazi_011.csv) |
 | C4. The second transfer (§4.9.1, Table 15) | One order for each of the six cuts of `payment`: the outcome needs one confirmation, the history two or three. | [`payment_168.csv`](../checks/supplement-v1.25/ztes_podaci/payment_168.csv), [`payment_6.csv`](../checks/supplement-v1.25/ztes_podaci/payment_6.csv) |
 | C5. One block and a late change (§4.5) | V4 and V5 on the contract of C1. | §4.5; the outcome under each rule from C1 |
-| C6. Debit with a change of rule (§4.8, Table 14) | The trace e₁–e₉: a repeated number refused, a change of rule, a refusal for lack of cover with its diagnostic report, a new attempt admitted. | [`systems/debit-rule-change`](../systems/debit-rule-change/DESIGN.md) |
+| C6. Debit with a change of rule (§4.8) | The trace e₁–e₉: a repeated number refused, a change of rule, a refusal for lack of cover with its diagnostic report, a new attempt admitted. | [`systems/debit-rule-change`](../systems/debit-rule-change/DESIGN.md) |
 
 ## How the verification stays portable
 
@@ -154,9 +157,9 @@ and write sets and every result are the same. The table cites the cloud recordin
 | F1 | C1: equal write sets, different read sets | holds: both payments admitted with `BAL = 10` and the same order record; in (i) the payment read `RULE` written by `Activate(d2)` and `CONSENT` written by A, in (ii) `RULE` written by `InitLedger` and no `CONSENT` |
 | F2 | C2: renewal | holds: aDc read the act a, acD the act c; Q is determined with no confirmation, B needs the confirmation of c against D, the confirmation of a does not suffice |
 | F3 | C3: the choice of the first proof | holds: on cut ACG the shortest proofs of Q are {AD, DH, GD} and {CD, DH, GD}, of B {CD, DH, GD}, d = 1, the supplement costs 1 and 0; on cut AG, {AD, DH, GD} and {AD, DC, DH, GD} |
-| F4 | C4: the second transfer | holds for all six orders: the outcomes of Table 15, the proof of Q {O}, a, b, d and K as in `payment_6.csv` |
+| F4 | C4: the second transfer | holds for all six orders: the outcomes of the six cuts in [Elaboration 9](../elaborations/09-executed-on-ztes.md), the proof of Q {O}, a, b, d and K as in `payment_6.csv` |
 | F5 | C5: one block, a late change | holds: (a) the payment and the change in block 6, the payment at index 0, reading the initial `RULE`; (b) the first submission `MVCC_READ_CONFLICT`, the second valid, reading `RULE` from `Activate(d2)` and judged under d2 |
-| F6 | C6: the trace of Table 14 | holds: seven committed transactions with balances 100, 40, 40, 10, 10, 60, 40; the repeated number 1, number 3 without cover and the change by Org1 refused at endorsement |
+| F6 | C6: the trace of §4.8 | holds: seven committed transactions with balances 100, 40, 40, 10, 10, 60, 40; the repeated number 1, number 3 without cover and the change by Org1 refused at endorsement |
 | F7 | Replay | holds for all 23 committed judged attempts: the rule evaluated on the values the read set names gives the recorded outcome, and reads exactly the keys of the read set |
 | F8 | Negative controls | holds: one altered byte in a block fails the chain check in every run; without any one confirmation of a shortest proof of B, B is undetermined (C2, C3) |
 | F9 | Portability | holds: the verifier uses the standard library only and checks the recording in CI |

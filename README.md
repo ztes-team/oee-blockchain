@@ -11,7 +11,10 @@ It is the executable supplement of a paper in preparation, *Minimal Evidence of 
 Deterministic Agents under Evolving Rules* (titled *Deterministic Admission and Minimal Evidence of
 Event Order for M2M Payments on Blockchains with Evolving Rules* up to version 1.27), and runs on
 [ZTES Minimal](#related-repositories), the substrate of the calculus, at a pinned release.
-[`PAPER.md`](PAPER.md) maps the sections and tables of the current manuscript to the code.
+The paper
+states every definition, result and proof and describes each experiment; the
+[elaborations](elaborations/README.md) hold the complete tables and cases behind it, under the numbers the paper
+uses. [`PAPER.md`](PAPER.md) maps the sections and tables of every version.
 
 ## Beyond payments
 
@@ -21,7 +24,7 @@ such as a language model, if the judged proposal is recorded); rules change only
 governing events; events belong to named local streams; a contract or policy names the prefixes a
 decision rests on; and the verifier knows only part of the order between streams. Access control
 under changing policies, compliance monitoring and tool-using agents have them as well (§§1.4 and
-5.5 of the manuscript, Table 18). The least number of confirmations a goal needs measures how much
+5.5 of the manuscript). The least number of confirmations a goal needs measures how much
 order information its purpose requires, a technical measure of the data minimisation principle of
 the GDPR, Art. 5(1)(c); it is not a claim of legal compliance.
 
@@ -29,7 +32,8 @@ the GDPR, Art. 5(1)(c); it is not a claim of legal compliance.
 
 | What would you like to do? | Where to start |
 |---|---|
-| Find the code behind a section or table of the paper | [`PAPER.md`](PAPER.md) |
+| Read more than the paper says about a model, a table or an experiment | [The elaborations](elaborations/README.md) |
+| Find the code behind a section or table of the paper, in any version | [`PAPER.md`](PAPER.md) |
 | See the question, the results and what they show | [The order-evidence study](experiments/order-evidence/README.md) |
 | See the design, registered before the first run | [`DESIGN.md`](experiments/order-evidence/DESIGN.md) |
 | See the systems the study executes | [Systems](examples/README.md) |
@@ -70,19 +74,20 @@ python experiments/cold-chain/check.py --ztes .ztes-minimal
 | Path | Contents |
 |---|---|
 | [`experiments/order-evidence/`](experiments/order-evidence/README.md) | the study: its registered design, the driver `run.py`, the stored results and their digests |
+| [`elaborations/`](elaborations/README.md) | the elaborations of the paper: nine pages with every table and case behind §§4.1–4.9, an index of all fourteen, and the three figures with their generator |
 | [`checks/`](checks/README.md) | the finite checks of the paper: the twelve programs of its supplement and the three that check the statements added in manuscript 1.26, each unchanged with its results and tables, a driver that runs them again, and one program for the statements added in manuscript 1.31 |
 | [`experiments/cold-chain/`](experiments/cold-chain/README.md) | an exploratory probe: a wrong maximum temperature, admitted or refused depending on what the record keeps |
 | [`examples/`](examples/README.md) | `payment` and `passage/snapshot`, copied unchanged from ZTES Minimal 0.1.5, with their digests |
 | [`fabric/`](fabric/README.md) | the same contract on Hyperledger Fabric (study X23): chaincodes, client, scripts, six cases, the recorded ledgers and an independent verifier; every prediction holds on both recordings (cloud and laptop) |
-| [`experiments/purpose-limitation/`](experiments/purpose-limitation/README.md) | study X24: whether a shortest proof of the outcome discloses the history beyond its purpose, and what purpose limitation costs if the history is asked for later (Table 13) |
+| [`experiments/purpose-limitation/`](experiments/purpose-limitation/README.md) | study X24: whether a shortest proof of the outcome discloses the history beyond its purpose, and what purpose limitation costs if the history is asked for later |
 | [`experiments/fabric-disclosure/`](experiments/fabric-disclosure/README.md) | study X25: positions, pairs, blocks and bytes a verifier receives from the recorded Fabric ledgers with a shortest proof |
-| [`systems/`](systems/debit-rule-change/DESIGN.md) | systems of this repository: a debit under a changing rule (§4.8, Table 14), executed on ZTES Minimal |
-| `tests/` | the copies match their digests, each system meets its expected end and replays, every prediction of the study holds, the finite checks give their stored results |
-| [`PAPER.md`](PAPER.md) | the map from the sections and tables of the current manuscript to the code, and the table numbers of earlier versions |
+| [`systems/`](systems/debit-rule-change/DESIGN.md) | systems of this repository: a debit under a changing rule (§4.8), executed on ZTES Minimal |
+| `tests/` | the copies match their digests, each system meets its expected end and replays, every prediction of the study holds, the finite checks give their stored results, and every table of the elaborations equals the stored numbers |
+| [`PAPER.md`](PAPER.md) | the map from the sections and tables of the current manuscript to the repository, and the numbers of earlier versions |
 
 ## The results in brief
 
-* **Purpose limitation** (X24, the 170 pairs of Table 13). Every shortest proof of the outcome is either
+* **Purpose limitation** (X24, the 170 pairs of [Elaboration 4](elaborations/04-renewal-of-consent.md)). Every shortest proof of the outcome is either
   within its purpose or ready for audit, never both; in 6 pairs every shortest proof discloses the
   consent act, and a proof that does not is one comparison longer. Keeping the first proof within its
   purpose costs 0, 1 or 2 comparisons later (104, 60 and 6 pairs).
@@ -107,7 +112,7 @@ All 16 predictions, registered before the first run, hold. The numbers are in th
   gives its stored result again ([the checks](checks/README.md)). Theorems 8 and 9 and Propositions
   12–15 of manuscript 1.31 hold on every small case tried
   ([their checks](checks/review-v1.31/README.md)).
-* **A debit under a changing rule** (§4.8). The system executes the trace of Table 14 event by event:
+* **A debit under a changing rule** (§4.8). The system executes the trace of §4.8 event by event:
   three debits admitted, a repeated number and an order without cover refused with no event of their
   own, the change of rule carried by a governing event ([the system](systems/debit-rule-change/DESIGN.md)).
 * **The cold-chain probe.** A gateway that reports a wrong maximum temperature leaves a record identical

@@ -1,5 +1,8 @@
 # Checks of the statements added in manuscript 1.31
 
+*Elaboration 10 of the paper (§§4.3.8, 5.5 and 5.6; proofs in Appendix A.8).
+[All elaborations](../../elaborations/README.md).*
+
 **`audit_formal.py` tests Theorems 8 and 9 and Propositions 12–15 on every small case, straight from the
 definitions of §3.8. It found no violation; the proofs are in the manuscript.**
 

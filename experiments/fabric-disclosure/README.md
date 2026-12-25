@@ -1,5 +1,7 @@
 # What a verifier receives from a Fabric ledger (X25)
 
+*Elaboration 14 of the paper (§4.10). [All elaborations](../../elaborations/README.md).*
+
 The paper counts the comparisons with the decision D that a proof of Q or of B needs. On the two
 recorded ledgers of study X23 this study measures what the verifier actually receives when it is given
 the extract and a shortest proof: positions, pairs of events whose order becomes fixed, blocks and

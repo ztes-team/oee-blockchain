@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+* `elaborations/`: the elaborations of the paper. Manuscript version 1.32 keeps the definitions, statements,
+  proofs and main numbers, and refers by number to fourteen elaborations; nine are new pages here, with the
+  tables and cases that left §4.7 and Appendix B, and five are pages that already existed (the checks of 1.31, the
+  debit of §4.8, Fabric, X24, X25). `elaborations/figures` draws the three figures of the paper.
+  `tests/test_elaborations.py` recomputes every table of the new pages from the stored results. PAPER.md maps
+  version 1.32 and gives the section, table and equation numbers of every earlier version; the other pages now
+  refer to statements and elaborations, whose numbers do not change.
 * `checks/review-v1.31`: `audit_formal.py`, the finite checks of the statements added in manuscript
   version 1.31 (Theorems 8 and 9, Propositions 12–15), with its stored results and a README;
   `tests/test_formal.py` runs it in CI and checks that a broken reduction is noticed. PAPER.md maps

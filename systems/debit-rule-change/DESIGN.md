@@ -1,6 +1,7 @@
 # A debit under a changing rule: design (step 0)
 
-*Paper: §4.8, Table 14. Tags: [C] epistemic, [ω] ontological, [τ] eschatological. The system follows
+*Elaboration 11 of the paper (§4.8; its Table 8 was Table 14 up to version 1.31, the number used below).
+[All elaborations](../../elaborations/README.md). Tags: [C] epistemic, [ω] ontological, [τ] eschatological. The system follows
 this design, with the changes listed at the end.*
 
 **What this system adds.** The complete example of §4.8 of the paper as a system that ZTES Minimal

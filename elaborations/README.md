@@ -1,0 +1,59 @@
+# Elaborations
+
+**The paper states every definition, result and proof, and describes each model and experiment with
+its main numbers. The pages listed here hold the rest: complete tables, single cases, the arguments
+behind them and the programs that produce them.**
+
+The paper is *Minimal Evidence of Event Order for Deterministic Agents under Evolving Rules* (in
+preparation, in Serbian, where an elaboration is a *razrada*). It refers to these pages by number, for
+example "Razrada 4". The numbers are stable: they stay the same when sections and tables of the paper
+are renumbered. Table 13 of the paper is this list; [`PAPER.md`](../PAPER.md) maps the sections and
+tables of every version.
+
+| No. | Elaboration | Paper (1.32) | What it adds |
+|---|---|---|---|
+| 1 | [The payment model and its 355 orders](01-payment-model.md) | §4.7.1 | why every order is realisable, how the orders are enumerated, what varies |
+| 2 | [Outcome, activation and history](02-outcome-and-history.md) | §§4.6, 4.7.2 | costs by outcome, why Q and B share their proofs, the control stream |
+| 3 | [What a verifier may know besides the order](03-additional-knowledge.md) | §§3.9, 4.7.3 | confirmed admission, the weaker condition H2′, the resolution of time |
+| 4 | [Renewal of consent](04-renewal-of-consent.md) | §4.7.4 | renewal, revocation, the supplement in all 170 pairs, a known rule of choice |
+| 5 | [A change of the rule over the same histories](05-change-of-rule.md) | §4.7.5 | the eight rules, the count 2,232 from parity, monotone rules |
+| 6 | [The least proof and the comparison of goals](06-least-proof-and-criteria.md) | §§4.1–4.3.4 | checks of Theorems 2 and 3, Lemmas 3 and 4, Propositions 1–6 |
+| 7 | [The cost of proving in two steps](07-two-step-cost.md) | §§4.3.5, 4.3.6 | checks of Theorems 4–6 and Propositions 7 and 8, the smallest instances |
+| 8 | [Sets of total costs](08-sets-of-costs.md) | §4.3.7 | how many sets there are, both constructions of Theorem 7, chains |
+| 9 | [Executed on ZTES Minimal](09-executed-on-ztes.md) | §4.9 | the second transfer and the passage, the controls, all 63 subfamilies |
+| 10 | [Complexity, disclosure and generalisations](../checks/review-v1.31/README.md) | §§4.3.8, 5.5, 5.6 | checks of Theorems 8 and 9 and Propositions 12–15 |
+| 11 | [A debit under a changing rule](../systems/debit-rule-change/DESIGN.md) | §4.8 | the design of the system and its record |
+| 12 | [Verification on Hyperledger Fabric](../fabric/README.md) | §4.10 | chaincodes, cases, recordings, verifier; [the reviewer's guide](../fabric/REVIEWING.md) |
+| 13 | [Purpose limitation and readiness for audit (X24)](../experiments/purpose-limitation/README.md) | §5.5 | the registered study |
+| 14 | [Disclosure on Fabric (X25)](../experiments/fabric-disclosure/README.md) | §4.10 | the registered study |
+
+## How to read them
+
+Each page names the section of the paper it belongs to and says what the paper states and what the page
+adds. Every table on pages 1–9 is recomputed from the stored results, and compared cell by cell, by
+`tests/test_elaborations.py`; the numbers in the text are checked there too. The programs and their
+results are in [`checks/`](../checks/README.md).
+
+**Notation.** D is one decision. The cut J is the set of events admitted before D. P is the order known
+from the extract, L(P) all its linear extensions. The activation g is the last governing event before D,
+F the outcome, Q = (g, F). B is the history the decision rests on: the activation and the prefixes of the
+streams the contract names. A confirmation is a comparison of one event with D; Z is the set of events
+whose comparison may be used, R the set of events the contract names. The cost of a goal is the least
+number of confirmations that prove it: a for Q, b for B, d for B once the value of Q is known. r(S) is the
+least supplement of a proof S of Q to a proof of B, and K(S) = a + r(S). H1–H5 are the assumptions of
+the paper; H2 says that every order in L(P) is realisable.
+
+**Limits.** All inputs are synthetic. The enumerations test the model, the statements and the
+constructions on small cases; statements for every finite order rest on the proofs in the paper. The
+counts describe the cases enumerated and are not estimates of frequencies in real payments.
+
+## Figures
+
+The three figures of the paper are drawn by [`figures/figures.py`](figures/figures.py); the third reads
+its numbers from the stored results.
+
+| Figure | Paper (1.32) | What it shows |
+|---|---|---|
+| [1](figures/figure-1-two-histories.svg) | §1.1 | two histories with the same outcome and a different ground |
+| [2](figures/figure-2-boundaries.svg) | §4.3.2 | the boundaries M and N, and the shortest proofs of the history from direct and from all sources |
+| [3](figures/figure-3-sets-of-costs.svg) | §4.3.7 | the number of shortest first proofs by total cost, for a = b = d = 5 |
