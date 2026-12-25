@@ -1,0 +1,390 @@
+{
+  "common": {
+    "cases": 475,
+    "complete": 308,
+    "equal_price_only": 81,
+    "exact": 353,
+    "over": 41
+  },
+  "count": {
+    "F_less_B": 226,
+    "F_less_B_positive": 105,
+    "case_pairs": 997,
+    "case_posets": 355,
+    "case_positive": 475,
+    "multiple_minimum_sets_with_Z": 92272,
+    "poset_cut_pairs": 13618,
+    "poset_cut_target_triples": 217888,
+    "posets": 4231,
+    "smaller_given_true": 201,
+    "tests_3a_S": 3486208,
+    "tests_3c_Z": 3486208,
+    "unreachable_targets_with_Z": 1391730
+  },
+  "filtered": {
+    "checks": 284160,
+    "exact": 197930,
+    "families": 1829,
+    "posets": 219
+  },
+  "frequencies": {
+    "B": {
+      "0": 179,
+      "1": 574,
+      "2": 188,
+      "3": 52,
+      "4": 4
+    },
+    "B_given_true": {
+      "0": 207,
+      "1": 268
+    },
+    "F": {
+      "0": 255,
+      "1": 600,
+      "2": 130,
+      "3": 12
+    },
+    "direct": {
+      "0": 179,
+      "1": 574,
+      "2": 188,
+      "3": 52,
+      "4": 4
+    }
+  },
+  "given": {
+    "cases": 475,
+    "complete": 123,
+    "equal_price_only": 69,
+    "exact": 205,
+    "over": 201
+  },
+  "labels": {
+    "F_all": 74,
+    "F_mixed": 200,
+    "F_none": 81,
+    "all_different_version": 15,
+    "both_all": 9,
+    "both_mixed": 180,
+    "both_none": 166,
+    "variable_B": 234,
+    "variable_F": 200,
+    "variable_cut": 280,
+    "variable_joint": 180,
+    "variable_version": 205
+  },
+  "local": {
+    "H2_relaxed_exact_R_subset_Z": 11496,
+    "checks": 65536,
+    "exact": 47496
+  },
+  "markers": {
+    "S": 576,
+    "cuts": 9,
+    "orders": 28,
+    "result": {
+      "": [
+        "G",
+        [
+          "G"
+        ]
+      ],
+      "A": [
+        "G",
+        [
+          "G"
+        ]
+      ],
+      "ABGHXY": [
+        "H",
+        [
+          "H"
+        ]
+      ],
+      "ABGXY": [
+        "BH",
+        [
+          "BH"
+        ]
+      ],
+      "AG": [
+        "ABGH",
+        [
+          "AGX",
+          "AGY"
+        ]
+      ],
+      "AGHXY": [
+        "H",
+        [
+          "H"
+        ]
+      ],
+      "AGX": [
+        "ABGH",
+        [
+          "XY"
+        ]
+      ],
+      "AGXY": [
+        "ABGH",
+        [
+          "BHX",
+          "BHY"
+        ]
+      ],
+      "G": [
+        "AG",
+        [
+          "AG"
+        ]
+      ]
+    }
+  },
+  "time": {
+    "comparisons": 384,
+    "pairs": {
+      "100": [
+        0,
+        1
+      ],
+      "102": [
+        0
+      ],
+      "98": [
+        1
+      ]
+    },
+    "underdetermined": 128,
+    "worlds": 24
+  },
+  "witness": {
+    "accepted": 14,
+    "all_min": [
+      "ABG"
+    ],
+    "filtered_min": [
+      "G"
+    ],
+    "ordered": 20,
+    "orders": 30,
+    "outcomes": {
+      "ABDGH": [
+        true,
+        [
+          0,
+          -1
+        ]
+      ],
+      "ABGDH": [
+        false,
+        [
+          1,
+          2
+        ]
+      ],
+      "ABGHD": [
+        false,
+        [
+          2,
+          -1
+        ]
+      ],
+      "ADBGH": [
+        true,
+        [
+          0,
+          -1
+        ]
+      ],
+      "ADGBH": [
+        true,
+        [
+          0,
+          -1
+        ]
+      ],
+      "ADGHB": [
+        true,
+        [
+          0,
+          -1
+        ]
+      ],
+      "AGBDH": [
+        false,
+        [
+          1,
+          2
+        ]
+      ],
+      "AGBHD": [
+        false,
+        [
+          2,
+          -1
+        ]
+      ],
+      "AGDBH": [
+        true,
+        [
+          1,
+          1
+        ]
+      ],
+      "AGDHB": [
+        true,
+        [
+          1,
+          1
+        ]
+      ],
+      "AGHBD": [
+        false,
+        [
+          2,
+          -1
+        ]
+      ],
+      "AGHDB": [
+        false,
+        [
+          2,
+          -1
+        ]
+      ],
+      "DABGH": [
+        true,
+        [
+          0,
+          -1
+        ]
+      ],
+      "DAGBH": [
+        true,
+        [
+          0,
+          -1
+        ]
+      ],
+      "DAGHB": [
+        true,
+        [
+          0,
+          -1
+        ]
+      ],
+      "DGABH": [
+        true,
+        [
+          0,
+          -1
+        ]
+      ],
+      "DGAHB": [
+        true,
+        [
+          0,
+          -1
+        ]
+      ],
+      "DGHAB": [
+        true,
+        [
+          0,
+          -1
+        ]
+      ],
+      "GABDH": [
+        false,
+        [
+          1,
+          2
+        ]
+      ],
+      "GABHD": [
+        false,
+        [
+          2,
+          -1
+        ]
+      ],
+      "GADBH": [
+        true,
+        [
+          1,
+          1
+        ]
+      ],
+      "GADHB": [
+        true,
+        [
+          1,
+          1
+        ]
+      ],
+      "GAHBD": [
+        false,
+        [
+          2,
+          -1
+        ]
+      ],
+      "GAHDB": [
+        false,
+        [
+          2,
+          -1
+        ]
+      ],
+      "GDABH": [
+        false,
+        [
+          1,
+          0
+        ]
+      ],
+      "GDAHB": [
+        false,
+        [
+          1,
+          0
+        ]
+      ],
+      "GDHAB": [
+        false,
+        [
+          1,
+          0
+        ]
+      ],
+      "GHABD": [
+        false,
+        [
+          2,
+          -1
+        ]
+      ],
+      "GHADB": [
+        false,
+        [
+          2,
+          -1
+        ]
+      ],
+      "GHDAB": [
+        false,
+        [
+          2,
+          -1
+        ]
+      ]
+    },
+    "shared_order": [
+      "AB",
+      "DH",
+      "GH"
+    ]
+  }
+}

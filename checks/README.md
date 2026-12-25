@@ -1,0 +1,121 @@
+# Finite checks of the manuscript
+
+**The paper's results on orders and costs are proved for every finite order. These twelve programs
+check them, and the constructions that attain their bounds, on every case of bounded size, and
+compute the two experiments of §4.9 on ZTES Minimal 0.1.5.**
+
+The checks are the supplement of manuscript version 1.25 of *Deterministic Admission and Minimal
+Evidence of Event Order for M2M Payments on Blockchains with Evolving Rules* (in preparation). The
+programs, their results and the tables of single cases are in [`supplement-v1.25/`](supplement-v1.25),
+unchanged: the content of the archive `Admission_Semantics_M2M_Blockchain_v1.25_provera.zip`
+(SHA-256 `e19b2bca83a2cc99c50f5ce0a44f5aa6cc99964f5be914a7b8a1611a2ba7025b`), with its own
+`SHA256SUMS`. Its [README](supplement-v1.25/README.md), in Serbian like the labels of the tables, is the
+full description; this page is a guide in English, with a [glossary](#glossary) of the labels. All
+inputs are synthetic.
+
+## Run it
+
+```bash
+python checks/run.py                    # the nine programs that need only Python 3.10+ (about 30 s)
+
+git clone https://github.com/ztes-team/ztes-minimal .ztes-minimal
+git -C .ztes-minimal checkout f322459a95062d5c5587058584c4009d8eedc51f
+python checks/run.py --ztes .ztes-minimal   # all twelve (about 40 s)
+```
+
+[`run.py`](run.py) checks the digests, copies the supplement to a temporary directory, runs each
+program there with the options of its README and compares each output with the stored one: the
+JSON of seven programs must equal the stored file, and the other five compare every table
+themselves and stop at the first difference. Nothing in the repository is written. To run one
+program by hand, unpack the supplement anywhere and follow its README, for example
+`python -I -B bounds.py --compare .`.
+
+## The programs
+
+| Program | What it checks | Manuscript | Compared with |
+|---|---|---|---|
+| `verify.py` | generates the 355 orders of the payment model, computes outcomes, cuts and minimal costs, and checks the formulas by enumeration | §§4.7.1–4.7.6, B.1–B.2 | `results.json` |
+| `audit.py` | builds the orders by another procedure; Theorem 3 for every strict partial order on five labelled elements, Lemma 3 for every order on four | Theorem 3, Lemma 3, B.3 | `audit-results.json` |
+| `criteria.py` | whether two goals have the same sufficient sets of confirmations; the adjacent-swap and parity criteria; renewal of consent | Propositions 1–2, §§4.7.3, 4.7.7–4.7.8, B.4 | `criteria-results.json`, `ciljevi.csv`, `zamene.csv`, `obnova.csv` |
+| `evidence.py` | orders built as intersections of complete rows; direct sources, arbitrary supplements, renewal under a change of rule | §§4.2.2–4.2.6, 4.3.6, 4.7.8–4.7.9, A.4, B.5 | `evidence-results.json` |
+| `extensions.py` | monotone rules, the same proofs for any choice of sources, the cost of supplementing a given proof | Corollary 2, Lemma 4, Propositions 5–6, B.6 | `extensions-results.json`, `politike.csv`, `dokazi_011.csv` |
+| `bounds.py` | the sharp bounds (5) of the two-step cost and construction (6) | Theorem 4, B.7 | `bounds-results.json`, `dopune.csv` |
+| `sharpness.py` | the cost of choosing the first proof, the sharp bounds and the bounds after an independent confirmation of admission | Proposition 7, Theorems 4–6, B.8 | `sharpness-results.json`, `konstrukcije.csv`, `trojke.csv`, `prihvaceni.csv` |
+| `joint_prices.py` | which least and greatest total costs occur together; one unavailable governing comparison | Theorem 5 (Table 19), Proposition 8, B.8 | `nove_provere/` |
+| `cost_sets.py` | the number of shortest first proofs by cost, and which sets of total costs one order and one statement can have | Proposition 9, Theorem 7 (Table 20), B.10 | `skupovi/` |
+| `ztes_m2m.py` | the second transfer of `payment` in 168 orders and ten prefixes of `passage/snapshot`, executed on ZTES Minimal | §§4.9.1–4.9.2 (Table 15), B.9 | `ztes_podaci/` |
+| `ztes_order.py` | the same with the visibility of the order varied, and 136 orders under a rule of the scheduler | §§4.9.1–4.9.3 (Table 16), B.9 | `nove_provere/` |
+| `cut_families.py` | which families of cuts force an unavoidable excess for the second transfer | Proposition 10 (§4.9.4), B.10 | `porodice/` |
+
+The first nine need only the standard library of Python 3.10 or later. The last three execute the
+systems `payment` and `passage/snapshot` and need an unmodified checkout of ZTES Minimal at release
+0.1.5 (revision `f322459a`) with NumPy; they also check the published digests of its experiments
+`inheritance` and `passage`.
+
+## The results in brief
+
+* **Outcome and history.** Of 355 orders of the payment model, 74 admit the order of 30 in every
+  completion, 81 refuse it in every completion and 200 depend on the order; in 15 of the 74 the
+  version of the rule in force stays undetermined. Over 997 pairs of an order and a realised cut and
+  15,952 choices of confirmations, the history B needs strictly more confirmations than the outcome
+  in 226 pairs; of the 475 admitted pairs, an independent confirmation of admission lowers the cost
+  of B in 201.
+* **The adjacent-swap criterion.** Of 2,840 pairs of an order and a rule, 2,232 meet it; the tests of
+  adjacent swaps, of parity and of all sufficient sets agree on every pair.
+* **Total costs.** All 182 admissible quintuples (a, b, d, L, U) up to b = 5 are realised (56 triples,
+  the zero triple included). Of the 283 sets (a, b, d, E) up to b = 5, 101 have a gap and 182 do not.
+  Proposition 9, on direct sources with local witnesses, holds on 28,149 finite cases and on chains up
+  to U = 8, where every count of shortest first proofs equals its binomial coefficient. With one
+  governing comparison unavailable the greatest total cost is 2b; with it available both extremes are
+  b + 1 for b ≥ 2.
+* **On ZTES Minimal.** The second transfer of `payment` is admitted in 100 of 168 orders, which fall
+  into six cuts; a rule of the scheduler leaves 136 orders; `passage/snapshot` is executed at 46
+  placements of the passage, ten of them in the primary series. Of the 192 pairs of a nonempty
+  subfamily of the six cuts and its actual cut, two force a total cost above b.
+
+The enumerations check the model and the constructions; the statements for every finite order rest on
+the proofs in the manuscript. The numbers do not measure throughput, the cost of a transaction or the
+reliability of a network.
+
+The data of §4.9 are also reached, independently, by the registered study
+[X4](../experiments/order-evidence/README.md), with the same orders, placements and costs.
+
+## Glossary
+
+**Events and rules.** `G` activates rule d2, `H` replaces it with d3; `A` grants consent and `B`
+revokes it (in the experiments marked 011, `C` renews consent in place of `B`); `D` is the judged
+attempt; `X` and `Y` form the control stream. `d1` admits the order of 30, `d2` requires consent,
+`d3` stops the debit. `Q` is the pair of activation and outcome, `B` the activation with the prefixes
+it requires, `F` the outcome, `g` the activation. A relation written `GD` means G before D; an order
+written `AGDHB` reads left to right; a cut written `AG` is the set {A, G}; `∅` is the empty set.
+
+**Folders.** `nove_provere` new checks · `porodice` families · `skupovi` sets · `ztes_podaci` data from ZTES.
+
+**Files.** `ciljevi` goals · `dokazi` proofs · `dopune` supplements · `konstrukcije` constructions ·
+`kontrolni_tok` control stream · `lema3` Lemma 3 · `obnova` renewal · `politike` rules · `preseci` cuts
+· `prihvaceni` admitted · `svedoci` witnesses · `trojke` triples · `vreme` time · `zamene` swaps ·
+`cene_prenosa` costs of the transfer · `provera_prenosa` check of the transfer · `sve_potporodice` all
+subfamilies · `vracanje` reinstatement · `parovi_granica` pairs of bounds · `upravljanje` governance ·
+`brojevi` counts · `jedan_znak` one sign · `lanci` chains · `monotono` monotone · `primer` example ·
+`neposredni` direct · `petorke` quintuples · `pomocni` auxiliary · `praznina` gap · `kontrola` control ·
+`ponovljeni_rasporedi` repeated schedules.
+
+**Columns.** `broj_poretka` number of the order · `poznate_veze` known relations · `presek` cut ·
+`aktivacija` activation · `verzija` version · `saglasnost` consent · `ishod` outcome · `c_F`, `c_g`,
+`c_Q`, `c_B` least costs · `minimum_F`, `minimum_B` least costs · `uz_prihvatanje` given admission ·
+`broj_dovoljnih` number of sufficient sets · `isti_dovoljni` the same sufficient sets · `isti_minimumi`
+the same least costs · `direktne_potvrde` direct confirmations · `optimalni_skupovi` optimal sets ·
+`razlika_cena` difference of costs · `najkraci` shortest proofs · `neki`/`svaki_najkraci_Q_sadrzi_C`
+some/every shortest proof of Q contains C · `P_plus` P⁺ · `H2_prim` H2′ · `bez_svedoka` without a witness
+· `cena_pokrivanja` cost by covering · `stvarni_minimum` true minimum · `jednake_cene` equal costs ·
+`protivprimer` counterexample · `ogled` experiment · `red` row · `potvrdjene_veze` confirmed relations ·
+`dovoljno_Q`, `dovoljno_B` sufficient for Q, for B · `granica` boundary · `pokriveno` covered ·
+`H2_lokalno` local H2′ · `p` the rule, 0, 1, 2 for d1, d2, d3 · `g_nepoznato` activation unknown ·
+`ostatak_posle_poznatog_Q` remainder once Q is known · `broj_dostiznih_duzina` number of reachable
+lengths (m) · `prvi`/`drugi_red` first/second row · `prva`/`druga_verzija` first/second version ·
+`ishod_u_oba_reda` outcome in both rows · `vreme_dogadjaja` time of the event · `vreme_upisa` time of
+recording · `rok` deadline · `par_od`, `par_do` pair from, to · `odgovor_tacan` answer from the exact
+time · `odgovori_par` answers from the pair · `odgovori_sve` answers from all values ·
+`odgovor_predikat` answer from the predicate t ≤ 100 · `redova` rows · `uslov_zamene` the swap
+condition · `paritet` parity · `spornih_zamena` disputed swaps. Labels in English (`a`, `b`, `d`,
+`delta`, `nQ`, `nB`, `r_min`, `K_max`, …) are explained in the README of the supplement.

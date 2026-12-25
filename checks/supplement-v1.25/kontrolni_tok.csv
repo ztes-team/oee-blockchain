@@ -1,0 +1,10 @@
+﻿broj_poretka,poznate_veze,presek,verzija,saglasnost,ishod,minimum_F,minimum_B,direktne_potvrde,optimalni_skupovi_B,minimum_B_uz_prihvatanje
+1,AB AH AX AY GB GH GX GY XB XH XY YB YH,ABGHXY,d3,,ne,1,1,H,H,
+1,AB AH AX AY GB GH GX GY XB XH XY YB YH,AGHXY,d3,,ne,1,1,H,H,
+1,AB AH AX AY GB GH GX GY XB XH XY YB YH,ABGXY,d2,B,ne,1,2,BH,BH,
+1,AB AH AX AY GB GH GX GY XB XH XY YB YH,AGXY,d2,A,da,3,3,ABGH,BHX | BHY,1
+1,AB AH AX AY GB GH GX GY XB XH XY YB YH,AGX,d2,A,da,2,2,ABGH,XY,1
+1,AB AH AX AY GB GH GX GY XB XH XY YB YH,AG,d2,A,da,2,3,ABGH,AGX | AGY,1
+1,AB AH AX AY GB GH GX GY XB XH XY YB YH,G,d2,initial,ne,2,2,AG,AG,
+1,AB AH AX AY GB GH GX GY XB XH XY YB YH,A,d1,,da,1,1,G,G,1
+1,AB AH AX AY GB GH GX GY XB XH XY YB YH,,d1,,da,1,1,G,G,1

@@ -1,0 +1,210 @@
+{
+  "filtered": {
+    "Y_pass": 12475,
+    "Y_tests": 2709888,
+    "direct": 15360,
+    "family_R": 4080,
+    "impossible": 0,
+    "maps": 44084,
+    "partitions": 59990,
+    "sets_equal": 15360,
+    "tests": 1693440
+  },
+  "full_row_check": 997,
+  "ledger": {
+    "groups": {
+      "accepted": {
+        "B_gt_F": 105,
+        "B_gt_Q": 0,
+        "B_gt_g": 111,
+        "Fzero_Bpos": 35,
+        "n": 475
+      },
+      "refused": {
+        "B_gt_F": 121,
+        "B_gt_Q": 0,
+        "B_gt_g": 120,
+        "Fzero_Bpos": 41,
+        "n": 522
+      }
+    },
+    "policies": {
+      "cost_only": 50,
+      "equal_sets": 2232,
+      "gap": 558
+    },
+    "reachable_lengths": {
+      "0": 100,
+      "1": 121,
+      "2": 98,
+      "3": 36
+    },
+    "tests": 127616
+  },
+  "limits": {
+    "disconnected": [
+      "Dxy",
+      "xDy",
+      "xyD",
+      "yDx"
+    ],
+    "missing_intermediate": [
+      "Dxy",
+      "Dyx",
+      "xyD",
+      "yxD"
+    ],
+    "restricted_source": [
+      "Dxy",
+      "xDy",
+      "xyD"
+    ]
+  },
+  "mixed": {
+    "counts": {
+      "gap_initial_Q_known": 20,
+      "gap_initial_g_unknown": 75,
+      "known_Q_g_unknown_initially": 132,
+      "known_Q_needs_C": 170,
+      "n": 997,
+      "order_diff": 85,
+      "order_diff_g_unknown": 66,
+      "price_gap": 104
+    },
+    "grant_vs_gap": {
+      "AC_0": 49,
+      "AC_1": 36,
+      "A_0": 17,
+      "A_1": 68
+    }
+  },
+  "renewal": {
+    "jednake_cene": [
+      [
+        "Dace",
+        0,
+        1,
+        1,
+        [
+          "a"
+        ]
+      ],
+      [
+        "aDce",
+        1,
+        2,
+        2,
+        [
+          "ac"
+        ]
+      ],
+      [
+        "acDe",
+        1,
+        2,
+        2,
+        [
+          "ce"
+        ]
+      ],
+      [
+        "aceD",
+        0,
+        1,
+        1,
+        [
+          "e"
+        ]
+      ]
+    ],
+    "obnova": [
+      [
+        "aDc",
+        1,
+        0,
+        1,
+        [
+          "c"
+        ]
+      ],
+      [
+        "acD",
+        1,
+        0,
+        1,
+        [
+          "c"
+        ]
+      ]
+    ],
+    "opoziv": [
+      [
+        "aDbc",
+        1,
+        1,
+        1,
+        [
+          "b"
+        ]
+      ],
+      [
+        "abDc",
+        0,
+        2,
+        2,
+        [
+          "bc"
+        ]
+      ],
+      [
+        "abcD",
+        1,
+        1,
+        1,
+        [
+          "c"
+        ]
+      ]
+    ],
+    "potvrda": [
+      [
+        "aDbc",
+        1,
+        0,
+        1,
+        [
+          "b",
+          "c"
+        ]
+      ],
+      [
+        "abcD",
+        1,
+        0,
+        1,
+        [
+          "b",
+          "c"
+        ]
+      ]
+    ]
+  },
+  "switching": {
+    "P_R": 3504,
+    "T1_tests": 735264,
+    "T1_true": 5375,
+    "T2_tests": 475520,
+    "T2_true": 9792,
+    "boolean_maps": 17292,
+    "multiclass": 9354,
+    "partitions": 18000,
+    "posets": 219
+  },
+  "three_fixed": {
+    "bipartite": 209,
+    "families": 255,
+    "nonbipartite": 46,
+    "subset_tests": 279936,
+    "truth_tables": 6560
+  }
+}

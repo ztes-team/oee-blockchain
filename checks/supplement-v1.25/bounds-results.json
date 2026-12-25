@@ -1,0 +1,284 @@
+{
+  "chains": [
+    {
+      "b": 1,
+      "best_total": 1,
+      "cB": 1,
+      "cQ": 1,
+      "cuts": 3,
+      "r_hist": {
+        "0": 1,
+        "1": 1
+      },
+      "shortest_Q": 2,
+      "subsets": 4,
+      "worst_total": 2
+    },
+    {
+      "b": 2,
+      "best_total": 2,
+      "cB": 2,
+      "cQ": 2,
+      "cuts": 9,
+      "r_hist": {
+        "0": 1,
+        "1": 2,
+        "2": 1
+      },
+      "shortest_Q": 4,
+      "subsets": 16,
+      "worst_total": 4
+    },
+    {
+      "b": 3,
+      "best_total": 3,
+      "cB": 3,
+      "cQ": 3,
+      "cuts": 27,
+      "r_hist": {
+        "0": 1,
+        "1": 3,
+        "2": 3,
+        "3": 1
+      },
+      "shortest_Q": 8,
+      "subsets": 64,
+      "worst_total": 6
+    },
+    {
+      "b": 4,
+      "best_total": 4,
+      "cB": 4,
+      "cQ": 4,
+      "cuts": 81,
+      "r_hist": {
+        "0": 1,
+        "1": 4,
+        "2": 6,
+        "3": 4,
+        "4": 1
+      },
+      "shortest_Q": 16,
+      "subsets": 256,
+      "worst_total": 8
+    },
+    {
+      "b": 5,
+      "best_total": 5,
+      "cB": 5,
+      "cQ": 5,
+      "cuts": 243,
+      "r_hist": {
+        "0": 1,
+        "1": 5,
+        "2": 10,
+        "3": 10,
+        "4": 5,
+        "5": 1
+      },
+      "shortest_Q": 32,
+      "subsets": 1024,
+      "worst_total": 10
+    }
+  ],
+  "examples": {
+    "monotone_no_H2": [
+      {
+        "SB": [
+          3
+        ],
+        "SQ": [
+          3
+        ],
+        "d": 0,
+        "equal": true,
+        "supplements": {
+          "3": 0
+        }
+      },
+      {
+        "SB": [
+          1
+        ],
+        "SQ": [
+          1
+        ],
+        "d": 1,
+        "equal": true,
+        "supplements": {
+          "1": 0
+        }
+      },
+      {
+        "SB": [
+          2
+        ],
+        "SQ": [
+          2
+        ],
+        "d": 1,
+        "equal": true,
+        "supplements": {
+          "2": 0
+        }
+      }
+    ],
+    "non_nested_no_H2prime": {
+      "SB": [
+        6
+      ],
+      "SQ": [
+        1
+      ],
+      "d": 2,
+      "equal": false,
+      "supplements": {
+        "1": 2
+      }
+    },
+    "twofold": {
+      "SB": [
+        2
+      ],
+      "SQ": [
+        1,
+        2
+      ],
+      "d": 1,
+      "equal": false,
+      "supplements": {
+        "1": 1,
+        "2": 0
+      }
+    }
+  },
+  "lema4_tvr6": {
+    "attains_arbitrary_bound": 3000,
+    "attains_best_bound": 20936,
+    "attains_unique_bound": 16816,
+    "checked": 131072,
+    "depends_on_proof": 4434,
+    "finite": 47232,
+    "never_reaches_delta": 72,
+    "only_Q": 28939,
+    "positive_B": 46208,
+    "same": 75645,
+    "same_empty": 54901,
+    "same_possible": 20744,
+    "shortest": 56952,
+    "unique_positive_B": 37325
+  },
+  "original_example": {
+    "cB": 2,
+    "cQ": 1,
+    "d": 2,
+    "delta": 1,
+    "ideals": 34,
+    "k": 1,
+    "n": 7,
+    "only_short_Q": [
+      "z1"
+    ],
+    "r": 2,
+    "short_B_count": 1,
+    "subsets": 128,
+    "total": 3
+  },
+  "path_family": [
+    {
+      "cB": 2,
+      "cQ": 1,
+      "d": 2,
+      "delta": 1,
+      "ideals": 34,
+      "k": 1,
+      "n": 7,
+      "only_short_Q": [
+        "z1"
+      ],
+      "r": 2,
+      "short_B_count": 1,
+      "subsets": 128,
+      "total": 3
+    },
+    {
+      "cB": 3,
+      "cQ": 2,
+      "d": 3,
+      "delta": 1,
+      "ideals": 402,
+      "k": 2,
+      "n": 12,
+      "only_short_Q": [
+        "z1",
+        "z2"
+      ],
+      "r": 3,
+      "short_B_count": 1,
+      "subsets": 4096,
+      "total": 5
+    },
+    {
+      "cB": 4,
+      "cQ": 3,
+      "d": 4,
+      "delta": 1,
+      "ideals": 4756,
+      "k": 3,
+      "n": 17,
+      "only_short_Q": [
+        "z1",
+        "z2",
+        "z3"
+      ],
+      "r": 4,
+      "short_B_count": 1,
+      "subsets": 131072,
+      "total": 7
+    }
+  ],
+  "posledica2": {
+    "all_equal": 9792,
+    "all_rules": 17292,
+    "both_activations_different_declarations": 5692,
+    "direct_shortest": 63824,
+    "equal_without_value_nonmonotone": 468,
+    "monotone_equal": 7480,
+    "monotone_rules": 12700,
+    "posets": 219
+  },
+  "proper_H2prime": {
+    "Q_functions_by_case": 250928,
+    "proper_smaller_border": 10640,
+    "proper_weak_cases": 30312,
+    "singletons_match": 159696,
+    "tested": 62624
+  },
+  "table13": {
+    "P_by_count_some": {
+      "0": 33,
+      "1": 44,
+      "2": 8
+    },
+    "activation_open": 132,
+    "all": 6,
+    "all_ACG": 6,
+    "none": 104,
+    "none_ACG": 36,
+    "none_AG": 68,
+    "open": 170,
+    "orders": 355,
+    "orders_with_choice": 52,
+    "orders_with_two_cuts": 85,
+    "pairs": 997,
+    "some": 60,
+    "some_ACG": 43,
+    "some_AG": 17
+  },
+  "unique_b1": {
+    "cB": 1,
+    "cQ": 1,
+    "r": 0,
+    "total": 1
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "direct": {
+    "system": "direct",
+    "runs": 31,
+    "R2_all": true,
+    "member_streams_distinct": 1,
+    "merge_streams_distinct": 1,
+    "passages_distinct": 14,
+    "passages": [
+      "[]",
+      "[{\"at\": [1, 2, 3, 3], \"round\": 0}]",
+      "[{\"at\": [11, 11, 11, 11], \"round\": 0}]",
+      "[{\"at\": [2, 3, 3, 1], \"round\": 0}]",
+      "[{\"at\": [3, 2, 3, 1], \"round\": 0}]",
+      "[{\"at\": [3, 5, 3, 5], \"round\": 0}]",
+      "[{\"at\": [4, 3, 3, 3], \"round\": 0}]",
+      "[{\"at\": [4, 3, 5, 3], \"round\": 0}]",
+      "[{\"at\": [6, 3, 5, 6], \"round\": 0}]",
+      "[{\"at\": [6, 5, 5, 5], \"round\": 0}]",
+      "[{\"at\": [6, 6, 5, 7], \"round\": 0}]",
+      "[{\"at\": [9, 12, 11, 11], \"round\": 0}]",
+      "[{\"at\": [9, 6, 10, 6], \"round\": 0}]",
+      "[{\"at\": [9, 9, 8, 7], \"round\": 0}]"
+    ],
+    "passage_function_of_merge": false,
+    "passed_when_complete_round": null,
+    "runs_with_complete_round": null,
+    "agenda": {
+      "events": 60,
+      "passage": "[{\"at\": [11, 11, 11, 11], \"round\": 0}]"
+    }
+  },
+  "snapshot": {
+    "system": "snapshot",
+    "runs": 31,
+    "R2_all": true,
+    "member_streams_distinct": 1,
+    "merge_streams_distinct": 31,
+    "passages_distinct": 12,
+    "passages": [
+      "[]",
+      "[{\"at\": [], \"round\": 11}]",
+      "[{\"at\": [], \"round\": 12}]",
+      "[{\"at\": [], \"round\": 1}]",
+      "[{\"at\": [], \"round\": 2}]",
+      "[{\"at\": [], \"round\": 3}]",
+      "[{\"at\": [], \"round\": 4}]",
+      "[{\"at\": [], \"round\": 5}]",
+      "[{\"at\": [], \"round\": 6}]",
+      "[{\"at\": [], \"round\": 7}]",
+      "[{\"at\": [], \"round\": 8}]",
+      "[{\"at\": [], \"round\": 9}]"
+    ],
+    "passage_function_of_merge": true,
+    "passed_when_complete_round": true,
+    "runs_with_complete_round": 26,
+    "agenda": {
+      "events": 74,
+      "passage": "[{\"at\": [], \"round\": 3}]"
+    }
+  },
+  "rhythm": {
+    "system": "rhythm",
+    "runs": 31,
+    "R2_all": true,
+    "member_streams_distinct": 1,
+    "merge_streams_distinct": 1,
+    "passages_distinct": 1,
+    "passages": [
+      "[{\"at\": [], \"round\": 3}]"
+    ],
+    "passage_function_of_merge": true,
+    "passed_when_complete_round": true,
+    "runs_with_complete_round": 31,
+    "agenda": {
+      "events": 74,
+      "passage": "[{\"at\": [], \"round\": 3}]"
+    }
+  }
+}

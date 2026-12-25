@@ -1,0 +1,16 @@
+﻿broj_poretka,poznate_veze,prvi_red,prva_verzija,drugi_red,druga_verzija,ishod_u_oba_reda
+28,AB AD AG AH BH DB DH GB GH,ADGBH,d1,AGDBH,d2,prihvatanje
+29,AB AD AG AH BH DB DH GH,ADGBH,d1,AGDBH,d2,prihvatanje
+44,AB AD AG AH DB DH GB GH,ADGHB,d1,AGDHB,d2,prihvatanje
+45,AB AD AG AH DB DH GB GH HB,ADGHB,d1,AGDHB,d2,prihvatanje
+46,AB AD AG AH DB DH GH,ADGHB,d1,AGDHB,d2,prihvatanje
+89,AB AD AH BH DB DH GB GH,ADGBH,d1,AGDBH,d2,prihvatanje
+90,AB AD AH BH DB DH GH,ADGBH,d1,AGDBH,d2,prihvatanje
+105,AB AD AH DB DH GB GH,ADGHB,d1,AGDHB,d2,prihvatanje
+106,AB AD AH DB DH GB GH HB,ADGHB,d1,AGDHB,d2,prihvatanje
+107,AB AD AH DB DH GH,ADGHB,d1,AGDHB,d2,prihvatanje
+178,AB AG AH BH DB DH GB GH,ADGBH,d1,AGDBH,d2,prihvatanje
+179,AB AG AH BH DB DH GH,ADGBH,d1,AGDBH,d2,prihvatanje
+191,AB AG AH DB DH GB GH,ADGHB,d1,AGDHB,d2,prihvatanje
+192,AB AG AH DB DH GB GH HB,ADGHB,d1,AGDHB,d2,prihvatanje
+193,AB AG AH DB DH GH,ADGHB,d1,AGDHB,d2,prihvatanje

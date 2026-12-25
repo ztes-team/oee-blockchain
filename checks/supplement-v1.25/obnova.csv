@@ -1,0 +1,81 @@
+﻿ogled,poznate_veze,red,presek,aktivacija,F,S,potvrdjene_veze,dovoljno_Q,dovoljno_B,granica,pokriveno,H2_lokalno,c_Q,c_B
+obnova,aD ac,aDc,a,d2,1,∅,,1,0,c,0,1,0,1
+obnova,aD ac,aDc,a,d2,1,a,aD,1,0,c,0,1,0,1
+obnova,aD ac,aDc,a,d2,1,c,Dc,1,1,c,1,1,0,1
+obnova,aD ac,aDc,a,d2,1,ac,aD Dc,1,1,c,1,1,0,1
+obnova,aD ac,acD,ac,d2,1,∅,,1,0,c,0,1,0,1
+obnova,aD ac,acD,ac,d2,1,a,aD,1,0,c,0,1,0,1
+obnova,aD ac,acD,ac,d2,1,c,cD,1,1,c,1,1,0,1
+obnova,aD ac,acD,ac,d2,1,ac,aD cD,1,1,c,1,1,0,1
+opoziv,aD ab ac bc,aDbc,a,d2,1,∅,,0,0,b,0,1,1,1
+opoziv,aD ab ac bc,aDbc,a,d2,1,a,aD,0,0,b,0,1,1,1
+opoziv,aD ab ac bc,aDbc,a,d2,1,b,Db,1,1,b,1,1,1,1
+opoziv,aD ab ac bc,aDbc,a,d2,1,c,Dc,0,0,b,0,1,1,1
+opoziv,aD ab ac bc,aDbc,a,d2,1,ab,aD Db,1,1,b,1,1,1,1
+opoziv,aD ab ac bc,aDbc,a,d2,1,ac,aD Dc,0,0,b,0,1,1,1
+opoziv,aD ab ac bc,aDbc,a,d2,1,bc,Db Dc,1,1,b,1,1,1,1
+opoziv,aD ab ac bc,aDbc,a,d2,1,abc,aD Db Dc,1,1,b,1,1,1,1
+opoziv,aD ab ac bc,abDc,ab,d2,0,∅,,0,0,bc,0,1,2,2
+opoziv,aD ab ac bc,abDc,ab,d2,0,a,aD,0,0,bc,0,1,2,2
+opoziv,aD ab ac bc,abDc,ab,d2,0,b,bD,0,0,bc,0,1,2,2
+opoziv,aD ab ac bc,abDc,ab,d2,0,c,Dc,0,0,bc,0,1,2,2
+opoziv,aD ab ac bc,abDc,ab,d2,0,ab,aD bD,0,0,bc,0,1,2,2
+opoziv,aD ab ac bc,abDc,ab,d2,0,ac,aD Dc,0,0,bc,0,1,2,2
+opoziv,aD ab ac bc,abDc,ab,d2,0,bc,bD Dc,1,1,bc,1,1,2,2
+opoziv,aD ab ac bc,abDc,ab,d2,0,abc,aD bD Dc,1,1,bc,1,1,2,2
+opoziv,aD ab ac bc,abcD,abc,d2,1,∅,,0,0,c,0,1,1,1
+opoziv,aD ab ac bc,abcD,abc,d2,1,a,aD,0,0,c,0,1,1,1
+opoziv,aD ab ac bc,abcD,abc,d2,1,b,bD,0,0,c,0,1,1,1
+opoziv,aD ab ac bc,abcD,abc,d2,1,c,cD,1,1,c,1,1,1,1
+opoziv,aD ab ac bc,abcD,abc,d2,1,ab,aD bD,0,0,c,0,1,1,1
+opoziv,aD ab ac bc,abcD,abc,d2,1,ac,aD cD,1,1,c,1,1,1,1
+opoziv,aD ab ac bc,abcD,abc,d2,1,bc,bD cD,1,1,c,1,1,1,1
+opoziv,aD ab ac bc,abcD,abc,d2,1,abc,aD bD cD,1,1,c,1,1,1,1
+potvrda,aD ab ac bc,aDbc,a,d2,1,∅,,1,0,b,0,0,0,1
+potvrda,aD ab ac bc,aDbc,a,d2,1,a,aD,1,0,b,0,0,0,1
+potvrda,aD ab ac bc,aDbc,a,d2,1,b,Db,1,1,b,1,0,0,1
+potvrda,aD ab ac bc,aDbc,a,d2,1,c,Dc,1,1,b,0,0,0,1
+potvrda,aD ab ac bc,aDbc,a,d2,1,ab,aD Db,1,1,b,1,0,0,1
+potvrda,aD ab ac bc,aDbc,a,d2,1,ac,aD Dc,1,1,b,0,0,0,1
+potvrda,aD ab ac bc,aDbc,a,d2,1,bc,Db Dc,1,1,b,1,0,0,1
+potvrda,aD ab ac bc,aDbc,a,d2,1,abc,aD Db Dc,1,1,b,1,0,0,1
+potvrda,aD ab ac bc,abcD,abc,d2,1,∅,,1,0,c,0,0,0,1
+potvrda,aD ab ac bc,abcD,abc,d2,1,a,aD,1,0,c,0,0,0,1
+potvrda,aD ab ac bc,abcD,abc,d2,1,b,bD,1,1,c,0,0,0,1
+potvrda,aD ab ac bc,abcD,abc,d2,1,c,cD,1,1,c,1,0,0,1
+potvrda,aD ab ac bc,abcD,abc,d2,1,ab,aD bD,1,1,c,0,0,0,1
+potvrda,aD ab ac bc,abcD,abc,d2,1,ac,aD cD,1,1,c,1,0,0,1
+potvrda,aD ab ac bc,abcD,abc,d2,1,bc,bD cD,1,1,c,1,0,0,1
+potvrda,aD ab ac bc,abcD,abc,d2,1,abc,aD bD cD,1,1,c,1,0,0,1
+jednake_cene,ac ae ce,Dace,,d2,0,∅,,0,0,a,0,1,1,1
+jednake_cene,ac ae ce,Dace,,d2,0,a,Da,1,1,a,1,1,1,1
+jednake_cene,ac ae ce,Dace,,d2,0,c,Dc,0,0,a,0,1,1,1
+jednake_cene,ac ae ce,Dace,,d2,0,e,De,0,0,a,0,1,1,1
+jednake_cene,ac ae ce,Dace,,d2,0,ac,Da Dc,1,1,a,1,1,1,1
+jednake_cene,ac ae ce,Dace,,d2,0,ae,Da De,1,1,a,1,1,1,1
+jednake_cene,ac ae ce,Dace,,d2,0,ce,Dc De,0,0,a,0,1,1,1
+jednake_cene,ac ae ce,Dace,,d2,0,ace,Da Dc De,1,1,a,1,1,1,1
+jednake_cene,ac ae ce,aDce,a,d2,1,∅,,0,0,ac,0,1,2,2
+jednake_cene,ac ae ce,aDce,a,d2,1,a,aD,0,0,ac,0,1,2,2
+jednake_cene,ac ae ce,aDce,a,d2,1,c,Dc,0,0,ac,0,1,2,2
+jednake_cene,ac ae ce,aDce,a,d2,1,e,De,0,0,ac,0,1,2,2
+jednake_cene,ac ae ce,aDce,a,d2,1,ac,aD Dc,1,1,ac,1,1,2,2
+jednake_cene,ac ae ce,aDce,a,d2,1,ae,aD De,1,0,ac,0,1,2,2
+jednake_cene,ac ae ce,aDce,a,d2,1,ce,Dc De,0,0,ac,0,1,2,2
+jednake_cene,ac ae ce,aDce,a,d2,1,ace,aD Dc De,1,1,ac,1,1,2,2
+jednake_cene,ac ae ce,acDe,ac,d2,1,∅,,0,0,ce,0,1,2,2
+jednake_cene,ac ae ce,acDe,ac,d2,1,a,aD,0,0,ce,0,1,2,2
+jednake_cene,ac ae ce,acDe,ac,d2,1,c,cD,0,0,ce,0,1,2,2
+jednake_cene,ac ae ce,acDe,ac,d2,1,e,De,0,0,ce,0,1,2,2
+jednake_cene,ac ae ce,acDe,ac,d2,1,ac,aD cD,0,0,ce,0,1,2,2
+jednake_cene,ac ae ce,acDe,ac,d2,1,ae,aD De,1,0,ce,0,1,2,2
+jednake_cene,ac ae ce,acDe,ac,d2,1,ce,cD De,1,1,ce,1,1,2,2
+jednake_cene,ac ae ce,acDe,ac,d2,1,ace,aD cD De,1,1,ce,1,1,2,2
+jednake_cene,ac ae ce,aceD,ace,d2,0,∅,,0,0,e,0,1,1,1
+jednake_cene,ac ae ce,aceD,ace,d2,0,a,aD,0,0,e,0,1,1,1
+jednake_cene,ac ae ce,aceD,ace,d2,0,c,cD,0,0,e,0,1,1,1
+jednake_cene,ac ae ce,aceD,ace,d2,0,e,eD,1,1,e,1,1,1,1
+jednake_cene,ac ae ce,aceD,ace,d2,0,ac,aD cD,0,0,e,0,1,1,1
+jednake_cene,ac ae ce,aceD,ace,d2,0,ae,aD eD,1,1,e,1,1,1,1
+jednake_cene,ac ae ce,aceD,ace,d2,0,ce,cD eD,1,1,e,1,1,1,1
+jednake_cene,ac ae ce,aceD,ace,d2,0,ace,aD cD eD,1,1,e,1,1,1,1

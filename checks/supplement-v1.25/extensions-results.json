@@ -1,0 +1,103 @@
+{
+  "auxiliary_example": {
+    "cuts": 34,
+    "d": 2,
+    "delta": 1,
+    "order": [
+      "xz",
+      "yz",
+      "xa",
+      "ua",
+      "yb",
+      "vb"
+    ],
+    "r_z": 2,
+    "short_B": [
+      "ab"
+    ],
+    "short_Q": [
+      "z"
+    ],
+    "short_d": [
+      "uv",
+      "va",
+      "ub",
+      "ab"
+    ]
+  },
+  "local_and_cost": {
+    "best_more_than_delta": 72,
+    "both_empty": 54901,
+    "d_positive_delta_zero": 16047,
+    "delta_lt_d": 21678,
+    "different_supplements": 4434,
+    "excluded_infinite": 83840,
+    "finite": 47232,
+    "instances": 131072,
+    "same_and_attainable": 20744,
+    "same_families": 75645,
+    "shortest_Q_checked": 56952,
+    "strict_inside": 5631,
+    "worst_more_than_delta": 4506
+  },
+  "monotone": {
+    "equal_per_rule": {
+      "000": 221,
+      "001": 270,
+      "011": 270,
+      "111": 221
+    },
+    "m": {
+      "0_cases": 400,
+      "0_pass": 400,
+      "1_cases": 484,
+      "1_pass": 484,
+      "2_cases": 392,
+      "2_pass": 98,
+      "3_cases": 144,
+      "3_pass": 0
+    }
+  },
+  "monotonicity": {
+    "domains": 1752,
+    "equal": 2479,
+    "functions": 4743,
+    "t0": 1846,
+    "t1": 1899,
+    "t2": 846,
+    "t3": 152
+  },
+  "nested": {
+    "actual_cases": 8880,
+    "has_nonextendable_optimum": 744,
+    "orders": 219
+  },
+  "table13": {
+    "breakdown": {
+      "ACG_all": 6,
+      "ACG_none": 36,
+      "ACG_some": 43,
+      "AG_none": 68,
+      "AG_some": 17
+    },
+    "counts": {
+      "P": 355,
+      "P_J": 997,
+      "ambiguous": 170,
+      "g_initially_open": 132,
+      "unique": 827
+    },
+    "total": {
+      "all": 6,
+      "none": 104,
+      "some": 60
+    }
+  },
+  "weak_direct": {
+    "H2prime": 1168,
+    "cases": 4440,
+    "functions": 24472,
+    "proper_H2prime": 642,
+    "proper_functions": 15592
+  }
+}

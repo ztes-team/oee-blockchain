@@ -1,0 +1,304 @@
+{
+  "boolean_controls": {
+    "maps": 2048,
+    "only_costs_equal": 12,
+    "orders": 219,
+    "subset_tests": 71040,
+    "uniform_equal": 438
+  },
+  "consent": {
+    "jednake_cene": {
+      "H2": true,
+      "all_sets_match": false,
+      "records": [
+        {
+          "H2_prime": true,
+          "border": "a",
+          "min_B": 1,
+          "min_Q": 1,
+          "optimal_B": [
+            "a"
+          ],
+          "optimal_Q": [
+            "a"
+          ],
+          "outcome": 0,
+          "row": "Dace"
+        },
+        {
+          "H2_prime": true,
+          "border": "ac",
+          "min_B": 2,
+          "min_Q": 2,
+          "optimal_B": [
+            "ac"
+          ],
+          "optimal_Q": [
+            "ac",
+            "ae"
+          ],
+          "outcome": 1,
+          "row": "aDce"
+        },
+        {
+          "H2_prime": true,
+          "border": "ce",
+          "min_B": 2,
+          "min_Q": 2,
+          "optimal_B": [
+            "ce"
+          ],
+          "optimal_Q": [
+            "ae",
+            "ce"
+          ],
+          "outcome": 1,
+          "row": "acDe"
+        },
+        {
+          "H2_prime": true,
+          "border": "e",
+          "min_B": 1,
+          "min_Q": 1,
+          "optimal_B": [
+            "e"
+          ],
+          "optimal_Q": [
+            "e"
+          ],
+          "outcome": 0,
+          "row": "aceD"
+        }
+      ],
+      "tests": 32
+    },
+    "obnova": {
+      "H2": true,
+      "all_sets_match": false,
+      "records": [
+        {
+          "H2_prime": true,
+          "border": "c",
+          "min_B": 1,
+          "min_Q": 0,
+          "optimal_B": [
+            "c"
+          ],
+          "optimal_Q": [
+            ""
+          ],
+          "outcome": 1,
+          "row": "aDc"
+        },
+        {
+          "H2_prime": true,
+          "border": "c",
+          "min_B": 1,
+          "min_Q": 0,
+          "optimal_B": [
+            "c"
+          ],
+          "optimal_Q": [
+            ""
+          ],
+          "outcome": 1,
+          "row": "acD"
+        }
+      ],
+      "tests": 8
+    },
+    "opoziv": {
+      "H2": true,
+      "all_sets_match": true,
+      "records": [
+        {
+          "H2_prime": true,
+          "border": "b",
+          "min_B": 1,
+          "min_Q": 1,
+          "optimal_B": [
+            "b"
+          ],
+          "optimal_Q": [
+            "b"
+          ],
+          "outcome": 1,
+          "row": "aDbc"
+        },
+        {
+          "H2_prime": true,
+          "border": "bc",
+          "min_B": 2,
+          "min_Q": 2,
+          "optimal_B": [
+            "bc"
+          ],
+          "optimal_Q": [
+            "bc"
+          ],
+          "outcome": 0,
+          "row": "abDc"
+        },
+        {
+          "H2_prime": true,
+          "border": "c",
+          "min_B": 1,
+          "min_Q": 1,
+          "optimal_B": [
+            "c"
+          ],
+          "optimal_Q": [
+            "c"
+          ],
+          "outcome": 1,
+          "row": "abcD"
+        }
+      ],
+      "tests": 24
+    },
+    "potvrda": {
+      "H2": false,
+      "all_sets_match": false,
+      "records": [
+        {
+          "H2_prime": false,
+          "border": "b",
+          "min_B": 1,
+          "min_Q": 0,
+          "optimal_B": [
+            "b",
+            "c"
+          ],
+          "optimal_Q": [
+            ""
+          ],
+          "outcome": 1,
+          "row": "aDbc"
+        },
+        {
+          "H2_prime": false,
+          "border": "c",
+          "min_B": 1,
+          "min_Q": 0,
+          "optimal_B": [
+            "b",
+            "c"
+          ],
+          "optimal_Q": [
+            ""
+          ],
+          "outcome": 1,
+          "row": "abcD"
+        }
+      ],
+      "tests": 16
+    }
+  },
+  "payments": {
+    "groups": {
+      "accepted": {
+        "B_gt_F": 105,
+        "B_gt_Q": 0,
+        "B_gt_g": 111,
+        "F_zero_B_positive": 35,
+        "choices": 7600,
+        "n": 475
+      },
+      "refused": {
+        "B_gt_F": 121,
+        "B_gt_Q": 0,
+        "B_gt_g": 120,
+        "F_zero_B_positive": 41,
+        "choices": 8352,
+        "n": 522
+      },
+      "total": {
+        "B_gt_F": 226,
+        "B_gt_Q": 0,
+        "B_gt_g": 231,
+        "F_zero_B_positive": 76,
+        "choices": 15952,
+        "n": 997
+      }
+    },
+    "histograms": {
+      "B": {
+        "0": 179,
+        "1": 574,
+        "2": 188,
+        "3": 52,
+        "4": 4
+      },
+      "F": {
+        "0": 255,
+        "1": 600,
+        "2": 130,
+        "3": 12
+      },
+      "Q": {
+        "0": 179,
+        "1": 574,
+        "2": 188,
+        "3": 52,
+        "4": 4
+      },
+      "g": {
+        "0": 246,
+        "1": 636,
+        "2": 115
+      }
+    },
+    "policies": {
+      "000": {
+        "counterexample": 134,
+        "equivalent": 221,
+        "pairs": 355,
+        "same_minima": 228
+      },
+      "001": {
+        "counterexample": 85,
+        "equivalent": 270,
+        "pairs": 355,
+        "same_minima": 279
+      },
+      "010": {
+        "counterexample": 0,
+        "equivalent": 355,
+        "pairs": 355,
+        "same_minima": 355
+      },
+      "011": {
+        "counterexample": 85,
+        "equivalent": 270,
+        "pairs": 355,
+        "same_minima": 279
+      },
+      "100": {
+        "counterexample": 85,
+        "equivalent": 270,
+        "pairs": 355,
+        "same_minima": 279
+      },
+      "101": {
+        "counterexample": 0,
+        "equivalent": 355,
+        "pairs": 355,
+        "same_minima": 355
+      },
+      "110": {
+        "counterexample": 85,
+        "equivalent": 270,
+        "pairs": 355,
+        "same_minima": 279
+      },
+      "111": {
+        "counterexample": 134,
+        "equivalent": 221,
+        "pairs": 355,
+        "same_minima": 228
+      }
+    },
+    "policy_cut_subset_triples": 127616,
+    "policy_order_pairs": 2840
+  }
+}
