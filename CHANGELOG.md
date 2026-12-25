@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+* `fabric/README.md`: the planned verification on Hyperledger Fabric, its checks (V1–V6), its
+  characteristic cases (C1–C6) with the sources of their expected values, its layout, the setup on
+  Windows 11 and notes on the first draft. Nothing is executed on Fabric yet.
 * The finite checks of the paper, `checks/`: the supplement of manuscript version 1.25 (twelve
   programs, their results and the tables of single cases) unchanged in `checks/supplement-v1.25`,
   with its own digests; `checks/run.py`, which runs every program again in a temporary directory and

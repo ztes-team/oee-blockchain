@@ -50,6 +50,7 @@ python experiments/cold-chain/check.py --ztes .ztes-minimal
 | [`checks/`](checks/README.md) | the finite checks of the paper: twelve programs with their results and tables, the supplement of manuscript 1.25 unchanged, and a driver that runs them again |
 | [`experiments/cold-chain/`](experiments/cold-chain/README.md) | an exploratory probe: a wrong maximum temperature, admitted or refused depending on what the record keeps |
 | [`examples/`](examples/README.md) | `payment` and `passage/snapshot`, copied unchanged from ZTES Minimal 0.1.5, with their digests |
+| [`fabric/`](fabric/README.md) | planned: the same contract on Hyperledger Fabric, characteristic cases, recorded ledgers and an independent verifier |
 | `tests/` | the copies match their digests, each system meets its expected end and replays, every prediction of the study holds, the finite checks give their stored results |
 
 ## The results in brief
@@ -88,6 +89,8 @@ companion; both give their stored results again on ZTES Minimal 0.1.5.
 
 * Systems for the payment contract with a change of rule and a renewal of consent (§4.8 of the
   paper), whose trace the paper gives event by event.
+* [Verification on Hyperledger Fabric](fabric/README.md): the same contract as chaincode, executed on
+  characteristic cases, with the committed blocks kept and checked by a verifier that needs no Fabric.
 
 ## Related repositories
 
