@@ -162,7 +162,8 @@ This section holds the links to the other repositories of the ZTES team.
 * [OEE History and Creation](https://github.com/ztes-team/oee-history-creation): Seobe, the
   executable instance of the ontology of history and creation; its circle dance draws on this study.
 * [OEE Evolutive Consensus](https://github.com/ztes-team/oee-evolutive-consensus): the executable
-  supplement of *Evolutive consensus for agentic AI*, with the registered studies X5–X17 and X19–X21.
+  supplement of *Evolutive consensus for agentic AI*, with the registered studies X5–X17 and X19–X21
+  (release 0.1.0, https://doi.org/10.5281/zenodo.25642899).
 * [The ZTES team](https://github.com/ztes-team): all repositories, the papers and the team.
 
 ## Authorship
