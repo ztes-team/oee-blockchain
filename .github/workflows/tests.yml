@@ -14,3 +14,9 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python -m pytest -q
       - run: python experiments/order-evidence/run.py --check
+      # the checks that execute systems read an unmodified checkout of ZTES Minimal 0.1.5
+      - run: |
+          git clone --quiet https://github.com/ztes-team/ztes-minimal .ztes-minimal
+          git -C .ztes-minimal checkout --quiet f322459a95062d5c5587058584c4009d8eedc51f
+      - run: python checks/run.py --ztes .ztes-minimal --only ztes_m2m ztes_order cut_families
+      - run: python experiments/cold-chain/check.py --ztes .ztes-minimal

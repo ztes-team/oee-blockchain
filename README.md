@@ -3,7 +3,8 @@
 **A payment is admitted by the rule in force and recorded once. A machine that receives the complete
 local streams of a record, but not their order, may know the outcome of the judgment and still not
 know the history it rests on. This repository measures how much evidence of order such a machine
-needs, on systems executed by the OEE calculus.**
+needs, on systems executed by the OEE calculus, and checks the paper's results on orders and costs
+on every case of bounded size.**
 
 It is the executable supplement of a paper in preparation, *Deterministic Admission and Minimal
 Evidence of Event Order for M2M Payments on Blockchains with Evolving Rules*, and runs on
@@ -16,6 +17,8 @@ Evidence of Event Order for M2M Payments on Blockchains with Evolving Rules*, an
 | See the question, the results and what they show | [The order-evidence study](experiments/order-evidence/README.md) |
 | See the design, registered before the first run | [`DESIGN.md`](experiments/order-evidence/DESIGN.md) |
 | See the systems the study executes | [Systems](examples/README.md) |
+| Check the paper's results on orders and costs | [The finite checks](checks/README.md) |
+| See whether a consignee can detect a wrong temperature report | [The cold-chain probe](experiments/cold-chain/README.md) |
 | Run everything again | [Run it](#run-it) |
 | Find the substrate and the other applications | [Related repositories](#related-repositories) |
 | See what changed | [Changelog](CHANGELOG.md) |
@@ -25,7 +28,18 @@ Evidence of Event Order for M2M Payments on Blockchains with Evolving Rules*, an
 ```bash
 pip install -r requirements.txt                       # Python 3.12 or later; installs ZTES Minimal 0.1.5
 python experiments/order-evidence/run.py --check      # computes every result again and compares (a few seconds)
-python -m pytest -q                                   # the checks of the systems and of the study
+python -m pytest -q                                   # the checks of the systems, the study and the finite checks
+python checks/run.py                                  # the nine finite checks that need only Python (about 30 s)
+```
+
+The three finite checks that execute systems, and the cold-chain probe, read an unmodified checkout of
+ZTES Minimal 0.1.5:
+
+```bash
+git clone https://github.com/ztes-team/ztes-minimal .ztes-minimal
+git -C .ztes-minimal checkout f322459a95062d5c5587058584c4009d8eedc51f
+python checks/run.py --ztes .ztes-minimal             # all twelve finite checks (about 40 s)
+python experiments/cold-chain/check.py --ztes .ztes-minimal
 ```
 
 ## What is here
@@ -33,8 +47,10 @@ python -m pytest -q                                   # the checks of the system
 | Path | Contents |
 |---|---|
 | [`experiments/order-evidence/`](experiments/order-evidence/README.md) | the study: its registered design, the driver `run.py`, the stored results and their digests |
+| [`checks/`](checks/README.md) | the finite checks of the paper: twelve programs with their results and tables, the supplement of manuscript 1.25 unchanged, and a driver that runs them again |
+| [`experiments/cold-chain/`](experiments/cold-chain/README.md) | an exploratory probe: a wrong maximum temperature, admitted or refused depending on what the record keeps |
 | [`examples/`](examples/README.md) | `payment` and `passage/snapshot`, copied unchanged from ZTES Minimal 0.1.5, with their digests |
-| `tests/` | the copies match their digests, each system meets its expected end and replays, every prediction of the study holds |
+| `tests/` | the copies match their digests, each system meets its expected end and replays, every prediction of the study holds, the finite checks give their stored results |
 
 ## The results in brief
 
@@ -50,17 +66,28 @@ python -m pytest -q                                   # the checks of the system
 All 16 predictions, registered before the first run, hold. The numbers are in the
 [README of the study](experiments/order-evidence/README.md#results).
 
+* **The finite checks.** Of 355 orders of the payment model, 74 admit the order in every completion
+  and 81 refuse it in every completion; in 15 of the 74 the version of the rule in force stays
+  undetermined. All 182 admissible combinations of least and greatest total costs up to b = 5 are
+  realised, and every program gives its stored result again ([the checks](checks/README.md)).
+* **The cold-chain probe.** A gateway that reports a wrong maximum temperature leaves a record identical
+  to that of a correct report, and both replay; keeping the samples and checking the maximum against
+  them refuses the report ([the probe](experiments/cold-chain/README.md)).
+
 ## History
 
 The study was registered and first run in ZTES Minimal on 24 December 2026, as its study X4, and
 moved here the same day with its history: the commit that registered the design comes first. Its
 results are the same, computed again on ZTES Minimal 0.1.5 with the copied systems.
 
+The finite checks and the cold-chain probe were added on 25 December 2026 from the working material
+of the paper's authors: the checks are the supplement of manuscript version 1.25, the probe its
+companion; both give their stored results again on ZTES Minimal 0.1.5.
+
 ## Planned
 
-* The finite checks of the paper's results on orders and costs, when its authors add them.
 * Systems for the payment contract with a change of rule and a renewal of consent (§4.8 of the
-  paper).
+  paper), whose trace the paper gives event by event.
 
 ## Related repositories
 

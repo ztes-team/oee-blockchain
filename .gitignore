@@ -10,3 +10,5 @@ venv/
 *.env
 .env*
 keys/
+# a checkout of ZTES Minimal for the checks that execute systems (checks/README.md)
+.ztes-minimal/

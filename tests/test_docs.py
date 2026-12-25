@@ -7,7 +7,7 @@ from collections import deque
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SKIP = {".git", ".pytest_cache", "tests", "node_modules", "__pycache__"}
+SKIP = {".git", ".pytest_cache", "tests", "node_modules", "__pycache__", ".ztes-minimal"}
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 CODE = re.compile(r"```.*?```", re.S)
 

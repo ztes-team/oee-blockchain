@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+* The finite checks of the paper, `checks/`: the supplement of manuscript version 1.25 (twelve
+  programs, their results and the tables of single cases) unchanged in `checks/supplement-v1.25`,
+  with its own digests; `checks/run.py`, which runs every program again in a temporary directory and
+  compares it with the stored result; a guide in English with a glossary of the Serbian labels; and
+  `tests/test_checks.py`. All twelve give their stored results on ZTES Minimal 0.1.5.
+* The cold-chain probe, `experiments/cold-chain/`: an exploratory probe made by the paper's authors,
+  in which a wrong maximum temperature is admitted or refused depending on what the record keeps. Its
+  files are unchanged in `probe/`; `check.py` runs it again, compares its results and records, and
+  replays the 26 records; `tests/test_cold_chain.py`. It names ZTES Minimal revision `bc3c7a92`, and
+  gives the same results and records on release 0.1.5, which this repository pins.
+* CI clones ZTES Minimal 0.1.5 for the three finite checks that execute systems and for the probe.
 * The base paper is cited by version 8 (all versions: https://doi.org/10.5281/zenodo.20474341), whose labels from version 7 are
   unchanged; the design of X4 records the change of citation under Changes.
 * The order-evidence study, `experiments/order-evidence`, with `tests/test_order_evidence.py`. It was
