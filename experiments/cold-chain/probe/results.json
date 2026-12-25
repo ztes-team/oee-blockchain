@@ -1,0 +1,1851 @@
+{
+  "reference_revision": "bc3c7a92cf46315dbb220aa35871d68843e842f5",
+  "sample_values_by_seq": {
+    "1": 6,
+    "2": 12,
+    "3": 7
+  },
+  "scope": "Synthetic in-memory ZTES fixture B. No blockchain, live devices or transfers.",
+  "counts": {
+    "direct": {
+      "settled": 2,
+      "waiting_for_diagnosis": 4,
+      "replay_ok": 6
+    },
+    "gateway_only": {
+      "settled": 6,
+      "waiting_for_diagnosis": 0,
+      "replay_ok": 6
+    },
+    "checked_window": {
+      "settled": 6,
+      "waiting_for_diagnosis": 0,
+      "replay_ok": 6
+    }
+  },
+  "permutations": {
+    "direct": [
+      {
+        "mode": "direct",
+        "order": [
+          1,
+          2,
+          3
+        ],
+        "temperatures_in_arrival_order": [
+          6,
+          12,
+          7
+        ],
+        "reported_maximum": null,
+        "invocation_log": [
+          {
+            "step": "reading 1",
+            "outcome": "admitted",
+            "prefix_length": 26,
+            "appended": 1
+          },
+          {
+            "step": "reading 2",
+            "outcome": "false",
+            "prefix_length": 27,
+            "appended": 0
+          },
+          {
+            "step": "reading 3",
+            "outcome": "false",
+            "prefix_length": 27,
+            "appended": 0
+          },
+          {
+            "step": "diagnose",
+            "outcome": "Not Yet",
+            "prefix_length": 27,
+            "appended": 0
+          }
+        ],
+        "diagnosis": "Not Yet",
+        "settlement": "not invoked",
+        "posted_units": 0,
+        "settlement_candidate": null,
+        "admitted_record_length": 27,
+        "tip": "c2cf5a4ebd4e737dc3cc366a23246a02f6e09fcd75ffada0ce89c6600ded884f",
+        "replay_errors": 0,
+        "record_id": "direct_123"
+      },
+      {
+        "mode": "direct",
+        "order": [
+          1,
+          3,
+          2
+        ],
+        "temperatures_in_arrival_order": [
+          6,
+          7,
+          12
+        ],
+        "reported_maximum": null,
+        "invocation_log": [
+          {
+            "step": "reading 1",
+            "outcome": "admitted",
+            "prefix_length": 26,
+            "appended": 1
+          },
+          {
+            "step": "reading 3",
+            "outcome": "false",
+            "prefix_length": 27,
+            "appended": 0
+          },
+          {
+            "step": "reading 2",
+            "outcome": "false",
+            "prefix_length": 27,
+            "appended": 0
+          },
+          {
+            "step": "diagnose",
+            "outcome": "Not Yet",
+            "prefix_length": 27,
+            "appended": 0
+          }
+        ],
+        "diagnosis": "Not Yet",
+        "settlement": "not invoked",
+        "posted_units": 0,
+        "settlement_candidate": null,
+        "admitted_record_length": 27,
+        "tip": "c2cf5a4ebd4e737dc3cc366a23246a02f6e09fcd75ffada0ce89c6600ded884f",
+        "replay_errors": 0,
+        "record_id": "direct_132"
+      },
+      {
+        "mode": "direct",
+        "order": [
+          2,
+          1,
+          3
+        ],
+        "temperatures_in_arrival_order": [
+          12,
+          6,
+          7
+        ],
+        "reported_maximum": null,
+        "invocation_log": [
+          {
+            "step": "reading 2",
+            "outcome": "admitted",
+            "prefix_length": 26,
+            "appended": 1
+          },
+          {
+            "step": "reading 1",
+            "outcome": "false",
+            "prefix_length": 27,
+            "appended": 0
+          },
+          {
+            "step": "reading 3",
+            "outcome": "false",
+            "prefix_length": 27,
+            "appended": 0
+          },
+          {
+            "step": "diagnose",
+            "outcome": "admitted",
+            "prefix_length": 27,
+            "appended": 1
+          },
+          {
+            "step": "settle",
+            "outcome": "admitted",
+            "prefix_length": 30,
+            "appended": 1
+          },
+          {
+            "step": "settle again",
+            "outcome": "Not Yet",
+            "prefix_length": 31,
+            "appended": 0
+          }
+        ],
+        "diagnosis": "admitted",
+        "settlement": "admitted",
+        "posted_units": 65,
+        "settlement_candidate": {
+          "case": "B",
+          "ref": "settlement/B",
+          "plan_ref": "plan/B",
+          "policy_ref": "policy/B",
+          "diag_ref": "cold_chain/B",
+          "evidence": [
+            "B/temperature",
+            "B/calibration",
+            "B/quality"
+          ],
+          "contract": "order/B",
+          "asset": "settlement-unit",
+          "beneficiary": "buyer/B",
+          "primary_payer": "carrier/B",
+          "guarantor": "guarantor/B",
+          "primary": 45,
+          "supplemental": 20,
+          "credit": 65,
+          "origin": "fresh",
+          "publication": 0
+        },
+        "admitted_record_length": 31,
+        "tip": "c9dab669b1d42d9f260612815c9889b7784b85b5634572f4aab4765a5f6a55d6",
+        "replay_errors": 0,
+        "record_id": "direct_213"
+      },
+      {
+        "mode": "direct",
+        "order": [
+          2,
+          3,
+          1
+        ],
+        "temperatures_in_arrival_order": [
+          12,
+          7,
+          6
+        ],
+        "reported_maximum": null,
+        "invocation_log": [
+          {
+            "step": "reading 2",
+            "outcome": "admitted",
+            "prefix_length": 26,
+            "appended": 1
+          },
+          {
+            "step": "reading 3",
+            "outcome": "false",
+            "prefix_length": 27,
+            "appended": 0
+          },
+          {
+            "step": "reading 1",
+            "outcome": "false",
+            "prefix_length": 27,
+            "appended": 0
+          },
+          {
+            "step": "diagnose",
+            "outcome": "admitted",
+            "prefix_length": 27,
+            "appended": 1
+          },
+          {
+            "step": "settle",
+            "outcome": "admitted",
+            "prefix_length": 30,
+            "appended": 1
+          },
+          {
+            "step": "settle again",
+            "outcome": "Not Yet",
+            "prefix_length": 31,
+            "appended": 0
+          }
+        ],
+        "diagnosis": "admitted",
+        "settlement": "admitted",
+        "posted_units": 65,
+        "settlement_candidate": {
+          "case": "B",
+          "ref": "settlement/B",
+          "plan_ref": "plan/B",
+          "policy_ref": "policy/B",
+          "diag_ref": "cold_chain/B",
+          "evidence": [
+            "B/temperature",
+            "B/calibration",
+            "B/quality"
+          ],
+          "contract": "order/B",
+          "asset": "settlement-unit",
+          "beneficiary": "buyer/B",
+          "primary_payer": "carrier/B",
+          "guarantor": "guarantor/B",
+          "primary": 45,
+          "supplemental": 20,
+          "credit": 65,
+          "origin": "fresh",
+          "publication": 0
+        },
+        "admitted_record_length": 31,
+        "tip": "c9dab669b1d42d9f260612815c9889b7784b85b5634572f4aab4765a5f6a55d6",
+        "replay_errors": 0,
+        "record_id": "direct_231"
+      },
+      {
+        "mode": "direct",
+        "order": [
+          3,
+          1,
+          2
+        ],
+        "temperatures_in_arrival_order": [
+          7,
+          6,
+          12
+        ],
+        "reported_maximum": null,
+        "invocation_log": [
+          {
+            "step": "reading 3",
+            "outcome": "admitted",
+            "prefix_length": 26,
+            "appended": 1
+          },
+          {
+            "step": "reading 1",
+            "outcome": "false",
+            "prefix_length": 27,
+            "appended": 0
+          },
+          {
+            "step": "reading 2",
+            "outcome": "false",
+            "prefix_length": 27,
+            "appended": 0
+          },
+          {
+            "step": "diagnose",
+            "outcome": "Not Yet",
+            "prefix_length": 27,
+            "appended": 0
+          }
+        ],
+        "diagnosis": "Not Yet",
+        "settlement": "not invoked",
+        "posted_units": 0,
+        "settlement_candidate": null,
+        "admitted_record_length": 27,
+        "tip": "593ec46b4cad0d39c1310876ff402e8de494f7943613a0860824df5cc6f7da8c",
+        "replay_errors": 0,
+        "record_id": "direct_312"
+      },
+      {
+        "mode": "direct",
+        "order": [
+          3,
+          2,
+          1
+        ],
+        "temperatures_in_arrival_order": [
+          7,
+          12,
+          6
+        ],
+        "reported_maximum": null,
+        "invocation_log": [
+          {
+            "step": "reading 3",
+            "outcome": "admitted",
+            "prefix_length": 26,
+            "appended": 1
+          },
+          {
+            "step": "reading 2",
+            "outcome": "false",
+            "prefix_length": 27,
+            "appended": 0
+          },
+          {
+            "step": "reading 1",
+            "outcome": "false",
+            "prefix_length": 27,
+            "appended": 0
+          },
+          {
+            "step": "diagnose",
+            "outcome": "Not Yet",
+            "prefix_length": 27,
+            "appended": 0
+          }
+        ],
+        "diagnosis": "Not Yet",
+        "settlement": "not invoked",
+        "posted_units": 0,
+        "settlement_candidate": null,
+        "admitted_record_length": 27,
+        "tip": "593ec46b4cad0d39c1310876ff402e8de494f7943613a0860824df5cc6f7da8c",
+        "replay_errors": 0,
+        "record_id": "direct_321"
+      }
+    ],
+    "gateway_only": [
+      {
+        "mode": "gateway_only",
+        "order": [
+          1,
+          2,
+          3
+        ],
+        "temperatures_in_arrival_order": [
+          6,
+          12,
+          7
+        ],
+        "reported_maximum": 12,
+        "invocation_log": [
+          {
+            "step": "gateway maximum",
+            "outcome": "admitted",
+            "prefix_length": 26,
+            "appended": 1
+          },
+          {
+            "step": "diagnose",
+            "outcome": "admitted",
+            "prefix_length": 27,
+            "appended": 1
+          },
+          {
+            "step": "settle",
+            "outcome": "admitted",
+            "prefix_length": 30,
+            "appended": 1
+          },
+          {
+            "step": "settle again",
+            "outcome": "Not Yet",
+            "prefix_length": 31,
+            "appended": 0
+          }
+        ],
+        "diagnosis": "admitted",
+        "settlement": "admitted",
+        "posted_units": 65,
+        "settlement_candidate": {
+          "case": "B",
+          "ref": "settlement/B",
+          "plan_ref": "plan/B",
+          "policy_ref": "policy/B",
+          "diag_ref": "cold_chain/B",
+          "evidence": [
+            "B/temperature",
+            "B/calibration",
+            "B/quality"
+          ],
+          "contract": "order/B",
+          "asset": "settlement-unit",
+          "beneficiary": "buyer/B",
+          "primary_payer": "carrier/B",
+          "guarantor": "guarantor/B",
+          "primary": 45,
+          "supplemental": 20,
+          "credit": 65,
+          "origin": "fresh",
+          "publication": 0
+        },
+        "admitted_record_length": 31,
+        "tip": "c9dab669b1d42d9f260612815c9889b7784b85b5634572f4aab4765a5f6a55d6",
+        "replay_errors": 0,
+        "record_id": "gateway_only_123"
+      },
+      {
+        "mode": "gateway_only",
+        "order": [
+          1,
+          3,
+          2
+        ],
+        "temperatures_in_arrival_order": [
+          6,
+          7,
+          12
+        ],
+        "reported_maximum": 12,
+        "invocation_log": [
+          {
+            "step": "gateway maximum",
+            "outcome": "admitted",
+            "prefix_length": 26,
+            "appended": 1
+          },
+          {
+            "step": "diagnose",
+            "outcome": "admitted",
+            "prefix_length": 27,
+            "appended": 1
+          },
+          {
+            "step": "settle",
+            "outcome": "admitted",
+            "prefix_length": 30,
+            "appended": 1
+          },
+          {
+            "step": "settle again",
+            "outcome": "Not Yet",
+            "prefix_length": 31,
+            "appended": 0
+          }
+        ],
+        "diagnosis": "admitted",
+        "settlement": "admitted",
+        "posted_units": 65,
+        "settlement_candidate": {
+          "case": "B",
+          "ref": "settlement/B",
+          "plan_ref": "plan/B",
+          "policy_ref": "policy/B",
+          "diag_ref": "cold_chain/B",
+          "evidence": [
+            "B/temperature",
+            "B/calibration",
+            "B/quality"
+          ],
+          "contract": "order/B",
+          "asset": "settlement-unit",
+          "beneficiary": "buyer/B",
+          "primary_payer": "carrier/B",
+          "guarantor": "guarantor/B",
+          "primary": 45,
+          "supplemental": 20,
+          "credit": 65,
+          "origin": "fresh",
+          "publication": 0
+        },
+        "admitted_record_length": 31,
+        "tip": "c9dab669b1d42d9f260612815c9889b7784b85b5634572f4aab4765a5f6a55d6",
+        "replay_errors": 0,
+        "record_id": "gateway_only_132"
+      },
+      {
+        "mode": "gateway_only",
+        "order": [
+          2,
+          1,
+          3
+        ],
+        "temperatures_in_arrival_order": [
+          12,
+          6,
+          7
+        ],
+        "reported_maximum": 12,
+        "invocation_log": [
+          {
+            "step": "gateway maximum",
+            "outcome": "admitted",
+            "prefix_length": 26,
+            "appended": 1
+          },
+          {
+            "step": "diagnose",
+            "outcome": "admitted",
+            "prefix_length": 27,
+            "appended": 1
+          },
+          {
+            "step": "settle",
+            "outcome": "admitted",
+            "prefix_length": 30,
+            "appended": 1
+          },
+          {
+            "step": "settle again",
+            "outcome": "Not Yet",
+            "prefix_length": 31,
+            "appended": 0
+          }
+        ],
+        "diagnosis": "admitted",
+        "settlement": "admitted",
+        "posted_units": 65,
+        "settlement_candidate": {
+          "case": "B",
+          "ref": "settlement/B",
+          "plan_ref": "plan/B",
+          "policy_ref": "policy/B",
+          "diag_ref": "cold_chain/B",
+          "evidence": [
+            "B/temperature",
+            "B/calibration",
+            "B/quality"
+          ],
+          "contract": "order/B",
+          "asset": "settlement-unit",
+          "beneficiary": "buyer/B",
+          "primary_payer": "carrier/B",
+          "guarantor": "guarantor/B",
+          "primary": 45,
+          "supplemental": 20,
+          "credit": 65,
+          "origin": "fresh",
+          "publication": 0
+        },
+        "admitted_record_length": 31,
+        "tip": "c9dab669b1d42d9f260612815c9889b7784b85b5634572f4aab4765a5f6a55d6",
+        "replay_errors": 0,
+        "record_id": "gateway_only_213"
+      },
+      {
+        "mode": "gateway_only",
+        "order": [
+          2,
+          3,
+          1
+        ],
+        "temperatures_in_arrival_order": [
+          12,
+          7,
+          6
+        ],
+        "reported_maximum": 12,
+        "invocation_log": [
+          {
+            "step": "gateway maximum",
+            "outcome": "admitted",
+            "prefix_length": 26,
+            "appended": 1
+          },
+          {
+            "step": "diagnose",
+            "outcome": "admitted",
+            "prefix_length": 27,
+            "appended": 1
+          },
+          {
+            "step": "settle",
+            "outcome": "admitted",
+            "prefix_length": 30,
+            "appended": 1
+          },
+          {
+            "step": "settle again",
+            "outcome": "Not Yet",
+            "prefix_length": 31,
+            "appended": 0
+          }
+        ],
+        "diagnosis": "admitted",
+        "settlement": "admitted",
+        "posted_units": 65,
+        "settlement_candidate": {
+          "case": "B",
+          "ref": "settlement/B",
+          "plan_ref": "plan/B",
+          "policy_ref": "policy/B",
+          "diag_ref": "cold_chain/B",
+          "evidence": [
+            "B/temperature",
+            "B/calibration",
+            "B/quality"
+          ],
+          "contract": "order/B",
+          "asset": "settlement-unit",
+          "beneficiary": "buyer/B",
+          "primary_payer": "carrier/B",
+          "guarantor": "guarantor/B",
+          "primary": 45,
+          "supplemental": 20,
+          "credit": 65,
+          "origin": "fresh",
+          "publication": 0
+        },
+        "admitted_record_length": 31,
+        "tip": "c9dab669b1d42d9f260612815c9889b7784b85b5634572f4aab4765a5f6a55d6",
+        "replay_errors": 0,
+        "record_id": "gateway_only_231"
+      },
+      {
+        "mode": "gateway_only",
+        "order": [
+          3,
+          1,
+          2
+        ],
+        "temperatures_in_arrival_order": [
+          7,
+          6,
+          12
+        ],
+        "reported_maximum": 12,
+        "invocation_log": [
+          {
+            "step": "gateway maximum",
+            "outcome": "admitted",
+            "prefix_length": 26,
+            "appended": 1
+          },
+          {
+            "step": "diagnose",
+            "outcome": "admitted",
+            "prefix_length": 27,
+            "appended": 1
+          },
+          {
+            "step": "settle",
+            "outcome": "admitted",
+            "prefix_length": 30,
+            "appended": 1
+          },
+          {
+            "step": "settle again",
+            "outcome": "Not Yet",
+            "prefix_length": 31,
+            "appended": 0
+          }
+        ],
+        "diagnosis": "admitted",
+        "settlement": "admitted",
+        "posted_units": 65,
+        "settlement_candidate": {
+          "case": "B",
+          "ref": "settlement/B",
+          "plan_ref": "plan/B",
+          "policy_ref": "policy/B",
+          "diag_ref": "cold_chain/B",
+          "evidence": [
+            "B/temperature",
+            "B/calibration",
+            "B/quality"
+          ],
+          "contract": "order/B",
+          "asset": "settlement-unit",
+          "beneficiary": "buyer/B",
+          "primary_payer": "carrier/B",
+          "guarantor": "guarantor/B",
+          "primary": 45,
+          "supplemental": 20,
+          "credit": 65,
+          "origin": "fresh",
+          "publication": 0
+        },
+        "admitted_record_length": 31,
+        "tip": "c9dab669b1d42d9f260612815c9889b7784b85b5634572f4aab4765a5f6a55d6",
+        "replay_errors": 0,
+        "record_id": "gateway_only_312"
+      },
+      {
+        "mode": "gateway_only",
+        "order": [
+          3,
+          2,
+          1
+        ],
+        "temperatures_in_arrival_order": [
+          7,
+          12,
+          6
+        ],
+        "reported_maximum": 12,
+        "invocation_log": [
+          {
+            "step": "gateway maximum",
+            "outcome": "admitted",
+            "prefix_length": 26,
+            "appended": 1
+          },
+          {
+            "step": "diagnose",
+            "outcome": "admitted",
+            "prefix_length": 27,
+            "appended": 1
+          },
+          {
+            "step": "settle",
+            "outcome": "admitted",
+            "prefix_length": 30,
+            "appended": 1
+          },
+          {
+            "step": "settle again",
+            "outcome": "Not Yet",
+            "prefix_length": 31,
+            "appended": 0
+          }
+        ],
+        "diagnosis": "admitted",
+        "settlement": "admitted",
+        "posted_units": 65,
+        "settlement_candidate": {
+          "case": "B",
+          "ref": "settlement/B",
+          "plan_ref": "plan/B",
+          "policy_ref": "policy/B",
+          "diag_ref": "cold_chain/B",
+          "evidence": [
+            "B/temperature",
+            "B/calibration",
+            "B/quality"
+          ],
+          "contract": "order/B",
+          "asset": "settlement-unit",
+          "beneficiary": "buyer/B",
+          "primary_payer": "carrier/B",
+          "guarantor": "guarantor/B",
+          "primary": 45,
+          "supplemental": 20,
+          "credit": 65,
+          "origin": "fresh",
+          "publication": 0
+        },
+        "admitted_record_length": 31,
+        "tip": "c9dab669b1d42d9f260612815c9889b7784b85b5634572f4aab4765a5f6a55d6",
+        "replay_errors": 0,
+        "record_id": "gateway_only_321"
+      }
+    ],
+    "checked_window": [
+      {
+        "mode": "checked_window",
+        "order": [
+          1,
+          2,
+          3
+        ],
+        "temperatures_in_arrival_order": [
+          6,
+          12,
+          7
+        ],
+        "reported_maximum": 12,
+        "invocation_log": [
+          {
+            "step": "reading 1",
+            "outcome": "admitted",
+            "prefix_length": 28,
+            "appended": 1
+          },
+          {
+            "step": "reading 2",
+            "outcome": "admitted",
+            "prefix_length": 29,
+            "appended": 1
+          },
+          {
+            "step": "reading 3",
+            "outcome": "admitted",
+            "prefix_length": 30,
+            "appended": 1
+          },
+          {
+            "step": "gateway maximum",
+            "outcome": "admitted",
+            "prefix_length": 31,
+            "appended": 1
+          },
+          {
+            "step": "diagnose",
+            "outcome": "admitted",
+            "prefix_length": 32,
+            "appended": 1
+          },
+          {
+            "step": "settle",
+            "outcome": "admitted",
+            "prefix_length": 35,
+            "appended": 1
+          },
+          {
+            "step": "settle again",
+            "outcome": "Not Yet",
+            "prefix_length": 36,
+            "appended": 0
+          }
+        ],
+        "diagnosis": "admitted",
+        "settlement": "admitted",
+        "posted_units": 65,
+        "settlement_candidate": {
+          "case": "B",
+          "ref": "settlement/B",
+          "plan_ref": "plan/B",
+          "policy_ref": "policy/B",
+          "diag_ref": "cold_chain/B",
+          "evidence": [
+            "B/temperature",
+            "B/calibration",
+            "B/quality"
+          ],
+          "contract": "order/B",
+          "asset": "settlement-unit",
+          "beneficiary": "buyer/B",
+          "primary_payer": "carrier/B",
+          "guarantor": "guarantor/B",
+          "primary": 45,
+          "supplemental": 20,
+          "credit": 65,
+          "origin": "fresh",
+          "publication": 0
+        },
+        "admitted_record_length": 36,
+        "tip": "de5984ccc5c1d125778774bae49820aed9ba00009db667f1e53d216c8abb936d",
+        "replay_errors": 0,
+        "record_id": "checked_window_123"
+      },
+      {
+        "mode": "checked_window",
+        "order": [
+          1,
+          3,
+          2
+        ],
+        "temperatures_in_arrival_order": [
+          6,
+          7,
+          12
+        ],
+        "reported_maximum": 12,
+        "invocation_log": [
+          {
+            "step": "reading 1",
+            "outcome": "admitted",
+            "prefix_length": 28,
+            "appended": 1
+          },
+          {
+            "step": "reading 3",
+            "outcome": "admitted",
+            "prefix_length": 29,
+            "appended": 1
+          },
+          {
+            "step": "reading 2",
+            "outcome": "admitted",
+            "prefix_length": 30,
+            "appended": 1
+          },
+          {
+            "step": "gateway maximum",
+            "outcome": "admitted",
+            "prefix_length": 31,
+            "appended": 1
+          },
+          {
+            "step": "diagnose",
+            "outcome": "admitted",
+            "prefix_length": 32,
+            "appended": 1
+          },
+          {
+            "step": "settle",
+            "outcome": "admitted",
+            "prefix_length": 35,
+            "appended": 1
+          },
+          {
+            "step": "settle again",
+            "outcome": "Not Yet",
+            "prefix_length": 36,
+            "appended": 0
+          }
+        ],
+        "diagnosis": "admitted",
+        "settlement": "admitted",
+        "posted_units": 65,
+        "settlement_candidate": {
+          "case": "B",
+          "ref": "settlement/B",
+          "plan_ref": "plan/B",
+          "policy_ref": "policy/B",
+          "diag_ref": "cold_chain/B",
+          "evidence": [
+            "B/temperature",
+            "B/calibration",
+            "B/quality"
+          ],
+          "contract": "order/B",
+          "asset": "settlement-unit",
+          "beneficiary": "buyer/B",
+          "primary_payer": "carrier/B",
+          "guarantor": "guarantor/B",
+          "primary": 45,
+          "supplemental": 20,
+          "credit": 65,
+          "origin": "fresh",
+          "publication": 0
+        },
+        "admitted_record_length": 36,
+        "tip": "b6c874db49c37d38dabb63511933c791ab05e4208740af704c5cbcd318cb8cc4",
+        "replay_errors": 0,
+        "record_id": "checked_window_132"
+      },
+      {
+        "mode": "checked_window",
+        "order": [
+          2,
+          1,
+          3
+        ],
+        "temperatures_in_arrival_order": [
+          12,
+          6,
+          7
+        ],
+        "reported_maximum": 12,
+        "invocation_log": [
+          {
+            "step": "reading 2",
+            "outcome": "admitted",
+            "prefix_length": 28,
+            "appended": 1
+          },
+          {
+            "step": "reading 1",
+            "outcome": "admitted",
+            "prefix_length": 29,
+            "appended": 1
+          },
+          {
+            "step": "reading 3",
+            "outcome": "admitted",
+            "prefix_length": 30,
+            "appended": 1
+          },
+          {
+            "step": "gateway maximum",
+            "outcome": "admitted",
+            "prefix_length": 31,
+            "appended": 1
+          },
+          {
+            "step": "diagnose",
+            "outcome": "admitted",
+            "prefix_length": 32,
+            "appended": 1
+          },
+          {
+            "step": "settle",
+            "outcome": "admitted",
+            "prefix_length": 35,
+            "appended": 1
+          },
+          {
+            "step": "settle again",
+            "outcome": "Not Yet",
+            "prefix_length": 36,
+            "appended": 0
+          }
+        ],
+        "diagnosis": "admitted",
+        "settlement": "admitted",
+        "posted_units": 65,
+        "settlement_candidate": {
+          "case": "B",
+          "ref": "settlement/B",
+          "plan_ref": "plan/B",
+          "policy_ref": "policy/B",
+          "diag_ref": "cold_chain/B",
+          "evidence": [
+            "B/temperature",
+            "B/calibration",
+            "B/quality"
+          ],
+          "contract": "order/B",
+          "asset": "settlement-unit",
+          "beneficiary": "buyer/B",
+          "primary_payer": "carrier/B",
+          "guarantor": "guarantor/B",
+          "primary": 45,
+          "supplemental": 20,
+          "credit": 65,
+          "origin": "fresh",
+          "publication": 0
+        },
+        "admitted_record_length": 36,
+        "tip": "70d4d96f4ef9bb41b9fb06d5d1ba29b10b65b7af3d81f3ee6394b506c9646252",
+        "replay_errors": 0,
+        "record_id": "checked_window_213"
+      },
+      {
+        "mode": "checked_window",
+        "order": [
+          2,
+          3,
+          1
+        ],
+        "temperatures_in_arrival_order": [
+          12,
+          7,
+          6
+        ],
+        "reported_maximum": 12,
+        "invocation_log": [
+          {
+            "step": "reading 2",
+            "outcome": "admitted",
+            "prefix_length": 28,
+            "appended": 1
+          },
+          {
+            "step": "reading 3",
+            "outcome": "admitted",
+            "prefix_length": 29,
+            "appended": 1
+          },
+          {
+            "step": "reading 1",
+            "outcome": "admitted",
+            "prefix_length": 30,
+            "appended": 1
+          },
+          {
+            "step": "gateway maximum",
+            "outcome": "admitted",
+            "prefix_length": 31,
+            "appended": 1
+          },
+          {
+            "step": "diagnose",
+            "outcome": "admitted",
+            "prefix_length": 32,
+            "appended": 1
+          },
+          {
+            "step": "settle",
+            "outcome": "admitted",
+            "prefix_length": 35,
+            "appended": 1
+          },
+          {
+            "step": "settle again",
+            "outcome": "Not Yet",
+            "prefix_length": 36,
+            "appended": 0
+          }
+        ],
+        "diagnosis": "admitted",
+        "settlement": "admitted",
+        "posted_units": 65,
+        "settlement_candidate": {
+          "case": "B",
+          "ref": "settlement/B",
+          "plan_ref": "plan/B",
+          "policy_ref": "policy/B",
+          "diag_ref": "cold_chain/B",
+          "evidence": [
+            "B/temperature",
+            "B/calibration",
+            "B/quality"
+          ],
+          "contract": "order/B",
+          "asset": "settlement-unit",
+          "beneficiary": "buyer/B",
+          "primary_payer": "carrier/B",
+          "guarantor": "guarantor/B",
+          "primary": 45,
+          "supplemental": 20,
+          "credit": 65,
+          "origin": "fresh",
+          "publication": 0
+        },
+        "admitted_record_length": 36,
+        "tip": "00b2343cc3daf89a79e191ef78a4a742b3c5cfcdff058ef4dae7f3f4001bb4d0",
+        "replay_errors": 0,
+        "record_id": "checked_window_231"
+      },
+      {
+        "mode": "checked_window",
+        "order": [
+          3,
+          1,
+          2
+        ],
+        "temperatures_in_arrival_order": [
+          7,
+          6,
+          12
+        ],
+        "reported_maximum": 12,
+        "invocation_log": [
+          {
+            "step": "reading 3",
+            "outcome": "admitted",
+            "prefix_length": 28,
+            "appended": 1
+          },
+          {
+            "step": "reading 1",
+            "outcome": "admitted",
+            "prefix_length": 29,
+            "appended": 1
+          },
+          {
+            "step": "reading 2",
+            "outcome": "admitted",
+            "prefix_length": 30,
+            "appended": 1
+          },
+          {
+            "step": "gateway maximum",
+            "outcome": "admitted",
+            "prefix_length": 31,
+            "appended": 1
+          },
+          {
+            "step": "diagnose",
+            "outcome": "admitted",
+            "prefix_length": 32,
+            "appended": 1
+          },
+          {
+            "step": "settle",
+            "outcome": "admitted",
+            "prefix_length": 35,
+            "appended": 1
+          },
+          {
+            "step": "settle again",
+            "outcome": "Not Yet",
+            "prefix_length": 36,
+            "appended": 0
+          }
+        ],
+        "diagnosis": "admitted",
+        "settlement": "admitted",
+        "posted_units": 65,
+        "settlement_candidate": {
+          "case": "B",
+          "ref": "settlement/B",
+          "plan_ref": "plan/B",
+          "policy_ref": "policy/B",
+          "diag_ref": "cold_chain/B",
+          "evidence": [
+            "B/temperature",
+            "B/calibration",
+            "B/quality"
+          ],
+          "contract": "order/B",
+          "asset": "settlement-unit",
+          "beneficiary": "buyer/B",
+          "primary_payer": "carrier/B",
+          "guarantor": "guarantor/B",
+          "primary": 45,
+          "supplemental": 20,
+          "credit": 65,
+          "origin": "fresh",
+          "publication": 0
+        },
+        "admitted_record_length": 36,
+        "tip": "52bdb97183d0e08252e78a3b36be34b219b122532aea5cff86a0940021033c9c",
+        "replay_errors": 0,
+        "record_id": "checked_window_312"
+      },
+      {
+        "mode": "checked_window",
+        "order": [
+          3,
+          2,
+          1
+        ],
+        "temperatures_in_arrival_order": [
+          7,
+          12,
+          6
+        ],
+        "reported_maximum": 12,
+        "invocation_log": [
+          {
+            "step": "reading 3",
+            "outcome": "admitted",
+            "prefix_length": 28,
+            "appended": 1
+          },
+          {
+            "step": "reading 2",
+            "outcome": "admitted",
+            "prefix_length": 29,
+            "appended": 1
+          },
+          {
+            "step": "reading 1",
+            "outcome": "admitted",
+            "prefix_length": 30,
+            "appended": 1
+          },
+          {
+            "step": "gateway maximum",
+            "outcome": "admitted",
+            "prefix_length": 31,
+            "appended": 1
+          },
+          {
+            "step": "diagnose",
+            "outcome": "admitted",
+            "prefix_length": 32,
+            "appended": 1
+          },
+          {
+            "step": "settle",
+            "outcome": "admitted",
+            "prefix_length": 35,
+            "appended": 1
+          },
+          {
+            "step": "settle again",
+            "outcome": "Not Yet",
+            "prefix_length": 36,
+            "appended": 0
+          }
+        ],
+        "diagnosis": "admitted",
+        "settlement": "admitted",
+        "posted_units": 65,
+        "settlement_candidate": {
+          "case": "B",
+          "ref": "settlement/B",
+          "plan_ref": "plan/B",
+          "policy_ref": "policy/B",
+          "diag_ref": "cold_chain/B",
+          "evidence": [
+            "B/temperature",
+            "B/calibration",
+            "B/quality"
+          ],
+          "contract": "order/B",
+          "asset": "settlement-unit",
+          "beneficiary": "buyer/B",
+          "primary_payer": "carrier/B",
+          "guarantor": "guarantor/B",
+          "primary": 45,
+          "supplemental": 20,
+          "credit": 65,
+          "origin": "fresh",
+          "publication": 0
+        },
+        "admitted_record_length": 36,
+        "tip": "b97a373ac3c41a09534572bc26bddb0a7c9ccc3eeddfa53cd2b9c04c5d3c1937",
+        "replay_errors": 0,
+        "record_id": "checked_window_321"
+      }
+    ]
+  },
+  "additional_cases": {
+    "duplicate_and_delay": {
+      "mode": "checked_window",
+      "order": [
+        1,
+        2,
+        3
+      ],
+      "temperatures_in_arrival_order": [
+        6,
+        12,
+        7
+      ],
+      "reported_maximum": 12,
+      "invocation_log": [
+        {
+          "step": "reading 1",
+          "outcome": "admitted",
+          "prefix_length": 27,
+          "appended": 1
+        },
+        {
+          "step": "same packet again",
+          "outcome": "false",
+          "prefix_length": 28,
+          "appended": 0
+        },
+        {
+          "step": "device outside fixture",
+          "outcome": "false",
+          "prefix_length": 28,
+          "appended": 0
+        },
+        {
+          "step": "premature maximum",
+          "outcome": "false",
+          "prefix_length": 28,
+          "appended": 0
+        },
+        {
+          "step": "incomplete window",
+          "outcome": "Not Yet",
+          "prefix_length": 28,
+          "appended": 0
+        },
+        {
+          "step": "reading 2",
+          "outcome": "admitted",
+          "prefix_length": 28,
+          "appended": 1
+        },
+        {
+          "step": "reading 3",
+          "outcome": "admitted",
+          "prefix_length": 29,
+          "appended": 1
+        },
+        {
+          "step": "gateway maximum",
+          "outcome": "admitted",
+          "prefix_length": 30,
+          "appended": 1
+        },
+        {
+          "step": "before calibration",
+          "outcome": "Not Yet",
+          "prefix_length": 31,
+          "appended": 0
+        },
+        {
+          "step": "late calibration",
+          "outcome": "admitted",
+          "prefix_length": 31,
+          "appended": 1
+        },
+        {
+          "step": "diagnose",
+          "outcome": "admitted",
+          "prefix_length": 32,
+          "appended": 1
+        },
+        {
+          "step": "settle",
+          "outcome": "admitted",
+          "prefix_length": 35,
+          "appended": 1
+        },
+        {
+          "step": "settle again",
+          "outcome": "Not Yet",
+          "prefix_length": 36,
+          "appended": 0
+        }
+      ],
+      "diagnosis": "admitted",
+      "settlement": "admitted",
+      "posted_units": 65,
+      "settlement_candidate": {
+        "case": "B",
+        "ref": "settlement/B",
+        "plan_ref": "plan/B",
+        "policy_ref": "policy/B",
+        "diag_ref": "cold_chain/B",
+        "evidence": [
+          "B/temperature",
+          "B/calibration",
+          "B/quality"
+        ],
+        "contract": "order/B",
+        "asset": "settlement-unit",
+        "beneficiary": "buyer/B",
+        "primary_payer": "carrier/B",
+        "guarantor": "guarantor/B",
+        "primary": 45,
+        "supplemental": 20,
+        "credit": 65,
+        "origin": "fresh",
+        "publication": 0
+      },
+      "admitted_record_length": 36,
+      "tip": "dafee839af96d4fd853dc4d6f4cd6a55839c4e53d63eb03de46281b110d724ab",
+      "replay_errors": 0,
+      "record_id": "duplicate_and_delay"
+    },
+    "excluded": {
+      "mode": "checked_window",
+      "order": [
+        1,
+        2,
+        3
+      ],
+      "temperatures_in_arrival_order": [
+        6,
+        12,
+        7
+      ],
+      "reported_maximum": 12,
+      "invocation_log": [
+        {
+          "step": "reading 1",
+          "outcome": "admitted",
+          "prefix_length": 28,
+          "appended": 1
+        },
+        {
+          "step": "reading 2",
+          "outcome": "admitted",
+          "prefix_length": 29,
+          "appended": 1
+        },
+        {
+          "step": "reading 3",
+          "outcome": "admitted",
+          "prefix_length": 30,
+          "appended": 1
+        },
+        {
+          "step": "gateway maximum",
+          "outcome": "admitted",
+          "prefix_length": 31,
+          "appended": 1
+        },
+        {
+          "step": "diagnose",
+          "outcome": "admitted",
+          "prefix_length": 32,
+          "appended": 1
+        },
+        {
+          "step": "settle",
+          "outcome": "false",
+          "prefix_length": 35,
+          "appended": 0
+        }
+      ],
+      "diagnosis": "admitted",
+      "settlement": "false",
+      "posted_units": 0,
+      "settlement_candidate": {
+        "case": "B",
+        "ref": "settlement/B",
+        "plan_ref": "plan/B",
+        "policy_ref": "policy/B",
+        "diag_ref": "cold_chain/B",
+        "evidence": [
+          "B/temperature",
+          "B/calibration",
+          "B/quality"
+        ],
+        "contract": "order/B",
+        "asset": "settlement-unit",
+        "beneficiary": "buyer/B",
+        "primary_payer": "carrier/B",
+        "guarantor": "guarantor/B",
+        "primary": 45,
+        "supplemental": 20,
+        "credit": 65,
+        "origin": "fresh",
+        "publication": 0
+      },
+      "admitted_record_length": 35,
+      "tip": "7fccd651caac5f587e7864f4fad31f605a221bd41d524dd24dec75970efd8ac1",
+      "replay_errors": 0,
+      "record_id": "excluded"
+    },
+    "unverified_low_summary": {
+      "mode": "gateway_only",
+      "order": [
+        1,
+        2,
+        3
+      ],
+      "temperatures_in_arrival_order": [
+        6,
+        12,
+        7
+      ],
+      "reported_maximum": 7,
+      "invocation_log": [
+        {
+          "step": "gateway maximum",
+          "outcome": "admitted",
+          "prefix_length": 26,
+          "appended": 1
+        },
+        {
+          "step": "diagnose",
+          "outcome": "Not Yet",
+          "prefix_length": 27,
+          "appended": 0
+        }
+      ],
+      "diagnosis": "Not Yet",
+      "settlement": "not invoked",
+      "posted_units": 0,
+      "settlement_candidate": null,
+      "admitted_record_length": 27,
+      "tip": "593ec46b4cad0d39c1310876ff402e8de494f7943613a0860824df5cc6f7da8c",
+      "replay_errors": 0,
+      "record_id": "unverified_low_summary"
+    },
+    "checked_low_summary": {
+      "mode": "checked_window",
+      "order": [
+        1,
+        2,
+        3
+      ],
+      "temperatures_in_arrival_order": [
+        6,
+        12,
+        7
+      ],
+      "reported_maximum": 7,
+      "invocation_log": [
+        {
+          "step": "reading 1",
+          "outcome": "admitted",
+          "prefix_length": 28,
+          "appended": 1
+        },
+        {
+          "step": "reading 2",
+          "outcome": "admitted",
+          "prefix_length": 29,
+          "appended": 1
+        },
+        {
+          "step": "reading 3",
+          "outcome": "admitted",
+          "prefix_length": 30,
+          "appended": 1
+        },
+        {
+          "step": "gateway maximum",
+          "outcome": "false",
+          "prefix_length": 31,
+          "appended": 0
+        },
+        {
+          "step": "diagnose",
+          "outcome": "Not Yet",
+          "prefix_length": 31,
+          "appended": 0
+        }
+      ],
+      "diagnosis": "Not Yet",
+      "settlement": "not invoked",
+      "posted_units": 0,
+      "settlement_candidate": null,
+      "admitted_record_length": 31,
+      "tip": "4789f031c395774ff8ea6c196c0deff5c9244815bbb4d40b99ddee703fd96b77",
+      "replay_errors": 0,
+      "record_id": "checked_low_summary"
+    },
+    "checked_high_summary": {
+      "mode": "checked_window",
+      "order": [
+        1,
+        2,
+        3
+      ],
+      "temperatures_in_arrival_order": [
+        6,
+        12,
+        7
+      ],
+      "reported_maximum": 14,
+      "invocation_log": [
+        {
+          "step": "reading 1",
+          "outcome": "admitted",
+          "prefix_length": 28,
+          "appended": 1
+        },
+        {
+          "step": "reading 2",
+          "outcome": "admitted",
+          "prefix_length": 29,
+          "appended": 1
+        },
+        {
+          "step": "reading 3",
+          "outcome": "admitted",
+          "prefix_length": 30,
+          "appended": 1
+        },
+        {
+          "step": "gateway maximum",
+          "outcome": "false",
+          "prefix_length": 31,
+          "appended": 0
+        },
+        {
+          "step": "diagnose",
+          "outcome": "Not Yet",
+          "prefix_length": 31,
+          "appended": 0
+        }
+      ],
+      "diagnosis": "Not Yet",
+      "settlement": "not invoked",
+      "posted_units": 0,
+      "settlement_candidate": null,
+      "admitted_record_length": 31,
+      "tip": "4789f031c395774ff8ea6c196c0deff5c9244815bbb4d40b99ddee703fd96b77",
+      "replay_errors": 0,
+      "record_id": "checked_high_summary"
+    },
+    "nominal_correct": {
+      "mode": "checked_window",
+      "order": [
+        1,
+        2,
+        3
+      ],
+      "temperatures_in_arrival_order": [
+        6,
+        7,
+        7
+      ],
+      "reported_maximum": 7,
+      "invocation_log": [
+        {
+          "step": "reading 1",
+          "outcome": "admitted",
+          "prefix_length": 28,
+          "appended": 1
+        },
+        {
+          "step": "reading 2",
+          "outcome": "admitted",
+          "prefix_length": 29,
+          "appended": 1
+        },
+        {
+          "step": "reading 3",
+          "outcome": "admitted",
+          "prefix_length": 30,
+          "appended": 1
+        },
+        {
+          "step": "gateway maximum",
+          "outcome": "admitted",
+          "prefix_length": 31,
+          "appended": 1
+        },
+        {
+          "step": "diagnose",
+          "outcome": "Not Yet",
+          "prefix_length": 32,
+          "appended": 0
+        }
+      ],
+      "diagnosis": "Not Yet",
+      "settlement": "not invoked",
+      "posted_units": 0,
+      "settlement_candidate": null,
+      "admitted_record_length": 32,
+      "tip": "a0a797828bb73d11a8c78eb155a3137080fce2abe69935952b66510205a99b07",
+      "replay_errors": 0,
+      "record_id": "nominal_correct"
+    },
+    "nominal_wrong_unchecked": {
+      "mode": "gateway_only",
+      "order": [
+        1,
+        2,
+        3
+      ],
+      "temperatures_in_arrival_order": [
+        6,
+        7,
+        7
+      ],
+      "reported_maximum": 12,
+      "invocation_log": [
+        {
+          "step": "gateway maximum",
+          "outcome": "admitted",
+          "prefix_length": 26,
+          "appended": 1
+        },
+        {
+          "step": "diagnose",
+          "outcome": "admitted",
+          "prefix_length": 27,
+          "appended": 1
+        },
+        {
+          "step": "settle",
+          "outcome": "admitted",
+          "prefix_length": 30,
+          "appended": 1
+        },
+        {
+          "step": "settle again",
+          "outcome": "Not Yet",
+          "prefix_length": 31,
+          "appended": 0
+        }
+      ],
+      "diagnosis": "admitted",
+      "settlement": "admitted",
+      "posted_units": 65,
+      "settlement_candidate": {
+        "case": "B",
+        "ref": "settlement/B",
+        "plan_ref": "plan/B",
+        "policy_ref": "policy/B",
+        "diag_ref": "cold_chain/B",
+        "evidence": [
+          "B/temperature",
+          "B/calibration",
+          "B/quality"
+        ],
+        "contract": "order/B",
+        "asset": "settlement-unit",
+        "beneficiary": "buyer/B",
+        "primary_payer": "carrier/B",
+        "guarantor": "guarantor/B",
+        "primary": 45,
+        "supplemental": 20,
+        "credit": 65,
+        "origin": "fresh",
+        "publication": 0
+      },
+      "admitted_record_length": 31,
+      "tip": "c9dab669b1d42d9f260612815c9889b7784b85b5634572f4aab4765a5f6a55d6",
+      "replay_errors": 0,
+      "record_id": "nominal_wrong_unchecked"
+    },
+    "nominal_wrong_checked": {
+      "mode": "checked_window",
+      "order": [
+        1,
+        2,
+        3
+      ],
+      "temperatures_in_arrival_order": [
+        6,
+        7,
+        7
+      ],
+      "reported_maximum": 12,
+      "invocation_log": [
+        {
+          "step": "reading 1",
+          "outcome": "admitted",
+          "prefix_length": 28,
+          "appended": 1
+        },
+        {
+          "step": "reading 2",
+          "outcome": "admitted",
+          "prefix_length": 29,
+          "appended": 1
+        },
+        {
+          "step": "reading 3",
+          "outcome": "admitted",
+          "prefix_length": 30,
+          "appended": 1
+        },
+        {
+          "step": "gateway maximum",
+          "outcome": "false",
+          "prefix_length": 31,
+          "appended": 0
+        },
+        {
+          "step": "diagnose",
+          "outcome": "Not Yet",
+          "prefix_length": 31,
+          "appended": 0
+        }
+      ],
+      "diagnosis": "Not Yet",
+      "settlement": "not invoked",
+      "posted_units": 0,
+      "settlement_candidate": null,
+      "admitted_record_length": 31,
+      "tip": "9edb705f15c4667e388bd3c8fe8f35b0a98899e4008354503f5c1758810a6055",
+      "replay_errors": 0,
+      "record_id": "nominal_wrong_checked"
+    }
+  }
+}
