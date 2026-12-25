@@ -7,7 +7,7 @@ two experiments of §4.9 on ZTES Minimal 0.1.5.**
 The checks are the supplement of manuscript version 1.25 (in preparation), then titled *Deterministic
 Admission and Minimal Evidence of Event Order for M2M Payments on Blockchains with Evolving Rules* and
 from version 1.28 *Minimal Evidence of Event Order for Deterministic Agents under Evolving Rules*.
-Sections and tables below are numbered as in version 1.28; the supplement's own README keeps the
+Sections and tables below are numbered as in versions 1.28 and 1.29; the supplement's own README keeps the
 numbers of version 1.25, and [`PAPER.md`](../PAPER.md) gives both. The
 programs, their results and the tables of single cases are in [`supplement-v1.25/`](supplement-v1.25),
 unchanged: the content of the archive `Admission_Semantics_M2M_Blockchain_v1.25_provera.zip`

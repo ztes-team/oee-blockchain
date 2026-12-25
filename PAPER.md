@@ -3,8 +3,9 @@
 This page maps the current manuscript to the code. It is the one place to update when the manuscript
 gets a new version; the other pages describe the code and refer to sections by number.
 
-**Current manuscript:** version 1.28 (25 December 2026), *Minimal Evidence of Event Order for
-Deterministic Agents under Evolving Rules*, in preparation, in Serbian. Versions up to 1.27 were titled
+**Current manuscript:** version 1.29 (25 December 2026), *Minimal Evidence of Event Order for
+Deterministic Agents under Evolving Rules*, in preparation, in Serbian. Version 1.29 keeps every
+section and table number of version 1.28, so the map below holds for both. Versions up to 1.27 were titled
 *Deterministic Admission and Minimal Evidence of Event Order for M2M Payments on Blockchains with
 Evolving Rules*. The base paper is cited by version 8 (all versions:
 https://doi.org/10.5281/zenodo.20474341).
@@ -23,7 +24,7 @@ of the GDPR, Art. 5(1)(c); the paper does not claim legal compliance.
 
 ## Sections and tables
 
-| Manuscript 1.28 | What it states | Where in this repository |
+| Manuscript 1.28–1.29 | What it states | Where in this repository |
 |---|---|---|
 | §1.1 | One order, two grounds with the same outcome | Fabric case C1: [`fabric/cases/C1.json`](fabric/cases/C1.json), chaincode `consent` |
 | §§3.3, 4.8, Table 14 | The debit contract and a change of rule carried by an event | [`systems/debit-rule-change`](systems/debit-rule-change/DESIGN.md); Fabric case C6, chaincode `debit` |
@@ -47,7 +48,7 @@ Frozen material keeps the numbers of the version it was written for: the supplem
 (`checks/supplement-v1.25`, `checks/review-v1.25`), and the registered designs
 (`experiments/order-evidence/DESIGN.md`, `fabric/DESIGN.md`).
 
-| Versions 1.25 and 1.26 | Version 1.27 | Version 1.28 | Table |
+| Versions 1.25 and 1.26 | Version 1.27 | Versions 1.28 and 1.29 | Table |
 |---|---|---|---|
 | 1–16 | 1–16 | 1–16 | unchanged |
 | — | 17 | 17 | Cases executed on Hyperledger Fabric |

@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-* Harmonised with manuscript version 1.28, now titled *Minimal Evidence of Event Order for
+* Harmonised with manuscript versions 1.28 and 1.29, now titled *Minimal Evidence of Event Order for
   Deterministic Agents under Evolving Rules*. New `PAPER.md`: the map from the sections and tables of
   the current manuscript to the code, and the table numbers of earlier versions. The README states the
   scope beyond payments (agents deciding deterministically under changing rules, data minimisation)
@@ -10,7 +10,7 @@
   version 1.28 (Theorem 5: Table 21, Theorem 7: Table 22, Proposition 10: Table 23); `CITATION.cff`
   and `.zenodo.json` carry the new title of the paper and of the repository, mention the verification
   on Fabric and add keywords. Frozen material (the supplement, its review, the registered designs)
-  keeps its numbers.
+  keeps its numbers. The list of related repositories names OEE Evolutive Consensus.
 * `fabric/REVIEWING.md`: the reviewer's guide to the Fabric results: checking the recordings with
   Python alone (3.9 or newer), and the local conditions and steps for running the cases again; linked
   from the README, whose list of planned work no longer names the Fabric verification.
