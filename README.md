@@ -38,6 +38,8 @@ the GDPR, Art. 5(1)(c); it is not a claim of legal compliance.
 | See whether a consignee can detect a wrong temperature report | [The cold-chain probe](experiments/cold-chain/README.md) |
 | See the same contract executed on Hyperledger Fabric | [Verification on Fabric](fabric/README.md) |
 | Check the Fabric results as a reviewer | [The reviewer's guide](fabric/REVIEWING.md) |
+| See whether a proof can stay within its purpose and still be ready for audit | [Purpose limitation (X24)](experiments/purpose-limitation/README.md) |
+| See what a verifier receives from a Fabric ledger, in blocks and bytes | [Disclosure on Fabric (X25)](experiments/fabric-disclosure/README.md) |
 | Run everything again | [Run it](#run-it) |
 | Find the substrate and the other applications | [Related repositories](#related-repositories) |
 | See what changed | [Changelog](CHANGELOG.md) |
@@ -49,6 +51,8 @@ pip install -r requirements.txt                       # Python 3.12 or later; in
 python experiments/order-evidence/run.py --check      # computes every result again and compares (a few seconds)
 python -m pytest -q                                   # the checks of the systems, the study and the finite checks
 python checks/run.py                                  # the twelve finite checks that need only Python (about 40 s)
+python experiments/purpose-limitation/run.py --check  # study X24 (under a second)
+python experiments/fabric-disclosure/run.py --check   # study X25, on the recorded ledgers (under a second)
 ```
 
 The three finite checks that execute systems, and the cold-chain probe, read an unmodified checkout of
@@ -70,12 +74,20 @@ python experiments/cold-chain/check.py --ztes .ztes-minimal
 | [`experiments/cold-chain/`](experiments/cold-chain/README.md) | an exploratory probe: a wrong maximum temperature, admitted or refused depending on what the record keeps |
 | [`examples/`](examples/README.md) | `payment` and `passage/snapshot`, copied unchanged from ZTES Minimal 0.1.5, with their digests |
 | [`fabric/`](fabric/README.md) | the same contract on Hyperledger Fabric (study X23): chaincodes, client, scripts, six cases, the recorded ledgers and an independent verifier; every prediction holds on both recordings (cloud and laptop) |
+| [`experiments/purpose-limitation/`](experiments/purpose-limitation/README.md) | study X24: whether a shortest proof of the outcome discloses the history beyond its purpose, and what purpose limitation costs if the history is asked for later (Table 13) |
+| [`experiments/fabric-disclosure/`](experiments/fabric-disclosure/README.md) | study X25: positions, pairs, blocks and bytes a verifier receives from the recorded Fabric ledgers with a shortest proof |
 | [`systems/`](systems/debit-rule-change/DESIGN.md) | systems of this repository: a debit under a changing rule (§4.8, Table 14), executed on ZTES Minimal |
 | `tests/` | the copies match their digests, each system meets its expected end and replays, every prediction of the study holds, the finite checks give their stored results |
 | [`PAPER.md`](PAPER.md) | the map from the sections and tables of the current manuscript to the code, and the table numbers of earlier versions |
 
 ## The results in brief
 
+* **Purpose limitation** (X24, the 170 pairs of Table 13). Every shortest proof of the outcome is either
+  within its purpose or ready for audit, never both; in 6 pairs every shortest proof discloses the
+  consent act, and a proof that does not is one comparison longer. Keeping the first proof within its
+  purpose costs 0, 1 or 2 comparisons later (104, 60 and 6 pairs).
+* **Disclosure on Fabric** (X25). Each disclosed position costs the whole block that holds it (about
+  5 KB here); a proof of the history needs 2–5 blocks, 10–25 KB.
 * **The second transfer** (`payment`, 168 orders of the surrounding events). The outcome needs one
   confirmation, the override; the history it rests on needs two or three.
 * **A rule of the scheduler** (136 orders). Known to the verifier, it cheapens the direct proof of the
@@ -112,7 +124,8 @@ companion; both give their stored results again on ZTES Minimal 0.1.5.
 
 The verification on Hyperledger Fabric, study X23, was registered, executed and recorded twice on
 25 December 2026, in the cloud workspace of the authors' session and on their laptop
-([results](fabric/README.md#results)).
+([results](fabric/README.md#results)). Studies X24 and X25 were registered and run the same day, for
+manuscript version 1.30.
 
 ## Planned
 

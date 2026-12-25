@@ -14,6 +14,8 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python -m pytest -q
       - run: python experiments/order-evidence/run.py --check
+      - run: python experiments/purpose-limitation/run.py --check
+      - run: python experiments/fabric-disclosure/run.py --check
       # the checks that execute systems read an unmodified checkout of ZTES Minimal 0.1.5
       - run: |
           git clone --quiet https://github.com/ztes-team/ztes-minimal .ztes-minimal

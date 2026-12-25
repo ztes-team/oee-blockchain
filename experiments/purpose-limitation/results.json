@@ -1,0 +1,39 @@
+{
+  "orders": 355,
+  "pairs": 997,
+  "pairs_d1": 170,
+  "categories": {
+    "all": 6,
+    "none": 104,
+    "some": 60
+  },
+  "categories_by_cut": {
+    "ACG all": 6,
+    "ACG none": 36,
+    "ACG some": 43,
+    "AG none": 68,
+    "AG some": 17
+  },
+  "a0_minus_a": {
+    "all 1": 6,
+    "none 0": 104,
+    "some 0": 60
+  },
+  "cost_of_purpose_limitation": {
+    "all 2": 6,
+    "none 0": 104,
+    "some 1": 60
+  },
+  "complement_violations": 0,
+  "C_rule_violations": 0,
+  "pairs_d0": 827,
+  "pairs_d0_with_purpose_limited_proof": 0,
+  "predictions": {
+    "P1": true,
+    "P2": true,
+    "P3": true,
+    "P4": true,
+    "P5": true
+  },
+  "agrees_with_supplement_dopune_csv": true
+}

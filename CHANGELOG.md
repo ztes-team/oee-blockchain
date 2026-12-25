@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+* Studies X24 and X25, registered before any code (`experiments/purpose-limitation/DESIGN.md`,
+  `experiments/fabric-disclosure/DESIGN.md`) and run on 25 December 2026. X24: on the 170 pairs of
+  Table 13 every shortest proof of Q is either within its purpose or ready for audit, never both; in six
+  pairs the purpose-limited proof is one comparison longer; all five predictions hold, and the shortest
+  proofs agree with the supplement row by row. X25: positions, pairs, blocks and bytes a verifier
+  receives from the recorded Fabric ledgers with a shortest proof; M1–M3 hold after one correction of
+  the program, recorded under Changes in its design. Tests in `tests/test_purpose_limitation.py` and
+  `tests/test_fabric_disclosure.py`; README, PAPER.md and the CI list them.
 * Harmonised with manuscript versions 1.28 and 1.29, now titled *Minimal Evidence of Event Order for
   Deterministic Agents under Evolving Rules*. New `PAPER.md`: the map from the sections and tables of
   the current manuscript to the code, and the table numbers of earlier versions. The README states the

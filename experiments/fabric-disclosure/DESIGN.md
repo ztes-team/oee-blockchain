@@ -68,4 +68,11 @@ themselves be personal data.
 
 ## Changes
 
-None yet.
+1. *After the first run, 25 December 2026.* The first run reported M3 as failed. The cause was an error
+   in the program, not in the ledgers: the stream `transfers` of C4 contains D itself, and the check
+   compared D with itself. D is now left out of the events of the streams that B names. No definition,
+   prediction or measured quantity changed; with the correction M1–M3 hold.
+2. *Reading of §3, recorded with the results.* Among the shortest proofs of a goal the program takes the
+   one with the fewest bytes, and among those the first in sorted order. For Q in the run ACGDH of C3
+   (both recordings) this is the proof that also proves B; a shortest proof of Q that leaves B open has
+   the same size and almost the same bytes. The column `shortest_Q_not_proving_B_exists` records it.

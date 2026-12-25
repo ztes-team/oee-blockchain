@@ -40,6 +40,8 @@ of the GDPR, Art. 5(1)(c); the paper does not claim legal compliance.
 | Table 21 | The six pairs of extreme costs for a = 3, b = 5, d = 4 (Theorem 5) | `joint_prices.py` |
 | Table 22 | Realisable sets of costs for b from 0 to 5 (Theorem 7) | `cost_sets.py` (`brojevi.csv`), `audit7.py` |
 | §5.5, Table 18 | Transfer to other domains | text only; the [cold-chain probe](experiments/cold-chain/README.md) is a small example outside payments, not part of the paper |
+| §§1.4, 5.5 (manuscript 1.30) | Purpose limitation and readiness for audit | [`experiments/purpose-limitation`](experiments/purpose-limitation/README.md) (study X24) |
+| §§4.10, 5.4 (manuscript 1.30) | What a verifier receives from a Fabric ledger | [`experiments/fabric-disclosure`](experiments/fabric-disclosure/README.md) (study X25) |
 | Data statement | Where the archive, the Fabric recordings and the reviewer's guide are | this repository |
 
 ## Table numbers in earlier versions

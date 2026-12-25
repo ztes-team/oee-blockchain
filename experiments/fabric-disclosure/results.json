@@ -1,0 +1,64 @@
+{
+  "recordings": [
+    "cloud-2026-12-25",
+    "testnet-2026-12-25"
+  ],
+  "runs": 20,
+  "share_of_ledger_bytes": {
+    "Q": {
+      "min": 0.0475,
+      "max": 0.2921
+    },
+    "B": {
+      "min": 0.0937,
+      "max": 0.3633
+    }
+  },
+  "share_of_ledger_bytes_without_config": {
+    "Q": {
+      "min": 0.1262,
+      "max": 0.4418
+    },
+    "B": {
+      "min": 0.2488,
+      "max": 0.5493
+    }
+  },
+  "share_of_blocks": {
+    "Q": {
+      "min": 0.0909,
+      "max": 0.4
+    },
+    "B": {
+      "min": 0.1818,
+      "max": 0.5
+    }
+  },
+  "share_of_window_positions": {
+    "Q": {
+      "min": 0.2222,
+      "max": 0.8
+    },
+    "B": {
+      "min": 0.3333,
+      "max": 1.0
+    }
+  },
+  "share_of_pairs_fixed": {
+    "Q": {
+      "min": 0.6,
+      "max": 0.8
+    },
+    "B": {
+      "min": 0.7222,
+      "max": 1.0
+    }
+  },
+  "Q_proof_chosen_proves_B": 2,
+  "runs_with_a_shortest_Q_proof_not_proving_B": 20,
+  "predictions": {
+    "M1": true,
+    "M2": true,
+    "M3": true
+  }
+}

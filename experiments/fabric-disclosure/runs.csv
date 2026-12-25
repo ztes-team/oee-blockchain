@@ -1,0 +1,41 @@
+recording,case,run,goal,size,proof,window_transactions,positions_disclosed,pairs,pairs_known,pairs_fixed_after_proof,pairs_open_after_proof,pairs_open_after_every_shortest,D_fixed_with_every_event_of_B_streams,blocks_needed,headers_between,blocks_ledger,blocks_config,bytes_proof,bytes_window_envelopes,bytes_ledger,bytes_ledger_without_config,proves_B,shortest_Q_not_proving_B_exists
+cloud-2026-12-25,C2,aDc,Q,0,∅,3,1,3,2,2,1,1,False,1,0,9,1,5099,11822,63651,40396,False,True
+cloud-2026-12-25,C2,aDc,B,1,Dc,3,2,3,2,3,0,0,True,2,0,9,1,10049,11822,63651,40396,True,
+cloud-2026-12-25,C2,acD,Q,0,∅,3,1,3,2,2,1,1,False,1,0,9,1,5103,11822,63684,40429,False,True
+cloud-2026-12-25,C2,acD,B,1,cD,3,2,3,2,3,0,0,True,2,0,9,1,10059,11822,63684,40429,True,
+cloud-2026-12-25,C3,ACGDH,Q,3,CD DH GD,5,4,10,2,8,2,2,True,4,0,10,1,19976,19612,68656,45398,True,True
+cloud-2026-12-25,C3,ACGDH,B,3,CD DH GD,5,4,10,2,8,2,2,True,4,0,10,1,19976,19612,68656,45398,True,
+cloud-2026-12-25,C3,AGDCH,Q,3,AD DH GD,5,4,10,2,6,4,4,False,4,1,10,1,20058,19621,68668,45410,False,True
+cloud-2026-12-25,C3,AGDCH,B,4,AD DC DH GD,5,5,10,2,8,2,2,True,5,0,10,1,24945,19621,68668,45410,True,
+cloud-2026-12-25,C4,cut1,Q,1,DO,9,2,36,23,25,11,11,False,2,2,13,1,10404,36310,84609,61352,False,True
+cloud-2026-12-25,C4,cut1,B,2,DO DR3,9,3,36,23,31,5,5,True,3,1,13,1,15380,36310,84609,61352,True,
+cloud-2026-12-25,C4,cut2,Q,1,OD,9,2,36,23,24,12,12,False,2,1,13,1,10345,36343,84645,61388,False,True
+cloud-2026-12-25,C4,cut2,B,2,DR3 OD,9,3,36,23,32,4,4,True,3,1,13,1,15393,36343,84645,61388,True,
+cloud-2026-12-25,C4,cut3,Q,1,DO,9,2,36,23,25,11,11,False,2,1,13,1,10344,36373,84674,61417,False,True
+cloud-2026-12-25,C4,cut3,B,3,DF3 DO R3D,9,4,36,23,29,7,7,True,4,3,13,1,20674,36373,84674,61417,True,
+cloud-2026-12-25,C4,cut4,Q,1,DO,9,2,36,23,25,11,11,False,2,0,13,1,10286,36405,84704,61447,False,True
+cloud-2026-12-25,C4,cut4,B,2,DO F3D,9,3,36,23,29,7,7,True,3,1,13,1,15495,36405,84704,61447,True,
+cloud-2026-12-25,C4,cut5,Q,1,OD,9,2,36,23,24,12,12,False,2,1,13,1,10362,36408,84710,61453,False,True
+cloud-2026-12-25,C4,cut5,B,3,DF3 OD R3D,9,4,36,23,28,8,8,True,4,3,13,1,20692,36408,84710,61453,True,
+cloud-2026-12-25,C4,cut6,Q,1,OD,9,2,36,23,24,12,12,False,2,1,13,1,10377,36436,84741,61484,False,True
+cloud-2026-12-25,C4,cut6,B,2,F3D OD,9,3,36,23,26,10,10,True,3,1,13,1,15513,36436,84741,61484,True,
+testnet-2026-12-25,C2,aDc,Q,0,∅,3,1,3,2,2,1,1,False,1,0,11,3,5101,11817,107358,40424,False,True
+testnet-2026-12-25,C2,aDc,B,1,Dc,3,2,3,2,3,0,0,True,2,0,11,3,10057,11817,107358,40424,True,
+testnet-2026-12-25,C2,acD,Q,0,∅,3,1,3,2,2,1,1,False,1,0,11,3,5104,11820,107362,40430,False,True
+testnet-2026-12-25,C2,acD,B,1,cD,3,2,3,2,3,0,0,True,2,0,11,3,10058,11820,107362,40430,True,
+testnet-2026-12-25,C3,ACGDH,Q,3,CD DH GD,5,4,10,2,8,2,2,True,4,0,12,3,19981,19617,112353,45406,True,True
+testnet-2026-12-25,C3,ACGDH,B,3,CD DH GD,5,4,10,2,8,2,2,True,4,0,12,3,19981,19617,112353,45406,True,
+testnet-2026-12-25,C3,AGDCH,Q,3,AD DH GD,5,4,10,2,6,4,4,False,4,1,12,3,20058,19618,112348,45404,False,True
+testnet-2026-12-25,C3,AGDCH,B,4,AD DC DH GD,5,5,10,2,8,2,2,True,5,0,12,3,24941,19618,112348,45404,True,
+testnet-2026-12-25,C4,cut1,Q,1,DO,9,2,36,23,25,11,11,False,2,2,15,3,10399,36305,128287,61348,False,True
+testnet-2026-12-25,C4,cut1,B,2,DO DR3,9,3,36,23,31,5,5,True,3,1,15,3,15375,36305,128287,61348,True,
+testnet-2026-12-25,C4,cut2,Q,1,OD,9,2,36,23,24,12,12,False,2,1,15,3,10344,36339,128325,61385,False,True
+testnet-2026-12-25,C4,cut2,B,2,DR3 OD,9,3,36,23,32,4,4,True,3,1,15,3,15394,36339,128325,61385,True,
+testnet-2026-12-25,C4,cut3,Q,1,DO,9,2,36,23,25,11,11,False,2,1,15,3,10344,36367,128347,61409,False,True
+testnet-2026-12-25,C4,cut3,B,3,DF3 DO R3D,9,4,36,23,29,7,7,True,4,3,15,3,20671,36367,128347,61409,True,
+testnet-2026-12-25,C4,cut4,Q,1,DO,9,2,36,23,25,11,11,False,2,0,15,3,10285,36394,128379,61438,False,True
+testnet-2026-12-25,C4,cut4,B,2,DO F3D,9,3,36,23,29,7,7,True,3,1,15,3,15492,36394,128379,61438,True,
+testnet-2026-12-25,C4,cut5,Q,1,OD,9,2,36,23,24,12,12,False,2,1,15,3,10356,36399,128382,61442,False,True
+testnet-2026-12-25,C4,cut5,B,3,DF3 OD R3D,9,4,36,23,28,8,8,True,4,3,15,3,20684,36399,128382,61442,True,
+testnet-2026-12-25,C4,cut6,Q,1,OD,9,2,36,23,24,12,12,False,2,1,15,3,10374,36435,128414,61476,False,True
+testnet-2026-12-25,C4,cut6,B,2,F3D OD,9,3,36,23,26,10,10,True,3,1,15,3,15512,36435,128414,61476,True,
