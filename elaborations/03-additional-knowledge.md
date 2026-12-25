@@ -64,6 +64,8 @@ condition (2) is tested, and the least number is computed separately from (1). T
 | Covering overestimates the cost | 201 | 41 |
 | Total | 475 | 475 |
 
+The cost by covering is therefore right in 274 of the 475 cases (123 + 82 + 69) for P, and in 434 for P⁺.
+
 For P⁺, H2 holds in 308 cases and Lemma 3 extends the procedure to 45 more, 353 in all. In 81 cases the least
 numbers agree although some sufficient sets miss a boundary event, so checking the number alone would
 hide part of the difference. In the remaining 41 not even all common pairwise relations explain how little

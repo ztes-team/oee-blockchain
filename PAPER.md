@@ -4,7 +4,7 @@ This page maps the current manuscript to the repository and keeps the numbers of
 the one place to update when the manuscript gets a new version. The other pages refer to statements
 (theorems, propositions) and to [elaborations](elaborations/README.md), whose numbers do not change.
 
-**Current manuscript:** version 1.33 (25 December 2026), *Minimal Evidence of Event Order for
+**Current manuscript:** version 1.34 (25 December 2026), *Minimal Evidence of Event Order for
 Deterministic Agents under Evolving Rules*, in preparation, in Serbian. Versions up to 1.27 were titled
 *Deterministic Admission and Minimal Evidence of Event Order for M2M Payments on Blockchains with
 Evolving Rules*. The base paper is cited by version 8 (all versions:
@@ -33,7 +33,7 @@ of the GDPR, Art. 5(1)(c); the paper does not claim legal compliance.
 
 ## From the paper to the repository
 
-| Manuscript 1.33 | What it states | Where in this repository |
+| Manuscript 1.34 | What it states | Where in this repository |
 |---|---|---|
 | §1.1, Figure 1 | One order, two grounds with the same outcome | [figure](elaborations/figures/figure-1-two-histories.svg); Fabric case C1: [`fabric/cases/C1.json`](fabric/cases/C1.json), chaincode `consent` |
 | §§3.9, 4.6.3 | What a verifier may know besides the order | [Elaboration 3](elaborations/03-additional-knowledge.md) |
@@ -65,14 +65,15 @@ of elaborations give section numbers of the current manuscript.
 
 ### Sections
 
-Version 1.33 explains every claim in one place and leaves short references elsewhere. The example of §4.6
-moved into §4.3.2, so §§4.7–4.10 became §§4.6–4.9, and §§5.1–5.4 were joined into §§5.1 and 5.2. The five
-properties of a system, (S1)–(S5) in Proposition 11 of versions 1.30–1.32, are (i)–(v) in §1.4. Version
-1.32 joined the subsections of §§4.3 and 4.7 and moved the proofs of §§4.3.8–4.3.15 and of Proposition 10
-to Appendix A. Version 1.28 added §1.4, so §§1.4 and 1.5 of earlier versions became §§1.5 and 1.6. Every
-other section keeps its number.
+Version 1.34 harmonises the terms of the paper and changes no number ([the
+terms](elaborations/README.md#terms-of-the-paper)). Version 1.33 explains every claim in one place and
+leaves short references elsewhere. The example of §4.6 moved into §4.3.2, so §§4.7–4.10 became §§4.6–4.9,
+and §§5.1–5.4 were joined into §§5.1 and 5.2. The five properties of a system, (S1)–(S5) in Proposition
+11 of versions 1.30–1.32, are (i)–(v) in §1.4. Version 1.32 joined the subsections of §§4.3 and 4.7 and
+moved the proofs of §§4.3.8–4.3.15 and of Proposition 10 to Appendix A. Version 1.28 added §1.4, so §§1.4
+and 1.5 of earlier versions became §§1.5 and 1.6. Every other section keeps its number.
 
-| Versions 1.25–1.31 | Version 1.32 | Version 1.33 |
+| Versions 1.25–1.31 | Version 1.32 | Versions 1.33, 1.34 |
 |---|---|---|
 | 4.3.1, 4.3.2, 4.3.3 | 4.3.1 | the same |
 | 4.3.4 | 4.3.2 | the same |
@@ -107,7 +108,7 @@ other section keeps its number.
 
 ### Tables
 
-| 1.25, 1.26 | 1.27 | 1.28–1.31 | 1.32, 1.33 | Table |
+| 1.25, 1.26 | 1.27 | 1.28–1.31 | 1.32–1.34 | Table |
 |---|---|---|---|---|
 | 1–6 | 1–6 | 1–6 | 1–6 | unchanged |
 | 7 | 7 | 7 | Elaboration 2 | When the history costs more than the outcome |

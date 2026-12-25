@@ -30,7 +30,7 @@ The predictions M1–M3 hold (M3 after the correction recorded in the design).
 
 * **A position costs a block.** On Fabric the data hash of a block is one SHA-256 over all its
   envelopes, so each disclosed position needs the whole block that holds the transaction, about 5 KB
-  here, plus the headers between the blocks (about 70 bytes each). A proof of B costs 10–25 KB.
+  here, plus the headers between the blocks (73 bytes each). A proof of B costs 10–25 KB.
 * **The shares are high because the channels are small.** Each run has its own channel of 9–15 blocks.
   The bytes of a proof grow with the number of comparisons, not with the ledger, so on a long ledger the
   share falls in proportion.

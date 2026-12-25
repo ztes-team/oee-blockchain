@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+* PAPER.md maps manuscript version 1.34, a pass of harmonisation that changes no number. The index of
+  elaborations lists the Serbian terms of the paper with the English words used here. `.zenodo.json` and
+  `CITATION.cff` name studies X24 and X25, the checks of 1.31 and the elaborations. Elaboration 2 gives the exact
+  reason why auxiliary sources do not help in the model with two streams.
 * PAPER.md maps manuscript version 1.33, which explains every claim in one place: §4.6 joined §4.3.2, §§4.7–4.10
   became §§4.6–4.9 and §§5.1–5.4 became §§5.1 and 5.2. Statements, tables, figures, equations and elaborations keep
   their numbers. Only PAPER.md and the index of elaborations now give section numbers of the current manuscript.

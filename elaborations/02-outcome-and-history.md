@@ -52,8 +52,8 @@ information.
 
 ## The example with a control stream
 
-In the model with two streams, auxiliary sources never lower the least number for B, because every source
-is already relevant. A third stream changes that. X confirms that the notices of G and A were received, Y
+In the model with two streams, auxiliary sources never lower the least number for B: under d2 the contract
+names both streams, and under d1 and d3 each boundary has at most one event. A third stream changes that. X confirms that the notices of G and A were received, Y
 precedes both H and B:
 
     G < X,  A < X,  X < Y,  Y < H,  Y < B.

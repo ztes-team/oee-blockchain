@@ -10,11 +10,10 @@ machine-to-machine payment on a blockchain; the results do not depend on it.**
 It is the executable supplement of a paper in preparation, *Minimal Evidence of Event Order for
 Deterministic Agents under Evolving Rules* (titled *Deterministic Admission and Minimal Evidence of
 Event Order for M2M Payments on Blockchains with Evolving Rules* up to version 1.27), and runs on
-[ZTES Minimal](#related-repositories), the substrate of the calculus, at a pinned release.
-The paper
+[ZTES Minimal](#related-repositories), the substrate of the calculus, at a pinned release. The paper
 states every definition, result and proof and describes each experiment; the
-[elaborations](elaborations/README.md) hold the complete tables and cases behind it, under the numbers the paper
-uses. [`PAPER.md`](PAPER.md) maps the sections and tables of every version.
+[elaborations](elaborations/README.md) hold the complete tables and cases behind it, under the numbers
+the paper uses. [`PAPER.md`](PAPER.md) maps the sections and tables of every version.
 
 ## Beyond payments
 
@@ -107,7 +106,7 @@ All 16 predictions, registered before the first run, hold. The numbers are in th
 
 * **The finite checks.** Of 355 orders of the payment model, 74 admit the order in every completion
   and 81 refuse it in every completion; in 15 of the 74 the version of the rule in force stays
-  undetermined. All 182 admissible combinations of least and greatest total costs up to b = 5 are
+  undetermined. All 336 admissible combinations of least and greatest total costs up to b = 6 are
   realised, the statements added in manuscript 1.26 hold on every case checked, and every program
   gives its stored result again ([the checks](checks/README.md)). Theorems 8 and 9 and Propositions
   12–15 of manuscript 1.31 hold on every small case tried

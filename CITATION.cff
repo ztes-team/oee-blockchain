@@ -12,19 +12,23 @@ authors:
     website: "https://github.com/ztes-team"
 abstract: >-
   The executable supplement of the paper in preparation "Minimal Evidence of Event Order for
-  Deterministic Agents under Evolving Rules" (up to version 1.27 "Deterministic Admission and Minimal
-  Evidence of Event Order for M2M Payments on Blockchains with Evolving Rules"). An agent's decision
-  is admitted by the rule in force and recorded once; a verifier that holds the complete local streams
-  of a record, but not their order, may know the outcome and still not know the history it rests on.
-  The results do not depend on the domain; the worked domain is machine-to-machine payment on a
-  blockchain. A registered study measures how many confirmations of order the verifier needs for the
-  outcome of one admission and for its history on ZTES Minimal, the substrate of the OEE calculus, on
-  the systems payment (168 and 136 orders) and passage/snapshot (46 placements). The twelve programs
-  of the manuscript's supplement and three independent programs of its review check the paper's
-  results on orders and costs on every case of bounded size; a system executes the debit under a
-  changing rule of §4.8; a second registered study executes the contract in six cases on Hyperledger
-  Fabric 2.5.17, and an independent verifier checks the recorded blocks; and an exploratory probe asks
-  whether a consignee can detect a wrong temperature report in a cold chain.
+  Deterministic Agents under Evolving Rules" (up to version 1.27 "Deterministic Admission and
+  Minimal Evidence of Event Order for M2M Payments on Blockchains with Evolving Rules"). An agent's
+  decision is admitted by the rule in force and recorded once; a verifier that holds the complete
+  local streams of a record, but not their order, may know the outcome and still not know the
+  history it rests on. The results do not depend on the domain; the worked domain is
+  machine-to-machine payment on a blockchain. A registered study measures how many confirmations of
+  order the verifier needs for the outcome of one admission and for its history on ZTES Minimal, the
+  substrate of the OEE calculus, on the systems payment (168 and 136 orders) and passage/snapshot
+  (46 placements). The twelve programs of the manuscript's supplement and three independent programs
+  of its review check the paper's results on orders and costs on every case of bounded size; a
+  further program checks the statements on computational complexity, purpose limitation and
+  generalisations; nine elaborations hold the complete tables behind the paper; a system executes a
+  debit under a changing rule; three more registered studies execute the contract in six cases on
+  Hyperledger Fabric 2.5.17, where an independent verifier checks the recorded blocks, ask whether a
+  proof can stay within its purpose and still be ready for audit, and measure what a verifier
+  receives from the recorded ledgers; and an exploratory probe asks whether a consignee can detect a
+  wrong temperature report in a cold chain.
 keywords:
   - OEE calculus
   - Zero Tier Execution Substrate (ZTES)

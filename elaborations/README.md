@@ -10,7 +10,7 @@ example "Razrada 4". The numbers are stable: they stay the same when sections an
 are renumbered. Table 13 of the paper is this list; [`PAPER.md`](../PAPER.md) maps the sections and
 tables of every version.
 
-| No. | Elaboration | Paper (1.33) | What it adds |
+| No. | Elaboration | Paper (1.34) | What it adds |
 |---|---|---|---|
 | 1 | [The payment model and its 355 orders](01-payment-model.md) | §4.6.1 | why every order is realisable, how the orders are enumerated, what varies |
 | 2 | [Outcome, activation and history](02-outcome-and-history.md) | §§4.3.2, 4.6.2 | costs by outcome, why Q and B share their proofs, the control stream |
@@ -43,6 +43,25 @@ number of confirmations that prove it: a for Q, b for B, d for B once the value 
 least supplement of a proof S of Q to a proof of B, and K(S) = a + r(S). H1–H5 are the assumptions of
 the paper; H2 says that every order in L(P) is realisable.
 
+### Terms of the paper
+
+The paper is in Serbian; these pages use the following English words for its terms.
+
+| Paper | Here | Symbol |
+|---|---|---|
+| odluka, pojava, tok | decision, event, stream | D, V |
+| izvod | extract: the complete streams and the part of their order that is known | P |
+| istorija (ostvariv red) | realisable order | h ∈ ℋ ⊆ L(P) |
+| presek | cut: the events before the decision | J |
+| istorijski osnov, osnov | the history the decision rests on, its ground | B |
+| aktivacija i ishod | activation and outcome | Q = (g, F) |
+| zahtevani tokovi | the streams the contract names | R |
+| neposredni i pomoćni izvori | direct and auxiliary sources | Z = R; Z ⊄ R |
+| potvrda, poređenje, znak | confirmation, comparison, sign | x < D or D < x |
+| dopuna | supplement of a first proof | r(S) |
+| cena, ukupna cena, višak | cost, total cost, excess over b | a, b, d; K(S); K(S) − b |
+| ograničen na svrhu, spreman za reviziju | within its purpose, ready for audit | β(S) |
+
 **Limits.** All inputs are synthetic. The enumerations test the model, the statements and the
 constructions on small cases; statements for every finite order rest on the proofs in the paper. The
 counts describe the cases enumerated and are not estimates of frequencies in real payments.
@@ -52,7 +71,7 @@ counts describe the cases enumerated and are not estimates of frequencies in rea
 The three figures of the paper are drawn by [`figures/figures.py`](figures/figures.py); the third reads
 its numbers from the stored results.
 
-| Figure | Paper (1.33) | What it shows |
+| Figure | Paper (1.34) | What it shows |
 |---|---|---|
 | [1](figures/figure-1-two-histories.svg) | §1.1 | two histories with the same outcome and a different ground |
 | [2](figures/figure-2-boundaries.svg) | §4.3.2 | the boundaries M and N, and the shortest proofs of the history from direct and from all sources |
