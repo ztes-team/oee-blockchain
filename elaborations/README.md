@@ -47,22 +47,29 @@ the paper; H2 says that every order in L(P) is realisable.
 
 ### Terms of the paper
 
-The paper is in Serbian; these pages use the following English words for its terms.
+The frozen Serbian text (version 1.39) is being translated into English. The table gives the terms of both texts and
+the words these pages have used so far. The figures already use the words of the English text.
 
-| Paper | Here | Symbol |
-|---|---|---|
-| odluka, pojava, tok | decision, event, stream | D, V |
-| izvod | extract: the complete streams and the part of their order that is known | P |
-| istorija (ostvariv red) | realisable order | h ∈ ℋ ⊆ L(P) |
-| presek | cut: the events before the decision | J |
-| istorijski osnov, osnov | the history the decision rests on, its ground | B |
-| aktivacija i ishod | activation and outcome | Q = (g, F) |
-| zahtevani tokovi | the streams the contract names | R |
-| neposredni i pomoćni izvori | direct and auxiliary sources | Z = R; Z ⊄ R |
-| potvrda, poređenje, znak | confirmation, comparison, sign | x < D or D < x |
-| dopuna | supplement of a first proof | r(S) |
-| cena, ukupna cena, višak | cost, total cost, excess over b | a, b, d; K(S); K(S) − b |
-| ograničen na svrhu, spreman za reviziju | within its purpose, ready for audit | β(S) |
+| Serbian text | English text | These pages | Symbol |
+|---|---|---|---|
+| odluka, pojava, tok | decision, event, stream | the same | D, V |
+| izvod | extract: the complete streams and the part of their order that is known | the same | P |
+| istorija (ostvariv red) | history, realizable order | realisable order | h ∈ ℋ ⊆ L(P) |
+| parcijalni poredak | partial order | order | P |
+| presek | cut: the events before the decision | the same | J |
+| istorijski osnov, osnov | historical basis, basis | the history the decision rests on, its ground | B |
+| aktivacija i ishod | activation and outcome | the same | Q = (g, F) |
+| zahtevani tokovi | required streams | the streams the contract names | R |
+| neposredni i pomoćni izvori | direct and auxiliary sources | the same | Z = R; Z ⊄ R |
+| potvrda, poređenje, znak | confirmation, comparison, sign | the same | x < D or D < x |
+| dokaz za Q, dokaz za B | evidence set for Q, for B | proof of Q, of B | S, T |
+| najkraći dokaz, najmanji dokaz | minimum evidence set | shortest proof, least proof | Γ |
+| dopuna | supplement of a first evidence set | supplement of a first proof | r(S) |
+| cena, ukupna cena, višak | cost, total cost, excess over b | the same | a, b, d; K(S); K(S) − b |
+| provera u dva koraka | two-step verification | proving in two steps | K(S) = a + r(S) |
+| ograničen na svrhu, spreman za reviziju | purpose-limited, audit-ready | within its purpose, ready for audit | β(S) |
+
+In the English text "proof" is only a mathematical proof, and "evidence" is what the issuer sends to the verifier.
 
 **Letters.** Since version 1.35 the paper gives every letter one meaning. The programs, their data, the recorded ledgers
 and the older pages keep their letters; the two sets correspond as follows.
@@ -85,7 +92,7 @@ its numbers from the stored results.
 
 | Figure | Paper (1.39) | What it shows |
 |---|---|---|
-| [1](figures/figure-1-two-histories.svg) | §1.1 | two histories with the same outcome and a different ground |
+| [1](figures/figure-1-two-histories.svg) | §1.1 | two histories with the same outcome and different bases |
 | [2](figures/figure-2-method.svg) | §3 | what the verifier receives and establishes, and the five steps by which the results were obtained and checked |
-| [3](figures/figure-3-boundaries.svg) | §4.3.2 | the boundaries M and N, and the shortest proofs of the history from direct and from all sources |
-| [4](figures/figure-4-sets-of-costs.svg) | §4.3.7 | the number of shortest first proofs by total cost, for a = b = d = 5 |
+| [3](figures/figure-3-boundaries.svg) | §4.3.2 | the boundaries M and N, and the minimum evidence sets for the basis from direct and from all sources |
+| [4](figures/figure-4-sets-of-costs.svg) | §4.3.7 | the number of minimum first evidence sets by total cost, for a = b = d = 5 |

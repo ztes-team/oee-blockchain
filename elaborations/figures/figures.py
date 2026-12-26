@@ -5,12 +5,12 @@
     python elaborations/figures/figures.py --png      # PNG files at 300 dpi beside the SVG ones
     python elaborations/figures/figures.py --data     # prints the numbers the figures show, draws nothing
 
-Figure 1: two histories with the same outcome and a different ground (§1.1).
+Figure 1: two histories with the same outcome and different bases (§1.1).
 Figure 2: the method: how the verifier gets from the extract to Q and to B, and how the results were
           obtained and checked (§3).
 Figure 3: the boundaries M and N of the actual cut in the example with a control stream, and the confirmations that
           fix the history from direct and from auxiliary sources (Theorem 3).
-Figure 4: how many shortest first proofs of the outcome give each total cost, for a = b = d = 5:
+Figure 4: how many minimum first evidence sets for Q give each total cost, for a = b = d = 5:
           direct sources (Proposition 9) and two sets of costs with auxiliary sources (Theorem 7).
 
 The numbers of Figure 3 are computed here from the order; those of Figure 4 are read from the tables of
@@ -30,26 +30,26 @@ BLUE, ORANGE = "#257de0", "#f47230"          # validated pair: before D, after D
 
 TEXT = {
     "en": {
-        "h": ["History 1", "History 2"], "G": "change of\nrule d1 → d2", "D": "order of 30",
-        "same": "Outcome: admitted, balance 40 → 10", "g1": "Ground: d2, the payee's\nsignature was required",
-        "g2": "Ground: d1, the payee's\nsignature was not required", "ask": "The extract shows the content of both events. One comparison tells the histories apart: G < D or D < G.",
+        "h": ["History 1", "History 2"], "G": "change of\nrule d1 → d2", "D": "instruction\nfor 30",
+        "same": "Outcome: accepted, balance 40 → 10", "g1": "Basis: d2, the payee’s\nsignature was required",
+        "g2": "Basis: d1, the payee’s\nsignature was not required", "ask": "The extract shows the contents of both events. One comparison distinguishes the histories: G < D or D < G.",
         "ma": "(a) What the verifier receives and what it establishes",
         "issuer": "Issuer", "issuer2": "has the record,\nknows order $h_0$", "verifier": "Verifier", "verifier2": "knows only what\nit has received",
-        "run": "the criterion judges\na proposal: D", "possible": "every order in $\\mathcal{H}$\nis possible", "q": "Q = (g, F)\nestablished",
-        "bb": "ground B\nestablished", "m1": "extract:\nstreams and P", "m2": "first proof S:\na comparisons", "m3": "request\nfor B",
+        "run": "the criterion evaluates\na proposal: D", "possible": "every history in $\\mathcal{H}$\nis possible", "q": "Q = (g, F)\nestablished",
+        "bb": "basis B\nestablished", "m1": "extract:\nstreams and P", "m2": "first evidence set S:\na comparisons", "m3": "request\nfor B",
         "m4": "supplement:\nr(S) comparisons", "total": "total cost K(S) = a + r(S)",
         "mb": "(b) How the results were obtained and checked",
         "steps": [("1  Model", "definitions and\nassumptions H1–H5", "§3"), ("2  Proofs", "theorems for every\nfinite order", "§§4.1–4.3, App. A"),
-                  ("3  Enumeration", "small cases,\nseparate programs", "§4.6, App. B"), ("4  Execution", "ZTES Minimal,\nchosen orders", "§§4.6–4.8"),
+                  ("3  Enumeration", "small cases,\nseparate programs", "§4.6, App. B"), ("4  Execution", "ZTES Minimal,\nprescribed orders", "§§4.6–4.8"),
                   ("5  Real ledger", "Hyperledger Fabric,\nfrom its blocks", "§4.9")],
-        "back": "in steps 4 and 5 expected values are written before the program; a departure leads back to the model or the program",
+        "back": "in steps 4 and 5, expected values are written before the program; a deviation leads back to the model or the program",
         "lanes": ["Rule", "Control", "Consent"], "cut": "decision D",
-        "p1": "(a) Direct sources: four comparisons", "p2": "(b) Control stream admitted: two comparisons",
+        "p1": "(a) Direct sources: four comparisons", "p2": "(b) Control stream allowed: two comparisons",
         "M": "M: last required events before D", "N": "N: first required events after D",
         "conf": "confirmed comparison with D", "known": "order known from the extract",
-        "x": "Total cost K(S)", "y": "Shortest first proofs of Q",
-        "t": ["(a) Direct sources:\nevery cost, {0} proofs", "(b) Auxiliary sources, E = {{0, …, 5}}:\nevery cost, {0} proofs",
-              "(c) Auxiliary sources, E = {{0, 2, 5}}:\ngaps, {0} proofs"], "none": "none",
+        "x": "Total cost K(S)", "y": "Minimum first evidence sets",
+        "t": ["(a) Direct sources:\nevery cost, {0} evidence sets", "(b) Auxiliary sources, E = {{0, …, 5}}:\nevery cost, {0} evidence sets",
+              "(c) Auxiliary sources, E = {{0, 2, 5}}:\ngaps, {0} evidence sets"], "none": "none",
     },
     "sr": {
         "h": ["Istorija 1", "Istorija 2"], "G": "promena\npravila d1 → d2", "D": "nalog od 30",
@@ -91,7 +91,7 @@ def closure(edges):
 
 
 def boundaries():
-    """M and N of Theorem 3, and the least confirmations from direct and from all sources."""
+    """M and N of Theorem 3, and the minimum confirmations from direct and from all sources."""
     rel = closure(EDGES)
     events = {e for pair in EDGES for e in pair}
     before, after = REQUIRED & CUT, REQUIRED - CUT
@@ -122,7 +122,7 @@ def histogram(cell):
 
 
 def sets_of_costs():
-    """Total cost -> number of shortest first proofs, for a = b = d = 5."""
+    """Total cost -> number of minimum first evidence sets, for a = b = d = 5."""
     chain = next(r for r in rows("lanci.csv") if (r["U"], r["b"]) == ("5", "5"))
     shift = int(chain["a"])
     out = [{shift + r: n for r, n in histogram(chain["histogram"]).items()}]

@@ -1081,8 +1081,8 @@ z
 " style="fill: #257de0; stroke: #257de0; stroke-width: 1.8; stroke-linecap: round"/>
    </g>
    <g id="text_7">
-    <!-- first proof S: -->
-    <g style="fill: #191919" transform="translate(247.075 78.67625) scale(0.08 -0.08)">
+    <!-- first evidence set S: -->
+    <g style="fill: #191919" transform="translate(220.55625 79.47625) scale(0.08 -0.08)">
      <defs>
       <path id="TeXGyreHeros-Regular-7e" d="M 1651 2918 
 L 1651 3354 
@@ -1115,43 +1115,6 @@ L 2150 3859
 L 2816 3859 
 z
 " transform="scale(0.015625)"/>
-      <path id="TeXGyreHeros-Regular-55" d="M 3347 1645 
-C 3347 2771 2797 3450 1907 3450 
-C 1453 3450 1088 3245 838 2848 
-L 838 3354 
-L 352 3354 
-L 352 -1395 
-L 883 -1395 
-L 883 403 
-C 1165 58 1478 -96 1914 -96 
-C 2778 -96 3347 576 3347 1645 
-z
-M 2790 1658 
-C 2790 896 2400 403 1818 403 
-C 1254 403 883 864 883 1651 
-C 883 2438 1254 2950 1818 2950 
-C 2406 2950 2790 2458 2790 1658 
-z
-" transform="scale(0.015625)"/>
-      <path id="TeXGyreHeros-Regular-38" d="M 1651 2918 
-L 1651 3354 
-L 1094 3354 
-L 1094 3878 
-C 1094 4102 1222 4218 1466 4218 
-C 1510 4218 1530 4218 1651 4211 
-L 1651 4653 
-C 1530 4678 1459 4685 1350 4685 
-C 858 4685 563 4403 563 3923 
-L 563 3354 
-L 115 3354 
-L 115 2918 
-L 563 2918 
-L 563 0 
-L 1094 0 
-L 1094 2918 
-L 1651 2918 
-z
-" transform="scale(0.015625)"/>
       <path id="TeXGyreHeros-Regular-62" d="M 3974 1280 
 C 3974 1856 3616 2278 2982 2451 
 L 1811 2765 
@@ -1177,17 +1140,44 @@ z
      <use xlink:href="#TeXGyreHeros-Regular-63" transform="translate(83.796875 0)"/>
      <use xlink:href="#TeXGyreHeros-Regular-6a" transform="translate(133.296875 0)"/>
      <use xlink:href="#TeXGyreHeros-Regular-68" transform="translate(161.09375 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-55" transform="translate(188.890625 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-61" transform="translate(244.484375 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-52" transform="translate(277.28125 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-52" transform="translate(332.875 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-38" transform="translate(388.46875 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-68" transform="translate(416.265625 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-62" transform="translate(444.0625 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-2d" transform="translate(510.765625 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-33" transform="translate(188.890625 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-71" transform="translate(242.984375 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-43" transform="translate(292.984375 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-30" transform="translate(315.1875 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-33" transform="translate(370.78125 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-4e" transform="translate(426.375 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-2c" transform="translate(481.96875 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-33" transform="translate(531.96875 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-68" transform="translate(587.5625 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-63" transform="translate(615.359375 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-33" transform="translate(665.359375 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-6a" transform="translate(719.953125 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-68" transform="translate(747.75 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-62" transform="translate(775.546875 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-2d" transform="translate(842.25 0)"/>
     </g>
     <!-- a comparisons -->
     <g style="fill: #191919" transform="translate(238.1075 88.11625) scale(0.08 -0.08)">
+     <defs>
+      <path id="TeXGyreHeros-Regular-55" d="M 3347 1645 
+C 3347 2771 2797 3450 1907 3450 
+C 1453 3450 1088 3245 838 2848 
+L 838 3354 
+L 352 3354 
+L 352 -1395 
+L 883 -1395 
+L 883 403 
+C 1165 58 1478 -96 1914 -96 
+C 2778 -96 3347 576 3347 1645 
+z
+M 2790 1658 
+C 2790 896 2400 403 1818 403 
+C 1254 403 883 864 883 1651 
+C 883 2438 1254 2950 1818 2950 
+C 2406 2950 2790 2458 2790 1658 
+z
+" transform="scale(0.015625)"/>
+     </defs>
      <use xlink:href="#TeXGyreHeros-Regular-1d"/>
      <use xlink:href="#TeXGyreHeros-Regular-68" transform="translate(55.59375 0)"/>
      <use xlink:href="#TeXGyreHeros-Regular-2c" transform="translate(83.390625 0)"/>
@@ -1262,6 +1252,25 @@ z
     <!-- for B -->
     <g style="fill: #191919" transform="translate(334.545 89.028125) scale(0.08 -0.08)">
      <defs>
+      <path id="TeXGyreHeros-Regular-38" d="M 1651 2918 
+L 1651 3354 
+L 1094 3354 
+L 1094 3878 
+C 1094 4102 1222 4218 1466 4218 
+C 1510 4218 1530 4218 1651 4211 
+L 1651 4653 
+C 1530 4678 1459 4685 1350 4685 
+C 858 4685 563 4403 563 3923 
+L 563 3354 
+L 115 3354 
+L 115 2918 
+L 563 2918 
+L 563 0 
+L 1094 0 
+L 1094 2918 
+L 1651 2918 
+z
+" transform="scale(0.015625)"/>
       <path id="TeXGyreHeros-Regular-23" d="M 3987 1331 
 C 3987 1894 3731 2234 3136 2464 
 C 3558 2662 3782 3008 3782 3482 
@@ -1590,8 +1599,8 @@ z
 " style="fill: #191919; stroke: #191919; stroke-width: 1.2; stroke-linecap: round"/>
    </g>
    <g id="text_12">
-    <!-- in steps 4 and 5 expected values are written before the program; a departure leads back to the model or the program -->
-    <g style="fill: #5c5c5c" transform="translate(31.650625 265.784125) scale(0.08 -0.08)">
+    <!-- in steps 4 and 5, expected values are written before the program; a deviation leads back to the model or the program -->
+    <g style="fill: #5c5c5c" transform="translate(31.79 265.784125) scale(0.08 -0.08)">
      <defs>
       <path id="TeXGyreHeros-Regular-3a" d="M 3328 1088 
 L 3328 1594 
@@ -1704,129 +1713,111 @@ z
      <use xlink:href="#TeXGyreHeros-Regular-30" transform="translate(564.953125 0)"/>
      <use xlink:href="#TeXGyreHeros-Regular-68" transform="translate(620.546875 0)"/>
      <use xlink:href="#TeXGyreHeros-Regular-39" transform="translate(648.34375 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-68" transform="translate(703.9375 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-33" transform="translate(731.734375 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-75" transform="translate(784.828125 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-55" transform="translate(834.828125 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-33" transform="translate(890.421875 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-2c" transform="translate(946.015625 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-6a" transform="translate(996.015625 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-33" transform="translate(1022.3125 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-30" transform="translate(1077.90625 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-68" transform="translate(1133.5 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-71" transform="translate(1161.296875 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-1d" transform="translate(1209.296875 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-49" transform="translate(1264.890625 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-6e" transform="translate(1287.09375 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-33" transform="translate(1342.6875 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-63" transform="translate(1398.28125 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-68" transform="translate(1448.28125 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-1d" transform="translate(1476.078125 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-61" transform="translate(1531.671875 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-33" transform="translate(1563.96875 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-68" transform="translate(1619.5625 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-73" transform="translate(1647.359375 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-61" transform="translate(1719.5625 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-43" transform="translate(1752.859375 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-6a" transform="translate(1775.0625 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-2e" transform="translate(703.9375 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-68" transform="translate(731.734375 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-33" transform="translate(759.53125 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-75" transform="translate(812.625 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-55" transform="translate(862.625 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-33" transform="translate(918.21875 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-2c" transform="translate(973.8125 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-6a" transform="translate(1023.8125 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-33" transform="translate(1050.109375 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-30" transform="translate(1105.703125 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-68" transform="translate(1161.296875 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-71" transform="translate(1189.09375 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-1d" transform="translate(1237.09375 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-49" transform="translate(1292.6875 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-6e" transform="translate(1314.890625 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-33" transform="translate(1370.484375 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-63" transform="translate(1426.078125 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-68" transform="translate(1476.078125 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-1d" transform="translate(1503.875 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-61" transform="translate(1559.46875 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-33" transform="translate(1591.765625 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-68" transform="translate(1647.359375 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-73" transform="translate(1675.15625 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-61" transform="translate(1747.359375 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-43" transform="translate(1780.65625 0)"/>
      <use xlink:href="#TeXGyreHeros-Regular-6a" transform="translate(1802.859375 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-33" transform="translate(1829.15625 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-4e" transform="translate(1884.75 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-68" transform="translate(1940.34375 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-24" transform="translate(1968.140625 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-33" transform="translate(2023.734375 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-38" transform="translate(2079.328125 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-52" transform="translate(2106.125 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-61" transform="translate(2161.71875 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-33" transform="translate(2194.015625 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-68" transform="translate(2249.609375 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-6a" transform="translate(2277.40625 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-40" transform="translate(2304.703125 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-33" transform="translate(2360.296875 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-68" transform="translate(2415.890625 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-55" transform="translate(2443.6875 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-61" transform="translate(2499.28125 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-52" transform="translate(2532.078125 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-3c" transform="translate(2587.671875 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-61" transform="translate(2643.265625 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-1d" transform="translate(2676.0625 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-4c" transform="translate(2731.65625 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-64" transform="translate(2814.953125 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-68" transform="translate(2842.75 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-1d" transform="translate(2870.546875 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-68" transform="translate(2926.140625 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-30" transform="translate(2953.9375 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-33" transform="translate(3009.53125 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-55" transform="translate(3065.125 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-1d" transform="translate(3120.71875 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-61" transform="translate(3176.3125 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-6a" transform="translate(3212.609375 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-6e" transform="translate(3240.40625 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-61" transform="translate(3296 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-33" transform="translate(3328.296875 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-68" transform="translate(3383.890625 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-49" transform="translate(3411.6875 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-33" transform="translate(3433.890625 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-1d" transform="translate(3489.484375 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-30" transform="translate(3545.078125 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-63" transform="translate(3600.671875 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-68" transform="translate(3650.671875 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-24" transform="translate(3678.46875 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-1d" transform="translate(3734.0625 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-2c" transform="translate(3789.65625 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-47" transform="translate(3840.15625 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-68" transform="translate(3890.15625 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-6a" transform="translate(3917.953125 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-52" transform="translate(3944.75 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-68" transform="translate(4000.34375 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-6a" transform="translate(4028.140625 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-40" transform="translate(4055.4375 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-33" transform="translate(4111.03125 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-68" transform="translate(4166.625 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-4c" transform="translate(4194.421875 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-52" transform="translate(4277.71875 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-30" transform="translate(4333.3125 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-33" transform="translate(4388.90625 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-49" transform="translate(4444.5 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-68" transform="translate(4466.703125 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-52" transform="translate(4494.5 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-61" transform="translate(4550.09375 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-68" transform="translate(4583.390625 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-6a" transform="translate(4611.1875 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-40" transform="translate(4638.484375 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-33" transform="translate(4694.078125 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-68" transform="translate(4749.671875 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-55" transform="translate(4777.46875 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-61" transform="translate(4833.0625 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-52" transform="translate(4865.859375 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-3c" transform="translate(4921.453125 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-61" transform="translate(4977.046875 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-1d" transform="translate(5009.84375 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-4c" transform="translate(5065.4375 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-6a" transform="translate(1830.65625 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-33" transform="translate(1856.953125 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-4e" transform="translate(1912.546875 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-68" transform="translate(1968.140625 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-24" transform="translate(1995.9375 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-33" transform="translate(2051.53125 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-38" transform="translate(2107.125 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-52" transform="translate(2133.921875 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-61" transform="translate(2189.515625 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-33" transform="translate(2221.8125 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-68" transform="translate(2277.40625 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-6a" transform="translate(2305.203125 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-40" transform="translate(2332.5 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-33" transform="translate(2388.09375 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-68" transform="translate(2443.6875 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-55" transform="translate(2471.484375 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-61" transform="translate(2527.078125 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-52" transform="translate(2559.875 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-3c" transform="translate(2615.46875 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-61" transform="translate(2671.0625 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-1d" transform="translate(2703.859375 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-4c" transform="translate(2759.453125 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-64" transform="translate(2842.75 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-68" transform="translate(2870.546875 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-1d" transform="translate(2898.34375 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-68" transform="translate(2953.9375 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-30" transform="translate(2981.734375 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-33" transform="translate(3037.328125 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-71" transform="translate(3091.421875 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-43" transform="translate(3141.421875 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-1d" transform="translate(3163.625 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-6a" transform="translate(3219.21875 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-43" transform="translate(3247.015625 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-52" transform="translate(3269.21875 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-4e" transform="translate(3324.8125 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-68" transform="translate(3380.40625 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-49" transform="translate(3408.203125 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-33" transform="translate(3430.40625 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-1d" transform="translate(3486 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-30" transform="translate(3541.59375 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-63" transform="translate(3597.1875 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-68" transform="translate(3647.1875 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-24" transform="translate(3674.984375 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-1d" transform="translate(3730.578125 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-2c" transform="translate(3786.171875 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-47" transform="translate(3836.671875 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-68" transform="translate(3886.671875 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-6a" transform="translate(3914.46875 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-52" transform="translate(3941.265625 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-68" transform="translate(3996.859375 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-6a" transform="translate(4024.65625 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-40" transform="translate(4051.953125 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-33" transform="translate(4107.546875 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-68" transform="translate(4163.140625 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-4c" transform="translate(4190.9375 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-52" transform="translate(4274.234375 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-30" transform="translate(4329.828125 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-33" transform="translate(4385.421875 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-49" transform="translate(4441.015625 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-68" transform="translate(4463.21875 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-52" transform="translate(4491.015625 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-61" transform="translate(4546.609375 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-68" transform="translate(4579.90625 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-6a" transform="translate(4607.703125 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-40" transform="translate(4635 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-33" transform="translate(4690.59375 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-68" transform="translate(4746.1875 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-55" transform="translate(4773.984375 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-61" transform="translate(4829.578125 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-52" transform="translate(4862.375 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-3c" transform="translate(4917.96875 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-61" transform="translate(4973.5625 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-1d" transform="translate(5006.359375 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-4c" transform="translate(5061.953125 0)"/>
     </g>
    </g>
    <g id="text_13">
-    <!-- the criterion judges -->
-    <g style="fill: #191919" transform="translate(85.090625 43.324375) scale(0.08 -0.08)">
-     <defs>
-      <path id="TeXGyreHeros-Regular-45" d="M 979 -698 
-L 979 3354 
-L 448 3354 
-L 448 -486 
-C 448 -806 339 -947 13 -928 
-L -115 -922 
-L -115 -1376 
-C -51 -1389 -19 -1395 64 -1395 
-C 666 -1395 979 -1152 979 -698 
-z
-M 1050 3859 
-L 1050 4525 
-L 384 4525 
-L 384 3859 
-L 1050 3859 
-z
-" transform="scale(0.015625)"/>
-     </defs>
+    <!-- the criterion evaluates -->
+    <g style="fill: #191919" transform="translate(79.955 44.13625) scale(0.08 -0.08)">
      <use xlink:href="#TeXGyreHeros-Regular-6a"/>
      <use xlink:href="#TeXGyreHeros-Regular-40" transform="translate(27.296875 0)"/>
      <use xlink:href="#TeXGyreHeros-Regular-33" transform="translate(82.890625 0)"/>
@@ -1841,12 +1832,15 @@ z
      <use xlink:href="#TeXGyreHeros-Regular-52" transform="translate(409.171875 0)"/>
      <use xlink:href="#TeXGyreHeros-Regular-4e" transform="translate(464.765625 0)"/>
      <use xlink:href="#TeXGyreHeros-Regular-68" transform="translate(520.359375 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-45" transform="translate(548.15625 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-6e" transform="translate(570.359375 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-30" transform="translate(625.953125 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-3c" transform="translate(681.546875 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-33" transform="translate(737.140625 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-63" transform="translate(792.734375 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-33" transform="translate(548.15625 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-71" transform="translate(602.25 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-1d" transform="translate(650.25 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-49" transform="translate(705.84375 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-6e" transform="translate(728.046875 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-1d" transform="translate(783.640625 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-6a" transform="translate(839.234375 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-33" transform="translate(865.53125 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-63" transform="translate(921.125 0)"/>
     </g>
     <!-- a proposal: D -->
     <g style="fill: #191919" transform="translate(95.03375 52.924375) scale(0.08 -0.08)">
@@ -1883,8 +1877,8 @@ z
     </g>
    </g>
    <g id="text_14">
-    <!-- every order in $\mathcal{H}$ -->
-    <g style="fill: #191919" transform="translate(167.64 131.16) scale(0.08 -0.08)">
+    <!-- every history in $\mathcal{H}$ -->
+    <g style="fill: #191919" transform="translate(165.2 131.16) scale(0.08 -0.08)">
      <defs>
       <path id="STIXNonUnicode-Italic-7a" d="M 5408 4237 
 L 5344 4083 
@@ -1937,16 +1931,18 @@ z
      <use xlink:href="#TeXGyreHeros-Regular-61" transform="translate(161.199844 0.09375)"/>
      <use xlink:href="#TeXGyreHeros-Regular-77" transform="translate(194.499817 0.09375)"/>
      <use xlink:href="#TeXGyreHeros-Regular-68" transform="translate(244.499771 0.09375)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-52" transform="translate(272.299744 0.09375)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-61" transform="translate(327.899689 0.09375)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-30" transform="translate(361.199661 0.09375)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-33" transform="translate(416.799606 0.09375)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-61" transform="translate(472.399551 0.09375)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-68" transform="translate(505.699524 0.09375)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-43" transform="translate(533.499496 0.09375)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-4e" transform="translate(555.699478 0.09375)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-68" transform="translate(611.299423 0.09375)"/>
-     <use xlink:href="#STIXNonUnicode-Italic-7a" transform="translate(639.099396 0.09375)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-40" transform="translate(272.299744 0.09375)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-43" transform="translate(327.899689 0.09375)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-63" transform="translate(350.09967 0.09375)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-6a" transform="translate(400.099625 0.09375)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-52" transform="translate(427.899597 0.09375)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-61" transform="translate(483.499542 0.09375)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-77" transform="translate(516.799515 0.09375)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-68" transform="translate(566.799469 0.09375)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-43" transform="translate(594.599442 0.09375)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-4e" transform="translate(616.799423 0.09375)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-68" transform="translate(672.399368 0.09375)"/>
+     <use xlink:href="#STIXNonUnicode-Italic-7a" transform="translate(700.199341 0.09375)"/>
     </g>
     <!-- is possible -->
     <g style="fill: #191919" transform="translate(177.88875 140.764375) scale(0.08 -0.08)">
@@ -2042,16 +2038,15 @@ z
     </g>
    </g>
    <g id="text_16">
-    <!-- ground B -->
-    <g style="fill: #191919" transform="translate(421.189375 131.164375) scale(0.08 -0.08)">
-     <use xlink:href="#TeXGyreHeros-Regular-3c"/>
-     <use xlink:href="#TeXGyreHeros-Regular-61" transform="translate(55.59375 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-52" transform="translate(88.390625 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-6e" transform="translate(143.984375 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-4e" transform="translate(199.578125 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-30" transform="translate(255.171875 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-68" transform="translate(310.765625 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-23" transform="translate(338.5625 0)"/>
+    <!-- basis B -->
+    <g style="fill: #191919" transform="translate(424.284375 131.97625) scale(0.08 -0.08)">
+     <use xlink:href="#TeXGyreHeros-Regular-24"/>
+     <use xlink:href="#TeXGyreHeros-Regular-1d" transform="translate(55.59375 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-63" transform="translate(111.1875 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-43" transform="translate(161.1875 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-63" transform="translate(183.390625 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-68" transform="translate(233.390625 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-23" transform="translate(261.1875 0)"/>
     </g>
     <!-- established -->
     <g style="fill: #191919" transform="translate(417.189375 141.57625) scale(0.08 -0.08)">
@@ -2675,21 +2670,25 @@ z
      <use xlink:href="#TeXGyreHeros-Regular-49" transform="translate(605.578125 0)"/>
      <use xlink:href="#TeXGyreHeros-Regular-2e" transform="translate(627.78125 0)"/>
     </g>
-    <!-- chosen orders -->
-    <g style="fill: #191919" transform="translate(296.496 228.843437) scale(0.076 -0.076)">
-     <use xlink:href="#TeXGyreHeros-Regular-2c"/>
-     <use xlink:href="#TeXGyreHeros-Regular-40" transform="translate(50 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-52" transform="translate(105.59375 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-63" transform="translate(161.1875 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-33" transform="translate(211.1875 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-4e" transform="translate(266.78125 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-68" transform="translate(322.375 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-52" transform="translate(350.171875 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-61" transform="translate(405.765625 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-30" transform="translate(439.0625 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-33" transform="translate(494.65625 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-61" transform="translate(550.25 0)"/>
-     <use xlink:href="#TeXGyreHeros-Regular-63" transform="translate(584.046875 0)"/>
+    <!-- prescribed orders -->
+    <g style="fill: #191919" transform="translate(296.496 228.072156) scale(0.076 -0.076)">
+     <use xlink:href="#TeXGyreHeros-Regular-55"/>
+     <use xlink:href="#TeXGyreHeros-Regular-61" transform="translate(55.59375 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-33" transform="translate(87.890625 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-63" transform="translate(143.484375 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-2c" transform="translate(193.484375 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-61" transform="translate(243.484375 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-43" transform="translate(276.78125 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-24" transform="translate(298.984375 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-33" transform="translate(354.578125 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-30" transform="translate(410.171875 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-68" transform="translate(465.765625 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-52" transform="translate(493.5625 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-61" transform="translate(549.15625 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-30" transform="translate(582.453125 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-33" transform="translate(638.046875 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-61" transform="translate(693.640625 0)"/>
+     <use xlink:href="#TeXGyreHeros-Regular-63" transform="translate(727.4375 0)"/>
     </g>
    </g>
    <g id="text_28">

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+* The English figures use the words of the English manuscript (basis, evidence set), and the index of elaborations
+  gives the terms of the Serbian text, of its English translation and of these pages side by side.
 * `checks/review-v1.38`: three points raised by the co-authors on manuscript 1.37. Both lower bounds of Theorem 8(c)
   follow from a known result (Hatami and Maserrat, 2005, Theorem 4), so the paper does not claim them as new; the cost
   of a supplement follows inclusion of the possible bases, not their number; Theorem 9 assumes that a proof of B exists.
