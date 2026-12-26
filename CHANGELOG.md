@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+* PAPER.md and the index of elaborations map manuscript version 1.40: corrections found while the text was translated
+  into English. No number, formula or theorem changes, and the results stored here stay as they are.
 * The English figures use the words of the English manuscript (basis, evidence set), and the index of elaborations
   gives the terms of the Serbian text, of its English translation and of these pages side by side.
 * `checks/review-v1.38`: three points raised by the co-authors on manuscript 1.37. Both lower bounds of Theorem 8(c)
