@@ -123,7 +123,8 @@ All 16 predictions, registered before the first run, hold. The numbers are in th
   12–15 of manuscript 1.31 hold on every small case tried
   ([their checks](checks/review-v1.31/README.md)), and so do Proposition 7′ and Theorem 9 under H2 of
   manuscript 1.35 ([their checks](checks/review-v1.35/README.md)) and Proposition 12′ of manuscript 1.36, on checking
-  the ground of a decision without the contents of the events ([its checks](checks/review-v1.36/README.md)).
+  the ground of a decision without the contents of the events ([its checks](checks/review-v1.36/README.md)). The
+  corrections of manuscript 1.38 have [checks of their own](checks/review-v1.38/README.md).
 * **A debit under a changing rule.** The system executes the trace of the paper's example event by event:
   three debits admitted, a repeated number and an order without cover refused with no event of their
   own, the change of rule carried by a governing event ([the system](systems/debit-rule-change/DESIGN.md)).
