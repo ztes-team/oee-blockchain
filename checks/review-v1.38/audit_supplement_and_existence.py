@@ -1,4 +1,4 @@
-"""Checks of the statements changed in manuscript 1.38 after the co-authors' remarks.
+"""Checks of the statements changed in manuscripts 1.38 and 1.39 after the co-authors' remarks.
 
     python checks/review-v1.38/audit_supplement_and_existence.py            # compute and write results.json
     python checks/review-v1.38/audit_supplement_and_existence.py --check    # compute again and compare
@@ -63,7 +63,7 @@ def down_sets(below):
     return [c for c in range(2 ** n) if all(below[x] & ~c == 0 for x in range(n) if c >> x & 1)]
 
 
-# ----------------------------------------- Theorem 8(c) for B and the defining sets of Hatami and Maserrat
+# ------------------------------------------- Theorem 8(c) and the defining sets of Hatami and Maserrat
 
 def random_cnf(rng, n):
     """Clauses of three literals; a literal is (variable, wanted value)."""
@@ -95,6 +95,19 @@ def least_proof_after_admission(cnf, n, solution):
                 return k
 
 
+def least_proof_of_outcome(cnf, n, solution):
+    """c_Q(R) for the rule that accepts the actual cut and every cut that does not satisfy the formula."""
+    D, verdicts = n, {}
+    for h in itertools.permutations(range(n + 1)):
+        cut = tuple(h.index(x) < h.index(D) for x in range(n))
+        verdicts[cut] = cut == solution or not all(any(cut[x] == v for x, v in clause) for clause in cnf)
+    assert verdicts[solution]
+    for k in range(n + 1):
+        for confirmed in itertools.combinations(range(n), k):
+            if all(f for cut, f in verdicts.items() if all(cut[x] == solution[x] for x in confirmed)):
+                return k
+
+
 def defining_sets(cases=400, seed=39):
     rng, res, largest = random.Random(seed), {"formulas": 0, "solutions": 0}, 0
     while res["formulas"] < cases:
@@ -106,7 +119,7 @@ def defining_sets(cases=400, seed=39):
             continue
         for t in rng.sample(solutions, min(3, len(solutions))):
             k = least_defining_set(cnf, n, t)
-            assert k == least_proof_after_admission(cnf, n, t)
+            assert k == least_proof_after_admission(cnf, n, t) == least_proof_of_outcome(cnf, n, t)
             largest = max(largest, k)
             res["solutions"] += 1
         res["formulas"] += 1

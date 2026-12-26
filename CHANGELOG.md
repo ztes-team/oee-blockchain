@@ -2,10 +2,10 @@
 
 ## Unreleased
 
-* `checks/review-v1.38`: three points raised by the co-authors on manuscript 1.37. For verdicts in 3CNF the lower bound of
-  Theorem 8(c) for B was known (Hatami and Maserrat, 2005, Theorem 4), so the paper no longer claims it as new; the cost
+* `checks/review-v1.38`: three points raised by the co-authors on manuscript 1.37. Both lower bounds of Theorem 8(c)
+  follow from a known result (Hatami and Maserrat, 2005, Theorem 4), so the paper does not claim them as new; the cost
   of a supplement follows inclusion of the possible bases, not their number; Theorem 9 assumes that a proof of B exists.
-  PAPER.md maps manuscript version 1.38, which keeps every number of version 1.37.
+  PAPER.md maps manuscript version 1.39, which keeps every number of version 1.37.
 * PAPER.md and the index of elaborations map manuscript version 1.37, a copyedit of the Serbian text of 1.36 that changes
   no statement or number.
 * `checks/review-v1.36`: Proposition 12′, on checking the ground of a decision without the contents of the events,

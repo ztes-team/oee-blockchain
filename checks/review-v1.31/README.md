@@ -26,7 +26,7 @@ It needs only Python 3.10 or later. Without `--check` it writes [`results.json`]
 |---|---|---|
 | Theorem 8(a) | with auxiliary sources, the least direct proof of B is a least set cover | 119 families of sets over three events |
 | Theorem 8(b) | for a nondecreasing rule, the least proof of Q is a least hitting set; the test by the least and greatest agreeing cut | 3,134 rules on up to four events |
-| Theorem 8(c) | the reduction from ∃x∀y Ψ(x, y), for Q and, after an independent confirmation of admission, for B | 828 formulas, 415 of them true; for B with 3CNF verdicts the lower bound was known ([Hatami and Maserrat, 2005](../review-v1.38/README.md)) |
+| Theorem 8(c) | the reduction from ∃x∀y Ψ(x, y), for Q and, after an independent confirmation of admission, for B | 828 formulas, 415 of them true; both lower bounds were known ([Hatami and Maserrat, 2005](../review-v1.38/README.md)) |
 | Theorem 8(d) | the dynamic program for additive rules on streams without cross-stream relations equals the exhaustive minimum | 4,000 random instances, 866 of them without a proof |
 | Theorem 9 | the reduction from τ(E₁) ≤ τ(E₂): a, b, δ and the least total cost | 68 pairs of labelled graphs with two or three vertices, 54 of them true |
 | Proposition 12 | bounds, monotonicity and the value d for a proof that reveals nothing about B beyond Q | every family of cuts of three events, 417,401 proofs of Q |
