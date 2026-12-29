@@ -1,6 +1,6 @@
 # The article and this repository
 
-The article *Event Order and the Cost of Auditing Decisions under Evolving Rules* (manuscript EN 0.9.3)
+The article *Event Order and the Cost of Auditing Decisions under Evolving Rules* (manuscript EN 0.9.4)
 contains the definitions, statements and proofs. The [companion](supplement/README.md) contains the payment
 applications, the extensions of the model and the tables of notation. This repository holds the programs, the data
 and the [elaborations](elaborations/README.md), with the complete tables and single cases. This page connects the
@@ -14,14 +14,15 @@ Archived programs, registered designs and recorded cases keep the numbers of ear
 | Article | Content | In the companion and here |
 |---|---|---|
 | §1 | the question, its scope and the main results; Table 1, [Figure 1](elaborations/figures/figure-1-two-histories.svg) | Fabric case C1 in [Elaboration 12](fabric/README.md) |
-| §2 | related work; Table 2 | [comparison with Li (2026)](checks/en-0.9.2/fixed-branch.md) for §§2.3 and 2.4 |
-| §3 | the model: admission, the debit contract, the extract, H1–H5 (Table 3), the basis, certificates and their cost | companion S1, S7 and S8; [Elaboration 3](elaborations/03-additional-knowledge.md) for §3.7; [Elaboration 11](systems/debit-rule-change/DESIGN.md) for §3.2 |
+| §2 | the state of the art; Table 2 | text only |
+| §3 | the model: admission, deterministic replay, the debit contract and the extract (§3.1), H1–H5 (Table 3), the basis, certificates and their cost | companion S1, S7 and S8; [Elaboration 3](elaborations/03-additional-knowledge.md) for §3.5; [Elaboration 11](systems/debit-rule-change/DESIGN.md) for §3.1 |
 | §4 | when a certificate for Q identifies the basis | [Elaborations 5](elaborations/05-change-of-rule.md) and [6](elaborations/06-least-proof-and-criteria.md) |
 | §5, Appendices A.1–A.4 | the boundary of an audit certificate; [Figure 2](elaborations/figures/figure-2-boundaries.svg) | [Elaborations 2](elaborations/02-outcome-and-history.md) and [6](elaborations/06-least-proof-and-criteria.md) |
 | §6, Appendices A.5, A.6 | the cost of retaining a certificate, its sharp bounds, confirmed admission | [Elaborations 6](elaborations/06-least-proof-and-criteria.md) and [7](elaborations/07-two-step-cost.md) |
 | §7, Appendix A.7 | sets of costs, minimum event counts and message counts; Tables 4 and 5, Figures [3](elaborations/figures/figure-3-sets-of-costs.svg) and [4](elaborations/figures/figure-4-cycles.svg) | [Elaboration 8](elaborations/08-sets-of-costs.md), the [full-interval construction](elaborations/full-interval.md) and the [profile note](supplement/profiles.md) |
 | §8, Appendix A.8 | complexity | [Elaboration 10](checks/review-v1.31/README.md), the [comparison proof](checks/en-0.9/comparison-proof.md) and the [governance adjustment](supplement/governance_dp.py); companion Table S18 |
-| §9 | discussion | companion S5; [Elaboration 13](experiments/purpose-limitation/README.md) |
+| §9 | discussion; §9.2 compares the theorems with the closest earlier results | companion S5; [Elaboration 13](experiments/purpose-limitation/README.md); [comparison with Li (2026)](checks/en-0.9.2/fixed-branch.md) and the [encoding after Gamba et al.](elaborations/proof-notes.md#11-both-stages-as-one-optimization-problem) for §9.2 |
+| Appendix A | the proofs | the [notes to the proofs](elaborations/proof-notes.md): remarks and examples, a construction of linear size for Theorem 7 |
 
 ## By section of the companion
 
@@ -40,7 +41,7 @@ Archived programs, registered designs and recorded cases keep the numbers of ear
 
 The general statements rest on the proofs. The programs test them, and the constructions, on finite domains that the
 guides specify. The small examples of §§4.3, 5.1, 6.1, 7.3, 7.5 and A.7.3 are recomputed by
-[`checks/en-0.9.3/examples.py`](checks/en-0.9.3/examples.py). Names without a path are run by `python checks/run.py --only NAME`; names marked \* by
+[`checks/examples/article.py`](checks/examples/article.py), those of the notes to the proofs by [`notes.py`](checks/examples/notes.py). Names without a path are run by `python checks/run.py --only NAME`; names marked \* by
 `python checks/en-0.9/verify.py NAME`.
 
 | Statement | Programs |

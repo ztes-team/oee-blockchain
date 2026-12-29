@@ -2,9 +2,11 @@
 
 ## Small examples of the article
 
-`python checks/en-0.9.3/examples.py --check` recomputes the examples of §§4.3, 5.1, 6.1, 7.3 and A.7.3 and the
+`python checks/examples/article.py --check` recomputes the examples of §§4.3, 5.1, 6.1, 7.3 and A.7.3 and the
 constructions for E = {0} in §7.5 by complete enumeration and compares them with the
-[stored table](en-0.9.3/examples.txt). The statements of the article are the same as in EN 0.9.2, so the checks
+[stored table](examples/article.txt). `python checks/examples/notes.py --check` does the same for the
+[notes to the proofs](../elaborations/proof-notes.md), among them 101 instances of the linear construction for
+Theorem 7(i) and 2,080 verdicts for the converse encoding. The statements of the article are the same as in EN 0.9.2, so the checks
 below apply unchanged.
 
 ## Fixed certificates and the six-event order (EN 0.9.2)

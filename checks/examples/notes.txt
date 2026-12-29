@@ -1,0 +1,14 @@
+1. Linear construction for Theorem 7(i): 101 choices of (a, b, d, E) with at most 17 events, one message per cost
+2. An added source: b = 2 with x and u, b = 1 when y is available
+3. Local witnesses for every order: 909 families of cuts on 3 events, the condition holds only for the full family
+4. Proposition 7, k = 2, without u2 < z1: (a, b, d) = (2, 3, 3), total {'z1 z2': 5}
+4. Proposition 7, k = 2, with u2 < z1: (a, b, d) = (2, 3, 3), total {'z1 z2': 4}
+5. Theorem 5, (3, 5, 4) with (L, U) = (1, 2): (a, b, d) = (3, 5, 4), totals {6: 1, 7: 1}
+6. Five chains and one event: (a, b, d) = (5, 6, 6), totals {6: 1, 7: 5, 8: 10, 9: 10, 10: 5, 11: 1}
+   the same events without H2: (a, b, d) = (5, 6, 6), totals {11: 1}
+7. Two four-cycles and an equality chain, separate components: 18 events, (a, b, d) = (5, 5, 5), totals {5: 1, 7: 2, 9: 1}
+7. Two four-cycles and an equality chain, with e < x1: 18 events, (a, b, d) = (5, 5, 5), totals {5: 1, 7: 2, 9: 1}
+8. Construction (ii) for (3, 4, 2) and E = {1}, without G: (a, b, d) = (3, 4, 2), total {'w1 w2 x': 5}
+8. Construction (ii) for (3, 4, 2) and E = {1}, with G: (a, b, d) = (1, 3, 2), total {'G': 3}
+9. Theorem 9(C)(i) with 0, 1 and 2 auxiliary events above y: a = b = 1 exactly for the satisfiable formula
+10. Converse encoding for Theorem 9′: 2080 verdicts on x < u and one or two further events, cost variation in 410

@@ -1,7 +1,7 @@
 # OEE Blockchain
 
 Executable supplement to *Event Order and the Cost of Auditing Decisions under Evolving Rules*
-(manuscript EN 0.9.3).
+(manuscript EN 0.9.4).
 
 An auditor may know which rule applied and what the agent decided while still lacking the
 event order needed to reconstruct the decision's historical basis. **How much more evidence
@@ -44,7 +44,8 @@ Legal compliance and the reliability of external observations require separate e
 | See the question, the results and what they show | [The order-evidence study](experiments/order-evidence/README.md) |
 | See the design, registered before the first run | [`DESIGN.md`](experiments/order-evidence/DESIGN.md) |
 | See the systems the study executes | [Systems](examples/README.md) |
-| Recompute the small examples of the article | [`examples.py`](checks/en-0.9.3/examples.py) and its [table](checks/en-0.9.3/examples.txt) |
+| Recompute the small examples of the article | [`article.py`](checks/examples/article.py) and its [table](checks/examples/article.txt) |
+| Read the remarks and examples that accompany the proofs | [Notes to the proofs](elaborations/proof-notes.md) |
 | Check fixed branches and enumerate all nondecreasing rules on the six-event order | [EN 0.9.2 verification guide](checks/en-0.9.2/README.md) |
 | Reproduce the EN 0.9 results on event counts, message counts and complexity | [EN 0.9 verification guide](checks/en-0.9/README.md) |
 | Follow the full-interval construction in Theorem 7C | [Companion to Elaboration 8](elaborations/full-interval.md) |
@@ -66,7 +67,8 @@ The English supplement runs independently with the Python 3.10+ standard library
 Run these commands from the repository root with assertions enabled.
 
 ```bash
-python checks/en-0.9.3/examples.py --check # the small examples of the article
+python checks/examples/article.py --check   # the small examples of the article
+python checks/examples/notes.py --check     # the examples of the notes to the proofs
 python checks/en-0.9.2/verify.py           # fixed certificates and six-event families
 python checks/en-0.9/verify.py --interval  # eight checks for excesses 0 through U
 python checks/en-0.9/verify.py profiles criterion profile_realizations
@@ -105,8 +107,8 @@ python experiments/cold-chain/check.py --ztes .ztes-minimal
 | Path | Contents |
 |---|---|
 | [`experiments/order-evidence/`](experiments/order-evidence/README.md) | the study: its registered design, the driver `run.py`, the stored results and their digests |
-| [`elaborations/`](elaborations/README.md) | the index of 16 elaborations, detailed tables and cases, the [full-interval construction](elaborations/full-interval.md) and the program that draws the four figures of the article |
-| [`checks/`](checks/README.md) | the [small examples](checks/en-0.9.3/examples.txt), the [EN 0.9.2 checks](checks/en-0.9.2/README.md), the [EN 0.9 checks](checks/en-0.9/README.md), the original finite checks and the reviews of earlier manuscript versions |
+| [`elaborations/`](elaborations/README.md) | the index of 16 elaborations, detailed tables and cases, the [full-interval construction](elaborations/full-interval.md), the [notes to the proofs](elaborations/proof-notes.md) and the program that draws the four figures of the article |
+| [`checks/`](checks/README.md) | the [small examples](checks/examples/article.txt), the [EN 0.9.2 checks](checks/en-0.9.2/README.md), the [EN 0.9 checks](checks/en-0.9/README.md), the original finite checks and the reviews of earlier manuscript versions |
 | [`experiments/cold-chain/`](experiments/cold-chain/README.md) | an exploratory probe: a wrong maximum temperature, accepted or rejected depending on what the record keeps |
 | [`examples/`](examples/README.md) | `payment` and `passage/snapshot`, copied unchanged from ZTES Minimal 0.1.5, with their digests |
 | [`fabric/`](fabric/README.md) | the same contract on Hyperledger Fabric (study X23): chaincodes, client, scripts, six cases, the recorded ledgers, an independent verifier and a check of the signatures; every prediction holds on both recordings (cloud and laptop) |

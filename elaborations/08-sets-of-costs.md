@@ -49,7 +49,7 @@ to b = 6. For the second it examines 675,452 initial cuts, and it searches 212 s
 ideals and 192,626 sets of comparisons.
 
 **Size.** The original construction (i) can require quadratically many events in b.
-For m = a + d − b ≥ 1 the linear variant in Appendix A.7 uses at most b + 7m − 2
+For m = a + d − b ≥ 1 the [linear variant](proof-notes.md#1-a-construction-of-linear-size-for-theorem-7) uses at most b + 7m − 2
 data events. For (a, b, d) = (5, 6, 6) and E = {5}, this gives 39 events in place
 of 71. The path construction in Theorem 7′(i) attains the exact minimum of **21**
 data events in this example.

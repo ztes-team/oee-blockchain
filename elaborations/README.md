@@ -9,13 +9,14 @@ time, which [`LEGACY-NUMBERS.md`](../LEGACY-NUMBERS.md) translates.
 
 For Theorem 7C and Lemma 6, see the [full-interval construction](full-interval.md).
 The [verification guide](../checks/en-0.9/README.md) covers the finite tests.
+The [notes to the proofs](proof-notes.md) hold remarks and examples that accompany Appendix A and §9.2.
 The [joint-profile note](../supplement/profiles.md) is a separate extension.
 
 | No. | Elaboration | Article or companion | What it adds |
 |---|---|---|---|
 | 1 | [Payment model](01-payment-model.md) | S2.1 | why every order is realizable, how the orders are enumerated, what varies |
 | 2 | [Verdict and basis](02-outcome-and-history.md) | §5.2, S2.2 | costs by verdict, why Q and B share their certificates, the control stream |
-| 3 | [Additional knowledge](03-additional-knowledge.md) | §3.7, S2.3 | confirmed admission, the weaker condition H2′, the resolution of time |
+| 3 | [Additional knowledge](03-additional-knowledge.md) | §3.5, S2.3 | confirmed admission, the weaker condition H2′, the resolution of time |
 | 4 | [Renewal of consent](04-renewal-of-consent.md) | S2.4 | renewal, revocation, the supplement in all 170 pairs, a known selection rule |
 | 5 | [Rule change](05-change-of-rule.md) | S2.5 | the eight rules, the count 2,232 from parity, monotone rules |
 | 6 | [Minimum evidence and comparison of goals](06-least-proof-and-criteria.md) | §§4, 5, 6.1 | checks of Theorems 2 and 3, Lemmas 3 and 4, Propositions 1–6 |

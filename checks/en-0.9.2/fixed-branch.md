@@ -1,7 +1,7 @@
 # What changes when the certificate is chosen?
 
-This note accompanies §§1.3, 2.3–2.6, 5.3 and 7 of *Event Order and the Cost
-of Auditing Decisions under Evolving Rules* (EN 0.9.2). The [finite checks](README.md)
+This note accompanies §§1.3, 5.3, 7 and 9.2 of *Event Order and the Cost
+of Auditing Decisions under Evolving Rules*. The [finite checks](README.md)
 test two implications of the article. All general arguments are in the article.
 
 ## Three tasks with different inputs

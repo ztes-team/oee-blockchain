@@ -1,7 +1,7 @@
-"""Small examples of the article (EN 0.9.3), recomputed by complete enumeration. Python 3.10+, standard library only.
+"""Small examples of the article, recomputed by complete enumeration. Python 3.10+, standard library only.
 
-    python checks/en-0.9.3/examples.py            prints the table
-    python checks/en-0.9.3/examples.py --check    compares it with examples.txt
+    python checks/examples/article.py            prints the table
+    python checks/examples/article.py --check    compares it with article.txt
 
 Every linear extension is realizable and every comparison is available (H2, Z = V). A cut is a down-closed set of
 events. The sign of an event is its actual side of D. A set of signs establishes a goal when every cut that agrees
@@ -98,10 +98,10 @@ def lines():
 
 if __name__ == '__main__':
     text = '\n'.join(lines()) + '\n'
-    stored = Path(__file__).with_name('examples.txt')
+    stored = Path(__file__).with_name('article.txt')
     if '--check' in sys.argv:
-        assert text == stored.read_text(encoding='utf8'), 'the table differs from examples.txt'
-        print('examples.txt reproduced')
+        assert text == stored.read_text(encoding='utf8'), 'the table differs from article.txt'
+        print('article.txt reproduced')
     else:
         sys.stdout.reconfigure(encoding='utf8')
         print(text, end='')

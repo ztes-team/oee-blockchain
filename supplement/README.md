@@ -1,6 +1,6 @@
 # Online companion to Event Order and the Cost of Auditing Decisions under Evolving Rules
 
-Manuscript EN 0.9.3. The article contains the definitions, statements and proofs of Theorems 1–9′. This directory supplies the applications, extensions and computational evidence. All program commands below start at the repository root.
+Manuscript EN 0.9.4. The article contains the definitions, statements and proofs of Theorems 1–9′. This directory supplies the applications, extensions and computational evidence. All program commands below start at the repository root.
 
 ## Reading the companion
 
@@ -33,14 +33,15 @@ explains the fixed-branch correspondence and its scope.
 See the [article-to-program index](../PAPER.md), the [verification record](../checks/VERIFICATION.md) and the [finite-domain specifications](../checks/en-0.9/README.md). For the mathematical supplement run the following commands with Python 3.10 or later and assertions enabled.
 
 ```sh
-python checks/en-0.9.3/examples.py --check
+python checks/examples/article.py --check
+python checks/examples/notes.py --check
 python checks/en-0.9.2/verify.py
 python checks/en-0.9/verify.py
 python checks/en-0.9/verify.py --interval
 python checks/en-0.9/verify.py profiles criterion profile_realizations
 ```
 
-The first command recomputes the [small examples](../checks/en-0.9.3/examples.txt) of the article. The last two select subsets of the EN 0.9 suite. Counts from overlapping checks cannot be added to obtain a number of distinct instances. The [Fabric guide](../fabric/REVIEWING.md) distinguishes inspection of recorded ledgers from execution on a new network. The [original checks](../checks/README.md) cover the earlier studies and the optional ZTES Minimal replay.
+The first two commands recompute the small examples of the [article](../checks/examples/article.txt) and of the [notes to its proofs](../elaborations/proof-notes.md). The last two select subsets of the EN 0.9 suite. Counts from overlapping checks cannot be added to obtain a number of distinct instances. The [Fabric guide](../fabric/REVIEWING.md) distinguishes inspection of recorded ledgers from execution on a new network. The [original checks](../checks/README.md) cover the earlier studies and the optional ZTES Minimal replay.
 
 The earlier studies remain as historical records of experiments and their design. Their numbering and release information are local to the corresponding study. For the article use the section map above and the current index. The data and code retain their respective licenses.
 

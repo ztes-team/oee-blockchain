@@ -14,6 +14,19 @@ Since EN 0.9 the applications, extensions, checks and tables of notation are in 
 [companion](supplement/README.md): §§4.4 and 4.5 of version 1.40 became S1, §4.6 became S2, §§4.7 and 4.8 became S3, §4.9 became S4, §5
 became S5, Appendix B became S6, Appendix C became S7 and Appendix D became S8. Tables 4–18 became Tables S4–S18.
 
+## English manuscripts EN 0.9 to 0.9.3
+
+Statements, tables, figures and equations keep their numbers. Some sections moved in EN 0.9.4.
+
+| EN 0.9–0.9.3 | EN 0.9.4 |
+|---|---|
+| 2.3 | 2.3; the correspondence with Li (2026) in 9.2 |
+| 2.4, 2.5, 2.6 | 2.4 in short, the comparison in 9.2; the encoding after Gamba et al. in the [notes to the proofs](elaborations/proof-notes.md#11-both-stages-as-one-optimization-problem) |
+| 3.1, 3.2, 3.3 | 3.1 |
+| 3.4, 3.5, 3.6, 3.7 | 3.2, 3.3, 3.4, 3.5 |
+| 9.2 | 9.3 |
+| remarks and examples in Appendix A | [notes to the proofs](elaborations/proof-notes.md) |
+
 ## English manuscript EN 0.8
 
 | Where to look | Question or result | Evidence and code |

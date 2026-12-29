@@ -4,10 +4,12 @@ The article proves the general results. These programs check finite instances,
 test constructions against independently computed certificates and reproduce the
 reported counts. All inputs are synthetic.
 
-## Small examples (EN 0.9.3)
+## Small examples
 
-`python checks/en-0.9.3/examples.py` prints the costs and the shortest messages of the small examples in §§4.3, 5.1,
-6.1, 7.3, 7.5 and A.7.3 of the article. With `--check` it compares them with the [stored table](en-0.9.3/examples.txt).
+`python checks/examples/article.py` prints the costs and the shortest messages of the small examples in §§4.3, 5.1,
+6.1, 7.3, 7.5 and A.7.3 of the article. With `--check` it compares them with the [stored table](examples/article.txt).
+`python checks/examples/notes.py` does the same for the [notes to the proofs](../elaborations/proof-notes.md)
+([table](examples/notes.txt)).
 
 ## English manuscript EN 0.9.2
 
