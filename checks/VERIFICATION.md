@@ -1,4 +1,34 @@
-# Verification record for EN 0.9
+# Verification record for EN 0.9.2
+
+## Additional finite checks
+
+The [new driver](en-0.9.2/verify.py) compares the [JSON results](en-0.9.2/expected/results.json)
+and [CSV of families](en-0.9.2/expected/families.csv) against fresh computations.
+See the [domain definitions](en-0.9.2/README.md) and [comparison with Li](en-0.9.2/fixed-branch.md).
+
+```sh
+python checks/en-0.9.2/verify.py
+python checks/en-0.9/verify.py
+```
+
+* For up to three data events there are 6,441 audit inputs. After excluding
+  infeasible audits and varying the rule on legal projections there are 26,138
+  instances with finite b. The three feasibility tests agree on 30,302 shortest
+  messages, including 6,726 empty ones. Costs vary in 1,412 instances.
+* For two disjoint two-element chains and two isolated events, all required,
+  the 8,790 nondecreasing rules yield 81 qualifying families and eighteen
+  profiles for (a, b, d, U) = (3, 4, 4, 2) and E = {0, 1, 2}. The program
+  checks equality with the family representation of Lemma 6 and exhibits
+  nested examples at every size from five to twelve.
+
+The two new files and the 27 EN 0.9 reference files were reproduced under
+CPython 3.12.16 on Windows. Counts from these domains overlap. In particular,
+the old six-event census covers arbitrary Boolean tables with positive actual
+verdict and the new one includes both constant monotone rules before filtering.
+
+## Record retained from EN 0.9
+
+The following environment, logs and execution studies refer to the original run.
 
 The article *Event Order and the Cost of Auditing Decisions under Evolving Rules*
 contains the general proofs. This record documents finite tests of the constructions,

@@ -1,0 +1,221 @@
+{
+  "examples": {
+    "rule_y_or_z": {
+      "a": 1,
+      "b": 2,
+      "d": 2,
+      "messages": [
+        2,
+        4
+      ],
+      "totals": [
+        2,
+        2
+      ],
+      "profile": [
+        2
+      ],
+      "legal_cuts": 6
+    },
+    "rule_x": {
+      "a": 1,
+      "b": 2,
+      "d": 2,
+      "messages": [
+        1,
+        2
+      ],
+      "totals": [
+        3,
+        2
+      ],
+      "profile": [
+        1,
+        1
+      ],
+      "legal_cuts": 6
+    },
+    "lower": {
+      "a": 3,
+      "b": 4,
+      "d": 4,
+      "messages": [
+        21,
+        22,
+        25,
+        26,
+        42
+      ],
+      "totals": [
+        6,
+        5,
+        5,
+        4,
+        4
+      ],
+      "profile": [
+        2,
+        2,
+        1
+      ],
+      "legal_cuts": 36
+    },
+    "upper": {
+      "a": 3,
+      "b": 4,
+      "d": 4,
+      "messages": [
+        21,
+        22,
+        25,
+        26,
+        37,
+        38,
+        41,
+        42,
+        49,
+        50,
+        52,
+        56
+      ],
+      "totals": [
+        6,
+        5,
+        5,
+        4,
+        6,
+        5,
+        5,
+        4,
+        5,
+        4,
+        5,
+        4
+      ],
+      "profile": [
+        4,
+        6,
+        2
+      ],
+      "legal_cuts": 36
+    },
+    "negative_control": "compression fails as expected"
+  },
+  "census": {
+    "audit_inputs": 6441,
+    "empty_branches": 6726,
+    "infeasible_audits": 3078,
+    "instances_with_finite_b": 26138,
+    "orders": 24,
+    "shortest_branches": 30302,
+    "variable_total": 1412
+  },
+  "six": {
+    "all_rules": 8790,
+    "qualifying_rules": 81,
+    "distinct_families": 81,
+    "families_by_size": {
+      "5": 2,
+      "6": 8,
+      "7": 16,
+      "8": 21,
+      "9": 18,
+      "10": 11,
+      "11": 4,
+      "12": 1
+    },
+    "profiles": [
+      [
+        2,
+        2,
+        1
+      ],
+      [
+        2,
+        3,
+        1
+      ],
+      [
+        2,
+        4,
+        1
+      ],
+      [
+        2,
+        4,
+        2
+      ],
+      [
+        3,
+        2,
+        1
+      ],
+      [
+        3,
+        3,
+        1
+      ],
+      [
+        3,
+        4,
+        1
+      ],
+      [
+        3,
+        4,
+        2
+      ],
+      [
+        3,
+        5,
+        1
+      ],
+      [
+        3,
+        5,
+        2
+      ],
+      [
+        4,
+        2,
+        1
+      ],
+      [
+        4,
+        3,
+        1
+      ],
+      [
+        4,
+        4,
+        1
+      ],
+      [
+        4,
+        4,
+        2
+      ],
+      [
+        4,
+        5,
+        1
+      ],
+      [
+        4,
+        5,
+        2
+      ],
+      [
+        4,
+        6,
+        1
+      ],
+      [
+        4,
+        6,
+        2
+      ]
+    ],
+    "nested_chain": true
+  }
+}

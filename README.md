@@ -1,13 +1,20 @@
 # OEE Blockchain
 
 Executable supplement to *Event Order and the Cost of Auditing Decisions under Evolving Rules*
-(English manuscript, EN 0.9).
+(English manuscript, EN 0.9.2).
 
 An auditor may know which rule applied and what the agent decided while still lacking the
 event order needed to reconstruct the decision's historical basis. **How much more evidence
 will the audit require?** Two equally short initial messages can lead to different audit
 costs. The examples use machine-to-machine payments, with executions on
 [ZTES Minimal](#related-repositories) and Hyperledger Fabric.
+
+For a fixed decision certificate the audit is an instance of minimum disclosure.
+The inverse problem asks which costs can coexist for **all shortest certificates**
+and how few data events can realize them. With the same individual costs (3, 4, 4),
+the excesses {0, 1, 2, 3} require seven events and {0, 3} require thirteen under
+Theorem 7′(i). See the [comparison with Li](checks/en-0.9.2/fixed-branch.md)
+and the new [finite checks](checks/en-0.9.2/README.md).
 
 The [manuscript map](PAPER.md) connects the proofs in the article to the
 [technical companion](supplement/README.md), [complete tables](elaborations/README.md),
@@ -37,6 +44,7 @@ Legal compliance and the reliability of external observations require separate e
 | See the question, the results and what they show | [The order-evidence study](experiments/order-evidence/README.md) |
 | See the design, registered before the first run | [`DESIGN.md`](experiments/order-evidence/DESIGN.md) |
 | See the systems the study executes | [Systems](examples/README.md) |
+| Check fixed branches and enumerate all nondecreasing rules on the six-event order | [EN 0.9.2 verification guide](checks/en-0.9.2/README.md) |
 | Reproduce the EN 0.9 results on event counts, message counts and complexity | [EN 0.9 verification guide](checks/en-0.9/README.md) |
 | Follow the full-interval construction in Theorem 7C | [Companion to Elaboration 8](elaborations/full-interval.md) |
 | Run the original finite checks and the subsequent reviews | [Guide to the checks](checks/README.md) |
@@ -57,6 +65,7 @@ The English supplement runs independently with the Python 3.10+ standard library
 Run these commands from the repository root with assertions enabled.
 
 ```bash
+python checks/en-0.9.2/verify.py           # fixed certificates and six-event families
 python checks/en-0.9/verify.py --interval  # eight checks for excesses 0 through U
 python checks/en-0.9/verify.py profiles criterion profile_realizations
 python checks/en-0.9/verify.py             # 23 programs and 27 reference files
@@ -95,7 +104,7 @@ python experiments/cold-chain/check.py --ztes .ztes-minimal
 |---|---|
 | [`experiments/order-evidence/`](experiments/order-evidence/README.md) | the study: its registered design, the driver `run.py`, the stored results and their digests |
 | [`elaborations/`](elaborations/README.md) | the index of 16 elaborations, detailed tables and cases, the [full-interval construction](elaborations/full-interval.md) and source files for Figures 1–4 |
-| [`checks/`](checks/README.md) | the [EN 0.9 checks](checks/en-0.9/README.md), the original finite checks and the reviews of the Serbian manuscript |
+| [`checks/`](checks/README.md) | the [EN 0.9.2 checks](checks/en-0.9.2/README.md), the [EN 0.9 checks](checks/en-0.9/README.md), the original finite checks and the reviews of the Serbian manuscript |
 | [`experiments/cold-chain/`](experiments/cold-chain/README.md) | an exploratory probe: a wrong maximum temperature, admitted or refused depending on what the record keeps |
 | [`examples/`](examples/README.md) | `payment` and `passage/snapshot`, copied unchanged from ZTES Minimal 0.1.5, with their digests |
 | [`fabric/`](fabric/README.md) | the same contract on Hyperledger Fabric (study X23): chaincodes, client, scripts, six cases, the recorded ledgers, an independent verifier and a check of the signatures; every prediction holds on both recordings (cloud and laptop) |
@@ -200,7 +209,7 @@ This section holds the links to the other repositories of the ZTES team.
 ## Authorship
 
 The [ZTES team](https://github.com/ztes-team). Parts of the code and documentation were prepared with
-the help of AI assistants (Claude, ChatGPT). The EN 0.9 materials are prepared for author review.
+the help of AI assistants (Claude, ChatGPT). The EN 0.9.2 materials are prepared for author review.
 
 ## License
 

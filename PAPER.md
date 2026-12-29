@@ -1,6 +1,6 @@
 # The paper and this repository
 
-The English manuscript **EN 0.9**, *Event Order and the Cost of Auditing Decisions
+The English manuscript **EN 0.9.2**, *Event Order and the Cost of Auditing Decisions
 under Evolving Rules*, contains the mathematical statements and proofs. The
 [companion](supplement/README.md) contains the application studies, technical
 extensions and supporting tables. This map preserves the identifiers of the
@@ -22,7 +22,30 @@ normalizations and overlaps of the finite tests. See the
 [validation record](checks/VERIFICATION.md) for the reproduced outputs.
 The archived programs keep their original identifiers for comparison with prior results.
 
-## English manuscript EN 0.9
+## English manuscript EN 0.9.2
+
+The article retains the EN 0.9 theorem numbering. The manuscript cites the
+[EN 0.9 snapshot](https://github.com/ztes-team/oee-blockchain/tree/4c933af117992e0db3b522edc9a951a5c717b7d4)
+for the original programs, data and ledgers. The present version supplies
+the revised [companion](supplement/README.md) and the additional
+[checks for §§2.4, 5.3 and 7.6](checks/en-0.9.2/README.md).
+
+* §§2.1 and 3.7 distinguish replay at known prefixes from recovering unknown
+  endpoints, and distinguish a revision in force from one locally available.
+  §§3.1 and 9.1 state what the execution substrate and a unit disclosure cost imply.
+* §§2.3–2.4 separate robust cores, completion of a fixed certificate and inverse
+  realization. The [fixed-branch note](checks/en-0.9.2/fixed-branch.md) gives
+  the correspondence with Li (2026), including the empty-certificate convention.
+* §§5.3 and 10 specify the witness condition for the boundary test. §6 defines
+  the supplement for longer certificates too. The lower bound in Proposition 6(a)
+  is for shortest certificates. Appendix A.7.7 cites Theorem 5 for the zero case.
+* §§7.3 and 7.6 distinguish the set of costs from the number of messages at each
+  cost. The [81 families](checks/en-0.9.2/expected/families.csv) include one
+  nested chain at the event minimum. See companion §S6.3.
+* §8.1 and companion §S8 treat monotonicity in Theorems 8(b) and 9(A) as
+  promised under each activation. For Theorem 8(d), a sign can bound a
+  feature from only one side. The complexity claims in 9(C) and 9′ use
+  Boolean circuits with an implicit family of shortest certificates.
 
 | Article or note | Result and scope | Supporting material |
 |---|---|---|
@@ -39,7 +62,7 @@ The archived programs keep their original identifiers for comparison with prior 
 | [Additional profile result](supplement/profiles.md) | Realizability of an entire multiplicity vector | `profiles`, `criterion` and `profile_realizations`, outside the article |
 
 Use `python checks/en-0.9/verify.py` followed by the check names in any row.
-The unqualified command runs the entire finite suite. The article proves the general
+The unqualified command runs the EN 0.9 suite. Run `python checks/en-0.9.2/verify.py` separately for the two new reports. The article proves the general
 statements. The finite programs evaluate constructions and reductions on explicit domains.
 
 ### Companion and records

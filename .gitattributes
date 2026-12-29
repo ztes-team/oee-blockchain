@@ -4,3 +4,4 @@ checks/review-v1.25/** -text
 experiments/cold-chain/probe/** -text
 fabric/ledgers/** -text
 checks/en-0.9/** text eol=lf
+checks/en-0.9.2/** text eol=lf

@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+* EN 0.9.2 integrates the bibliographic and attribution corrections with the
+  comparison to Li, the scope of the boundary and monotonicity assumptions,
+  and the revised [companion](supplement/README.md). It adds the
+  [fixed-branch analysis](checks/en-0.9.2/fixed-branch.md) and
+  [two finite reports](checks/en-0.9.2/README.md). All changes are relative
+  to [EN 0.9](https://github.com/ztes-team/oee-blockchain/tree/4c933af117992e0db3b522edc9a951a5c717b7d4).
+  The 23 programs and 27 reference outputs in `checks/en-0.9/` are unchanged.
+
 * EN 0.9 places the technical application studies, complete validation guide and
   reference tables in the [companion](supplement/README.md). The [manuscript map](PAPER.md)
   preserves the links to earlier versions and the sixteen elaborations.

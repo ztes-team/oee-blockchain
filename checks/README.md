@@ -4,6 +4,14 @@ The paper proves the general results. These programs check finite instances,
 test constructions against independently computed certificates and reproduce the
 reported counts. All inputs are synthetic.
 
+## English manuscript EN 0.9.2
+
+Run `python checks/en-0.9.2/verify.py` from the repository root with Python 3.10
+or later and assertions enabled. Read the [new guide](en-0.9.2/README.md)
+for its JSON summary and CSV of the 81 families, and the
+[fixed-branch comparison](en-0.9.2/fixed-branch.md) for the precise scope.
+The two new reports supplement the full checks below.
+
 ## English manuscript EN 0.9
 
 The [verification guide](en-0.9/README.md) gives the precise domains, controls and
@@ -26,7 +34,7 @@ connects each part to the English article and its technical companion.
 ## Earlier supplements and reviews
 
 Section and table numbers below retain the numbering of the original studies.
-Use the [EN 0.9 crosswalk](../PAPER.md) for the current locations.
+Use the [EN 0.9.2 crosswalk](../PAPER.md) for the current locations.
 
 The original twelve programs and their outputs are in [`supplement-v1.25/`](supplement-v1.25),
 preserved from `Admission_Semantics_M2M_Blockchain_v1.25_provera.zip` (SHA-256
