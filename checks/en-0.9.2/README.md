@@ -28,7 +28,7 @@ comparing it, append `--show json` or `--show csv`.
 ## What the masks represent
 
 Activation is constant. Each stream has one event. The order leaves the decision
-D incomparable with every data event. The admissible cuts are all order ideals,
+D incomparable with every data event. The realizable cuts are all order ideals,
 except in the explicit negative control. The historical basis B is the projection
 of the cut onto the required events R. The decision Q reduces to a Boolean verdict
 on that projection.

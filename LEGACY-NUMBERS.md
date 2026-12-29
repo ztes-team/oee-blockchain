@@ -18,7 +18,7 @@ became S5, Appendix B became S6, Appendix C became S7 and Appendix D became S8. 
 
 Statements, tables, figures and equations keep their numbers. Some sections moved in EN 0.9.4.
 
-| EN 0.9–0.9.3 | EN 0.9.4 |
+| EN 0.9–0.9.3 | since EN 0.9.4 |
 |---|---|
 | 2.3 | 2.3; the correspondence with Li (2026) in 9.2 |
 | 2.4, 2.5, 2.6 | 2.4 in short, the comparison in 9.2; the encoding after Gamba et al. in the [notes to the proofs](elaborations/proof-notes.md#11-both-stages-as-one-optimization-problem) |

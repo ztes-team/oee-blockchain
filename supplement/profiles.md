@@ -6,7 +6,7 @@ Theorem 7C determines the possible **total numbers** of shortest certificates at
 
 ## 1. The realization problem
 
-Fix a decision event $D$. A sign records whether an event lies before or after $D$ in the actual history. A certificate specifies signs on which all compatible histories must agree. We use the assumptions of Theorem 7C. The activation is constant, every linear extension of the known partial order is feasible, every sign is available at unit cost, and the choice of signs conveys no additional evidence. The verdict depends on the prefixes of the required streams.
+Fix a decision event $D$. A sign records whether an event lies before or after $D$ in the actual history. A certificate specifies signs on which all compatible histories must agree. We use the assumptions of Theorem 7C. The activation is constant, every linear extension of the known partial order is realizable, every sign is available at unit cost, and the choice of signs conveys no additional evidence. The verdict depends on the prefixes of the required streams.
 
 Let $Q$ be the activation and verdict, and let $B$ include the activation and the exact required prefixes. The minimum numbers of signs needed to establish $Q$ and $B$ separately are $a$ and $b$. Given $Q$ alone, establishing $B$ costs $d$. For each minimum-cardinality certificate $S$ for $Q$, let $K(S)$ be the least size of a certificate for $B$ containing $S$. Distinct sets of signs count as distinct messages.
 
@@ -27,7 +27,7 @@ U+\delta\le k\le d,\qquad
 k=d\ \text{if the verdict is nondecreasing or } d=b .
 $$
 
-Fix an injection $\varphi:X\to I$ such that the actual sign $\varphi(x)$ implies the actual sign $x$ on every feasible cut. A single such injection works for all the shortest messages of the realization. For each $\delta$-element subset $O$ of $I$, set
+Fix an injection $\varphi:X\to I$ such that the actual sign $\varphi(x)$ implies the actual sign $x$ on every realizable cut. A single such injection works for all the shortest messages of the realization. For each $\delta$-element subset $O$ of $I$, set
 
 $$
 Y_O=X\setminus\varphi^{-1}(O).
@@ -179,7 +179,7 @@ python checks/en-0.9/verify.py profiles criterion profile_realizations
 
 - [profiles.py](../checks/en-0.9/profiles.py) enumerates downward-closed families directly in dimensions through four. For the 55 triples $(U,k,\delta)$ with $k\le6$, $U\le4$ and $1\le\delta\le k-U$, direct enumeration and the shadow inequalities yield identical sets of profiles. Their cardinalities sum to 25,733 across the triples. The program also checks (1) for 964,605 choices of $(m,j,x,y)$ through $m=11$.
 - [criterion.py](../checks/en-0.9/criterion.py) implements the single-value test and compares it with enumeration over all admissible values of $k$. Across both verdict classes, $d\le5$ and $b\in\{d,d+1\}$, the comparison covers 367,572 queries in 140 parameter domains. Each coordinate ranges from zero to one above its capacity at $k=d$.
-- [profile_realizations.py](../checks/en-0.9/profile_realizations.py) constructs the verdict for each of 8,528 admissible block selections across eight specified parameter domains. It evaluates every legal cut on the canonical orders, enumerates certificates and their audit completions, and verifies the entire family of shortest messages. The six-event case gives 81 families and the 18 profiles above.
+- [profile_realizations.py](../checks/en-0.9/profile_realizations.py) constructs the verdict for each of 8,528 admissible block selections across eight specified parameter domains. It evaluates every realizable cut on the canonical orders, enumerates certificates and their audit completions, and verifies the entire family of shortest messages. The six-event case gives 81 families and the 18 profiles above.
 
 The first two checks test numerical feasibility against the block representation. The third checks its realization by actual verdict rules on finite orders. The proof in Section 3 applies without these size limits.
 

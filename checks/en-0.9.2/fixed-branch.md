@@ -45,7 +45,7 @@ when T includes a sign that separates the two histories. Thus the two
 formulations have identical feasible disclosures and identical objective
 values. La Malfa et al. (2021, [equation (4)](https://www.ijcai.org/proceedings/2021/0366.pdf#page=3))
 give the related mandatory-feature formulation. Here alternatives must respect
-the order and the admissible domain of cuts.
+the order and the domain of realizable cuts.
 
 A single explicit atlas and the same list of worlds suffice for every
 choice of S. If only the queries for shortest branches are needed, Γ itself
@@ -69,7 +69,7 @@ polynomial bound on listing all shortest branches from a circuit. Theorems
 
 Take x < y and an isolated z. The decision is incomparable with all three.
 Each event has its own required stream. The activation is fixed, all signs
-are available, and all six legal cuts are realizable. In the actual history
+are available, and all six order ideals are realizable cuts. In the actual history
 all three events precede D. In the table an event name denotes its positive sign.
 
 | Rule | Shortest messages in the order shown | Corresponding totals | Excesses |

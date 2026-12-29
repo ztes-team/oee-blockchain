@@ -2,11 +2,11 @@
 
 ## Unreleased
 
-* The repository follows EN 0.9.4 of the article. The state of the art stays in §2, the detailed comparison follows the
+* The repository follows EN 0.9.5 of the article. Since EN 0.9.4 the state of the art stays in §2, the detailed comparison follows the
   results in §9.2, and §3.1 joins the former §§3.1–3.3. The [map](PAPER.md) lists the sections and statements of the current
   article and companion; [`LEGACY-NUMBERS.md`](LEGACY-NUMBERS.md) translates the numbers of earlier manuscripts, which the
   archived programs, designs and records keep. The guides and [elaborations](elaborations/README.md#terms-and-letters)
-  use the terms and letters of the article. [`figures.py`](elaborations/figures/figures.py) draws its four figures and checks
+  use the terms and letters of the article, among them *realizable cut* and *shortest message*. [`figures.py`](elaborations/figures/figures.py) draws its four figures and checks
   the cycles of Figure 4 against all messages of five signs.
 * The [companion](supplement/README.md) has stable file names. It states the six properties used in Proposition 11,
   uses the terms of the article throughout and corrects the labels of three references. The PDF is typeset from the Word file.

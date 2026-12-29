@@ -115,7 +115,7 @@ At equality the data order need not split into separate components. Take two fou
 one equality chain e < w and the relation e < x₁ for one auxiliary vertex. Then a = b = d = 5 and N = 18. For B alone the four
 y signs and w are mandatory. Given Q, each y can still be omitted alone. The four y signs do not suffice, since the cut with
 every edge event, without x₁ and with neither e nor w keeps Q and changes B. One more sign, for example of w or e, suffices
-given Q. An initial certificate for Q must contain w, because e without w would otherwise remain possible. With w fixed the
+given Q. A certificate for Q must contain w, because e without w would otherwise remain possible. With w fixed the
 additional relation costs nothing, and the four choices of sides give excesses 0, 2, 2 and 4.
 
 ## 8. Restoring the comparison with G

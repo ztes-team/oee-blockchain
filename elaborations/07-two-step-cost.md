@@ -93,7 +93,7 @@ All six pairs for (a, b, d) = (3, 5, 4); each row is an order of its own:
 | 1 | 2 | 2 | 6 | 7 | 3: 1, 4: 1 |
 | 2 | 2 | 1 | 7 | 7 | 4: 1 |
 
-Each of the U − L chains x < y gives two first choices. Choosing x on j of them costs b + L + j in all.
+Each of the U − L chains x < y gives two shortest messages. Choosing x on j of them costs b + L + j in all.
 
 **A fixed triple.** For all 55 triples with 1 ≤ b ≤ 5 one construction attains both upper bounds at once. Four of
 them, for b = 4:

@@ -21,7 +21,7 @@ python checks/en-0.9/verify.py
 ```
 
 * For up to three data events there are 6,441 audit inputs. After excluding
-  infeasible audits and varying the rule on legal projections there are 26,138
+  infeasible audits and varying the rule on realizable projections there are 26,138
   instances with finite b. The three feasibility tests agree on 30,302 shortest
   messages, including 6,726 empty ones. Costs vary in 1,412 instances.
 * For two disjoint two-element chains and two isolated events, all required,
@@ -66,7 +66,7 @@ python checks/en-0.9/verify.py profiles criterion profile_realizations
 
 | Group | Programs | Matching outputs | Scope |
 |---|---:|---:|---|
-| Cost sets, minima, cycles, complexity | 12 | 13 | Includes 2,525,603 legal cuts for the direct checks associated with Theorem 7B |
+| Cost sets, minima, cycles, complexity | 12 | 13 | Includes 2,525,603 realizable cuts for the direct checks associated with Theorem 7B |
 | Lemma 6 and Theorem 7C | 8 | 11 | Two independent lower-endpoint constructions, labeled orders, multiplicities and intermediate totals |
 | Joint-profile note | 3 | 3 | Shadow inequalities, direct profile queries and 8,528 explicit family realizations |
 | Total | 23 | 27 | Distinct programs and reference files |

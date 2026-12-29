@@ -32,13 +32,13 @@ For a quick check, run `python verify.py six_events`. To reproduce all eight che
 
 ## Reading the results
 
-The costs a and b are the separate minimum costs for Q and B. The cost d is the minimum for B given the answer Q. Write m = a + d − b. For a minimum first set S, the excess is K(S) − b, where K(S) includes the first message. E is the set of distinct excesses, U = max E, and λ starts the final uninterrupted run ending at U. N counts data events. A histogram counts distinct minimum first sets at each excess, except that `original.json` records **total costs**. A cut is counted once within an instance even if several linear extensions give that cut.
+The costs a and b are the separate minimum costs for Q and B. The cost d is the minimum for B given the answer Q. Write m = a + d − b. For a shortest message S, the excess is K(S) − b, where K(S) includes the initial message. E is the set of distinct excesses, U = max E, and λ starts the final uninterrupted run ending at U. N counts data events. A histogram counts distinct shortest messages at each excess, except that `original.json` records **total costs**. A cut is counted once within an instance even if several linear extensions give that cut.
 
 Counts from different programs can overlap. Each check has its own finite domain. These tests can expose errors in the constructions and counts. General bounds and complexity classifications depend on the mathematical proofs. The ledger experiments are separate.
 
 ## Direct construction checks for a = b
 
-`verify7b.py` enumerates legal cuts for the two rule classes with 1 ≤ U ≤ d ≤ b ≤ 6. The output label `table3A` retains the earlier table number to preserve the reference file. The 256 rows cover 140 examples from Table 4 with E = {0, j, U} and 1 ≤ j < U, 112 full intervals, and four six-event controls. The two domains overlap at U = 2. The program computes N, a, b, d and the entire histogram for each witness, visiting 2,525,603 cuts in total. Its largest example has 25 data events.
+`verify7b.py` enumerates realizable cuts for the two rule classes with 1 ≤ U ≤ d ≤ b ≤ 6. The output label `table3A` retains the earlier table number to preserve the reference file. The 256 rows cover 140 examples from Table 4 with E = {0, j, U} and 1 ≤ j < U, 112 full intervals, and four six-event controls. The two domains overlap at U = 2. The program computes N, a, b, d and the entire histogram for each witness, visiting 2,525,603 cuts in total. Its largest example has 25 data events.
 
 ## Full intervals with a < b
 
@@ -60,7 +60,7 @@ Both endpoint profiles are attained. On one fixed order for each parameter choic
 ### Lower endpoint and the effect of a marked sign
 
 - `interval_edge.py` checks 420 lower-endpoint constructions through b = 7. A second test covers all 2,084 normalized Boolean tables for two to four required events with a single strict relation x < u, including rules that read u. The actual cut is full. In 411 cases some shortest messages contain x and others omit it, giving different extension costs. This test supplements the marked-variable experiment in `worst_direct.py`.
-- `verify_interval_transversals.py` recovers shortest messages by constructing minimal hitting sets. The driver sets the upper limit to b = 10. Across 1,430 class and parameter choices the check visits 2,516,904 legal cuts and finds 16,288 shortest messages. The rows include 440 instances with U = 0 and 165 using parity.
+- `verify_interval_transversals.py` recovers shortest messages by constructing minimal hitting sets. The driver sets the upper limit to b = 10. Across 1,430 class and parameter choices the check visits 2,516,904 realizable cuts and finds 16,288 shortest messages. The rows include 440 instances with U = 0 and 165 using parity.
 
 ### Exhaustive tests and counting by equivalent states
 
@@ -80,14 +80,14 @@ The article characterizes the possible **totals** in Theorem 7C. The separate no
 
 - `profiles.py` directly enumerates downward-closed families on individual blocks and sums their rank vectors. A second computation generates vectors using numerical lower-shadow bounds. The two sets agree for 55 triples (U,k,δ) with k ≤ 6 and U ≤ 4. The sum of the counts across triples is 25,733. The program also compares the union over admissible k with a single choice of k and tests 964,605 pairs of block occupancies in the compression inequality.
 - `criterion.py` implements the decision procedure without expanding the block multiplicities. Against direct enumeration it tests 367,572 queries in 140 domains with d ≤ 5, b equal to d or d + 1, and both verdict classes. The test box includes one value above each rank capacity. At (3,4,4,2) the two profiles (3,6,1) and (4,5,1) have the same total and satisfy the separate rank and incidence bounds. Only the latter is attainable.
-- `profile_realizations.py` generates every admissible family in eight small domains, 8,528 families in total. It constructs actual truth tables and then recomputes the shortest certificates, the three costs and the excesses from legal cuts by direct search. Its report specifies each domain separately.
+- `profile_realizations.py` generates every admissible family in eight small domains, 8,528 families in total. It constructs actual truth tables and then recomputes the shortest certificates, the three costs and the excesses from realizable cuts by direct search. Its report specifies each domain separately.
 
 ## Worst-case extension
 
 Both checks use the all-ones input. In the comparison construction, the two functions have disjoint inputs, the three extra events are x, u and t, and the sole order constraint is x < u. The rule is (x AND F) OR (t AND G). All data events are required. With minimum certificate sizes c₁ and c₂, the predicted excess set is {0, 1} when c₁ ≤ c₂ and {0} otherwise.
 
-- `worst.py` tests all 16,384 ordered pairs of three-input functions true at 111. It processes 384 legal cuts and all 512 messages for each pair, using a bit for each pair. The audit cost is 8. Both excesses occur for 11,743 pairs, including all 7,102 ties. Only zero occurs for 4,641 pairs. The same function pairs occur in `original.json` under `selector_3bits`, where the order and the rule differ.
-- `worst_direct.py` assigns one bit to each legal cut, determines all sufficient audit sets, and minimizes the size of an audit superset for each first set. The `comparison` entry tests every eligible pair of functions for input lengths in {0, 1, 2, 3}² except (3, 3), (0, 2) and (2, 0). Of 2,921 pairs, 793 tie, 1,064 have c₁ < c₂ and 1,064 have c₁ > c₂. At least one certificate costs zero in 825 pairs.
+- `worst.py` tests all 16,384 ordered pairs of three-input functions true at 111. It processes 384 realizable cuts and all 512 messages for each pair, using a bit for each pair. The audit cost is 8. Both excesses occur for 11,743 pairs, including all 7,102 ties. Only zero occurs for 4,641 pairs. The same function pairs occur in `original.json` under `selector_3bits`, where the order and the rule differ.
+- `worst_direct.py` assigns one bit to each realizable cut, determines all sufficient audit sets, and minimizes the size of an audit superset for each shortest message. The `comparison` entry tests every eligible pair of functions for input lengths in {0, 1, 2, 3}² except (3, 3), (0, 2) and (2, 0). Of 2,921 pairs, 793 tie, 1,064 have c₁ < c₂ and 1,064 have c₁ > c₂. At least one certificate costs zero in 825 pairs.
 - The `lift` entry tests each of the 32,768 four-input functions true at 1111 with each of its four variables marked in turn. Adding u above the marked variable x preserves all old minimum sets and adds exactly the sets obtained by replacing x by u in an old minimum set containing x. In 97,732 of the 131,072 cases, x belongs to some minimum set. Among the other 33,340 cases, 3,712 have multiple first minima with the same total cost.
 
 ## Three excess values
@@ -96,7 +96,7 @@ These checks concern a = b and E = {0, j, U}, where 1 ≤ j < U. Set r = d − U
 
 ### Nondecreasing rules and Boolean products
 
-`three.py` checks 432 parameter choices with 2 ≤ U ≤ 9, 0 ≤ r ≤ 3 and 0 ≤ s ≤ 2. For each rule it constructs the inclusion-minimal upward-closed sets of omissions that defeat Q, B and B given Q. Their counts appear in `bad_families`, in that order. Minimum hitting sets give the costs. For each minimum first set, solving the remaining audit constraints gives its extension cost. All legal cuts are also checked in the 29 instances with N ≤ 16.
+`three.py` checks 432 parameter choices with 2 ≤ U ≤ 9, 0 ≤ r ≤ 3 and 0 ≤ s ≤ 2. For each rule it constructs the inclusion-minimal upward-closed sets of omissions that defeat Q, B and B given Q. Their counts appear in `bad_families`, in that order. Minimum hitting sets give the costs. For each shortest message, solving the remaining audit constraints gives its extension cost. All realizable cuts are also checked in the 29 instances with N ≤ 16.
 
 | Group | Parameters | Cases |
 |---|---|---:|
@@ -108,7 +108,7 @@ These checks concern a = b and E = {0, j, U}, where 1 ≤ j < U. Set r = d − U
 
 The separate `parity` control checks all 8,836 cuts on 18 events. It gives (a, b, d) = (6, 6, 5), with multiplicities (1, 2, 1) at excesses (0, 2, 4).
 
-`boolean.py` uses the base constructions from `three.py` and evaluates Q and B on all ideals of each product. It tests 2 ≤ U ≤ 5 and (r, s) in {(0, 0), (1, 0), (1, 1), (2, 0), (2, 2)}. The 50 cases contain 2,555,586 cuts. These products test event counts and attainable excesses. Their numbers of minimum first sets, reported as `Gamma`, need not be smallest among all realizations with the same event count.
+`boolean.py` uses the base constructions from `three.py` and evaluates Q and B on all ideals of each product. It tests 2 ≤ U ≤ 5 and (r, s) in {(0, 0), (1, 0), (1, 1), (2, 0), (2, 2)}. The 50 cases contain 2,555,586 cuts. These products test event counts and attainable excesses. Their numbers of shortest messages, reported as `Gamma`, need not be smallest among all realizations with the same event count.
 
 ### Multiplicities
 
@@ -125,11 +125,11 @@ The four controls lie outside these counts. At the same N = 6 and (a, b, d) = (3
 | 4 | 16 | 2,025 | 10 | 43 | 2 |
 | 5 | 63 | 23,746 | 408 | 26,438 | 70 |
 
-The filter uses 2 ≤ b ≤ N − 2. For a candidate S of size b with K(S) ≥ b + 2, let P[S] contain the nonactual projections consistent with S. All of P[S] must be accepted if S certifies Q. If any set L of size b − 1 has P[L] contained in P[S], L would already certify Q. The program excludes such candidates and enumerates the remaining accepted projection sets without duplication, discarding any table that admits a shorter message. All qualifying tables in this domain have E = {0, 1, 2}. Keys of `hist` give (b, d, j, U, (n₀, nⱼ, n_U), monotone), where each n counts minimum first sets at the indicated excess.
+The filter uses 2 ≤ b ≤ N − 2. For a candidate S of size b with K(S) ≥ b + 2, let P[S] contain the nonactual projections consistent with S. All of P[S] must be accepted if S certifies Q. If any set L of size b − 1 has P[L] contained in P[S], L would already certify Q. The program excludes such candidates and enumerates the remaining accepted projection sets without duplication, discarding any table that admits a shorter message. All qualifying tables in this domain have E = {0, 1, 2}. Keys of `hist` give (b, d, j, U, (n₀, nⱼ, n_U), monotone), where each n counts shortest messages at the indicated excess.
 
 ## Paths, cycles and parity
 
-- `checks.py` writes `paths.csv` and `results.json`. Each row of the CSV is one of the 848 admissible profiles with a < b ≤ 7. The rule is nondecreasing. The program tests the least consistent cut for each candidate up to the claimed first optimum. It checks 21,209,257 candidates and finds 3,790 minima. The exception (b − a = 1 and 0 outside E) occurs for 219 profiles, of which 99 have m > U. The test also checks the distribution of first choices. A tie at b − a = 1 with 0 in E can contribute several messages of excess zero. In the code, the local variable L in the path function denotes λ.
+- `checks.py` writes `paths.csv` and `results.json`. Each row of the CSV is one of the 848 admissible profiles with a < b ≤ 7. The rule is nondecreasing. The program tests the least consistent cut for each candidate up to the claimed minimum for Q. It checks 21,209,257 candidates and finds 3,790 minima. The exception (b − a = 1 and 0 outside E) occurs for 219 profiles, of which 99 have m > U. The test also checks the distribution of shortest messages. A tie at b − a = 1 with 0 in E can contribute several messages of excess zero. In the code, the local variable L in the path function denotes λ.
 - The same program tests all ten partitions of 2 through 6 with no unit part. For each normalized graph it examines all sets of size U, allowing direct signs for the lower events. A candidate is excluded if its required projection could be preserved by a smaller set or by a set of size U with excess one. Exactly 34 of 573,280 candidates survive. A separate check of the nondecreasing construction compares the multiplicities with the coefficients of the product of the factors (1 + z^p) over all parts p.
 - The two entries `base` and `bridge` use cycles of lengths four and six. Exhaustive checks over 15,134 and 23,056 cuts and all sign subsets give E = {0, 2, 3, 5} on 20 data events and E = {0, 2, 5} on 21, respectively. Both have a = b = d = 5. The path in `original.json` has a different profile.
 - `two_blocks.py` writes `two_blocks.json` for all six choices 4 ≤ U ≤ 6 and 2 ≤ j ≤ U − 2, taking b = U. When 2j = U, the two middle choices have the same excess. Otherwise a single new event removes the excess U − j.
@@ -151,12 +151,12 @@ The program `recheck.py` retains the path, confirmed-admission and circuit check
 
 | JSON entry | Finite domain and expected observation |
 |---|---|
-| `path21` | All 2,097,152 subsets of 21 signs. Among 28,657 cuts, 2,048 agree with the actual Q and 32 with B. The minimum first set is X, the minimum audit set is Y, and Y is also necessary given Q. The costs (a, b, d) are (5, 6, 6). The only total is 11. An independent path recurrence verifies the number of cuts. |
+| `path21` | All 2,097,152 subsets of 21 signs. Among 28,657 cuts, 2,048 agree with the actual Q and 32 with B. The shortest message is X, the minimum audit set is Y, and Y is also necessary given Q. The costs (a, b, d) are (5, 6, 6). The only total is 11. An independent path recurrence verifies the number of cuts. |
 | `path_parameters_b_le_6` | 63 triples with b ≤ 6 allowing E = {a + d − b}. The path construction realizes the specified costs, including the empty instance. |
 | `compact_ii_b_le_6` | 629 admissible quadruples (a, b, d, E) with b ≤ 6. The reduced construction uses b + max E data events, one governance event and the decision. |
 | `structural_n_le_5` | 407 naturally labeled partial orders on one to five data events, with D incomparable to the data. All 160,432 choices of order, actual ideal and required subset give 957,624 tested projection classes. Relabelings can give multiple entries. The direct restriction also checks the deletion criterion. |
 | `same_max_only`, `without_H2` | The five chains and an isolated event give the same maximum excess as the path but allow zero excess. Removing H2 in another eleven-event instance permits a singleton excess of five. |
-| `two_optimal_first_sets` | A six-event instance has two minimum first choices. Both have total cost three and excess one. |
+| `two_optimal_first_sets` | A six-event instance has two shortest messages. Both have total cost three and excess one. |
 
 For the structural check, let β(S) denote the projections consistent with S. If S is minimum for a verdict, replace the class on which the verdict agrees with the actual one by β(S). The new class is a subset of the previous class and S still works. The first minimum size cannot change, some ties may disappear and the least excess cannot decrease. This explains the test of projection classes. This test does not enumerate every truth table or every possible relation between D and the data.
 

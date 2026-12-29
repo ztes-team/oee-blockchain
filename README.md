@@ -1,7 +1,7 @@
 # OEE Blockchain
 
 Executable supplement to *Event Order and the Cost of Auditing Decisions under Evolving Rules*
-(manuscript EN 0.9.4).
+(manuscript EN 0.9.5).
 
 An auditor may know which rule applied and what the agent decided while still lacking the
 event order needed to reconstruct the decision's historical basis. **How much more evidence
