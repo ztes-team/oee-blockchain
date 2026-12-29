@@ -35,6 +35,7 @@ for i, p in enumerate(ps):
 fix = '\n\n'.join(ps)
 fix = fix.replace('⁻¹', r'\ensuremath{^{-1}}')
 fix = re.sub(r'\\includegraphics\[[^\]]*\]', r'\\noindent\\includegraphics[width=\\linewidth]', fix)
+fix = re.sub(r'(\\noindent\\includegraphics\[[^\]]*\]\{[^}]*\})\n\n(\\textbf\{Figure .*?)(?=\n\n)', r'\\noindent\\begin{minipage}{\\linewidth}\1\\par\\smallskip \2\\end{minipage}\\par\\medskip', fix, flags=re.S)
 fix = re.sub(r'\\textbf\{(Event Order and the Cost of Auditing Decisions under Evolving\s+Rules)\}', r'{\\LARGE\\bfseries \1\\par}\\medskip', fix, count=1)
 t = t[:body] + fix
 (W/T).write_text(t)
