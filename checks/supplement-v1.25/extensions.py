@@ -1,4 +1,4 @@
-"""Tests for Sections 4.2.4, 4.3.5–7, 4.7.8–9 and B.6 (v1.25). Python >=3.10, standardna biblioteka.
+"""Tests for Sections 4.2.4, 4.3.5–7, 4.7.8–9 and B.6 (v1.25). Python >=3.10, standard library only.
 Run without -O. The optional comparison step uses two CSV tables after all tests.
 """
 from itertools import product,permutations,combinations

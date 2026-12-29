@@ -5,9 +5,9 @@ under Evolving Rules*, contains the mathematical statements and proofs. The
 [companion](supplement/README.md) contains the application studies, technical
 extensions and supporting tables. This map preserves the identifiers of the
 [EN 0.8 manuscript](#english-manuscript-en-08) and the
-[Serbian text](#shared-section-map-and-serbian-version-140) for readers of the archived files.
+[versions up to 1.40](#shared-section-map-and-version-140) for readers of the archived files.
 
-The Serbian manuscript, version 1.40 (26 December 2026), was titled *Minimal Evidence
+The manuscript up to version 1.40 (26 December 2026) was titled *Minimal Evidence
 of Event Order for Deterministic Agents under Evolving Rules*. Versions through 1.27
 were titled *Deterministic Admission and Minimal Evidence of Event Order for M2M
 Payments on Blockchains with Evolving Rules*. The manuscript cites version 8 of the
@@ -97,10 +97,10 @@ previously appeared alongside the theoretical results.
 | §4.3.8, Appendix A.8, Table 18 | Proposition 9″, Theorems 9(C) and 9′. Extension with auxiliary signs, complexity for Boolean circuits, maximum cost and cost variation. | [Current checks](checks/en-0.9/README.md) and [earlier checks](checks/review-v1.31/README.md) |
 | §§B.1–B.3, Tables 13, 14 and 14A | Index of elaborations, scope of the finite checks and instructions for reproduction | [Elaborations](elaborations/README.md), [checks](checks/README.md) and [Current verification guide](checks/en-0.9/README.md) |
 
-### Shared section map and Serbian version 1.40
+### Shared section map and version 1.40
 
-The following table retains the references for version 1.40. For sections expanded in
-English, read the corresponding row above alongside the original entry below.
+The following table retains the references for version 1.40. For sections expanded since,
+read the corresponding row above alongside the original entry below.
 
 | Manuscript 1.40 | What it states | Where in this repository |
 |---|---|---|

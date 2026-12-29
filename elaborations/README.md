@@ -53,28 +53,28 @@ Lemma 6. Assumption H2 makes every order in L(P) realizable.
 
 ### Terms of the paper
 
-The table relates the terminology of the Serbian manuscript (1.40), the English
-manuscript (EN 0.9) and the original experiments.
+The table relates the terminology of the manuscript to that of the original experiments
+and of these pages.
 
-| Serbian text | English text | These pages | Symbol |
-|---|---|---|---|
-| odluka, pojava, tok | decision, event, stream | the same | D, V |
-| izvod | extract: the complete streams and the part of their order that is known | the same | P |
-| istorija (ostvariv red) | history, realizable order | realisable order | h ∈ ℋ ⊆ L(P) |
-| parcijalni poredak | partial order | order | P |
-| presek | cut: the events before the decision | the same | J |
-| istorijski osnov, osnov | historical basis, basis | the history the decision rests on, its ground | B |
-| aktivacija i ishod | activation and verdict | activation and outcome | Q = (g, F) |
-| zahtevani tokovi | required streams | the streams the contract names | R |
-| neposredni i pomoćni izvori | direct and auxiliary sources | the same | Z ⊆ R for direct sources only, Z ⊄ R with auxiliary sources |
-| potvrda, poređenje, znak | confirmation, comparison, sign | the same | x < D or D < x |
-| dokaz za Q, dokaz za B | certificate or evidence set for Q, audit certificate for B | proof of Q, proof of B | S, T |
-| najkraći dokaz | minimum certificate, shortest initial message for Q | shortest first proof | S ∈ Γ |
-| najmanji dokaz | least certificate, contained in every certificate for the goal | least proof | — |
-| dopuna | supplement to an initial message | supplement to a first proof | r(S) counts additional signs |
-| cena, ukupna cena, višak | cost, total cost, excess over b | the same | a, b, d; K(S); K(S) − b |
-| provera u dva koraka | two-step verification | proving in two steps | K(S) = a + r(S) |
-| ograničen na svrhu, spreman za reviziju | purpose-limited, audit-ready | within its purpose, ready for audit | β(S) |
+| Manuscript | These pages | Symbol |
+|---|---|---|
+| decision, event, stream | the same | D, V |
+| extract: the complete streams and the part of their order that is known | the same | P |
+| history, realizable order | realisable order | h ∈ ℋ ⊆ L(P) |
+| partial order | order | P |
+| cut: the events before the decision | the same | J |
+| historical basis, basis | the history the decision rests on, its ground | B |
+| activation and verdict | activation and outcome | Q = (g, F) |
+| required streams | the streams the contract names | R |
+| direct and auxiliary sources | the same | Z ⊆ R for direct sources only, Z ⊄ R with auxiliary sources |
+| confirmation, comparison, sign | the same | x < D or D < x |
+| certificate or evidence set for Q, audit certificate for B | proof of Q, proof of B | S, T |
+| minimum certificate, shortest initial message for Q | shortest first proof | S ∈ Γ |
+| least certificate, contained in every certificate for the goal | least proof | — |
+| supplement to an initial message | supplement to a first proof | r(S) counts additional signs |
+| cost, total cost, excess over b | the same | a, b, d; K(S); K(S) − b |
+| two-step verification | proving in two steps | K(S) = a + r(S) |
+| purpose-limited, audit-ready | within its purpose, ready for audit | β(S) |
 
 A minimum certificate has the smallest cardinality. An inclusion-minimal certificate
 has no sufficient proper subset. A least certificate, when one exists, is the unique

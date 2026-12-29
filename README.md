@@ -104,7 +104,7 @@ python experiments/cold-chain/check.py --ztes .ztes-minimal
 |---|---|
 | [`experiments/order-evidence/`](experiments/order-evidence/README.md) | the study: its registered design, the driver `run.py`, the stored results and their digests |
 | [`elaborations/`](elaborations/README.md) | the index of 16 elaborations, detailed tables and cases, the [full-interval construction](elaborations/full-interval.md) and source files for Figures 1–4 |
-| [`checks/`](checks/README.md) | the [EN 0.9.2 checks](checks/en-0.9.2/README.md), the [EN 0.9 checks](checks/en-0.9/README.md), the original finite checks and the reviews of the Serbian manuscript |
+| [`checks/`](checks/README.md) | the [EN 0.9.2 checks](checks/en-0.9.2/README.md), the [EN 0.9 checks](checks/en-0.9/README.md), the original finite checks and the reviews of earlier manuscript versions |
 | [`experiments/cold-chain/`](experiments/cold-chain/README.md) | an exploratory probe: a wrong maximum temperature, admitted or refused depending on what the record keeps |
 | [`examples/`](examples/README.md) | `payment` and `passage/snapshot`, copied unchanged from ZTES Minimal 0.1.5, with their digests |
 | [`fabric/`](fabric/README.md) | the same contract on Hyperledger Fabric (study X23): chaincodes, client, scripts, six cases, the recorded ledgers, an independent verifier and a check of the signatures; every prediction holds on both recordings (cloud and laptop) |

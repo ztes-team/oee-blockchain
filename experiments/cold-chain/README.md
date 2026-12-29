@@ -92,7 +92,7 @@ reliability of a physical device or the speed of a blockchain.
 | [`probe/probe_m2m.py`](probe/probe_m2m.py) | the probe: 18 runs with the order of arrival changed, 8 control cases; the extension is the function `extended_executor` |
 | `probe/results.json` | `counts` per mode, the runs in `permutations`, the controls in `additional_cases`; `invocation_log` lists the calls, with refusals and waits |
 | `probe/records.json.gz` | the admitted events and specifications of all 26 runs, keyed by `record_id`; refused proposals and calls without a proposal are not in a history |
-| [`probe/README.md`](probe/README.md) | the authors' description, in Serbian |
+| [`probe/README.md`](probe/README.md) | the authors' description |
 | `probe/SHA256SUMS` | digests of the four files |
 | [`check.py`](check.py) | the driver above |
 

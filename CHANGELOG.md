@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+* The repository is in English throughout. The guides of the archived supplement, of its review and of the
+  cold-chain probe, three messages and two program headings are translated, the figure generator writes only
+  English labels, and the table of terms has no Serbian column. No computation and no stored result changed. Files, folders
+  and columns of the archive keep their labels, which the [glossary](checks/README.md#glossary) explains.
 * EN 0.9.2 integrates the bibliographic and attribution corrections with the
   comparison to Li, the scope of the boundary and monotonicity assumptions,
   and the revised [companion](supplement/README.md). It adds the

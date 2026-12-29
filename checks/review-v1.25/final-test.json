@@ -27,7 +27,7 @@
   "bounds": {
     "status": 0,
     "expected": true,
-    "note": "Svih 170 zapisa i zbirne vrednosti se slažu."
+    "note": "All 170 records and the summary values agree."
   },
   "sharpness": {
     "status": 0,

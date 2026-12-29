@@ -1,5 +1,5 @@
-"""Admission Semantics v1.25. Dodatak B.7, Python 3.10+, standardna biblioteka.
-Ne uvozi druge programe. --compare . poredi rezultate tek posle računanja.
+"""Admission Semantics v1.25. Appendix B.7, Python 3.10+, standard library only.
+Imports no other program. --compare . compares the results only after the computation.
 """
 from itertools import combinations, product
 from collections import Counter
@@ -7,7 +7,7 @@ from functools import lru_cache
 import csv, json, argparse
 from pathlib import Path
 if not __debug__:
-    raise SystemExit("Pokrenuti bez -O")
+    raise SystemExit("Run without -O")
 
 @lru_cache(None)
 def subsets(z):
@@ -348,6 +348,6 @@ def main():
                         ('never_reaches_delta','best_more_than_delta'),('depends_on_proof','different_supplements')]:
             assert q[new]==ex['local_and_cost'][old]
         assert json.loads((a.compare/'bounds-results.json').read_bytes())==json.loads(json.dumps(result))
-        print("Svih 170 zapisa i zbirne vrednosti se slažu.",file=sys.stderr)
+        print("All 170 records and the summary values agree.",file=sys.stderr)
     print(json.dumps(result,ensure_ascii=False,indent=2,sort_keys=True))
 if __name__=='__main__':main()

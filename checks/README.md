@@ -37,16 +37,17 @@ Section and table numbers below retain the numbering of the original studies.
 Use the [EN 0.9.2 crosswalk](../PAPER.md) for the current locations.
 
 The original twelve programs and their outputs are in [`supplement-v1.25/`](supplement-v1.25),
-preserved from `Admission_Semantics_M2M_Blockchain_v1.25_provera.zip` (SHA-256
+taken from `Admission_Semantics_M2M_Blockchain_v1.25_provera.zip` (SHA-256
 `e19b2bca83a2cc99c50f5ce0a44f5aa6cc99964f5be914a7b8a1611a2ba7025b`).
-That directory has its own `SHA256SUMS` and [README in Serbian](supplement-v1.25/README.md).
-The [glossary](#glossary) explains the labels. The tables below use the stable numbers of
+That directory has its own `SHA256SUMS` and [README](supplement-v1.25/README.md). The guide and the
+messages of `bounds.py` and `extensions.py` were later translated from Serbian; no computation and no
+stored result changed. The [glossary](#glossary) explains the original labels of files and columns. The tables below use the stable numbers of
 the [elaborations](../elaborations/README.md).
 
 Manuscript version 1.26 uses the same twelve programs and adds statements that came from its internal
 review: Lemma 5, Propositions 8′, 9′ and 10′, and a construction of linear size for Theorem 7. Three
-independent programs of that review check them; they are in [`review-v1.25/`](review-v1.25), unchanged,
-with their own `SHA256SUMS` and their [README](review-v1.25/README.md), in Serbian ([below](#checks-of-the-statements-added-in-manuscript-126)).
+independent programs of that review check them; they are in [`review-v1.25/`](review-v1.25), with unchanged
+programs and tables, their own `SHA256SUMS` and their [README](review-v1.25/README.md) ([below](#checks-of-the-statements-added-in-manuscript-126)).
 
 Manuscript version 1.31 adds Theorems 8 and 9 and Propositions 12–15, on complexity, purpose limitation
 and three extensions of the model; [`review-v1.31/`](review-v1.31/README.md) checks them on small cases

@@ -1,25 +1,44 @@
-# Nezavisna provera recenzije M2M 1.25
+# Independent check of the review of M2M 1.25
 
-Prilog uz Recenzija_M2M_v1.25_Teorema_7_Tvrdjenja_9_i_10.docx. Izvorni rukopis i njegov prilog za proveru nisu deo ove arhive. Kontrolni zbirovi sadržaja ovog priloga nalaze se u SHA256SUMS.
+Supplement to the internal review of Theorem 7 and Propositions 9 and 10 in manuscript version 1.25. The manuscript
+and its own supplement are not part of this directory. `SHA256SUMS` lists the digests of the files here. The guide
+was written in Serbian and is given here in English.
 
-## Kako ponoviti proveru
+## Reproducing the check
 
-Dovoljan je Python 3.10 ili noviji sa standardnom bibliotekom. Programi ne uvoze kod iz priloga rukopisa niti iz ZTES Minimal. Svaki program prima ime nove izlazne fascikle i, po želji, putanju do korena raspakovanog priloga Admission_Semantics_M2M_Blockchain_v1.25_provera.zip.
+Python 3.10 or later with the standard library is enough. The programs import nothing from the supplement of the
+manuscript or from ZTES Minimal. Each program takes the name of a new output folder and, optionally, the path to the
+root of the unpacked supplement `Admission_Semantics_M2M_Blockchain_v1.25_provera.zip`, stored here as
+[`../supplement-v1.25`](../supplement-v1.25/README.md).
 
-    python -I -B audit7.py t7 --paper ../prilog
-    python -I -B audit9.py t9 --paper ../prilog
-    python -I -B audit10.py t10 --paper ../prilog
+    python -I -B audit7.py t7 --paper ../supplement-v1.25
+    python -I -B audit9.py t9 --paper ../supplement-v1.25
+    python -I -B audit10.py t10 --paper ../supplement-v1.25
 
-Bez opcije --paper programi rade samostalno. Sa njom na kraju porede svoje rezultate sa tabelama priloga. Izlazna fascikla treba da bude nova. Tabele u njoj treba da budu jednake tabelama u fascikli test. Uspeh se prepoznaje po izlaznom statusu 0 i po ispisu zbirnih brojeva.
+Without `--paper` the programs run on their own. With it they compare their results with the tables of the supplement
+at the end. The output folder must be new, and its tables must equal those in `test/`. Exit status 0 and the printed
+totals show success.
 
-## Šta proverava koji program
+## What each program checks
 
-- audit7.py proverava obe konstrukcije Teoreme 7 i linearnu varijantu iz recenzije za svih 629 izbora (a, b, d, E) do b = 6, od toga 283 do b = 5. Za konstrukciju (ii) ispituje 675.452 početna preseka. Neposredno pretražuje 212 malih sistema, 119 originalnih i 93 linearna, sa 51.731 idealom i 192.626 skupova znakova. Računa i cene kada je znak G dostupan. Sa opcijom --paper poredi rezultate sa skupovi/pomocni.csv i skupovi/monotono_G.csv. Izlaz: T7.csv i T7_ideals.csv.
-- audit9.py proverava Tvrđenje 9 na svim prirodno označenim porecima do četiri tačke, ukupno 739.073 grupe i 49.374.969 ponderisanih ekvivalenata, i reprodukuje 28.149 slučajeva iz rada. Na lancima do U = 9 proverava pojačanje sa dva najskuplja prva dokaza. Sa opcijom --paper poredi rezultate sa skupovi/neposredni.csv. Izlaz: T9.csv i T9_two_max.csv.
-- audit10.py proverava 168 i 136 izvršenja drugog prenosa, klasifikaciju 146 + 44 + 2 za 192 para i opšti kriterijum za n od 1 do 7 položaja, ukupno 145.636 parova. Ne koristi ZTES; raspored je skup znanja primaoca. Izlaz: T10_counts.csv i T10_grid.csv.
+- `audit7.py` checks both constructions of Theorem 7 and the linear variant of the review for all 629 choices
+  (a, b, d, E) up to b = 6, 283 of them up to b = 5. For construction (ii) it examines 675,452 initial cuts. It
+  searches 212 small systems directly, 119 original and 93 linear, with 51,731 ideals and 192,626 sets of signs. It also
+  computes the costs when the sign of G is available. With `--paper` it compares the results with
+  `skupovi/pomocni.csv` and `skupovi/monotono_G.csv`. Output: `T7.csv` and `T7_ideals.csv`.
+- `audit9.py` checks Proposition 9 on all naturally labelled orders of up to four points, 739,073 groups and 49,374,969
+  weighted equivalents in total, and reproduces the 28,149 cases of the paper. On chains up to U = 9 it checks the
+  strengthening with two most expensive first proofs. With `--paper` it compares the results with
+  `skupovi/neposredni.csv`. Output: `T9.csv` and `T9_two_max.csv`.
+- `audit10.py` checks the 168 and 136 executions of the second transfer, the classification 146 + 44 + 2 of the 192 pairs
+  and the general criterion for n from 1 to 7 positions, 145,636 pairs in total. It does not use ZTES. The schedule
+  belongs to the knowledge of the recipient. Output: `T10_counts.csv` and `T10_grid.csv`.
 
-## Zapis ponavljanja
+## Record of the repeated runs
 
-final-test.json beleži uspešno ponavljanje svih dvanaest originalnih postupaka iz priloga rukopisa, uz ZTES Minimal v0.1.5 za tri programa koji izvršavaju sisteme. ponavljanje-25-12-2026.txt beleži novo pokretanje tri programa ovog priloga posle raspakivanja: izlazni status, ispis i poređenje šest tabela sa fasciklom test.
+`final-test.json` records the successful repetition of all twelve original programs of the manuscript's supplement,
+with ZTES Minimal v0.1.5 for the three that execute systems. `rerun-2026-12-25.txt` records a new run of the three
+programs here after unpacking: exit status, output and the comparison of six tables with `test/`.
 
-Konačne provere isključuju greške u iskazima i konstrukcijama na svim malim slučajevima. Ne zamenjuju dokaze za proizvoljno b. Dodatni rezultati pripadaju recenziji, a ne rukopisu.
+The finite checks exclude errors in the statements and constructions on all small cases. They do not replace the
+proofs for arbitrary b. The additional results belong to the review and not to the manuscript.

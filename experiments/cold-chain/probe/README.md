@@ -1,25 +1,38 @@
-# OEE i ZTES za M2M obračun naknade
+# OEE and ZTES for settling a charge between machines
 
-U ogledu proveravamo može li primalac pošiljke da otkrije grešku u izveštaju o temperaturi. Svi podaci su sintetički. Koristimo ZTES MemoryStore, bez fizičkih uređaja, mreže, prenosa sredstava ili izmena u izvornom repozitorijumu. Predlog primene Fabrica opisan je u dokumentu i nije deo izvršenog ogleda.
+The experiment asks whether the recipient of a shipment can detect an error in a temperature report. All data are
+synthetic. It uses the ZTES MemoryStore, without physical devices, a network, a transfer of funds or changes to the
+original repository. A proposal for using Fabric is described in a separate document and is not part of this
+experiment. The guide was written in Serbian and is given here in English.
 
-## Sadržaj paketa
+## Contents
 
-- `M2M-ZTES-analiza.docx` sadrži nalaze, izvore i predlog uporednog eksperimenta.
-- `probe_m2m.py` pokreće 18 proba sa promenjenim redosledom prijema i osam kontrolnih slučajeva. Dopuna za proveru maksimuma definisana je u funkciji `extended_executor`.
-- `results.json` sadrži zbirne rezultate u `counts`, pojedinačne probe u `permutations` i kontrole u `additional_cases`. Polje `invocation_log` prati odabrane pozive, uključujući odbijanja i čekanja.
-- `records.json.gz` sadrži prihvaćene događaje i specifikacije za svih 26 proba. Ključ svake istorije je `record_id` iz rezultata. Odbijeni predlozi i pozivi bez predloga ne ulaze u tu istoriju.
+- `probe_m2m.py` runs 18 trials with the order of arrival changed and eight control cases. The extension that checks the
+  maximum is the function `extended_executor`.
+- `results.json` holds the totals in `counts`, the trials in `permutations` and the controls in `additional_cases`.
+  `invocation_log` follows selected calls, including refusals and waits.
+- `records.json.gz` holds the admitted events and specifications of all 26 runs. The key of each history is the
+  `record_id` of the results. Refused proposals and calls without a proposal do not enter the history.
 
-## Kako ponoviti ogled
+The original package also held `M2M-ZTES-analiza.docx`, with findings, sources and a proposal for a comparative
+experiment. That document is not in this repository.
 
-Provereno u Pythonu 3.12. Koristiti pouzdanu lokalnu kopiju [ZTES Minimal, revizija bc3c7a92](https://github.com/ztes-team/ztes-minimal/tree/bc3c7a92cf46315dbb220aa35871d68843e842f5). Kopija repozitorijuma nije u paketu. U raspakovanoj fascikli postaviti je pod imenom `ztes-minimal`, ili prilagoditi putanje. Skripta navodi referentnu reviziju, ali sama ne proverava verziju kopije. Za Git kopiju proveriti da `git -C ./ztes-minimal rev-parse HEAD` vraća `bc3c7a92cf46315dbb220aa35871d68843e842f5` i da korišćeni izvori nisu menjani.
+## Reproducing the experiment
 
-U novom PowerShell prozoru otvoriti raspakovanu fasciklu. Pokrenuti sledeću komandu sa novim imenima izlaznih datoteka.
+Checked with Python 3.12. Use a trusted local copy of
+[ZTES Minimal, revision bc3c7a92](https://github.com/ztes-team/ztes-minimal/tree/bc3c7a92cf46315dbb220aa35871d68843e842f5).
+Place it in this folder under the name `ztes-minimal`, or adjust the paths. The script names the reference revision and
+does not check the version of the copy. For a Git copy, check that `git -C ./ztes-minimal rev-parse HEAD` returns
+`bc3c7a92cf46315dbb220aa35871d68843e842f5` and that the sources have not been changed.
+
+Open this folder in a new PowerShell window and run the following command with new names for the output files.
 
 ```powershell
 python -I -B ./probe_m2m.py ./ztes-minimal new-records.json.gz | Out-File -Encoding utf8 -FilePath new-results.json
 ```
 
-Za nezavisnu proveru priloženih istorija izvornim alatom i pokretanje 15 testova primera, iz iste fascikle izvršiti sledeće komande. Provera koristi specifikacije iz istorija. Proveravati samo zapise iz pouzdanog izvora.
+To check the stored histories with the original tool and to run the 15 tests of the example, run the following commands
+from the same folder. The check uses the specifications in the histories. Check only records from a trusted source.
 
 ```powershell
 Set-Location -LiteralPath ./ztes-minimal
@@ -28,20 +41,32 @@ python -B examples/computability/structural-memoization/experiment.py --verify .
 python -B -m unittest discover -s examples/computability/structural-memoization -v
 ```
 
-Za proveru ponovljenog ogleda zameniti `../records.json.gz` sa `../new-records.json.gz`. Očekuje se 26 poruka „full replay OK“. Porediti sadržaj JSON zapisa, bez obzira na način kompresije.
+To check a repeated experiment, replace `../records.json.gz` with `../new-records.json.gz`. Expect 26 messages
+"full replay OK". Compare the content of the JSON records, whatever the compression.
 
-## Kako čitati rezultate
+## Reading the results
 
-Za predmet B uzorci 1, 2 i 3 iznose 6, 12 i 7 °C. Proba menja samo redosled njihovog prijema. Uz važeću garanciju, odgovarajuću kalibraciju i nalaz službe kvaliteta, vrednost iznad 8 °C omogućava odobrenje 65 obračunskih jedinica. Prag i iznosi služe samo za ovaj primer.
+For item B the samples 1, 2 and 3 are 6, 12 and 7 °C. A trial changes only the order of their arrival. With a valid
+warranty, a proper calibration and a finding of the quality service, a value above 8 °C allows a credit of 65 units of
+account. The threshold and the amounts serve only this example.
 
-| Način unosa | Odobreno | Čeka dijagnozu | Provera R2 uspešna |
+| Way of entry | Credited | Waiting for the diagnosis | R2 check succeeds |
 | --- | --- | --- | --- |
 | `direct` | 2/6 | 4/6 | 6/6 |
 | `gateway_only` | 6/6 | 0/6 | 6/6 |
 | `checked_window` | 6/6 | 0/6 | 6/6 |
 
-Prva varijanta namerno šalje više merenja na mesto predviđeno za jedan dokaz. Druga šalje samo tačan maksimum. Treća čuva tri uzorka sa različitim rednim brojevima i zasebno proverava maksimum. U četiri probe iz prvog reda sistem nije ni stigao do odluke o naknadi.
+The first variant deliberately sends several measurements to a place meant for one piece of evidence. The second sends
+only the correct maximum. The third keeps three samples with different sequence numbers and checks the maximum
+separately. In four trials of the first row the system never reached the decision on the charge.
 
-**Ključna kontrola.** Uporediti `gateway_only_123` i `nominal_wrong_unchecked`. U drugoj probi merenja su 6, 7 i 7 °C. Posrednik u obe prijavljuje 12 °C, a zaseban nalaz službe kvaliteta namerno ostaje isti. Obe istorije prihvaćenih događaja potpuno su jednake. U `nominal_wrong_checked` proverom izvornih uzoraka odbijena je prijava 12 °C i nema knjiženja. U `excluded` predlog obračuna postoji, ali ga uslovi garancije isključuju.
+**Key control.** Compare `gateway_only_123` and `nominal_wrong_unchecked`. In the second the measurements are 6, 7 and
+7 °C. The gateway reports 12 °C in both, and the separate finding of the quality service is deliberately left the same.
+The two histories of admitted events are identical. In `nominal_wrong_checked` the check of the original samples refuses
+the report of 12 °C and nothing is posted. In `excluded` the proposal for the settlement exists and the terms of the
+warranty exclude it.
 
-**Granice.** Dopuna pokriva jednu pošiljku, jedan uređaj, jedan interval i tri unapred poznata redna broja. R2 proverava odluku prema dostupnim podacima i pravilima. Za primenu još treba proveriti autentičnost merenja, zatvaranje intervala, rad pod konkurentnim zahtevima i potvrdu mreže. Iz ovih proba se ne može proceniti pouzdanost fizičkog uređaja ili brzina rada blokčejna.
+**Limits.** The extension covers one shipment, one device, one interval and three sequence numbers known in advance. R2
+checks the decision against the available data and rules. An application would still need the authenticity of the
+measurements, the closing of the interval, work under concurrent requests and the confirmation of a network. These
+trials say nothing about the reliability of a physical device or the speed of a blockchain.

@@ -1,7 +1,6 @@
 """The four figures of the paper, drawn from the model and, for the fourth, from stored results.
 
-    python elaborations/figures/figures.py            # writes the English figures beside this file
-    python elaborations/figures/figures.py --lang sr  # the Serbian labels of the manuscript
+    python elaborations/figures/figures.py            # writes the figures beside this file
     python elaborations/figures/figures.py --png      # PNG files at 300 dpi beside the SVG ones
     python elaborations/figures/figures.py --data     # prints the numbers the figures show, draws nothing
 
@@ -29,50 +28,26 @@ INK, SOFT, LINE = "#191919", "#5c5c5c", "#c9c9c9"
 BLUE, ORANGE = "#257de0", "#f47230"          # validated pair: before D, after D
 
 TEXT = {
-    "en": {
-        "h": ["History 1", "History 2"], "G": "change of\nrule d1 → d2", "D": "instruction\nfor 30",
-        "same": "Outcome: accepted, balance 40 → 10", "g1": "Basis: d2, the payee’s\nsignature was required",
-        "g2": "Basis: d1, the payee’s\nsignature was not required", "ask": "The extract shows the contents of both events. One comparison distinguishes the histories: G < D or D < G.",
-        "ma": "(a) What the verifier receives and what it establishes",
-        "issuer": "Issuer", "issuer2": "has the record,\nknows order $h_0$", "verifier": "Verifier", "verifier2": "knows only what\nit has received",
-        "run": "the criterion evaluates\na proposal: D", "possible": "every history in $\\mathcal{H}$\nis possible", "q": "Q = (g, F)\nestablished",
-        "bb": "basis B\nestablished", "m1": "extract:\nstreams and P", "m2": "first evidence set S:\na comparisons", "m3": "request\nfor B",
-        "m4": "supplement:\nr(S) comparisons", "total": "total cost K(S) = a + r(S)",
-        "mb": "(b) How the results were obtained and checked",
-        "steps": [("1  Model", "definitions and\nassumptions H1–H5", "§3"), ("2  Proofs", "theorems for every\nfinite order", "§§4.1–4.3, App. A"),
-                  ("3  Enumeration", "small cases,\nseparate programs", "§4.6, App. B"), ("4  Execution", "ZTES Minimal,\nprescribed orders", "§§4.6–4.8"),
-                  ("5  Real ledger", "Hyperledger Fabric,\nfrom its blocks", "§4.9")],
-        "back": "in steps 4 and 5, expected values are written before the program; a deviation leads back to the model or the program",
-        "lanes": ["Rule", "Control", "Consent"], "cut": "decision D",
-        "p1": "(a) Direct sources: four comparisons", "p2": "(b) Control stream allowed: two comparisons",
-        "M": "M: last required events before D", "N": "N: first required events after D",
-        "conf": "confirmed comparison with D", "known": "order known from the extract",
-        "x": "Total cost K(S)", "y": "Minimum first evidence sets",
-        "t": ["(a) Direct sources:\nevery cost, {0} evidence sets", "(b) Auxiliary sources, E = {{0, …, 5}}:\nevery cost, {0} evidence sets",
-              "(c) Auxiliary sources, E = {{0, 2, 5}}:\ngaps, {0} evidence sets"], "none": "none",
-    },
-    "sr": {
-        "h": ["Istorija 1", "Istorija 2"], "G": "promena\npravila d1 → d2", "D": "nalog od 30",
-        "same": "Ishod: prihvaćen, saldo 40 → 10", "g1": "Osnov: d2, potpis primaoca\nbio je obavezan",
-        "g2": "Osnov: d1, potpis primaoca\nnije bio obavezan", "ask": "Izvod pokazuje sadržaj obe pojave. Istorije razlikuje jedno poređenje: G < D ili D < G.",
-        "ma": "(a) Šta proveravač dobija i šta utvrđuje",
-        "issuer": "Izdavalac", "issuer2": "ima ceo zapis,\nzna red $h_0$", "verifier": "Proveravač", "verifier2": "zna samo ono\nšto je primio",
-        "run": "kriterijum ocenjuje\npredlog agenta: D", "possible": "moguće su sve\nistorije iz $\\mathcal{H}$", "q": "utvrđeno\nQ = (g, F)",
-        "bb": "utvrđen\nosnov B", "m1": "izvod:\ntokovi i P", "m2": "prvi dokaz S:\na poređenja", "m3": "zahtev\nza B",
-        "m4": "dopuna:\nr(S) poređenja", "total": "ukupna cena K(S) = a + r(S)",
-        "mb": "(b) Kako su rezultati dobijeni i provereni",
-        "steps": [("1  Model", "definicije i\npretpostavke H1–H5", "§3"), ("2  Dokazi", "teoreme za svaki\nkonačan poredak", "§§4.1–4.3, Dodatak A"),
-                  ("3  Nabrajanje", "mali slučajevi,\nzasebni programi", "§4.6, Dodatak B"), ("4  Izvršavanje", "ZTES Minimal,\nzadati redosledi", "§§4.6–4.8"),
-                  ("5  Stvarna knjiga", "Hyperledger Fabric,\niz njegovih blokova", "§4.9")],
-        "back": "u koracima 4 i 5 očekivane vrednosti zapisuju se pre programa; odstupanje vraća na model ili na program",
-        "lanes": ["Pravilo", "Kontrola", "Saglasnost"], "cut": "odluka D",
-        "p1": "(a) Neposredni izvori: četiri poređenja", "p2": "(b) Priznat kontrolni tok: dva poređenja",
-        "M": "M: poslednje potrebne pojave pre D", "N": "N: prve potrebne pojave posle D",
-        "conf": "potvrđeno poređenje sa D", "known": "red poznat iz izvoda",
-        "x": "Ukupna cena K(S)", "y": "Broj najkraćih prvih dokaza",
-        "t": ["(a) Neposredni izvori:\nsvaka cena, {0} dokaza", "(b) Pomoćni izvori, E = {{0, …, 5}}:\nsvaka cena, {0} dokaza",
-              "(c) Pomoćni izvori, E = {{0, 2, 5}}:\npraznine, {0} dokaza"], "none": "nema",
-    },
+    "h": ["History 1", "History 2"], "G": "change of\nrule d1 → d2", "D": "instruction\nfor 30",
+    "same": "Outcome: accepted, balance 40 → 10", "g1": "Basis: d2, the payee’s\nsignature was required",
+    "g2": "Basis: d1, the payee’s\nsignature was not required", "ask": "The extract shows the contents of both events. One comparison distinguishes the histories: G < D or D < G.",
+    "ma": "(a) What the verifier receives and what it establishes",
+    "issuer": "Issuer", "issuer2": "has the record,\nknows order $h_0$", "verifier": "Verifier", "verifier2": "knows only what\nit has received",
+    "run": "the criterion evaluates\na proposal: D", "possible": "every history in $\\mathcal{H}$\nis possible", "q": "Q = (g, F)\nestablished",
+    "bb": "basis B\nestablished", "m1": "extract:\nstreams and P", "m2": "first evidence set S:\na comparisons", "m3": "request\nfor B",
+    "m4": "supplement:\nr(S) comparisons", "total": "total cost K(S) = a + r(S)",
+    "mb": "(b) How the results were obtained and checked",
+    "steps": [("1  Model", "definitions and\nassumptions H1–H5", "§3"), ("2  Proofs", "theorems for every\nfinite order", "§§4.1–4.3, App. A"),
+              ("3  Enumeration", "small cases,\nseparate programs", "§4.6, App. B"), ("4  Execution", "ZTES Minimal,\nprescribed orders", "§§4.6–4.8"),
+              ("5  Real ledger", "Hyperledger Fabric,\nfrom its blocks", "§4.9")],
+    "back": "in steps 4 and 5, expected values are written before the program; a deviation leads back to the model or the program",
+    "lanes": ["Rule", "Control", "Consent"], "cut": "decision D",
+    "p1": "(a) Direct sources: four comparisons", "p2": "(b) Control stream allowed: two comparisons",
+    "M": "M: last required events before D", "N": "N: first required events after D",
+    "conf": "confirmed comparison with D", "known": "order known from the extract",
+    "x": "Total cost K(S)", "y": "Minimum first evidence sets",
+    "t": ["(a) Direct sources:\nevery cost, {0} evidence sets", "(b) Auxiliary sources, E = {{0, …, 5}}:\nevery cost, {0} evidence sets",
+          "(c) Auxiliary sources, E = {{0, 2, 5}}:\ngaps, {0} evidence sets"], "none": "none",
 }
 
 # ---------------------------------------------------------------- the example with a control stream
@@ -290,7 +265,6 @@ def figure4(plt, t):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--lang", choices=sorted(TEXT), default="en")
     ap.add_argument("--out", type=Path, default=HERE)
     ap.add_argument("--png", action="store_true", help="write PNG files as well")
     ap.add_argument("--data", action="store_true", help="print the numbers and draw nothing")
@@ -302,8 +276,8 @@ def main(argv=None):
     args.out.mkdir(parents=True, exist_ok=True)
     names = ("two-histories", "method", "boundaries", "sets-of-costs")
     for k, (draw, name) in enumerate(zip((figure1, figure2, figure3, figure4), names), 1):
-        fig = draw(plt, TEXT[args.lang])
-        stem = f"figure-{k}-{name}" + ("" if args.lang == "en" else f"-{args.lang}")
+        fig = draw(plt, TEXT)
+        stem = f"figure-{k}-{name}"
         fig.savefig(args.out / f"{stem}.svg", metadata={"Date": None})
         if args.png:
             fig.savefig(args.out / f"{stem}.png", dpi=300)
