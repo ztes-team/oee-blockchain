@@ -17,7 +17,7 @@ abstract: >-
   needed to recover the historical basis of a decision while retaining a shortest certificate
   of the decision. The supplement includes the 23 original programs with 27 reference
   outputs, checks of fixed certificates, of a six-event order and of the small examples, a technical
-  companion, a separate note on multiplicity profiles and 16 detailed elaborations. The executable studies use ZTES Minimal 0.1.5 and two archived Hyperledger
+  companion, notes to the proofs, a separate note on multiplicity profiles and 16 detailed elaborations. The executable studies use ZTES Minimal 0.1.5 and two archived Hyperledger
   Fabric recordings. The original experiments, earlier reviews and version map preserve the
   provenance of the data. The software version is independent of the manuscript version.
 keywords:
