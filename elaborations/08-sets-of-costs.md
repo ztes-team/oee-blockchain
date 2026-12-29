@@ -10,16 +10,18 @@ and the independent programs `audit7.py` and `audit9.py` in the
 [review](../checks/review-v1.25/README.md). See the [individual cases](../checks/supplement-v1.25/skupovi)
 and the [EN 0.9 verification guide](../checks/en-0.9/README.md).
 
-![Shortest first proofs by total cost for a = b = d = 5](figures/figure-4-sets-of-costs.svg)
+Figure 3 of the article shows three of these sets.
+
+![Shortest initial messages by total cost for a = b = d = 5](figures/figure-3-sets-of-costs.svg)
 
 ## How many sets there are
 
-For each b, over all admissible a and d (condition (7) of the paper): the triples, the pairs (L, U) of extreme
+For each b, over all admissible a and d (condition (7) of the article): the triples, the pairs (L, U) of extreme
 excesses, the sets E of excesses allowed by (12), and how many of those sets have a gap. The last column adds the
-numbers of shortest proofs of Q in one realisation of each set; it is the same for both constructions of Theorem 7.
+numbers of shortest messages in one realization of each set; it is the same for both constructions of Theorem 7.
 
 <!-- table: sets -->
-| b | Triples | Pairs of bounds | Sets of excesses | With a gap | Proofs in one regime |
+| b | Triples | Pairs of bounds | Sets of excesses | With a gap | Messages in one regime |
 |---|---|---|---|---|---|
 | 0 | 1 | 1 | 1 | 0 | 1 |
 | 1 | 3 | 4 | 4 | 0 | 5 |
@@ -31,14 +33,14 @@ numbers of shortest proofs of Q in one realisation of each set; it is the same f
 
 Each of the 182 pairs of extreme excesses determines one set without a gap; the other 101 have at least one.
 
-## Theorem 7: two realisations of every set
+## Theorem 7: two realizations of every set
 
 For each triple with b ≤ 5 and each E, `cost_sets.py` builds both constructions.
 
 * **Auxiliary sources (i).** The program computes the minimal transversals, forms the events below them and derives
   the least differences. Up to b = 3 all sets of at most a comparisons were also searched directly, 9,707
   candidates.
-* **Confirmed admission, G unavailable (ii).** Every permitted cut is listed before and after conditioning, and the
+* **Confirmed admission, the sign of G unavailable (ii).** Every permitted cut is listed before and after conditioning, and the
   sufficiency of every subset of the data comparisons is checked.
 
 For each triple and E the corresponding columns of `pomocni.csv` and `monotono_G.csv` agree in all costs and their
@@ -53,7 +55,7 @@ of 71. The path construction in Theorem 7′(i) attains the exact minimum of **2
 data events in this example.
 
 **An unavoidable excess even for the best choice.** With a = b − 1, d = b and E = {b − 1} in construction (ii), the only
-shortest first proof leads to the total 2b − 1:
+shortest initial message leads to the total 2b − 1:
 
 <!-- table: unavoidable -->
 | b | Cuts before | Cuts after confirmed admission | Total cost, G unavailable | Total cost, G available |
@@ -72,11 +74,11 @@ for all 629 choices.
 
 ## Proposition 9: direct sources
 
-On independent chains x < y the numbers of shortest first proofs are the binomial coefficients, so the bounds of
+On independent chains x < y the numbers of shortest initial messages are the binomial coefficients, so the bounds of
 (11) are attained at once:
 
 <!-- table: chains -->
-| U | Shortest first proofs, by excess 0, 1, …, U | Together |
+| U | Shortest initial messages, by excess 0, 1, …, U | Together |
 |---|---|---|
 | 0 | 1 | 1 |
 | 1 | 1, 1 | 2 |
@@ -91,19 +93,19 @@ On independent chains x < y the numbers of shortest first proofs are the binomia
 The bound itself was checked on every naturally numbered order of at most three events with a free D: for each
 actual cut all single boundary witnesses are kept, and every other cut is excluded, given the same Q or given a
 different Q. That is 7,413 cases; 20,736 more come from two independent chains of two events, 216 of them with
-U = 2. `audit9.py` extends this to every naturally labelled order of up to four events, 739,073 groups and
+U = 2. `audit9.py` extends this to every naturally labeled order of up to four events, 739,073 groups and
 49,374,969 weighted equivalents, and reproduces the 28,149 cases above.
 
-**Proposition 9′.** One chain of three events and U − 1 chains of two attain the bounds for two dearest first proofs.
+**Proposition 9′.** One chain of three events and U − 1 chains of two attain the bounds for two messages of maximum cost.
 For U = 3 the numbers by excess are 1, 4, 5 and 2, twelve in all, where Proposition 9 guarantees eight. The chains
 were checked up to U = 9.
 
 ## The example with a gap
 
 Four required events are the cells of a 2 × 2 matrix; each cell precedes the comparison of its row and that of its
-column. All eight events are before D. The outcome asks for the four cells, the contract for the cells and both
+column. All eight events are before D. The verdict asks for the four cells, the contract requires the cells and both
 columns, and the comparisons of the rows are permitted too. Of the 256 sets of comparisons over 47 ideals,
-the two shortest proofs of Q are the two columns and the two rows. The columns also prove B; the rows need two more.
+the two minimum certificates for Q are the two columns and the two rows. The columns also certify B; the rows need two more.
 The total is two or four and never three.
 
 ## Shortest messages at the minimum event count
@@ -113,7 +115,8 @@ excesses. Theorems 7A–7C ask a different question. Once the number of data eve
 has been minimized, how many shortest messages can the instance have?
 
 * **Three excesses at a = b.** Table 4 gives the two successive minima for
-  E = {0, j, U}. Appendix A.7 gives the cycle argument.
+  E = {0, j, U}. Appendix A.7 gives the cycle argument, which
+  [Figure 4](figures/figure-4-cycles.svg) illustrates for E = {0, 2, 5}.
 * **A full interval at a < b.** At the minimum of b + U data events, Table 5
   gives the sharp bounds for E = {0, …, U}. The [companion note](full-interval.md)
   explains the construction of nested message families on one fixed event order

@@ -1,4 +1,4 @@
-"""The elaborations of the paper (elaborations/*.md): every marked table equals, cell by cell, the numbers
+"""The elaborations of the article and its companion (elaborations/*.md): every marked table equals, cell by cell, the numbers
 computed here from the stored results of the finite checks; the numbers quoted in the text are found there
 too; the figures show the stored numbers; and the index lists every page."""
 import csv
@@ -40,6 +40,14 @@ def tables(page):
     return out
 
 
+ACCEPT = {"da": "accepted", "ne": "rejected"}
+
+
+def act(s):
+    """The labels of the article for those of the payment data: the revocation B is Ā."""
+    return s.replace("B", "Ā")
+
+
 def add_total(table, label="Total"):
     sums = [sum(int(r[i].replace(",", "")) for r in table) for i in range(1, len(table[0]))]
     return table + [[label] + [n(s) for s in sums]]
@@ -48,9 +56,10 @@ def add_total(table, label="Total"):
 # ---------------------------------------------------------------- the expected tables
 def payment():
     s = load("results")["summary"]
-    label = {"both": "Are d2 and consent in force at D?", "admit": "Does the order of 30 pass under the rule in force?"}
+    label = {"both": "Are d2 and consent both in force at D?",
+             "admit": "Is the instruction for 30 accepted under the governing rule?"}
     answers = [[label[k]] + [n(s["labels"][k][c]) for c in ("all", "none", "mixed")] for k in ("both", "admit")]
-    names = (("cut", "the cut"), ("basis", "the history B"), ("version", "the version of the rule"), ("admit", "the outcome F"),
+    names = (("cut", "the cut"), ("basis", "the basis B"), ("version", "the version of the rule"), ("admit", "the verdict F"),
              ("both", "d2 and consent in force"))
     return {"answers": answers, "varies": [[t, n(s["swaps"][k])] for k, t in names]}
 
@@ -61,11 +70,10 @@ def outcome():
     costs = [[str(k)] + [n(h[g].get(str(k), 0)) for g in ("F", "g", "Q", "B")] for k in range(5)]
     keys = ("n", "B_gt_F", "B_gt_g", "B_gt_Q", "F_zero_B_positive")
     groups = [[t] + [n(p["groups"][g][k]) for k in keys]
-              for g, t in (("accepted", "Admitted"), ("refused", "Refused"), ("total", "Total"))]
-    control = [[r["presek"] or "∅", r["verzija"], {"da": "admitted", "ne": "refused"}[r["ishod"]], r["minimum_F"],
-                r["direktne_potvrde"], r["minimum_B"], r["optimalni_skupovi_B"].replace(" | ", ", ")]
-               for r in rows("kontrolni_tok.csv")]
-    return {"costs": costs, "by-outcome": groups, "control-stream": control}
+              for g, t in (("accepted", "Accepted"), ("refused", "Rejected"), ("total", "Total"))]
+    control = [[act(r["presek"]) or "∅", r["verzija"], ACCEPT[r["ishod"]], r["minimum_F"], act(r["direktne_potvrde"]),
+                r["minimum_B"], act(r["optimalni_skupovi_B"]).replace(" | ", ", ")] for r in rows("kontrolni_tok.csv")]
+    return {"costs": costs, "by-verdict": groups, "control-stream": control}
 
 
 def knowledge():
@@ -86,11 +94,13 @@ def knowledge():
 def renewal():
     v = load("evidence-results")["renewal"]
     names = {"obnova": "Renewal", "opoziv": "Revocation", "potvrda": "Revocation, admission confirmed", "jednake_cene": "Equal costs"}
-    variants = [[t, " ".join(o), "admitted" if f else "refused", str(q), str(b), "; ".join(" ".join(s) for s in proofs)]
+    label = {"a": "A", "b": "Ā", "c": "A′", "e": "Ā", "D": "D"}
+    variants = [[t, " ".join(label[x] for x in o), "accepted" if f else "rejected", str(q), str(b),
+                 "; ".join(" ".join(label[x] for x in s) for s in proofs)]
                 for k, t in names.items() for o, f, q, b, proofs in v[k]]
     b = load("bounds-results")["table13"]
     sup = [["A, before the renewal", n(b["none_AG"]), n(b["some_AG"]), "0", n(b["none_AG"] + b["some_AG"])],
-           ["C, after the renewal", n(b["none_ACG"]), n(b["some_ACG"]), n(b["all_ACG"]), n(b["none_ACG"] + b["some_ACG"] + b["all_ACG"])]]
+           ["A′, after the renewal", n(b["none_ACG"]), n(b["some_ACG"]), n(b["all_ACG"]), n(b["none_ACG"] + b["some_ACG"] + b["all_ACG"])]]
     return {"variants": variants, "supplement": add_total(sup)}
 
 
@@ -155,8 +165,8 @@ def sets():
 
 def executed():
     six = {r["cut"]: r for r in rows("ztes_podaci/payment_6.csv")}
-    place = (("D < R₃", "F1 F2 {}R1 R2 T"), ("R₃ < D < F₃", "F1 F2 {}R1 R2 R3 T"), ("F₃ < D", "F1 F2 F3 {}R1 R2 R3 T"))
-    order, sub = ("O", "R3", "F3"), {"O": "O", "R3": "R₃", "F3": "F₃"}
+    place = (("D < z₃", "F1 F2 {}R1 R2 T"), ("z₃ < D < p₃", "F1 F2 {}R1 R2 R3 T"), ("p₃ < D", "F1 F2 F3 {}R1 R2 R3 T"))
+    order, sub = ("O", "R3", "F3"), {"O": "O", "R3": "z₃", "F3": "p₃"}
     cuts = []
     for t, pattern in place:
         yes, no = six[pattern.format("O ")], six[pattern.format("")]
@@ -260,10 +270,14 @@ def test_the_figures_show_the_stored_numbers():
                        encoding="utf-8")
     assert r.returncode == 0, r.stderr
     d = json.loads(r.stdout)
-    assert d["figure 3"] == {"M": ["A", "G"], "N": ["H", "Ā"], "direct": [4, ["AGHĀ"]], "all": [2, ["XY"]]}
-    direct, every, gaps = d["figure 4"]
+    assert d["figure 2"] == {"M": ["A", "G"], "N": ["H", "Ā"], "direct": [4, ["AGHĀ"]], "all": [2, ["XY"]]}
+    direct, every, gaps = d["figure 3"]
     assert list(direct.values()) == [1, 5, 10, 10, 5, 1] and set(every.values()) == {1} and len(every) == 6
     assert gaps == {"5": 1, "7": 1, "10": 1}
+    cycles = d["figure 4"]
+    assert cycles["data events"] == 21 and cycles["excesses"] == [0, 2, 5]
+    assert {k: v["excess"] for k, v in cycles["pairs"].items()} == {"YY": 0, "XY": 2, "YX": 3, "XX": 5}
+    assert [k for k, v in cycles["pairs"].items() if v["e forced by"] == [0, 0]] == ["YX"]
 
 
 def test_the_index_lists_every_page_and_the_paper_can_find_it():

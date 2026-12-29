@@ -2,7 +2,7 @@
 
 Supplement to *Deterministic Admission and Minimal Evidence of Event Order for M2M Payments on
 Blockchains with Evolving Rules*. Section, table and statement numbers are those of version 1.25;
-[`PAPER.md`](../../PAPER.md) maps them to the current manuscript. All inputs are synthetic. Nine of the
+[`LEGACY-NUMBERS.md`](../../LEGACY-NUMBERS.md) translates them. All inputs are synthetic. Nine of the
 twelve programs use only the standard library. The other three also need a separate checkout of ZTES
 Minimal v0.1.5. The stored tables can be read without running anything.
 

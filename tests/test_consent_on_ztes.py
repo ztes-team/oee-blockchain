@@ -27,6 +27,6 @@ def test_the_numbers_of_the_elaboration_on_renewal():
     res = json.loads((STUDY / "results.json").read_text(encoding="utf-8"))["renewal"]
     page = (ROOT / "elaborations" / "04-renewal-of-consent.md").read_text(encoding="utf-8")
     split = res["supplement_where_d_is_1"]
-    for act, label in (("A", "A, before the renewal"), ("C", "C, after the renewal")):
+    for act, label in (("A", "A, before the renewal"), ("C", "A′, after the renewal")):
         cells = [split.get(f"{act}, {k}", 0) for k in ("always 1", "depends", "always 0")]
         assert "| {} | {} | {} | {} | {} |".format(label, *cells, sum(cells)) in page

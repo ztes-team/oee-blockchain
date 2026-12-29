@@ -1,7 +1,7 @@
 # OEE Blockchain
 
 Executable supplement to *Event Order and the Cost of Auditing Decisions under Evolving Rules*
-(English manuscript, EN 0.9.2).
+(manuscript EN 0.9.3).
 
 An auditor may know which rule applied and what the agent decided while still lacking the
 event order needed to reconstruct the decision's historical basis. **How much more evidence
@@ -14,19 +14,19 @@ The inverse problem asks which costs can coexist for **all shortest certificates
 and how few data events can realize them. With the same individual costs (3, 4, 4),
 the excesses {0, 1, 2, 3} require seven events and {0, 3} require thirteen under
 Theorem 7′(i). See the [comparison with Li](checks/en-0.9.2/fixed-branch.md)
-and the new [finite checks](checks/en-0.9.2/README.md).
+and the [finite checks](checks/en-0.9.2/README.md).
 
 The [manuscript map](PAPER.md) connects the proofs in the article to the
 [technical companion](supplement/README.md), [complete tables](elaborations/README.md),
 [verification programs](checks/en-0.9/README.md) and [validation record](checks/VERIFICATION.md).
 The [joint-profile criterion](supplement/profiles.md) is a separate mathematical note.
-The [software citation](CITATION.cff) retains the software version independently of the English manuscript number.
+The [software citation](CITATION.cff) retains the software version independently of the manuscript number.
 
 ## Beyond payments
 
 The model applies when a recorded proposal and the rule in force determine admission.
 A proposal can come from a nondeterministic process. The record retains the proposal
-actually judged. Governance events determine the active rule, and the contract
+actually evaluated. Governance events determine the active rule, and the contract
 specifies which local prefixes form the historical basis of the decision. A verifier
 with incomplete order information learns the signs of the disclosed comparisons.
 The choice of comparisons carries no additional signal.
@@ -40,10 +40,11 @@ Legal compliance and the reliability of external observations require separate e
 | What would you like to do? | Where to start |
 |---|---|
 | Inspect individual cases, experiments and their complete tables | [The elaborations](elaborations/README.md) |
-| Find the code behind a section or table of the paper, in any version | [`PAPER.md`](PAPER.md) |
+| Find the code behind a section, statement, table or figure of the article | [`PAPER.md`](PAPER.md) |
 | See the question, the results and what they show | [The order-evidence study](experiments/order-evidence/README.md) |
 | See the design, registered before the first run | [`DESIGN.md`](experiments/order-evidence/DESIGN.md) |
 | See the systems the study executes | [Systems](examples/README.md) |
+| Recompute the small examples of the article | [`examples.py`](checks/en-0.9.3/examples.py) and its [table](checks/en-0.9.3/examples.txt) |
 | Check fixed branches and enumerate all nondecreasing rules on the six-event order | [EN 0.9.2 verification guide](checks/en-0.9.2/README.md) |
 | Reproduce the EN 0.9 results on event counts, message counts and complexity | [EN 0.9 verification guide](checks/en-0.9/README.md) |
 | Follow the full-interval construction in Theorem 7C | [Companion to Elaboration 8](elaborations/full-interval.md) |
@@ -52,7 +53,7 @@ Legal compliance and the reliability of external observations require separate e
 | See whether a consignee can detect a wrong temperature report | [The cold-chain probe](experiments/cold-chain/README.md) |
 | See the same contract executed on Hyperledger Fabric | [Verification on Fabric](fabric/README.md) |
 | Check the Fabric results as a reviewer | [The reviewer's guide](fabric/REVIEWING.md) |
-| See whether a proof can stay within its purpose and still be ready for audit | [Purpose limitation (X24)](experiments/purpose-limitation/README.md) |
+| See whether a certificate can be purpose-limited and still audit-ready | [Purpose limitation (X24)](experiments/purpose-limitation/README.md) |
 | See what the block of a decision on Fabric already discloses | [The read set of the decision (X28)](experiments/fabric-read-set/README.md) |
 | See the payment model executed in every order, with consent revoked or renewed | [Consent on ZTES Minimal (X29)](experiments/consent-on-ztes/README.md) |
 | Reproduce the studies and finite checks | [Run it](#run-it) |
@@ -65,6 +66,7 @@ The English supplement runs independently with the Python 3.10+ standard library
 Run these commands from the repository root with assertions enabled.
 
 ```bash
+python checks/en-0.9.3/examples.py --check # the small examples of the article
 python checks/en-0.9.2/verify.py           # fixed certificates and six-event families
 python checks/en-0.9/verify.py --interval  # eight checks for excesses 0 through U
 python checks/en-0.9/verify.py profiles criterion profile_realizations
@@ -103,18 +105,18 @@ python experiments/cold-chain/check.py --ztes .ztes-minimal
 | Path | Contents |
 |---|---|
 | [`experiments/order-evidence/`](experiments/order-evidence/README.md) | the study: its registered design, the driver `run.py`, the stored results and their digests |
-| [`elaborations/`](elaborations/README.md) | the index of 16 elaborations, detailed tables and cases, the [full-interval construction](elaborations/full-interval.md) and source files for Figures 1–4 |
-| [`checks/`](checks/README.md) | the [EN 0.9.2 checks](checks/en-0.9.2/README.md), the [EN 0.9 checks](checks/en-0.9/README.md), the original finite checks and the reviews of earlier manuscript versions |
-| [`experiments/cold-chain/`](experiments/cold-chain/README.md) | an exploratory probe: a wrong maximum temperature, admitted or refused depending on what the record keeps |
+| [`elaborations/`](elaborations/README.md) | the index of 16 elaborations, detailed tables and cases, the [full-interval construction](elaborations/full-interval.md) and the program that draws the four figures of the article |
+| [`checks/`](checks/README.md) | the [small examples](checks/en-0.9.3/examples.txt), the [EN 0.9.2 checks](checks/en-0.9.2/README.md), the [EN 0.9 checks](checks/en-0.9/README.md), the original finite checks and the reviews of earlier manuscript versions |
+| [`experiments/cold-chain/`](experiments/cold-chain/README.md) | an exploratory probe: a wrong maximum temperature, accepted or rejected depending on what the record keeps |
 | [`examples/`](examples/README.md) | `payment` and `passage/snapshot`, copied unchanged from ZTES Minimal 0.1.5, with their digests |
 | [`fabric/`](fabric/README.md) | the same contract on Hyperledger Fabric (study X23): chaincodes, client, scripts, six cases, the recorded ledgers, an independent verifier and a check of the signatures; every prediction holds on both recordings (cloud and laptop) |
-| [`experiments/purpose-limitation/`](experiments/purpose-limitation/README.md) | study X24: whether a shortest proof of the outcome discloses the history beyond its purpose, and what purpose limitation costs if the history is asked for later |
+| [`experiments/purpose-limitation/`](experiments/purpose-limitation/README.md) | study X24: whether a minimum certificate for the decision discloses the basis beyond its purpose, and what purpose limitation costs if an audit follows |
 | [`experiments/fabric-disclosure/`](experiments/fabric-disclosure/README.md) | study X25: positions, pairs, blocks and bytes that the comparisons of the model cost on the recorded Fabric ledgers, without the read sets; corrected by X28 |
-| [`experiments/fabric-read-set/`](experiments/fabric-read-set/README.md) | study X28: what the block of the decision itself discloses, and the least number of blocks that prove the outcome and the history |
+| [`experiments/fabric-read-set/`](experiments/fabric-read-set/README.md) | study X28: what the block of the decision itself discloses, and the minimum number of blocks that establish the decision and its basis |
 | [`experiments/consent-on-ztes/`](experiments/consent-on-ztes/README.md) | study X29: the payment model with revocation and renewal of consent, executed in every order; the counts in companion S2 from the records |
 | `systems/` | systems of this repository, executed on ZTES Minimal: [a debit under a changing rule](systems/debit-rule-change/DESIGN.md) and [consent under a changing rule](systems/consent-renewal/DESIGN.md) |
 | `tests/` | the copies match their digests, each system meets its expected end and replays, every prediction of the study holds, the finite checks give their stored results, and every table of the elaborations equals the stored numbers |
-| [`PAPER.md`](PAPER.md) | the map from the sections and tables of the current manuscript to the repository, and the numbers of earlier versions |
+| [`PAPER.md`](PAPER.md) | the map from the sections, statements, tables and figures of the article and its companion to the repository; [`LEGACY-NUMBERS.md`](LEGACY-NUMBERS.md) translates the numbers of earlier manuscripts |
 
 ## The results in brief
 
@@ -138,10 +140,10 @@ compare the combinatorial conditions with direct enumeration.
 ### What the execution studies measure
 
 * In the [payment study](experiments/order-evidence/README.md#results), the second
-  transfer requires one confirmation of order for the outcome and two or three for
-  the history. A known scheduling restriction reduces the latter cost from three to
-  two. Retaining the initial proof still requires three comparisons in total.
-  In the passage example, 46 placements give ten possible histories. The outcome
+  transfer requires one comparison for the decision and two or three for
+  its basis. A known scheduling restriction reduces the latter cost from three to
+  two. Retaining the initial certificate still requires three comparisons in total.
+  In the passage example, 46 placements give ten possible bases. The verdict
   requires no comparison, while the prefix requires one at either end and two in the
   interior. All 16 registered predictions hold on the specified domains.
 * In [the consent model](experiments/consent-on-ztes/README.md), 69 executions
@@ -151,10 +153,10 @@ compare the combinatorial conditions with direct enumeration.
   audit in 104, 60 and 6 pairs, respectively.
 * The [Fabric read-set study](experiments/fabric-read-set/README.md) clarifies how
   the disclosure unit changes the cost. Including the recorded read versions, the
-  decision block suffices for the outcome and the history may need one further block.
+  decision block suffices for the verdict and the basis may need one further block.
   The [earlier estimate](experiments/fabric-disclosure/README.md) of two to five
   blocks applies to the restricted extract that omits read sets.
-* The [debit system](systems/debit-rule-change/DESIGN.md) records three admitted
+* The [debit system](systems/debit-rule-change/DESIGN.md) records three accepted
   debits and a rule change. It rejects a duplicate number and a debit without
   sufficient funds. In the [cold-chain study](experiments/cold-chain/README.md),
   retaining only the reported maximum can leave accurate and inaccurate reports
@@ -209,7 +211,7 @@ This section holds the links to the other repositories of the ZTES team.
 ## Authorship
 
 The [ZTES team](https://github.com/ztes-team). Parts of the code and documentation were prepared with
-the help of AI assistants (Claude, ChatGPT). The EN 0.9.2 materials are prepared for author review.
+the help of AI assistants (Claude, ChatGPT). The current materials are prepared for author review.
 
 ## License
 

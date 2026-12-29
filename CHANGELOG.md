@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+* The repository follows EN 0.9.3 of the article. The [map](PAPER.md) lists the sections and statements of the current
+  article and companion; [`LEGACY-NUMBERS.md`](LEGACY-NUMBERS.md) translates the numbers of earlier manuscripts, which the
+  archived programs, designs and records keep. The guides and [elaborations](elaborations/README.md#terms-and-letters)
+  use the terms and letters of the article. [`figures.py`](elaborations/figures/figures.py) draws its four figures and checks
+  the cycles of Figure 4 against all messages of five signs.
+* The [companion](supplement/README.md) has stable file names. It states the six properties used in Proposition 11,
+  uses the terms of the article throughout and corrects the labels of three references. The PDF is typeset from the Word file.
+* [`checks/en-0.9.3/examples.py`](checks/en-0.9.3/examples.py) recomputes the small examples of the article, including
+  the renewed consent (§6.1), the seven events with excesses 0 to 3 (§7.3) and the case E = {0} (§7.5).
+  No earlier computation, stored result or registered design changed.
 * The repository is in English throughout. The guides of the archived supplement, of its review and of the
   cold-chain probe, three messages and two program headings are translated, the figure generator writes only
   English labels, and the table of terms has no Serbian column. No computation and no stored result changed. Files, folders

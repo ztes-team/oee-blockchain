@@ -1,19 +1,19 @@
 # What a verifier receives from a Fabric ledger (X25)
 
-*Elaboration 14 of the paper. [All elaborations](../../elaborations/README.md).*
+*Elaboration 14, behind companion §S4. [All elaborations](../../elaborations/README.md).*
 
 > **Corrected by study [X28](../fabric-read-set/README.md).** The block of the decision D also holds the
 > versions of the keys that D read, and this study left them out. The numbers of blocks and bytes below are
-> what the *confirmations of the model* cost on Fabric. They are not the least proofs there: with the read
+> what the *confirmations of the model* cost on Fabric. They are not the minimum evidence there: with the read
 > set, B needs one or two blocks, not two to five, and in the six orders of C4 the block of D alone
-> determines Q and B. The sentence that in every run a shortest proof of Q leaves B open holds for the
+> determines Q and B. The sentence that in every run a minimum certificate for Q leaves B open holds for the
 > confirmations of the model only.
 
-The paper counts the comparisons with the decision D that a proof of Q or of B needs. On the two
+The article counts the comparisons with the decision D that a certificate for Q or for B needs. On the two
 recorded ledgers of study X23 this study measures what the verifier actually receives when it is given
-the extract and a shortest proof: positions, pairs of events whose order becomes fixed, blocks and
+the extract and a minimum certificate: positions, pairs of events whose order becomes fixed, blocks and
 bytes, compared with the ledger of the run's channel. Nothing is executed on Fabric; the recorded
-blocks are read unchanged with the decoding, extract and proofs of the independent verifier
+blocks are read unchanged with the decoding, extract and certificates of the independent verifier
 [`fabric/verify.py`](../../fabric/verify.py).
 
 - [`DESIGN.md`](DESIGN.md): what is measured and the predictions M1–M3, registered before any code;
@@ -37,12 +37,12 @@ The predictions M1–M3 hold (M3 after the correction recorded in the design).
 
 * **A position costs a block.** On Fabric the data hash of a block is one SHA-256 over all its
   envelopes, so each disclosed position needs the whole block that holds the transaction, about 5 KB
-  here, plus the headers between the blocks (73 bytes each). A proof of B costs 10–25 KB.
+  here, plus the headers between the blocks (73 bytes each). A certificate for B costs 10–25 KB.
 * **The shares are high because the channels are small.** Each run has its own channel of 9–15 blocks.
-  The bytes of a proof grow with the number of comparisons, not with the ledger, so on a long ledger the
+  The bytes of a certificate grow with the number of comparisons, not with the ledger, so on a long ledger the
   share falls in proportion.
-* **Purpose.** In every run a shortest proof of Q exists that leaves B open. In the run ACGDH of C3 the
-  proof with the fewest bytes is the one that also proves B; the one that does not has the same size
+* **Purpose.** In every run a minimum certificate for Q exists that leaves B open. In the run ACGDH of C3 the
+  certificate with the fewest bytes is the one that also establishes B; the one that does not has the same size
   (study [X24](../purpose-limitation/README.md)).
 
 The bytes depend on Fabric's block format and on blocks of one transaction; a ledger with Merkle proofs

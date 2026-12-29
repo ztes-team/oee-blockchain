@@ -1,6 +1,6 @@
-# Elaboration 7. The cost of proving in two steps
+# Elaboration 7. Cost of two-step verification
 
-*The paper states the sharp bounds of the total cost
+*Sections 6.2 and 6.3 of the article state the sharp bounds of the total cost
 K(S) and which least and greatest costs occur together. This page adds the smallest instances of every
 construction and the ranges in which the statements were checked. [All elaborations](README.md).*
 
@@ -10,12 +10,12 @@ construction and the ranges in which the statements were checked. [All elaborati
 
 ## Theorem 4: the bounds 2b and 2b − 1
 
-**The bound 2b: independent chains.** On b streams x_i < y_i all events are before D and required; the outcome asks
-for every x_i before D. Any one comparison from each stream proves Q; B needs every y_i. Sending all x_i first
+**The bound 2b: independent chains.** On b streams x_i < y_i all events are before D and required; the verdict asks
+for every x_i before D. Any one comparison from each stream certifies Q; B needs every y_i. Sending all x_i first
 costs twice as much.
 
 <!-- table: chains -->
-| b | Realisable cuts | Shortest proofs of Q | Least total cost | Greatest total cost |
+| b | Realizable cuts | Minimum certificates for Q | Least total cost | Greatest total cost |
 |---|---|---|---|---|
 | 1 | 3 | 2 | 1 | 2 |
 | 2 | 9 | 4 | 2 | 4 |
@@ -23,15 +23,15 @@ costs twice as much.
 | 4 | 81 | 16 | 4 | 8 |
 | 5 | 243 | 32 | 5 | 10 |
 
-**The bound 2b − 1 without a choice: the order (A1).** With k = b − 1,
+**The bound 2b − 1 without a choice: construction (A1).** With k = b − 1,
 
     x_i < z_i,  y_i < z_i,  x_i < a_i,  y_i < a_(i+1),  u_j < a_j.
 
-The outcome asks for all x and y, or for all u. The z_i together are the only shortest proof of Q; for B one
+The verdict asks for all x and y, or for all u. The z_i together are the only minimum certificate for Q; for B one
 comparison is still needed for each of the k + 1 disjoint pairs {u_j, a_j}.
 
 <!-- table: a1 -->
-| k | Events | Realisable cuts | a | b | Supplement r | Total cost |
+| k | Events | Realizable cuts | a | b | Supplement r | Total cost |
 |---|---|---|---|---|---|---|
 | 1 | 7 | 34 | 1 | 2 | 2 | 3 |
 | 2 | 12 | 402 | 2 | 3 | 3 | 5 |
@@ -51,16 +51,16 @@ with a finite b ≥ 1:
 | 2 | 23,296 | 72 | 0 | 72 |
 | 3 | 2,048 | 0 | 0 | 0 |
 
-For b = 1 the bound 2b − 1 equals b, so only the 72 cases with b = 2 are a real excess; in all 72 the first proof is
+For b = 1 the bound 2b − 1 equals b, so only the 72 cases with b = 2 are a real excess; in all 72 the shortest message is
 unique. These are counts of configurations, not estimates of frequency.
 
-## Proposition 7: the shortest proofs do not determine the supplement
+## Proposition 7: the minimum certificates do not determine the supplement
 
 In (A1) take k ≥ 2 and add u_j < z_(j−1) for each j in a set of indices from 2 to k. The costs a, b, d and every
-shortest proof stay the same; each added relation lowers the supplement by one.
+minimum certificate stay the same; each added relation lowers the supplement by one.
 
 <!-- table: added-relations -->
-| k | Added for j | Realisable cuts | Supplement r | Total cost |
+| k | Added for j | Realizable cuts | Supplement r | Total cost |
 |---|---|---|---|---|
 | 2 | – | 402 | 3 | 5 |
 | 2 | 2 | 363 | 2 | 4 |
@@ -69,9 +69,9 @@ shortest proof stay the same; each added relation lowers the supplement by one.
 | 3 | 3 | 4,314 | 3 | 6 |
 | 3 | 2, 3 | 3,891 | 2 | 5 |
 
-For k = 2 the shortest proofs are {z₁, z₂} and {a₁, a₂, a₃} in both orders. With u₂ < z₁ the longer proof
-{z₁, z₂, a₁, a₃} of B becomes available, and two new comparisons suffice. Formula (6) of the paper was compared
-with the direct supplement in 56,952 checks of shortest first proofs.
+For k = 2 the minimum certificates are {z₁, z₂} and {a₁, a₂, a₃} in both orders. With u₂ < z₁ the longer certificate
+{z₁, z₂, a₁, a₃} for B becomes available, and two new comparisons suffice. Formula (6) of the article was compared
+with the direct supplement in 56,952 checks of shortest initial messages.
 
 ## Theorem 5: least and greatest costs together
 
@@ -84,7 +84,7 @@ to the 336 quintuples up to b = 6.
 All six pairs for (a, b, d) = (3, 5, 4); each row is an order of its own:
 
 <!-- table: six-pairs -->
-| L | U | Shortest proofs of Q | Least K | Greatest K | Proofs by supplement r |
+| L | U | Minimum certificates for Q | Least K | Greatest K | Messages by supplement r |
 |---|---|---|---|---|---|
 | 0 | 0 | 1 | 5 | 5 | 2: 1 |
 | 0 | 1 | 2 | 5 | 6 | 2: 1, 3: 1 |
@@ -99,14 +99,14 @@ Each of the U − L chains x < y gives two first choices. Choosing x on j of the
 them, for b = 4:
 
 <!-- table: four-orders -->
-| (a, b, d) | Realisable cuts | Shortest proofs of Q | Least K | Greatest K |
+| (a, b, d) | Realizable cuts | Minimum certificates for Q | Least K | Greatest K |
 |---|---|---|---|---|
 | (2, 4, 2) | 36 | 1 | 4 | 4 |
 | (2, 4, 3) | 204 | 1 | 5 | 5 |
 | (2, 4, 4) | 1,206 | 1 | 6 | 6 |
 | (4, 4, 4) | 81 | 16 | 4 | 8 |
 
-For a = 2 and b = 4 each step in d raises the least total cost by one. In the last row a = b: the proof that fixes B
+For a = 2 and b = 4 each step in d raises the least total cost by one. In the last row a = b: the message that fixes B
 at once costs four, the worst choice eight.
 
 The orders are built as follows. For a = b, b − d single events that Q and B share, and d chains x < y. For a < b,
@@ -115,7 +115,7 @@ u_j < a_j holds.
 
 ## Theorem 6 and Proposition 8: after a confirmed admission
 
-With every comparison of the governing stream available, the excess is at most two. Both families of the proof,
+With every comparison of the governance stream available, the excess is at most two. Both families of the proof,
 for b from 1 to 8:
 
 <!-- table: admitted -->
@@ -130,11 +130,11 @@ for b from 1 to 8:
 | 7 | 2 | 9 | 2 | 9 |
 | 8 | 2 | 10 | 2 | 10 |
 
-If the only governing comparison, G with D, is unavailable, the greatest cost is 2b; if it is available, both
+If the only governance comparison, G with D, is unavailable, the greatest cost is 2b; if it is available, both
 extremes are b + 1 for b ≥ 2:
 
 <!-- table: governing-comparison -->
-| b | Without G: shortest proofs of Q | Least K | Greatest K | With G: shortest proofs of Q | Least K | Greatest K |
+| b | Without G: minimum certificates for Q | Least K | Greatest K | With G: minimum certificates for Q | Least K | Greatest K |
 |---|---|---|---|---|---|---|
 | 1 | 2 | 1 | 2 | 3 | 1 | 2 |
 | 2 | 4 | 2 | 4 | 1 | 3 | 3 |

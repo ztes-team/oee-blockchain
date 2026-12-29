@@ -5,31 +5,31 @@ Three contracts in Go, one per directory, written to the design in [`../DESIGN.m
 
 | Chaincode | Model | Cases | Source of the expected values |
 |---|---|---|---|
-| [`consent`](consent/consent.go) | §§1.1 and 4.7: a rule in force (d1, d2, d3), a consent act, a judged payment | C1, C2, C3, C5 | the manuscript, [`obnova.csv`](../../checks/supplement-v1.25/obnova.csv), [`dopune.csv`](../../checks/supplement-v1.25/dopune.csv) |
+| [`consent`](consent/consent.go) | article §1.1 and companion §S2: a rule in force (d1, d2, d3), a consent record, an evaluated payment | C1, C2, C3, C5 | the article, [`obnova.csv`](../../checks/supplement-v1.25/obnova.csv), [`dopune.csv`](../../checks/supplement-v1.25/dopune.csv) |
 | [`payment`](payment/payment.go) | the system `payment` of ZTES Minimal: requests, fraud checks, an override, transfers | C4 | [`payment_168.csv`](../../checks/supplement-v1.25/ztes_podaci/payment_168.csv), [`payment_6.csv`](../../checks/supplement-v1.25/ztes_podaci/payment_6.csv) |
-| [`debit`](debit/debit.go) | §4.8, the system [`systems/debit-rule-change`](../../systems/debit-rule-change/DESIGN.md) | C6 | Table 14 and that system's expected end |
+| [`debit`](debit/debit.go) | companion §S3.1, the system [`systems/debit-rule-change`](../../systems/debit-rule-change/DESIGN.md) | C6 | companion Table S8 and that system's expected end |
 
 ## What each contract reads
 
-The ground of a judgment is evidenced only by the read set of its transaction, so each judging function
-reads exactly what its rule uses and writes into its record the order and the outcome, never the rule or
+The basis of a decision is evidenced only by the read set of its transaction, so each evaluating function
+reads exactly what its rule uses and writes into its record the instruction and the verdict, never the rule or
 the consent it used.
 
 * **`consent.Pay(id, amount, to)`** reads `ORDER_<id>`, `RULE` and `BAL`, and `CONSENT` only under d2.
-  It writes `ORDER_<id> = {amount, to, admitted}` and, if admitted, `BAL`. A refused order is a valid
-  transaction with `admitted = false`; an order is judged once. `Activate` (only a client of
+  It writes `ORDER_<id> = {amount, to, admitted}` and, if admitted, `BAL`. A rejected instruction is a valid
+  transaction with `admitted = false`; an instruction is evaluated once. `Activate` (only a client of
   `Org2MSP`), `Grant` and `Revoke` read nothing, so a payment endorsed before a change and committed
   after it fails with `MVCC_READ_CONFLICT` (C5).
 * **`payment.Transfer(id)`** reads the whole streams `REQ_*`, `CHK_*`, `OVR_*` and `TRF_*` by range
   queries, as the criterion of `transfer` in ZTES Minimal reads the lists of requests, checks and
-  overrides; the read set thus names the prefixes of the history B. A refused transfer is recorded
-  with `admitted = false` and may be judged again after an override, as the agenda of ZTES evaluates
+  overrides; the read set thus names the prefixes of the basis B. A rejected transfer is recorded
+  with `admitted = false` and may be evaluated again after an override, as the agenda of ZTES evaluates
   `transfer` again.
 * **`debit.Debit(no, amount, to, sigOwner, sigRecipient)`** reads `RULE`, `BAL`, `KEY_<no>` and the
-  stream `DEB_*`. A refused debit returns an error at endorsement and leaves no transaction, as a
-  refusal leaves no event in ZTES and in Table 14. `Report` reads the streams of credits, debits and
+  stream `DEB_*`. A rejected debit returns an error at endorsement and leaves no transaction, as a
+  rejection leaves no event in ZTES and in companion Table S8. `Report` reads the streams of credits, debits and
   reports, the key and the balance, and admits a report only if it names the present prefix and the
-  order lacks cover.
+  account lacks funds.
 
 ## Unit tests
 
@@ -41,14 +41,14 @@ Fabric network, by `verify.py`.
 
 | Test | What it checks |
 |---|---|
-| `consent`: `TestC1SameOrderTwoGrounds` | C1: both orders admitted with equal write sets (`BAL = 10`); `CONSENT` read under d2 and only under d2 |
+| `consent`: `TestC1SameOrderTwoGrounds` | C1: both instructions accepted with equal write sets (`BAL = 10`); `CONSENT` read under d2 and only under d2 |
 | `consent`: `TestC2Renewal` | C2: in aDc the payment reads a, in acD it reads c |
-| `consent`: `TestC3Table13` | C3: on cut ACG the payment reads d2 and C, on cut AG d2 and A; the record names only the order and its outcome |
-| `consent`: `TestC1WithoutConsentAndAuthority`, `TestD3StopsDebits` | d2 without consent or above 50 refuses; only `Org2MSP` changes the rule; d3 refuses without reading the consent; an order is judged once |
-| `payment`: `TestC4SixCuts` | C4: the outcome of the second transfer in each of the six orders of the design |
-| `payment`: `TestWholeRun`, `TestPaymentRules` | the expected end of `examples/payment`: checks passed, failed, failed; transfer 2 refused, then admitted after the override; transfer 3 refused |
-| `debit`: `TestC6Table14` | C6: the committed trace and balances 100, 40, 40, 10, 10, 60, 40; the two refusals write nothing |
-| `debit`: `TestChecksOfTheCause` | the checks of the cause of §4.8: d1 admits 60 and d2 does not, d2 admits 50; both admit e6; without the recipient's signature d1 admits and d2 refuses |
+| `consent`: `TestC3Table13` | C3: on cut ACG the payment reads d2 and C, on cut AG d2 and A; the record names only the instruction and its verdict |
+| `consent`: `TestC1WithoutConsentAndAuthority`, `TestD3StopsDebits` | d2 without consent or above 50 rejects; only `Org2MSP` changes the rule; d3 rejects without reading the consent; an instruction is evaluated once |
+| `payment`: `TestC4SixCuts` | C4: the verdict on the second transfer in each of the six orders of the design |
+| `payment`: `TestWholeRun`, `TestPaymentRules` | the expected end of `examples/payment`: checks passed, failed, failed; transfer 2 rejected, then accepted after the override; transfer 3 rejected |
+| `debit`: `TestC6Table14` | C6: the committed trace and balances 100, 40, 40, 10, 10, 60, 40; the two rejections write nothing |
+| `debit`: `TestChecksOfTheCause` | the comparisons of companion §S3.1: d1 accepts 60 and d2 does not, d2 accepts 50; both accept e₆; without the payee's signature d1 accepts and d2 rejects |
 
 ## Building
 

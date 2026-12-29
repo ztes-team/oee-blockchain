@@ -3,7 +3,7 @@
 *Registered study X24 in the team's shared numbering. This design and its predictions are written
 before any code of the study and before the first run. Later changes are listed under
 [Changes](#changes); failed predictions will be reported as they fail. Paper: §§4.7.9, 1.4 and 5.5 and
-Table 13 of manuscript 1.29 ([`PAPER.md`](../../PAPER.md)).*
+Table 13 of manuscript 1.29 ([`LEGACY-NUMBERS.md`](../../LEGACY-NUMBERS.md)).*
 
 ## 1. Question
 

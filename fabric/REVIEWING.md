@@ -1,6 +1,6 @@
 # Checking the Fabric results: a guide for reviewers
 
-The manuscript's section on the verification on Hyperledger Fabric (study X23) rests on two recordings
+Section S4 of the [companion](../supplement/README.md), on the verification on Hyperledger Fabric (study X23), rests on two recordings
 in [`ledgers/`](ledgers/). A reviewer can check them at two levels. The first needs only Python and
 takes a few seconds. The second runs the cases again on a Fabric network and needs the local conditions
 listed below.
@@ -46,8 +46,8 @@ which takes about three seconds and reports 553 and 613 valid signatures and no 
 checks the chain of block hashes; it resolves every version in a read set to the transaction that
 wrote it and evaluates the rule of the contract again on those values; it builds the selective extract
 of each case and finds, by search over the subsets of the confirmations of position, whether Q and B
-are determined and the least confirmations. The expected values are in [`cases/`](cases/), each with
-its source in the manuscript or in the supplement. The design, registered before the first run, is in
+are determined and the minimum certificates. The expected values are in [`cases/`](cases/), each with
+its source in the manuscript of the time or in the supplement. The design, registered before the first run, is in
 [`DESIGN.md`](DESIGN.md); the predictions F1–F9 are in its section 5.
 
 **Is it really checking?** The digests in each recording's `SHA256SUMS` can be checked with
@@ -107,9 +107,9 @@ A new run creates new identities, signatures and timestamps, so the transaction 
 signatures and the block hashes differ from the recorded ones, and so can the block numbers: the Docker
 test network adds two configuration blocks for its anchor peers, so its cases start at block 6, those
 of the nano network at block 4. The verifier does not compare these. What must agree, and what it
-checks, is the order of the transactions of each run, which keys each judged attempt read and wrote
-and from which transaction each version came, every outcome, the least confirmations and the shortest
-proofs: all 313 checks must pass.
+checks, is the order of the transactions of each run, which keys each evaluated attempt read and wrote
+and from which transaction each version came, every verdict and the minimum certificates:
+all 313 checks must pass.
 
 ### If something goes wrong
 

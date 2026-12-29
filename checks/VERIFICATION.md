@@ -1,6 +1,13 @@
-# Verification record for EN 0.9.2
+# Verification record
 
-## Additional finite checks
+## Small examples of the article
+
+`python checks/en-0.9.3/examples.py --check` recomputes the examples of §§4.3, 5.1, 6.1, 7.3 and A.7.3 and the
+constructions for E = {0} in §7.5 by complete enumeration and compares them with the
+[stored table](en-0.9.3/examples.txt). The statements of the article are the same as in EN 0.9.2, so the checks
+below apply unchanged.
+
+## Fixed certificates and the six-event order (EN 0.9.2)
 
 The [new driver](en-0.9.2/verify.py) compares the [JSON results](en-0.9.2/expected/results.json)
 and [CSV of families](en-0.9.2/expected/families.csv) against fresh computations.
@@ -33,7 +40,7 @@ The following environment, logs and execution studies refer to the original run.
 The article *Event Order and the Cost of Auditing Decisions under Evolving Rules*
 contains the general proofs. This record documents finite tests of the constructions,
 comparisons against stored outputs and replay of recorded executions. See the
-[manuscript map](../PAPER.md) for earlier numbering and
+[manuscript map](../PAPER.md) for the location of each statement and
 [companion](../supplement/README.md) for the experimental designs and interpretation.
 
 The local run used Windows, CPython 3.12.16, pytest 9.2.0, an installed copy of

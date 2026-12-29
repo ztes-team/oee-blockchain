@@ -1,8 +1,13 @@
 # Finite checks of the manuscript
 
-The paper proves the general results. These programs check finite instances,
+The article proves the general results. These programs check finite instances,
 test constructions against independently computed certificates and reproduce the
 reported counts. All inputs are synthetic.
+
+## Small examples (EN 0.9.3)
+
+`python checks/en-0.9.3/examples.py` prints the costs and the shortest messages of the small examples in §§4.3, 5.1,
+6.1, 7.3, 7.5 and A.7.3 of the article. With `--check` it compares them with the [stored table](en-0.9.3/examples.txt).
 
 ## English manuscript EN 0.9.2
 
@@ -33,16 +38,16 @@ connects each part to the English article and its technical companion.
 
 ## Earlier supplements and reviews
 
-Section and table numbers below retain the numbering of the original studies.
-Use the [EN 0.9.2 crosswalk](../PAPER.md) for the current locations.
+The tables below use statement numbers, which have not changed, and the numbers of the
+[elaborations](../elaborations/README.md). [`LEGACY-NUMBERS.md`](../LEGACY-NUMBERS.md) translates the section and
+table numbers inside the archived programs.
 
 The original twelve programs and their outputs are in [`supplement-v1.25/`](supplement-v1.25),
 taken from `Admission_Semantics_M2M_Blockchain_v1.25_provera.zip` (SHA-256
 `e19b2bca83a2cc99c50f5ce0a44f5aa6cc99964f5be914a7b8a1611a2ba7025b`).
 That directory has its own `SHA256SUMS` and [README](supplement-v1.25/README.md). The guide and the
 messages of `bounds.py` and `extensions.py` were later translated from Serbian; no computation and no
-stored result changed. The [glossary](#glossary) explains the original labels of files and columns. The tables below use the stable numbers of
-the [elaborations](../elaborations/README.md).
+stored result changed. The [glossary](#glossary) explains the original labels of files and columns.
 
 Manuscript version 1.26 uses the same twelve programs and adds statements that came from its internal
 review: Lemma 5, Propositions 8′, 9′ and 10′, and a construction of linear size for Theorem 7. Three
@@ -81,15 +86,15 @@ program by hand, unpack the supplement anywhere and follow its README, for examp
 
 | Program | What it checks | Statements; elaborations | Compared with |
 |---|---|---|---|
-| `verify.py` | generates the 355 orders of the payment model, computes outcomes, cuts and minimal costs, and checks the formulas by enumeration | the payment model; [1](../elaborations/01-payment-model.md)–[3](../elaborations/03-additional-knowledge.md) | `results.json` |
-| `audit.py` | builds the orders by another procedure; Theorem 3 for every strict partial order on five labelled elements, Lemma 3 for every order on four | Theorem 3, Lemma 3; 1–3, [6](../elaborations/06-least-proof-and-criteria.md) | `audit-results.json` |
+| `verify.py` | generates the 355 orders of the payment model, computes verdicts, cuts and minimal costs, and checks the formulas by enumeration | the payment model; [1](../elaborations/01-payment-model.md)–[3](../elaborations/03-additional-knowledge.md) | `results.json` |
+| `audit.py` | builds the orders by another procedure; Theorem 3 for every strict partial order on five labeled elements, Lemma 3 for every order on four | Theorem 3, Lemma 3; 1–3, [6](../elaborations/06-least-proof-and-criteria.md) | `audit-results.json` |
 | `criteria.py` | whether two goals have the same sufficient sets of confirmations; the adjacent-swap and parity criteria; renewal of consent | Propositions 1–2; 2, [4](../elaborations/04-renewal-of-consent.md)–6 | `criteria-results.json`, `ciljevi.csv`, `zamene.csv`, `obnova.csv` |
 | `evidence.py` | orders built as intersections of complete rows; direct sources, arbitrary supplements, renewal under a change of rule | Theorem 2, Propositions 1–4; 4–6 | `evidence-results.json` |
-| `extensions.py` | monotone rules, the same proofs for any choice of sources, the cost of supplementing a given proof | Corollary 2, Lemma 4, Propositions 5–6; 4–6 | `extensions-results.json`, `politike.csv`, `dokazi_011.csv` |
+| `extensions.py` | monotone rules, equal families of certificates for any choice of sources, the cost of supplementing a given certificate | Corollary 2, Lemma 4, Propositions 5–6; 4–6 | `extensions-results.json`, `politike.csv`, `dokazi_011.csv` |
 | `bounds.py` | the sharp bounds (5) of the two-step cost and construction (6) | Theorem 4; 4, 6, [7](../elaborations/07-two-step-cost.md) | `bounds-results.json`, `dopune.csv` |
-| `sharpness.py` | the cost of choosing the first proof, the sharp bounds and the bounds after an independent confirmation of admission | Proposition 7, Theorems 4–6; 7 | `sharpness-results.json`, `konstrukcije.csv`, `trojke.csv`, `prihvaceni.csv` |
-| `joint_prices.py` | which least and greatest total costs occur together; one unavailable governing comparison | Theorem 5, Proposition 8; 7 | `nove_provere/` |
-| `cost_sets.py` | the number of shortest first proofs by cost, and which sets of total costs one order and one statement can have | Proposition 9, Theorem 7; 7, [8](../elaborations/08-sets-of-costs.md) | `skupovi/` |
+| `sharpness.py` | the cost of choosing the initial message, the sharp bounds and the bounds after an independent confirmation of admission | Proposition 7, Theorems 4–6; 7 | `sharpness-results.json`, `konstrukcije.csv`, `trojke.csv`, `prihvaceni.csv` |
+| `joint_prices.py` | which least and greatest total costs occur together; one unavailable governance comparison | Theorem 5, Proposition 8; 7 | `nove_provere/` |
+| `cost_sets.py` | the number of shortest initial messages by cost, and which sets of total costs one order and one rule can have | Proposition 9, Theorem 7; 7, [8](../elaborations/08-sets-of-costs.md) | `skupovi/` |
 | `ztes_m2m.py` | the second transfer of `payment` in 168 orders and ten prefixes of `passage/snapshot`, executed on ZTES Minimal | the experiments; [9](../elaborations/09-executed-on-ztes.md) | `ztes_podaci/` |
 | `ztes_order.py` | the same with the visibility of the order varied, and 136 orders under a rule of the scheduler | the experiments; 9 | `nove_provere/` |
 | `cut_families.py` | which families of cuts force an unavoidable excess for the second transfer | Proposition 10; 9 | `porodice/` |
@@ -113,32 +118,32 @@ supplement, and requires its six tables to equal the stored ones byte for byte.
 
 ## The results in brief
 
-* **Outcome and history.** Of 355 orders of the payment model, 74 admit the order of 30 in every
-  completion, 81 refuse it in every completion and 200 depend on the order; in 15 of the 74 the
-  version of the rule in force stays undetermined. Over 997 pairs of an order and a realised cut and
-  15,952 choices of confirmations, the history B needs strictly more confirmations than the outcome
-  in 226 pairs; of the 475 admitted pairs, an independent confirmation of admission lowers the cost
+* **Verdict and basis.** Of 355 partial orders of the payment model, 74 accept the instruction for 30 in every
+  completion, 81 reject it in every completion and 200 depend on the order; in 15 of the 74 the
+  activation stays undetermined. Over 997 pairs of an order and a realized cut and
+  15,952 choices of confirmations, the basis B needs strictly more comparisons than the verdict
+  in 226 pairs; of the 475 accepted pairs, an independent confirmation of admission lowers the cost
   of B in 201.
 * **The adjacent-swap criterion.** Of 2,840 pairs of an order and a rule, 2,232 meet it; the tests of
   adjacent swaps, of parity and of all sufficient sets agree on every pair.
-* **Total costs.** All 182 admissible quintuples (a, b, d, L, U) up to b = 5 are realised (56 triples,
+* **Total costs.** All 182 admissible quintuples (a, b, d, L, U) up to b = 5 are realized (56 triples,
   the zero triple included). Of the 283 sets (a, b, d, E) up to b = 5, 101 have a gap and 182 do not.
   Proposition 9, on direct sources with local witnesses, holds on 28,149 finite cases and on chains up
-  to U = 8, where every count of shortest first proofs equals its binomial coefficient. With one
-  governing comparison unavailable the greatest total cost is 2b; with it available both extremes are
+  to U = 8, where every count of shortest messages equals its binomial coefficient. With one
+  governance comparison unavailable the greatest total cost is 2b; with it available both extremes are
   b + 1 for b ≥ 2.
-* **On ZTES Minimal.** The second transfer of `payment` is admitted in 100 of 168 orders, which fall
+* **On ZTES Minimal.** The second transfer of `payment` is accepted in 100 of 168 orders, which fall
   into six cuts; a rule of the scheduler leaves 136 orders; `passage/snapshot` is executed at 46
   placements of the passage, ten of them in the primary series. Of the 192 pairs of a nonempty
   subfamily of the six cuts and its actual cut, two force a total cost above b.
 
-* **The statements of manuscript 1.26.** When two shortest first proofs have the greatest cost, at
-  least 3·2^(U−1) first proofs are needed, and the bound is attained (Proposition 9′). The criterion
+* **The statements of manuscript 1.26.** When two shortest messages have the greatest cost, at
+  least 3·2^(U−1) shortest messages are needed, and the bound is attained (Proposition 9′). The criterion
   for an unavoidable excess holds for any number n of positions of the decision; for n = 3 it gives 2
   and 46 pairs, as for the second transfer, and for n = 4, 36 and 320 of 1,024 (Proposition 10′).
 
 The enumerations check the model and the constructions; the statements for every finite order rest on
-the proofs in the manuscript. The numbers do not measure throughput, the cost of a transaction or the
+the proofs in the article. The numbers do not measure throughput, the cost of a transaction or the
 reliability of a network.
 
 The data of the two experiments are also reached, independently, by the registered study
@@ -147,15 +152,15 @@ The data of the two experiments are also reached, independently, by the register
 ## Glossary
 
 **Events and rules.** `G` activates rule d2, `H` replaces it with d3; `A` grants consent and `B`
-revokes it (in the experiments marked 011, `C` renews consent in place of `B`); `D` is the judged
-attempt; `X` and `Y` form the control stream. `d1` admits the order of 30, `d2` requires consent,
-`d3` stops the debit. `Q` is the pair of activation and outcome, `B` the activation with the prefixes
-it requires, `F` the outcome, `g` the activation. A relation written `GD` means G before D; an order
+revokes it (Ā in the article; in the experiments marked 011, `C` renews consent, A′ in the article); `D` is the evaluated
+attempt; `X` and `Y` form the control stream. `d1` accepts the instruction for 30, `d2` requires consent,
+`d3` stops the debit. `Q` is the pair of activation and verdict, `B` the activation with the prefixes
+it requires, `F` the verdict, `g` the activation. A relation written `GD` means G before D; an order
 written `AGDHB` reads left to right; a cut written `AG` is the set {A, G}; `∅` is the empty set.
 
 **Folders.** `nove_provere` new checks · `porodice` families · `skupovi` sets · `ztes_podaci` data from ZTES.
 
-**Files.** `ciljevi` goals · `dokazi` proofs · `dopune` supplements · `konstrukcije` constructions ·
+**Files.** `ciljevi` goals · `dokazi` certificates · `dopune` supplements · `konstrukcije` constructions ·
 `kontrolni_tok` control stream · `lema3` Lemma 3 · `obnova` renewal · `politike` rules · `preseci` cuts
 · `prihvaceni` admitted · `svedoci` witnesses · `trojke` triples · `vreme` time · `zamene` swaps ·
 `cene_prenosa` costs of the transfer · `provera_prenosa` check of the transfer · `sve_potporodice` all
@@ -169,8 +174,8 @@ subfamilies · `vracanje` reinstatement · `parovi_granica` pairs of bounds · `
 `c_Q`, `c_B` least costs · `minimum_F`, `minimum_B` least costs · `uz_prihvatanje` given admission ·
 `broj_dovoljnih` number of sufficient sets · `isti_dovoljni` the same sufficient sets · `isti_minimumi`
 the same least costs · `direktne_potvrde` direct confirmations · `optimalni_skupovi` optimal sets ·
-`razlika_cena` difference of costs · `najkraci` shortest proofs · `neki`/`svaki_najkraci_Q_sadrzi_C`
-some/every shortest proof of Q contains C · `P_plus` P⁺ · `H2_prim` H2′ · `bez_svedoka` without a witness
+`razlika_cena` difference of costs · `najkraci` minimum certificates · `neki`/`svaki_najkraci_Q_sadrzi_C`
+some/every minimum certificate for Q contains C · `P_plus` P⁺ · `H2_prim` H2′ · `bez_svedoka` without a witness
 · `cena_pokrivanja` cost by covering · `stvarni_minimum` true minimum · `jednake_cene` equal costs ·
 `protivprimer` counterexample · `ogled` experiment · `red` row · `potvrdjene_veze` confirmed relations ·
 `dovoljno_Q`, `dovoljno_B` sufficient for Q, for B · `granica` boundary · `pokriveno` covered ·
