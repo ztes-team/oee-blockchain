@@ -1,12 +1,14 @@
 # Elaboration 8. Sets of total costs
 
-*The paper determines which sets of total costs one order and one
-statement can have, and how many shortest first proofs they need. This page adds the counts of the sets, the
-chains, the example with a gap and the sizes of the constructions. [All elaborations](README.md).*
+A shortest initial message establishes the activation and verdict Q. Its total cost
+includes the fewest additional comparisons needed to establish the historical basis B.
+This page counts the possible sets of total costs and describes the constructions of
+Theorem 7. [All elaborations](README.md).
 
-*Programs: `cost_sets.py` in the supplement; `audit7.py` and `audit9.py` in
-[`checks/review-v1.25`](../checks/review-v1.25/README.md), written independently of it. Data:
-[`skupovi/`](../checks/supplement-v1.25/skupovi) and `review-v1.25/test`.*
+The original checks use `cost_sets.py` in the [supplement](../checks/supplement-v1.25/README.md)
+and the independent programs `audit7.py` and `audit9.py` in the
+[review](../checks/review-v1.25/README.md). See the [individual cases](../checks/supplement-v1.25/skupovi)
+and the [EN 0.9 verification guide](../checks/en-0.9/README.md).
 
 ![Shortest first proofs by total cost for a = b = d = 5](figures/figure-4-sets-of-costs.svg)
 
@@ -44,9 +46,11 @@ frequencies. `audit7.py` repeats both constructions, and the linear one below, f
 to b = 6. For the second it examines 675,452 initial cuts, and it searches 212 small systems directly, with 51,731
 ideals and 192,626 sets of comparisons.
 
-**Size.** Construction (i) can need a number of events that is quadratic in b. The variant of Appendix A.7 has at most
-b + 7m − 2 data events, with m = a + d − b. For (a, b, d) = (5, 6, 6) and E = {5} it needs 39 instead of 71. The
-least possible size is an open question.
+**Size.** The original construction (i) can require quadratically many events in b.
+For m = a + d − b ≥ 1 the linear variant in Appendix A.7 uses at most b + 7m − 2
+data events. For (a, b, d) = (5, 6, 6) and E = {5}, this gives 39 events in place
+of 71. The path construction in Theorem 7′(i) attains the exact minimum of **21**
+data events in this example.
 
 **An unavoidable excess even for the best choice.** With a = b − 1, d = b and E = {b − 1} in construction (ii), the only
 shortest first proof leads to the total 2b − 1:
@@ -102,8 +106,31 @@ columns, and the comparisons of the rows are permitted too. Of the 256 sets of c
 the two shortest proofs of Q are the two columns and the two rows. The columns also prove B; the rows need two more.
 The total is two or four and never three.
 
+## Shortest messages at the minimum event count
+
+Theorem 7 minimizes the number of shortest messages for a prescribed set E of
+excesses. Theorems 7A–7C ask a different question. Once the number of data events
+has been minimized, how many shortest messages can the instance have?
+
+* **Three excesses at a = b.** Table 4 gives the two successive minima for
+  E = {0, j, U}. Appendix A.7 gives the cycle argument.
+* **A full interval at a < b.** At the minimum of b + U data events, Table 5
+  gives the sharp bounds for E = {0, …, U}. The [companion note](full-interval.md)
+  explains the construction of nested message families on one fixed event order
+  and the role of Lemma 6.
+
+**Reading Lemma 6.** Let T be the boundary signs, X the other signs and I the signs
+in T whose individual reversal leaves Q unchanged. Write k = |I| and δ = b − a.
+Fix the injection φ from X into T once for the whole family. In a shortest message
+S, the set H = S ∩ X determines the omitted signs φ(H). The remaining omissions are
+O = (T ∖ S) ∖ φ(H), a δ-element subset of I. For fixed O, replacing any x in H
+by φ(x) preserves O. This explains why the allowed sets H form a down-set.
+
 ## Check it
+
+Run the original constructions, then the full-interval checks, from the repository root.
 
 ```bash
 python checks/run.py --only cost_sets audit7 audit9
+python checks/en-0.9/verify.py --interval
 ```

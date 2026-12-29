@@ -1,0 +1,58 @@
+$ python checks/en-0.9/verify.py recheck families checks two_blocks parity worst worst_direct three boolean grid finite verify7b
+Running recheck.py
+PASS original.json
+Running families.py
+PASS families.json
+Running checks.py
+PASS paths.csv
+PASS results.json
+Running two_blocks.py
+PASS two_blocks.json
+Running parity.py
+PASS parity.json
+Running worst.py
+PASS worst.json
+Running worst_direct.py
+PASS worst_direct.json
+Running three.py
+PASS three.json
+Running boolean.py
+PASS boolean.json
+Running grid.py
+PASS grid.json
+Running finite.py
+PASS finite.json
+Running verify7b.py
+PASS verify7b.csv
+Matched 13 reference files from 12 programs.
+
+$ python checks/en-0.9/verify.py --interval
+Running interval_edge.py
+PASS interval_edge.txt
+Running all_orders.py
+PASS all_orders.txt
+Running six_events.py
+PASS six_events.txt
+Running spectrum.py
+PASS spectrum.txt
+Running verify_interval_transversals.py
+PASS interval_summary.json
+PASS interval_cases.csv
+Running interval_families.py
+PASS interval_families.txt
+PASS family_counts.csv
+Running nested.py
+PASS nested.txt
+PASS nested_counts.csv
+Running five.py
+PASS five.json
+Matched 11 reference files from 8 programs.
+
+$ python checks/en-0.9/verify.py profiles criterion profile_realizations
+Running profiles.py
+PASS profiles.json
+Running criterion.py
+PASS criterion.json
+Running profile_realizations.py
+PASS profile_realizations.json
+Matched 3 reference files from 3 programs.

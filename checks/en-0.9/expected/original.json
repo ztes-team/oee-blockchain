@@ -1,0 +1,79 @@
+{
+  "compact_ii_b_le_6": 629,
+  "complete_depth_one_reductions": 64,
+  "direct_sources_sat_tables": 65812,
+  "grid": {
+    "false_QBF": 317,
+    "instances": 548,
+    "true_QBF": 231
+  },
+  "path21": {
+    "a": 5,
+    "all_cert_B": 32768,
+    "all_cert_B_given_Q": 32768,
+    "all_cert_Q": 646981,
+    "b": 6,
+    "cuts": 28657,
+    "cuts_B": 32,
+    "cuts_Q": 2048,
+    "d": 6,
+    "masks": 2097152,
+    "total_cost_counts": {
+      "11": 1
+    },
+    "unique_B": "Y",
+    "unique_B_given_Q": "Y",
+    "unique_Q": "X"
+  },
+  "path_parameters_b_le_6": 63,
+  "same_max_only": [
+    5,
+    6,
+    6,
+    {
+      "10": 5,
+      "11": 1,
+      "6": 1,
+      "7": 5,
+      "8": 10,
+      "9": 10
+    }
+  ],
+  "second_proof": {
+    "equal_input_counts": 5706,
+    "pairs": 14400,
+    "tie_cert_cost": 3591,
+    "yes": 4347
+  },
+  "selector_3bits": {
+    "equal": 7102,
+    "greater": 4641,
+    "less": 4641,
+    "pairs": 16384
+  },
+  "structural_n_le_5": {
+    "direct_tests": 97224,
+    "multiple_optima_positive_L": 0,
+    "orders": 407,
+    "positive_L": 16,
+    "tested_projection_classes": 957624,
+    "triples_P_J_R": 160432
+  },
+  "transcript_trees_q_le_3": 32906,
+  "two_optimal_first_sets": [
+    1,
+    2,
+    2,
+    {
+      "3": 2
+    }
+  ],
+  "without_H2": [
+    5,
+    6,
+    6,
+    {
+      "11": 1
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "total_families": 8528,
+  "domains": [
+    {
+      "a": 3,
+      "b": 4,
+      "d": 4,
+      "U": 2,
+      "k": 4,
+      "families": 81,
+      "profiles": 18
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "d": 3,
+      "U": 2,
+      "k": 3,
+      "families": 9,
+      "profiles": 6
+    },
+    {
+      "a": 5,
+      "b": 6,
+      "d": 5,
+      "U": 3,
+      "k": 4,
+      "families": 216,
+      "profiles": 30
+    },
+    {
+      "a": 4,
+      "b": 5,
+      "d": 5,
+      "U": 3,
+      "k": 5,
+      "families": 7992,
+      "profiles": 124
+    },
+    {
+      "a": 4,
+      "b": 6,
+      "d": 5,
+      "U": 2,
+      "k": 4,
+      "families": 162,
+      "profiles": 20
+    },
+    {
+      "a": 4,
+      "b": 6,
+      "d": 5,
+      "U": 1,
+      "k": 3,
+      "families": 4,
+      "profiles": 3
+    },
+    {
+      "a": 4,
+      "b": 5,
+      "d": 4,
+      "U": 0,
+      "k": 1,
+      "families": 1,
+      "profiles": 1
+    },
+    {
+      "a": 3,
+      "b": 5,
+      "d": 4,
+      "U": 0,
+      "k": 4,
+      "families": 63,
+      "profiles": 6
+    }
+  ]
+}

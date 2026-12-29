@@ -1,0 +1,130 @@
+# Verification record for EN 0.9
+
+The article *Event Order and the Cost of Auditing Decisions under Evolving Rules*
+contains the general proofs. This record documents finite tests of the constructions,
+comparisons against stored outputs and replay of recorded executions. See the
+[manuscript map](../PAPER.md) for earlier numbering and
+[companion](../supplement/README.md) for the experimental designs and interpretation.
+
+The local run used Windows, CPython 3.12.16, pytest 9.2.0, an installed copy of
+ZTES Minimal 0.1.5 and an unmodified checkout at
+`f322459a95062d5c5587058584c4009d8eedc51f`. The base revision of the original
+repository is `46d8fcaf97b20537f8517e08ce3d46fe29ad2a2b`. The EN 0.9 files belong
+to the working supplement. They are additional to that revision.
+
+## Finite evidence
+
+The [English driver](en-0.9/verify.py) runs each program in a new temporary
+directory. It compares parsed JSON values, CSV rows as text and plain-text lines,
+allowing platform-specific line endings. Assertions are enabled. The local run
+covered the entire suite in three disjoint groups. Run from the repository root.
+
+```sh
+python checks/en-0.9/verify.py recheck families checks two_blocks parity worst worst_direct three boolean grid finite verify7b
+python checks/en-0.9/verify.py --interval
+python checks/en-0.9/verify.py profiles criterion profile_realizations
+```
+
+| Group | Programs | Matching outputs | Scope |
+|---|---:|---:|---|
+| Cost sets, minima, cycles, complexity | 12 | 13 | Includes 2,525,603 legal cuts for the direct checks associated with Theorem 7B |
+| Lemma 6 and Theorem 7C | 8 | 11 | Two independent lower-endpoint constructions, labeled orders, multiplicities and intermediate totals |
+| Joint-profile note | 3 | 3 | Shadow inequalities, direct profile queries and 8,528 explicit family realizations |
+| Total | 23 | 27 | Distinct programs and reference files |
+
+The [run transcript](runs/en-0.9.txt) records the group outputs. The [guide](en-0.9/README.md)
+specifies the sampled and exhaustive domains and the [reference directory](en-0.9/expected/)
+contains the corresponding figures. No count in the table measures the number of
+distinct mathematical instances across programs. Several procedures deliberately
+test the same parameters by different methods.
+
+### Where extra checks matter
+
+For excesses 0 through U, event minimality implies N = b + U ≥ 2U + δ with δ ≥ 1.
+The exhaustive run through four data events therefore tests only U = 0 or U = 1.
+The [five-event census](en-0.9/expected/five.json) covers U = 2 with D incomparable
+to every data event and all five events required. Its 399,360 qualifying normalized
+tables give six profiles. The [six-event study](en-0.9/expected/six_events.txt)
+uses a fixed order and a full cut. The 59,588,608 qualifying tables have 18 profiles.
+The [family count](en-0.9/expected/interval_families.txt) gives 81 labeled families
+for that example in each verdict class.
+
+The [nested-family run](en-0.9/expected/nested.txt) records 660 paths and
+23,440 unit transitions. Its 24,100 realizations count each verdict class
+separately. Deduplicating identical parameter and verdict-table pairs leaves 12,113.
+The code checks both the correction to n₀ and the factor n_U multiplying C(U,j).
+There are 512 class-labeled realizations with U ≥ 2 and n_U > 1.
+Each of these tests the strengthened lower bound at a nontrivial interior rank.
+
+A separate [regression test](../supplement/governance_dp.py) for Theorem 8(d)
+is outside these totals. Running `python supplement/governance_dp.py` reproduced
+the [reference JSON](../supplement/governance_dp.json) for 51,840 instances.
+Direct search and the dynamic program agreed in every case. Omitting the
+governance adjustment changed 5,920 answers.
+
+The [joint-profile criterion](../supplement/profiles.md) is an additional result.
+The [profile enumeration](en-0.9/expected/profiles.json) and [decision tests](en-0.9/expected/criterion.json)
+compare aggregate inequalities with direct enumeration of families. The
+[realization test](en-0.9/expected/profile_realizations.json) checks actual verdict
+tables and recomputes the costs directly.
+
+## Earlier checks and executable studies
+
+For setup see [the installation and replay guide](../README.md#run-it).
+The following commands assume the separate ZTES checkout is at `.ztes-minimal`.
+An equivalent local path was used in the run.
+
+```sh
+python checks/run.py --ztes .ztes-minimal
+python checks/review-v1.31/audit_formal.py --check
+python experiments/order-evidence/run.py --check
+python experiments/purpose-limitation/run.py --check
+python experiments/fabric-disclosure/run.py --check
+python experiments/fabric-read-set/run.py --check
+python experiments/consent-on-ztes/run.py --check
+python experiments/cold-chain/check.py --ztes .ztes-minimal
+```
+
+The [original suite](README.md) verified 62 and 12 archived file digests and
+reproduced all 15 programs. The six independent `--check` commands agreed with
+their stored results. In the cold-chain study, all 26 regenerated records agreed
+with the stored records and all 26 replayed. The [execution log](runs/studies.txt)
+includes these outcomes. The read-set study X28 qualifies the disclosure estimates
+from X25. The two studies differ in the fields available to the verifier.
+
+## Recorded Fabric data
+
+```sh
+python fabric/verify.py fabric/ledgers/cloud-2026-12-25 --quiet
+python fabric/verify.py fabric/ledgers/testnet-2026-12-25 --quiet
+python fabric/signatures.py fabric/ledgers/cloud-2026-12-25 fabric/ledgers/testnet-2026-12-25
+```
+
+| Recording | Checks passed | Client signatures | Endorsements | Ordering signatures |
+|---|---:|---:|---:|---:|
+| Cloud | 313 | 146 | 262 | 145 |
+| Testnet | 313 | 176 | 262 | 175 |
+| Total | 626 | 322 | 524 | 320 |
+
+The [verifier outputs](runs/fabric.txt) show zero failures and 1,166 valid
+signatures across the two recordings. This is an offline validation. A new
+network deployment, a Go rebuild and performance measurements were outside this
+run. See [the Fabric replay guide](../fabric/REVIEWING.md) for the independent
+live procedure.
+
+## Regression tests
+
+Use `python -m pytest -q` in the installed environment. Set
+`ZTES_MINIMAL_ROOT` to the absolute path of the pinned checkout to include the
+conditional cold-chain test and the three execution checks. The two documentation
+tests check links and reachability of the Markdown files.
+
+The ZTES-enabled regression run passed **151 tests** in two groups. The first
+149 tests covered computations, archived data, consent and execution. The two
+documentation tests were run separately after placing the companion files.
+No test was skipped. The [test transcript](runs/pytest.txt) records both groups.
+
+```sh
+python -m pytest -q -p no:cacheprovider --ignore=tests/test_docs.py
+python -m pytest -q -p no:cacheprovider tests/test_docs.py
+```

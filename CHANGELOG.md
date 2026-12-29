@@ -2,6 +2,35 @@
 
 ## Unreleased
 
+* EN 0.9 places the technical application studies, complete validation guide and
+  reference tables in the [companion](supplement/README.md). The [manuscript map](PAPER.md)
+  preserves the links to earlier versions and the sixteen elaborations.
+* The [maintained suite](checks/en-0.9/README.md) now runs 23 programs against 27 references.
+  It checks the factor n_U in the lower bound, the correction at rank zero and the
+  adjacent-rank incidence inequalities. The five-event census covers U = 2 beyond
+  the earlier four-event exhaustive search. Three further tests cover the
+  [joint-profile result](supplement/profiles.md) outside the article.
+* The [validation record](checks/VERIFICATION.md) identifies the finite domains and
+  the recorded ledger checks. CI also runs the signature verifier with both ledger
+  directories, the read-set and consent studies, and the earlier formal checks.
+* The program directory supersedes `checks/en-0.8/`. The original registered studies
+  and archival supplements keep their earlier numbering and data.
+
+### Earlier EN 0.8 work
+
+* The [manuscript map](PAPER.md) now covers *Event Order and the Cost of Auditing Decisions
+  under Evolving Rules* (EN 0.8) and retains the Serbian 1.40 map.
+* The EN 0.8 checks reproduced the finite results for the English
+  manuscript. The full run compared outputs from 19 programs with 23 expected files.
+  The `--interval` option ran the seven programs for the full interval of excesses.
+* [Elaboration 8](elaborations/08-sets-of-costs.md) records the exact minimum of 21 data
+  events in the path example. Its [companion note](elaborations/full-interval.md) covers
+  the sharp bounds in Theorem 7C and the nested families at the event minimum. The 16
+  elaborations retain their numbers.
+* CI ran the EN 0.8 checks under Python 3.12. The original check driver uses UTF-8
+  for child processes on Windows. Git preserves line endings in the archived material
+  covered by the five SHA256SUMS manifests.
+
 * PAPER.md and the index of elaborations map manuscript version 1.40: corrections found while the text was translated
   into English. No number, formula or theorem changes, and the results stored here stay as they are.
 * The English figures use the words of the English manuscript (basis, evidence set), and the index of elaborations

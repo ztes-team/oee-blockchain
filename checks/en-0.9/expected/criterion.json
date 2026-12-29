@@ -1,0 +1,39 @@
+{
+  "domains": 140,
+  "queries": 367572,
+  "accepted": 4959,
+  "examples": [
+    {
+      "p": [
+        2,
+        2,
+        1
+      ],
+      "possible": true
+    },
+    {
+      "p": [
+        2,
+        5,
+        1
+      ],
+      "possible": false
+    },
+    {
+      "p": [
+        2,
+        4,
+        2
+      ],
+      "possible": true
+    },
+    {
+      "p": [
+        4,
+        6,
+        2
+      ],
+      "possible": true
+    }
+  ]
+}

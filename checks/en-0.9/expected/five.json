@@ -1,0 +1,28 @@
+{
+  "counts": {
+    "labelled_posets": 4231,
+    "order_cut_pairs": 46922,
+    "pairs_b3": 20100,
+    "candidate_tables_after_forcing_top": 2531840,
+    "pairs_with_witness": 7320,
+    "selected_tables": 399360,
+    "selected_mixed_cut": 326400,
+    "selected_outside_two_disjoint_chains": 126720
+  },
+  "profiles": {
+    "(1, 2, 1)": 187200,
+    "(2, 2, 1)": 78960,
+    "(2, 3, 1)": 99840,
+    "(3, 2, 1)": 8640,
+    "(3, 3, 1)": 20880,
+    "(3, 4, 1)": 3840
+  },
+  "mixed": {
+    "(1, 2, 1)": 156480,
+    "(2, 2, 1)": 63600,
+    "(2, 3, 1)": 80640,
+    "(3, 2, 1)": 6720,
+    "(3, 3, 1)": 16080,
+    "(3, 4, 1)": 2880
+  }
+}

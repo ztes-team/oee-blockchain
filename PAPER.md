@@ -1,38 +1,83 @@
 # The paper and this repository
 
-This page maps the current manuscript to the repository and keeps the numbers of earlier versions. It is
-the one place to update when the manuscript gets a new version. The other pages refer to statements
-(theorems, propositions) and to [elaborations](elaborations/README.md), whose numbers do not change.
+The English manuscript **EN 0.9**, *Event Order and the Cost of Auditing Decisions
+under Evolving Rules*, contains the mathematical statements and proofs. The
+[companion](supplement/README.md) contains the application studies, technical
+extensions and supporting tables. This map preserves the identifiers of the
+[EN 0.8 manuscript](#english-manuscript-en-08) and the
+[Serbian text](#shared-section-map-and-serbian-version-140) for readers of the archived files.
 
-**Current manuscript:** version 1.40 (26 December 2026), *Minimal Evidence of Event Order for
-Deterministic Agents under Evolving Rules*, in preparation, in Serbian. Versions up to 1.27 were titled
-*Deterministic Admission and Minimal Evidence of Event Order for M2M Payments on Blockchains with
-Evolving Rules*. The base paper is cited by version 8 (all versions:
-https://doi.org/10.5281/zenodo.20474341).
+The Serbian manuscript, version 1.40 (26 December 2026), was titled *Minimal Evidence
+of Event Order for Deterministic Agents under Evolving Rules*. Versions through 1.27
+were titled *Deterministic Admission and Minimal Evidence of Event Order for M2M
+Payments on Blockchains with Evolving Rules*. The manuscript cites version 8 of the
+[base paper](https://doi.org/10.5281/zenodo.20474341).
 
 ## How the paper and the repository divide the work
 
-The paper holds every definition, statement and proof, and describes each model and experiment with its
-main numbers. The repository holds the elaboration: complete tables, single cases, programs and data. The
-paper refers to it by number ("Razrada 4" is Elaboration 4), and its Table 13 is the list in
-[`elaborations/README.md`](elaborations/README.md). In the other direction that list gives the section of
-each elaboration, and each page opens with what the paper states and what the page adds.
-`tests/test_elaborations.py` recomputes the tables of the elaborations from the stored results.
+[Sixteen numbered elaborations](elaborations/README.md) connect the mathematical
+results to the systems, records and original experimental designs. The English
+[verification guide](checks/en-0.9/README.md) documents the domains, exclusions,
+normalizations and overlaps of the finite tests. See the
+[validation record](checks/VERIFICATION.md) for the reproduced outputs.
+The archived programs keep their original identifiers for comparison with prior results.
 
-## Scope
+## English manuscript EN 0.9
 
-The paper asks how much evidence of event order a verifier needs to establish on which history a
-decision was made. The results do not depend on the kind of decision. They hold for any system in
-which a deterministic criterion admits proposals into a shared record, rules change only by admitted
-governing events, events belong to named local streams, a contract names the prefixes a decision
-rests on, the verifier knows only part of the order between streams, and it concludes only from the content
-of the confirmations, not from which were chosen (manuscript §1.4). Machine-to-
-machine payment on a blockchain is the worked domain; Table 12 (§5.3) maps the elements of the model
-to access control and to tool-using agents. The least cost of a goal measures how much order
-information its purpose requires, which gives a technical measure of the data minimisation principle
-of the GDPR, Art. 5(1)(c); the paper does not claim legal compliance.
+| Article or note | Result and scope | Supporting material |
+|---|---|---|
+| §§1–3 | Motivation, prior work, evidence model and assumptions | [Terminology](elaborations/README.md) and companion S1 and S7 |
+| §4 | Identifying the historical basis | [Elaboration 6](elaborations/06-least-proof-and-criteria.md) and the [original checks](checks/README.md) |
+| §5 | Boundary signs and direct sources | [Elaborations 2 and 6](elaborations/README.md) and the original checks |
+| §6 | Two-stage costs, extensions and comparisons between goals | [Elaboration 7](elaborations/07-two-step-cost.md) and [independent reviews](checks/README.md) |
+| §7, Appendix A.7 | Theorem 7, Propositions 8′, 9 and 9′. Attainable costs in a single history | [Elaboration 8](elaborations/08-sets-of-costs.md) |
+| §7, Appendix A.7 | Theorems 7′ and 7″. Minimum event counts and the cycle criterion | `recheck`, `checks`, `two_blocks`, `parity`, `families` |
+| §7, Table 4 | Theorems 7A and 7B. Equal initial and audit costs | `three`, `boolean`, `grid`, `finite`, `verify7b` |
+| §7, Table 5 | Lemma 6 and Theorem 7C. All excesses from 0 to U when a < b | [Proof outline and six-event example](elaborations/full-interval.md), `verify.py --interval` |
+| §8, Appendix A.8 | Proposition 9″ and Theorems 8, 9 and 9′. Algorithms and complexity | `recheck`, `worst`, `worst_direct`, [governance adjustment](supplement/governance_dp.py), [earlier checks](checks/review-v1.31/README.md), [comparison proof](checks/en-0.9/comparison-proof.md) |
+| §§9–10 | Interpretation, limitations and future work | Companion S5 and S7 |
+| [Additional profile result](supplement/profiles.md) | Realizability of an entire multiplicity vector | `profiles`, `criterion` and `profile_realizations`, outside the article |
 
-## From the paper to the repository
+Use `python checks/en-0.9/verify.py` followed by the check names in any row.
+The unqualified command runs the entire finite suite. The article proves the general
+statements. The finite programs evaluate constructions and reductions on explicit domains.
+
+### Companion and records
+
+| Part | Material | Repository entry points |
+|---|---|---|
+| S1 | Debit and verification | [Debit system](systems/debit-rule-change/DESIGN.md) |
+| S2 | Payment orders, knowledge, consent and rule variation | [Elaborations 1–5 and 16](elaborations/README.md), [consent study](experiments/consent-on-ztes/README.md) |
+| S3 | Retry and ZTES schedules | [Order evidence](experiments/order-evidence/README.md), [execution cases](elaborations/09-executed-on-ztes.md) |
+| S4 | Recorded Fabric executions and disclosure | [Verification](fabric/REVIEWING.md), [read sets](experiments/fabric-read-set/README.md) |
+| S5 | Scope and extensions | [Reviews](checks/README.md), [purpose limitation](experiments/purpose-limitation/README.md) |
+| S6 | Validation guide | [Checks and domains](checks/en-0.9/README.md), [run record](checks/VERIFICATION.md) |
+| S7 | Execution calculus | [System examples](examples/README.md) and the [base paper](https://doi.org/10.5281/zenodo.20474341) |
+| S8 | Reference tables | [Elaboration index](elaborations/README.md) |
+
+## Legacy section numbers
+
+The following tables refer to earlier manuscripts. In the historical maps below,
+links to executable English checks now point to the maintained EN 0.9 suite.
+Original programs, registered designs and experimental records retain their original
+numbering. The supplemental material covers the applications and extensions that
+previously appeared alongside the theoretical results.
+
+### English manuscript EN 0.8
+
+| Where to look | Question or result | Evidence and code |
+|---|---|---|
+| §4.3.7, Figure 4, Appendix A.7 | Which total costs can occur together? Theorem 7 and Propositions 8′, 9 and 9′ | [Elaboration 8](elaborations/08-sets-of-costs.md) and [Figure 4](elaborations/figures/figure-4-sets-of-costs.svg) |
+| §4.3.7, Appendix A.7, Figure 5 | Theorems 7′ and 7″ on minimum data-event counts, including the 21-event path and the cycle criterion | [Current checks](checks/en-0.9/README.md). Figure 5 in the manuscript illustrates the cycle criterion. |
+| §4.3.7, Table 3A, Appendix A.7 | Theorems 7A and 7B on three excesses at a = b. First minimize the event count, then the number of shortest messages. | [Current checks](checks/en-0.9/README.md) |
+| §4.3.7, Table 3B, Appendix A.7 | Theorem 7C and Lemma 6 on the full interval at a < b. Sharp bounds and nested families attaining every intermediate message count at the event minimum. | [Full-interval construction](elaborations/full-interval.md) and [Current checks](checks/en-0.9/README.md) |
+| §4.3.8, Appendix A.8, Table 18 | Proposition 9″, Theorems 9(C) and 9′. Extension with auxiliary signs, complexity for Boolean circuits, maximum cost and cost variation. | [Current checks](checks/en-0.9/README.md) and [earlier checks](checks/review-v1.31/README.md) |
+| §§B.1–B.3, Tables 13, 14 and 14A | Index of elaborations, scope of the finite checks and instructions for reproduction | [Elaborations](elaborations/README.md), [checks](checks/README.md) and [Current verification guide](checks/en-0.9/README.md) |
+
+### Shared section map and Serbian version 1.40
+
+The following table retains the references for version 1.40. For sections expanded in
+English, read the corresponding row above alongside the original entry below.
 
 | Manuscript 1.40 | What it states | Where in this repository |
 |---|---|---|
@@ -65,10 +110,9 @@ of the GDPR, Art. 5(1)(c); the paper does not claim legal compliance.
 Frozen material keeps the numbers of the version it was written for: the supplement and its review
 (`checks/supplement-v1.25`, `checks/review-v1.25`), the registered designs (`experiments/*/DESIGN.md`,
 `fabric/DESIGN.md`), the Fabric cases and chaincodes (`fabric/cases`, `fabric/chaincode`) and the debit
-under a changing rule (`systems/debit-rule-change`, §4.8 up to version 1.32). The numbers of theorems,
-propositions, lemmas and corollaries have never changed; Corollary 4 of versions 1.30–1.34 is a sentence after
-Proposition 12 since version 1.35. Since version 1.33 only this page and the index
-of elaborations give section numbers of the current manuscript.
+under a changing rule (`systems/debit-rule-change`, §4.8 up to version 1.32). Existing
+results retain their identifiers. Since version 1.35, the text following Proposition 12
+incorporates Corollary 4 of versions 1.30–1.34.
 
 ### Sections
 

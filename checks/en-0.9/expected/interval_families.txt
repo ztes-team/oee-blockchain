@@ -1,0 +1,16 @@
+b 1 U 0 cuts 2 merged states 2 class tests 2
+b 2 U 0 cuts 4 merged states 6 class tests 6
+b 2 U 1 cuts 6 merged states 14 class tests 2
+b 3 U 0 cuts 8 merged states 30 class tests 12
+b 3 U 1 cuts 12 merged states 92 class tests 6
+b 3 U 2 cuts 18 merged states 356 class tests 2
+b 4 U 0 cuts 16 merged states 324 class tests 20
+b 4 U 1 cuts 24 merged states 1796 class tests 12
+Six events: mon families 81 tables 81 profiles 18
+Six events: any families 81 tables 59588608 profiles 18
+b 4 U 2 cuts 36 merged states 17776 class tests 6
+b 4 U 3 cuts 54 merged states 423652 class tests 2
+b 5 U 0 cuts 32 merged states 15288 class tests 30
+b 5 U 1 cuts 48 merged states 322716 class tests 20
+All class tests 120 normalized tables across orders 9147973258873002
+PASS

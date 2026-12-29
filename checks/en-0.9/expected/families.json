@@ -1,0 +1,87 @@
+{
+  "constructions": {
+    "admissible": 629,
+    "chains": 56,
+    "checked": 536,
+    "cycle": 98,
+    "extra_path": 42,
+    "minimum_sets": 2183,
+    "original_path": 340,
+    "outside_construction_tests": 93,
+    "stronger": 153
+  },
+  "controls": {
+    "cycle_with_tail": [
+      3,
+      3,
+      3,
+      [
+        0,
+        2
+      ]
+    ],
+    "delta_one_missing_zero": [
+      2,
+      3,
+      3,
+      [
+        1
+      ]
+    ],
+    "nonmonotone": [
+      3,
+      4,
+      3,
+      [
+        1
+      ]
+    ],
+    "one_aux": [
+      1,
+      2,
+      2,
+      [
+        1
+      ]
+    ],
+    "single_zero": [
+      1,
+      1,
+      1,
+      [
+        0
+      ]
+    ],
+    "two_aux": [
+      2,
+      4,
+      4,
+      [
+        2
+      ]
+    ]
+  },
+  "cycles": {
+    "instances": 321,
+    "with_interior_values": 168
+  },
+  "histories": {
+    "arbitrary_rule": 6078,
+    "cases": 26261,
+    "missing_direct": 8455,
+    "monotone_rule": 3993,
+    "opposite_activation_possible": 7176,
+    "orders": 102,
+    "q0": 13787,
+    "q1": 9742,
+    "q2": 2514,
+    "q3": 218
+  },
+  "monotone": {
+    "cases": 3784,
+    "equal": 1164,
+    "orders": 40,
+    "stronger": 52
+  },
+  "sat_cases": 1104
+}

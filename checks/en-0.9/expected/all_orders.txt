@@ -1,0 +1,6 @@
+1 {'orders': 3, 'normalized': 10, 'a<b': 2, 'all': 2, 'all_optimal': 2, 'mon': 2, 'mon_optimal': 2, 'distinct_class_parameters_g': 2}
+2 {'orders': 19, 'normalized': 234, 'a<b': 86, 'all': 30, 'all_optimal': 30, 'mon': 24, 'mon_optimal': 24, 'all_mixed': 18, 'mon_mixed': 16, 'distinct_class_parameters_g': 6}
+3 {'orders': 219, 'normalized': 12118, 'a<b': 6374, 'all': 1418, 'all_optimal': 1056, 'mon': 372, 'mon_optimal': 316, 'all_mixed': 1152, 'mon_mixed': 306, 'distinct_class_parameters_g': 21}
+4 {'orders': 4231, 'normalized': 2129406, 'a<b': 1586500, 'all': 653936, 'all_optimal': 402466, 'mon': 9576, 'mon_optimal': 7220, 'all_mixed': 585336, 'mon_mixed': 8780, 'distinct_class_parameters_g': 59}
+TOTAL {'orders': 4472, 'normalized': 2141768, 'a<b': 1592962, 'all': 655386, 'all_optimal': 403554, 'mon': 9974, 'mon_optimal': 7562, 'distinct_class_parameters_g': 88, 'all_mixed': 586506, 'mon_mixed': 9102}
+PASS

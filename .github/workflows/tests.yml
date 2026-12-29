@@ -11,8 +11,28 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python }}
+      - run: python checks/en-0.9/verify.py
+        if: matrix.python == '3.12'
+      - name: Compare the governance adjustment with direct search
+        if: matrix.python == '3.12'
+        shell: python
+        run: |
+          import json
+          import subprocess
+          import sys
+          from pathlib import Path
+          output = subprocess.check_output([sys.executable, 'supplement/governance_dp.py'])
+          expected = Path('supplement/governance_dp.json').read_text(encoding='utf8')
+          assert json.loads(output) == json.loads(expected)
       - run: pip install -r requirements.txt
       - run: python -m pytest -q
+      - run: python fabric/verify.py fabric/ledgers/cloud-2026-12-25 --quiet
+      - run: python fabric/verify.py fabric/ledgers/testnet-2026-12-25 --quiet
+      - run: python fabric/signatures.py fabric/ledgers/cloud-2026-12-25 fabric/ledgers/testnet-2026-12-25
+      - run: python experiments/fabric-read-set/run.py --check
+      - run: python experiments/consent-on-ztes/run.py --check
+      - run: python checks/review-v1.31/audit_formal.py --check
+        if: matrix.python == '3.12'
       - run: python experiments/order-evidence/run.py --check
       - run: python experiments/purpose-limitation/run.py --check
       - run: python experiments/fabric-disclosure/run.py --check

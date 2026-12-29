@@ -111,7 +111,7 @@ def main():
                 skipped.append(name)
                 print(f"  {name:13} skipped: needs --ztes")
                 continue
-            cmd = [sys.executable, "-I", "-B"] + [a.replace("{ztes}", str(root)) for a in argv]
+            cmd = [sys.executable, "-I", "-B", "-X", "utf8"] + [a.replace("{ztes}", str(root)) for a in argv]
             t0 = time.monotonic()
             run = subprocess.run(cmd, cwd=work, capture_output=True, text=True, encoding="utf-8")
             secs = time.monotonic() - t0
@@ -127,7 +127,7 @@ def main():
         for name, out, tables, sections in REVIEW_PROGRAMS:
             if args.only and name not in args.only:
                 continue
-            cmd = [sys.executable, "-I", "-B", f"{name}.py", out, "--paper", str(work)]
+            cmd = [sys.executable, "-I", "-B", "-X", "utf8", f"{name}.py", out, "--paper", str(work)]
             t0 = time.monotonic()
             run = subprocess.run(cmd, cwd=review, capture_output=True, text=True, encoding="utf-8")
             secs = time.monotonic() - t0

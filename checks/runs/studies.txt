@@ -1,0 +1,49 @@
+$ python checks/run.py --ztes .ztes-minimal
+supplement-v1.25: 62 files match SHA256SUMS
+review-v1.25: 12 files match SHA256SUMS
+  verify        agrees      1.2 s   the payment model; Elaborations 1–3
+  audit         agrees     22.6 s   Theorem 3, Lemma 3; Elaborations 1–3, 6
+  criteria      agrees      1.9 s   Propositions 1–2; Elaborations 2, 4–6
+  evidence      agrees      4.8 s   Theorem 2, Propositions 1–4; Elaborations 4–6
+  extensions    agrees      6.3 s   Corollary 2, Lemma 4, Propositions 5–6; Elaborations 4–6
+  bounds        agrees     15.2 s   Theorem 4; Elaborations 4, 6, 7
+  sharpness     agrees     21.5 s   Proposition 7, Theorems 4–6; Elaboration 7
+  joint_prices  agrees      5.4 s   Theorem 5, Proposition 8; Elaboration 7
+  cost_sets     agrees     85.7 s   Proposition 9, Theorem 7; Elaboration 8
+  ztes_m2m      agrees     11.6 s   the second transfer and the passage; Elaboration 9
+  ztes_order    agrees     25.1 s   visibility and a rule of the scheduler; Elaboration 9
+  cut_families  agrees     13.2 s   Proposition 10; Elaboration 9
+  audit7        agrees     26.6 s   Theorem 7 (both constructions), the linear construction, Proposition 8′; Elaboration 8
+  audit9        agrees      3.6 s   Proposition 9, Proposition 9′; Elaboration 8
+  audit10       agrees      8.0 s   Propositions 10 and 10′; Elaboration 9
+all 15 programs agree
+
+$ python checks/review-v1.31/audit_formal.py --check
+results agree
+
+$ python experiments/order-evidence/run.py --check
+Part P: 168 linear extensions (stepwise), 168 (filtered)
+   executed 168 orders
+Part S: 136 orders by filtering Part P, 136 generated with the rule
+Part N: 60 surrounding invocations, 12 rounds; 10 + 36 positions of D
+   P1 true  P2 true  P3 true  P4 true  P5 true  P6 true  S1 true  S2 true  S3 true  F1 true  F2 true  F3 true  N1 true  N2 true  N3 true  N4 true
+results agree
+
+$ python experiments/purpose-limitation/run.py --check
+results agree
+
+$ python experiments/fabric-disclosure/run.py --check
+results agree
+
+$ python experiments/fabric-read-set/run.py --check
+results agree
+
+$ python experiments/consent-on-ztes/run.py --check
+results agree
+
+$ python experiments/cold-chain/check.py --ztes .ztes-minimal
+probe run again: results agree, 26 records agree
+stored records replayed by ZTES Minimal: 26 of 26 full replay OK
+  direct          settled 2/6, waiting for diagnosis 4/6, replay 6/6
+  gateway_only    settled 6/6, waiting for diagnosis 0/6, replay 6/6
+  checked_window  settled 6/6, waiting for diagnosis 0/6, replay 6/6

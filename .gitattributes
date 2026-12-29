@@ -1,0 +1,6 @@
+# Preserve the original bytes covered by the SHA256SUMS manifests.
+checks/supplement-v1.25/** -text
+checks/review-v1.25/** -text
+experiments/cold-chain/probe/** -text
+fabric/ledgers/** -text
+checks/en-0.9/** text eol=lf

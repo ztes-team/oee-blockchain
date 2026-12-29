@@ -1,0 +1,8 @@
+b 1 class-parameter tuples 2 verified totals 2
+b 2 class-parameter tuples 8 verified totals 10
+b 3 class-parameter tuples 20 verified totals 43
+b 4 class-parameter tuples 40 verified totals 164
+b 5 class-parameter tuples 70 verified totals 566
+b 6 class-parameter tuples 112 verified totals 1812
+Verified totals including endpoints: 2597
+PASS

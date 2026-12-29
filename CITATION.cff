@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "OEE Blockchain: minimal evidence of event order for deterministic agents under evolving rules"
+title: "OEE Blockchain — Event Order and the Cost of Auditing Decisions under Evolving Rules"
 type: software
 version: 0.1.0
 license:
@@ -11,25 +11,15 @@ authors:
   - name: "ZTES team"
     website: "https://github.com/ztes-team"
 abstract: >-
-  The executable supplement of the paper in preparation "Minimal Evidence of Event Order for
-  Deterministic Agents under Evolving Rules" (up to version 1.27 "Deterministic Admission and
-  Minimal Evidence of Event Order for M2M Payments on Blockchains with Evolving Rules"). An agent's
-  decision is admitted by the rule in force and recorded once; a verifier that holds the complete
-  local streams of a record, but not their order, may know the outcome and still not know the
-  history it rests on. The results do not depend on the domain; the worked domain is
-  machine-to-machine payment on a blockchain. A registered study measures how many confirmations of
-  order the verifier needs for the outcome of one admission and for its history on ZTES Minimal, the
-  substrate of the OEE calculus, on the systems payment (168 and 136 orders) and passage/snapshot
-  (46 placements). The twelve programs of the manuscript's supplement and three independent programs
-  of its review check the paper's results on orders and costs on every case of bounded size; two
-  further programs check the statements on computational complexity, on a longer first proof, purpose
-  limitation and generalisations; nine elaborations hold the complete tables behind the paper; two
-  systems execute a debit and consent under a changing rule, the second in every order of its events;
-  further studies, each with its design written first, execute the contract in six cases on
-  Hyperledger Fabric 2.5.17, where an independent verifier checks the recorded blocks, ask whether a
-  proof can stay within its purpose and still be ready for audit, and measure what the block of a
-  decision already discloses; and an exploratory probe asks whether a consignee can detect a
-  wrong temperature report in a cold chain.
+  Executable supplement to the EN 0.9 manuscript “Event Order and the Cost of Auditing
+  Decisions under Evolving Rules”. The verifier knows the order within each recorded stream
+  and only part of the order between streams. The study measures the additional comparisons
+  needed to recover the historical basis of a decision while retaining a shortest certificate
+  of its outcome. The supplement includes 23 finite verification programs, 27 reference
+  outputs, a technical companion, a separate note on multiplicity profiles and 16 detailed
+  elaborations. The executable studies use ZTES Minimal 0.1.5 and two archived Hyperledger
+  Fabric recordings. The original experiments, earlier reviews and version map preserve the
+  provenance of the data. The software version is independent of the manuscript version.
 keywords:
   - OEE calculus
   - Zero Tier Execution Substrate (ZTES)
@@ -45,6 +35,9 @@ keywords:
   - cold chain
   - verification replay
   - reproducible research
+  - partial orders
+  - audit costs
+  - minimum certificates
 references:
   - type: software
     title: "ZTES: a minimal Zero Tier Execution Substrate for the OEE calculus"

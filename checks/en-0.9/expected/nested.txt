@@ -1,0 +1,13 @@
+Off-minimum example, fixed fork and wrong-order examples: PASS
+Through b 1 paths 2 totals 2 steps 0 parity steps 0
+Through b 2 paths 10 totals 12 steps 2 parity steps 0
+Through b 3 paths 30 totals 55 steps 25 parity steps 1
+Through b 4 paths 70 totals 219 steps 149 parity steps 5
+Through b 5 paths 140 totals 785 steps 645 parity steps 15
+Through b 6 paths 252 totals 2597 steps 2345 parity steps 35
+Through b 7 paths 420 totals 8090 steps 7670 parity steps 70
+Through b 8 paths 660 totals 24100 steps 23440 parity steps 126
+Distinct tuples (a,b,d,U,verdict table): 12113
+Class-labelled realizations with U>=2: 19725
+Class-labelled realizations with U>=2 and n_U>1: 512
+PASS

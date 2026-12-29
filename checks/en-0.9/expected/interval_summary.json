@@ -1,0 +1,8 @@
+{
+  "max_b": 10,
+  "constructions": 1430,
+  "legal_cuts": 2516904,
+  "shortest_messages": 16288,
+  "zero_U": 440,
+  "parity_cases": 165
+}

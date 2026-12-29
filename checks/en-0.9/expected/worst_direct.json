@@ -1,0 +1,15 @@
+{
+  "comparison": {
+    "cases": 2921,
+    "tie": 793,
+    "zero_cost_side": 825,
+    "right": 1064,
+    "left": 1064
+  },
+  "lift": {
+    "cases": 131072,
+    "positive": 97732,
+    "negative": 33340,
+    "same_price_many": 3712
+  }
+}

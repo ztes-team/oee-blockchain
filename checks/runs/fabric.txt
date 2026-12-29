@@ -1,0 +1,9 @@
+$ python fabric/verify.py fabric/ledgers/cloud-2026-12-25 --quiet
+F1: 19 ok, 0 failed  F2: 36 ok, 0 failed  F3: 38 ok, 0 failed  F4: 128 ok, 0 failed  F5: 21 ok, 0 failed  F6: 24 ok, 0 failed  F7: 23 ok, 0 failed  F8: 24 ok, 0 failed
+
+$ python fabric/verify.py fabric/ledgers/testnet-2026-12-25 --quiet
+F1: 19 ok, 0 failed  F2: 36 ok, 0 failed  F3: 38 ok, 0 failed  F4: 128 ok, 0 failed  F5: 21 ok, 0 failed  F6: 24 ok, 0 failed  F7: 23 ok, 0 failed  F8: 24 ok, 0 failed
+
+$ python fabric/signatures.py fabric/ledgers/cloud-2026-12-25 fabric/ledgers/testnet-2026-12-25
+cloud-2026-12-25: 15 ledgers, valid signatures: 146 of clients, 262 endorsements, 145 of ordering nodes; 0 problems
+testnet-2026-12-25: 15 ledgers, valid signatures: 176 of clients, 262 endorsements, 175 of ordering nodes; 0 problems

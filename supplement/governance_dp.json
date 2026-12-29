@@ -1,0 +1,7 @@
+{
+  "finite": 16584,
+  "finite_with_nonzero_governance": 12972,
+  "infeasible": 35256,
+  "instances": 51840,
+  "without_adjustment_disagreements": 5920
+}

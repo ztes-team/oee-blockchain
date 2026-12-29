@@ -1,0 +1,42 @@
+[
+ {
+  "N": 4,
+  "posets": 16,
+  "stats": {
+   "models": 2025,
+   "structures_after_filter": 10,
+   "largest_projection_count": 9,
+   "tables_a_eq_b_max_ge_2": 43,
+   "triples": 43,
+   "monotone_triples": 2
+  },
+  "hist": {
+   "(2, 2, 1, 2, (1, 2, 1), False)": 41,
+   "(2, 2, 1, 2, (1, 2, 1), True)": 2
+  }
+ },
+ {
+  "N": 5,
+  "posets": 63,
+  "stats": {
+   "models": 23746,
+   "structures_after_filter": 408,
+   "largest_projection_count": 18,
+   "tables_a_eq_b_max_ge_2": 26438,
+   "triples": 26438,
+   "monotone_triples": 70
+  },
+  "hist": {
+   "(2, 2, 1, 2, (1, 2, 1), False)": 3584,
+   "(2, 2, 1, 2, (1, 2, 1), True)": 44,
+   "(2, 2, 1, 2, (1, 3, 1), False)": 646,
+   "(2, 2, 1, 2, (1, 3, 1), True)": 10,
+   "(2, 2, 1, 2, (1, 3, 2), False)": 634,
+   "(2, 2, 1, 2, (1, 3, 2), True)": 12,
+   "(2, 2, 1, 2, (2, 3, 1), False)": 66,
+   "(2, 2, 1, 2, (2, 3, 1), True)": 2,
+   "(3, 2, 1, 2, (1, 2, 1), False)": 21438,
+   "(3, 2, 1, 2, (1, 2, 1), True)": 2
+  }
+ }
+]

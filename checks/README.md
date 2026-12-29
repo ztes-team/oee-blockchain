@@ -1,21 +1,39 @@
 # Finite checks of the manuscript
 
-**The paper's results on orders and costs are proved for every finite order. These programs check
-them, and the constructions that attain their bounds, on every case of bounded size, and compute the
-two experiments of the paper on ZTES Minimal 0.1.5.**
+The paper proves the general results. These programs check finite instances,
+test constructions against independently computed certificates and reproduce the
+reported counts. All inputs are synthetic.
 
-The checks are the supplement of manuscript version 1.25 (in preparation), then titled *Deterministic
-Admission and Minimal Evidence of Event Order for M2M Payments on Blockchains with Evolving Rules* and
-from version 1.28 *Minimal Evidence of Event Order for Deterministic Agents under Evolving Rules*.
-The tables below name statements and [elaborations](../elaborations/README.md), whose numbers do not change
-between versions; the supplement's own README keeps the section and table numbers of version 1.25, which
-[`PAPER.md`](../PAPER.md) translates. This page says how to run the programs; the elaborations say what they found.
-The programs, their results and the tables of single cases are in [`supplement-v1.25/`](supplement-v1.25),
-unchanged: the content of the archive `Admission_Semantics_M2M_Blockchain_v1.25_provera.zip`
-(SHA-256 `e19b2bca83a2cc99c50f5ce0a44f5aa6cc99964f5be914a7b8a1611a2ba7025b`), with its own
-`SHA256SUMS`. Its [README](supplement-v1.25/README.md), in Serbian like the labels of the tables, is the
-full description; this page is a guide in English, with a [glossary](#glossary) of the labels. All
-inputs are synthetic.
+## English manuscript EN 0.9
+
+The [verification guide](en-0.9/README.md) gives the precise domains, controls and
+reference files. Run these commands at the repository root with Python 3.10 or later
+and assertions enabled. The finite suite uses only the standard library.
+
+```bash
+python checks/en-0.9/verify.py --interval
+python checks/en-0.9/verify.py profiles criterion profile_realizations
+python checks/en-0.9/verify.py
+```
+
+The first command runs eight tests for [Theorem 7C and Lemma 6](../elaborations/full-interval.md).
+The second checks the [joint-profile note](../supplement/profiles.md). The third
+runs all 23 programs and compares 27 outputs with the stored references. The
+[validation record](VERIFICATION.md) covers this suite, the original checks,
+the recorded ledgers and the executable studies. The [manuscript map](../PAPER.md)
+connects each part to the English article and its technical companion.
+
+## Earlier supplements and reviews
+
+Section and table numbers below retain the numbering of the original studies.
+Use the [EN 0.9 crosswalk](../PAPER.md) for the current locations.
+
+The original twelve programs and their outputs are in [`supplement-v1.25/`](supplement-v1.25),
+preserved from `Admission_Semantics_M2M_Blockchain_v1.25_provera.zip` (SHA-256
+`e19b2bca83a2cc99c50f5ce0a44f5aa6cc99964f5be914a7b8a1611a2ba7025b`).
+That directory has its own `SHA256SUMS` and [README in Serbian](supplement-v1.25/README.md).
+The [glossary](#glossary) explains the labels. The tables below use the stable numbers of
+the [elaborations](../elaborations/README.md).
 
 Manuscript version 1.26 uses the same twelve programs and adds statements that came from its internal
 review: Lemma 5, Propositions 8′, 9′ and 10′, and a construction of linear size for Theorem 7. Three
@@ -31,12 +49,16 @@ the wording around Theorem 8(c) and Proposition 12(b); [`review-v1.38/`](review-
 
 ## Run it
 
+The following commands run the original supplement and its review separately from
+the English checks above. Twelve programs use only the Python standard library.
+Three more run systems from a checkout of ZTES Minimal 0.1.5.
+
 ```bash
-python checks/run.py                    # the twelve programs that need only Python 3.10+ (about 40 s)
+python checks/run.py                    # the twelve programs that need only Python 3.10+
 
 git clone https://github.com/ztes-team/ztes-minimal .ztes-minimal
 git -C .ztes-minimal checkout f322459a95062d5c5587058584c4009d8eedc51f
-python checks/run.py --ztes .ztes-minimal   # all fifteen (about 50 s)
+python checks/run.py --ztes .ztes-minimal   # all fifteen
 ```
 
 [`run.py`](run.py) checks the digests, copies the supplement to a temporary directory, runs each
