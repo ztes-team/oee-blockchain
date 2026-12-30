@@ -1,6 +1,6 @@
 # Which multiplicities of shortest certificates can occur together?
 
-*Supplement to Event Order and the Cost of Auditing Decisions under Evolving Rules, EN 0.9.*
+*Supplement to Event Order and the Cost of Auditing Decisions under Evolving Rules. No proof in the article uses this result.*
 
 Theorem 7C determines the possible **total numbers** of shortest certificates at the minimum event count. This note gives a test for an entire vector of counts, one for each audit cost. The distinction matters even on six events. Both $(3,6,1)$ and $(4,5,1)$ have total ten and satisfy the coordinate bounds of the theorem, yet only the second profile can occur for the parameters in Section 4 below.
 
@@ -174,12 +174,12 @@ obtained by counting inclusions between successive ranks. Yet six singletons nee
 Run the following command from the repository root with Python 3.10 or later and assertions enabled.
 
 ~~~sh
-python checks/en-0.9/verify.py profiles criterion profile_realizations
+python checks/minima/verify.py profiles criterion profile_realizations
 ~~~
 
-- [profiles.py](../checks/en-0.9/profiles.py) enumerates downward-closed families directly in dimensions through four. For the 55 triples $(U,k,\delta)$ with $k\le6$, $U\le4$ and $1\le\delta\le k-U$, direct enumeration and the shadow inequalities yield identical sets of profiles. Their cardinalities sum to 25,733 across the triples. The program also checks (1) for 964,605 choices of $(m,j,x,y)$ through $m=11$.
-- [criterion.py](../checks/en-0.9/criterion.py) implements the single-value test and compares it with enumeration over all admissible values of $k$. Across both verdict classes, $d\le5$ and $b\in\{d,d+1\}$, the comparison covers 367,572 queries in 140 parameter domains. Each coordinate ranges from zero to one above its capacity at $k=d$.
-- [profile_realizations.py](../checks/en-0.9/profile_realizations.py) constructs the verdict for each of 8,528 admissible block selections across eight specified parameter domains. It evaluates every realizable cut on the canonical orders, enumerates certificates and their audit completions, and verifies the entire family of shortest messages. The six-event case gives 81 families and the 18 profiles above.
+- [profiles.py](../checks/minima/profiles.py) enumerates downward-closed families directly in dimensions through four. For the 55 triples $(U,k,\delta)$ with $k\le6$, $U\le4$ and $1\le\delta\le k-U$, direct enumeration and the shadow inequalities yield identical sets of profiles. Their cardinalities sum to 25,733 across the triples. The program also checks (1) for 964,605 choices of $(m,j,x,y)$ through $m=11$.
+- [criterion.py](../checks/minima/criterion.py) implements the single-value test and compares it with enumeration over all admissible values of $k$. Across both verdict classes, $d\le5$ and $b\in\{d,d+1\}$, the comparison covers 367,572 queries in 140 parameter domains. Each coordinate ranges from zero to one above its capacity at $k=d$.
+- [profile_realizations.py](../checks/minima/profile_realizations.py) constructs the verdict for each of 8,528 admissible block selections across eight specified parameter domains. It evaluates every realizable cut on the canonical orders, enumerates certificates and their audit completions, and verifies the entire family of shortest messages. The six-event case gives 81 families and the 18 profiles above.
 
 The first two checks test numerical feasibility against the block representation. The third checks its realization by actual verdict rules on finite orders. The proof in Section 3 applies without these size limits.
 

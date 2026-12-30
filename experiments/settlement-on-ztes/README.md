@@ -58,9 +58,9 @@ The eight data events admit 1,088 linear extensions. Inserting G and then D give
 1,088 × 9 × 10 = 97,920 orders. Only the events before D matter for its activation,
 verdict, required prefixes and the signs of comparisons with D. All orders with the
 same cut therefore give the same certificate tests. The 94 executions cover these
-tests. The [independent check](../../checks/en-0.9.15/README.md) counts both orders
+tests. The [independent check](../../checks/realizability/README.md) counts both orders
 and cuts and compares the cuts with [the recorded runs](runs.csv).
-[Appendix A.4](../../checks/en-0.9.16/README.md) gives a separate example in which
+[Appendix A.4](../../checks/local-witnesses/README.md) gives a separate example in which
 every cut is realizable but some adjacent swaps cannot occur within the permitted
 histories. Its certificate costs survive that restriction.
 

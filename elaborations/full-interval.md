@@ -1,7 +1,7 @@
 # Full intervals at the minimum number of data events
 
 This note extends [Elaboration 8](08-sets-of-costs.md). It follows §7 and
-Appendix A.7 of [EN 0.9](../PAPER.md). The six-event example below distinguishes
+Appendix A.7 of the [article](../PAPER.md). The six-event example below distinguishes
 the number of messages from the distribution of those messages across costs.
 
 ## Theorem 7C
@@ -146,7 +146,7 @@ The [joint-profile note](../supplement/profiles.md) extends this example by givi
 Run from the repository root with Python 3.10 or later and assertions enabled.
 
 ```sh
-python checks/en-0.9/verify.py --interval
+python checks/minima/verify.py --interval
 ```
 
 | Evidence | Program | Domain or result |
@@ -159,6 +159,6 @@ python checks/en-0.9/verify.py --interval
 | Every intermediate total | `spectrum.py` | 2,597 realizations through b = 6 |
 | Nested Γ | `nested.py` | 24,100 class-labeled realizations and 23,440 steps through b = 8 |
 
-The [verification guide](../checks/en-0.9/README.md) gives the filters, controls
+The [verification guide](../checks/minima/README.md) gives the filters, controls
 and reference files. These finite tests check the constructions and their
 implementations. Appendix A.7 proves the unrestricted statements.

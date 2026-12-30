@@ -1,11 +1,11 @@
-# X31 audit costs from the cut boundary
+# What checked citations save an audit
 
-The [article](../../PAPER.md) uses the shorter payment at J in §7.3.
+These checks accompany §§7.3 and 9.1 of the article and study [X31](../../experiments/citations-on-ztes/README.md).
 [Companion §S3.8](../../supplement/README.md) gives the exact savings at
 each matched cut. From the repository root run
 
 ```sh
-python checks/en-0.9.18/check_X31_orders.py
+python checks/citation-savings/check_X31_orders.py
 ```
 
 The program uses the Python 3.10+ standard library with assertions enabled.
@@ -15,7 +15,7 @@ experiment or the earlier check. It verifies schedule outcomes and refusals,
 enumerates linear extensions with the decision D inserted in every position,
 compares the resulting cuts with the realized cuts and checks the minimum
 audit cost from the boundary at each of the 312 realized cuts. It also tests
-the following identities on all 60 pairs. The [previous check](../en-0.9.17/verify_X31.py)
+the following identities on all 60 pairs. The [check of the records](../linked-rules-and-cycles/verify_X31.py)
 independently computes both certificate minima, the conditional cost and the
 multiplicities. To execute the systems again use the [study instructions](../../experiments/citations-on-ztes/README.md).
 

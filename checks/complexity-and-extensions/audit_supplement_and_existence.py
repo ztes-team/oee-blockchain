@@ -1,7 +1,7 @@
-"""Checks of the statements changed in manuscripts 1.38 and 1.39 after the co-authors' remarks.
+"""Checks of the conditions of Theorems 8(c) and 9 and of Proposition 12(b).
 
-    python checks/review-v1.38/audit_supplement_and_existence.py            # compute and write results.json
-    python checks/review-v1.38/audit_supplement_and_existence.py --check    # compute again and compare
+    python checks/complexity-and-extensions/audit_supplement_and_existence.py            # compute and write audit_supplement_and_existence.json
+    python checks/complexity-and-extensions/audit_supplement_and_existence.py --check    # compute again and compare
 
 A cut is a bit mask of the events before the decision D. A set of confirmations is a mask of the events whose
 place it fixes; it proves a goal when every possible cut that agrees with the actual one on that set gives the
@@ -217,13 +217,13 @@ def compute():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--check", action="store_true", help="compare with results.json instead of writing it")
+    ap.add_argument("--check", action="store_true", help="compare with audit_supplement_and_existence.json instead of writing it")
     args = ap.parse_args()
-    res, path = compute(), HERE / "results.json"
+    res, path = compute(), HERE / "audit_supplement_and_existence.json"
     if args.check:
         if res != json.loads(path.read_text(encoding="utf-8")):
-            sys.exit("the results differ from results.json")
-        print("results agree with results.json")
+            sys.exit("the results differ from audit_supplement_and_existence.json")
+        print("results agree with audit_supplement_and_existence.json")
     else:
         path.write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(res, indent=1, ensure_ascii=False))

@@ -8,7 +8,7 @@ Theorem 7. [All elaborations](README.md).
 The original checks use `cost_sets.py` in the [supplement](../checks/supplement-v1.25/README.md)
 and the independent programs `audit7.py` and `audit9.py` in the
 [review](../checks/review-v1.25/README.md). See the [individual cases](../checks/supplement-v1.25/skupovi)
-and the [EN 0.9 verification guide](../checks/en-0.9/README.md).
+and the [guide to the checks of the minima](../checks/minima/README.md).
 
 Figure 3 of the article shows three of these sets.
 
@@ -137,5 +137,5 @@ Run the original constructions, then the full-interval checks, from the reposito
 
 ```bash
 python checks/run.py --only cost_sets audit7 audit9
-python checks/en-0.9/verify.py --interval
+python checks/minima/verify.py --interval
 ```

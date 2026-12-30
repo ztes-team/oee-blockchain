@@ -1,6 +1,7 @@
 """The documentation can be read from the README: every relative link points to a file that exists
-(and to a heading that exists, where it names one), and every Markdown document is at most three
-clicks from the README. Documents of test fixtures and caches are not documentation."""
+(and to a heading that exists, where it names one), every Markdown document is at most three
+clicks from the README, and every command names a program that exists. Documents of test fixtures
+and caches are not documentation."""
 import re
 import unicodedata
 from collections import deque
@@ -65,3 +66,18 @@ def test_every_document_is_at_most_three_clicks_from_the_readme():
                 queue.append(target)
     far = [f"{d.relative_to(ROOT)}: {depth.get(d, 'unreachable')}" for d in documents() if depth.get(d, 99) > 3]
     assert not far, "\n".join(far)
+
+
+def test_every_command_names_a_program_that_exists():
+    """Commands start in the root of the repository; the guides of a folder may start in that folder. Archived
+    guides name programs of ZTES Minimal, and the changelog keeps earlier names."""
+    archived = [ROOT / "checks" / "supplement-v1.25", ROOT / "checks" / "review-v1.25",
+                ROOT / "experiments" / "cold-chain" / "probe"]
+    missing = []
+    for d in documents():
+        if d.name in ("CHANGELOG.md", "LEGACY-NUMBERS.md") or d.parent in archived:
+            continue
+        for program in re.findall(r"python3? (?:-\S+ )*([\w./-]+\.py)", d.read_text(encoding="utf8")):
+            if not any((base / program).exists() for base in (ROOT, d.parent)):
+                missing.append(f"{d.relative_to(ROOT)}: {program}")
+    assert not missing, "\n".join(missing)

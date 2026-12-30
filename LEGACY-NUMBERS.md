@@ -1,7 +1,8 @@
-# Numbers in earlier manuscripts
+# Numbers and names in earlier versions
 
 Archived programs, registered designs and recorded cases keep the section, table and figure numbers of the
-manuscript they were written for. This page translates those numbers. None of these versions was published.
+manuscript they were written for. This page translates them, and the names of folders that changed. None of these
+versions was published.
 [`PAPER.md`](PAPER.md) maps the current article.
 
 | Versions | Title |
@@ -14,26 +15,41 @@ Since EN 0.9 the applications, extensions, checks and tables of notation are in 
 [companion](supplement/README.md): §§4.4 and 4.5 of version 1.40 became S1, §4.6 became S2, §§4.7 and 4.8 became S3, §4.9 became S4, §5
 became S5, Appendix B became S6, Appendix C became S7 and Appendix D became S8. Tables 4–18 became Tables S4–S18.
 
-## English manuscripts EN 0.9 to 0.9.3
+## Folders
 
-Statements, tables, figures and equations keep their numbers. Some sections moved in EN 0.9.4. Lemma 7 (§7.3) is new in EN 0.9.7.
-Corollary 3 moved from S1 of the companion to §5.2 of the article in EN 0.9.12 and keeps its number.
-§3.6 and companion §S3.7 are new in EN 0.9.13. The same version gives each letter one meaning. The known predecessors and
-successors of D are P⁻ and P⁺ (before L_P and U_P), the number of shortest messages is n (before g), and in the proofs of
-Theorems 7′–7B the private positions are Ξ and the auxiliary signs number ξ (before H and h). Programs and earlier guides keep the old letters.
-Since EN 0.9.14 a shortest initial message is called a shortest message.
-EN 0.9.15 retains the section and result numbers. The [checks of H2](checks/en-0.9.15/README.md)
-supplement §§3.6, 7.3 and 9.1. The fixed-branch objective is stated in §2.3 and derived in §9.2.
-EN 0.9.16 keeps this numbering. [Local witnesses alone](checks/en-0.9.16/README.md) in §7.3
-uses 117 cuts. The two rules F₁ and F₂ in the preceding paragraph use 121 cuts and supply the
-fixed-branch comparison in §9.2.
-EN 0.9.18 retains the numbering of EN 0.9.17 and adds a check for X31 in companion §S3.8.
-EN 0.9.19 retains the numbering of EN 0.9.18. The article calls study X31 the metered payment.
+Until 30 December 2026 the folders in `checks/` were named after manuscript versions. They are now named after their
+subjects. The programs and stored results did not change. Transcripts, registered designs and earlier entries of the
+[changelog](CHANGELOG.md) keep the old names.
 
-EN 0.9.17 adds Lemma 8 (§7.3) and Theorems 7D and 7E (§7.5).
-See Appendix A.7.8 and [companion §S5.5](supplement/README.md) for the
-arguments at equal costs. [Study X31](experiments/citations-on-ztes/README.md)
-is Elaboration 18 and appears in §§3.6, 7.3 and 9.1, Table 6 and companion §S3.8.
+| Earlier name in `checks/` | Current folder |
+|---|---|
+| `en-0.9` | [`minima`](checks/minima/README.md) |
+| `en-0.9.2` | [`fixed-branch`](checks/fixed-branch/README.md) |
+| `en-0.9.15` | [`realizability`](checks/realizability/README.md) |
+| `en-0.9.16` | [`local-witnesses`](checks/local-witnesses/README.md) |
+| `en-0.9.17` | [`linked-rules-and-cycles`](checks/linked-rules-and-cycles/README.md) |
+| `en-0.9.18` | [`citation-savings`](checks/citation-savings/README.md) |
+| `review-v1.31`, `review-v1.35`, `review-v1.36`, `review-v1.38` | [`complexity-and-extensions`](checks/complexity-and-extensions/README.md); each `results.json` is now the JSON file named after its program |
+| `supplement-v1.25`, `review-v1.25` | unchanged |
+
+## English manuscripts since EN 0.9
+
+Statements, tables, figures and equations have kept their numbers. These were added or moved:
+
+| Version | Change |
+|---|---|
+| EN 0.9.4 | some sections moved, as the next table shows |
+| EN 0.9.7 | Lemma 7 (§7.3) is new |
+| EN 0.9.9 | Table 6 (§9.1) is new |
+| EN 0.9.12 | Corollary 3 moved from S1 of the companion to §5.2 of the article |
+| EN 0.9.13 | §3.6 and companion §S3.7 are new; some letters changed, as listed below |
+| EN 0.9.14 | a shortest initial message is called a shortest message |
+| EN 0.9.17 | Lemma 8 (§7.3), Theorems 7D and 7E (§7.5), Appendix A.7.8 and companion §§S3.8 and S5.5 are new |
+| EN 0.9.19 | the article calls study X31 the metered payment |
+
+**Letters.** Since EN 0.9.13 the known predecessors and successors of D are P⁻ and P⁺ (before L_P and U_P), and the number
+of shortest messages is n (before g). In the proofs of Theorems 7′–7B the private positions are Ξ and the auxiliary signs
+number ξ (before H and h). Programs and earlier guides keep the old letters.
 
 | EN 0.9–0.9.3 | since EN 0.9.4 |
 |---|---|
@@ -49,11 +65,11 @@ is Elaboration 18 and appears in §§3.6, 7.3 and 9.1, Table 6 and companion §S
 | Where to look | Question or result | Evidence and code |
 |---|---|---|
 | §4.3.7, Figure 4, Appendix A.7 | Which total costs can occur together? Theorem 7 and Propositions 8′, 9 and 9′ | [Elaboration 8](elaborations/08-sets-of-costs.md) and [Figure 3 of the article](elaborations/figures/figure-3-sets-of-costs.svg) |
-| §4.3.7, Appendix A.7, Figure 5 | Theorems 7′ and 7″ on minimum data-event counts, including the 21-event path and the cycle criterion | [Current checks](checks/en-0.9/README.md); Figure 5 is [Figure 4 of the article](elaborations/figures/figure-4-cycles.svg) |
-| §4.3.7, Table 3A, Appendix A.7 | Theorems 7A and 7B on three excesses at a = b. First minimize the event count, then the number of shortest messages. | [Current checks](checks/en-0.9/README.md) |
-| §4.3.7, Table 3B, Appendix A.7 | Theorem 7C and Lemma 6 on the full interval at a < b. Sharp bounds and nested families attaining every intermediate message count at the event minimum. | [Full-interval construction](elaborations/full-interval.md) and [Current checks](checks/en-0.9/README.md) |
-| §4.3.8, Appendix A.8, Table 18 | Proposition 9″, Theorems 9(C) and 9′. Extension with auxiliary signs, complexity for Boolean circuits, maximum cost and cost variation. | [Current checks](checks/en-0.9/README.md) and [earlier checks](checks/review-v1.31/README.md) |
-| §§B.1–B.3, Tables 13, 14 and 14A | Index of elaborations, scope of the finite checks and instructions for reproduction | [Elaborations](elaborations/README.md), [checks](checks/README.md) and [Current verification guide](checks/en-0.9/README.md) |
+| §4.3.7, Appendix A.7, Figure 5 | Theorems 7′ and 7″ on minimum data-event counts, including the 21-event path and the cycle criterion | [Current checks](checks/minima/README.md); Figure 5 is [Figure 4 of the article](elaborations/figures/figure-4-cycles.svg) |
+| §4.3.7, Table 3A, Appendix A.7 | Theorems 7A and 7B on three excesses at a = b. First minimize the event count, then the number of shortest messages. | [Current checks](checks/minima/README.md) |
+| §4.3.7, Table 3B, Appendix A.7 | Theorem 7C and Lemma 6 on the full interval at a < b. Sharp bounds and nested families attaining every intermediate message count at the event minimum. | [Full-interval construction](elaborations/full-interval.md) and [Current checks](checks/minima/README.md) |
+| §4.3.8, Appendix A.8, Table 18 | Proposition 9″, Theorems 9(C) and 9′. Extension with auxiliary signs, complexity for Boolean circuits, maximum cost and cost variation. | [Current checks](checks/minima/README.md) and [earlier checks](checks/complexity-and-extensions/README.md) |
+| §§B.1–B.3, Tables 13, 14 and 14A | Index of elaborations, scope of the finite checks and instructions for reproduction | [Elaborations](elaborations/README.md), [checks](checks/README.md) and [Current verification guide](checks/minima/README.md) |
 
 ## Version 1.40
 
@@ -63,9 +79,9 @@ is Elaboration 18 and appears in §§3.6, 7.3 and 9.1, Table 6 and companion §S
 | §3, Figure 2 | The model of the check and the method | the figure is no longer used |
 | §§3.7, 4.6.3 | What a verifier may know besides the order | [Elaboration 3](elaborations/03-additional-knowledge.md) |
 | §§4.1–4.3.4, Figure 3 | Sufficiency of an extract, Theorems 1–3, Propositions 1–6; the example with a control stream (§4.3.2) | [Elaborations 6](elaborations/06-least-proof-and-criteria.md) and [2](elaborations/02-outcome-and-history.md) |
-| §§4.3.5, 4.3.6, Appendices A.5–A.7 | The cost of proving in two steps, Theorems 4–6, Propositions 7, 7′ and 8 | [Elaboration 7](elaborations/07-two-step-cost.md); Proposition 7′ in [Elaboration 10](checks/review-v1.35/README.md) |
+| §§4.3.5, 4.3.6, Appendices A.5–A.7 | The cost of proving in two steps, Theorems 4–6, Propositions 7, 7′ and 8 | [Elaboration 7](elaborations/07-two-step-cost.md); Proposition 7′ in [Elaboration 10](checks/complexity-and-extensions/README.md) |
 | §4.3.7, Figure 4, Appendix A.7 | Sets of total costs, Theorem 7, Propositions 8′, 9 and 9′ | [Elaboration 8](elaborations/08-sets-of-costs.md) |
-| §4.3.8, Appendix A.8, Table 18 | Computational complexity, Theorems 8 and 9 | [Elaboration 10](checks/review-v1.31/README.md); Theorem 9 under H2 and Theorem 8(a) with every source in [`checks/review-v1.35`](checks/review-v1.35/README.md); the known lower bounds of Theorem 8(c) and the existence of the proofs in Theorem 9 in [`checks/review-v1.38`](checks/review-v1.38/README.md) |
+| §4.3.8, Appendix A.8, Table 18 | Computational complexity, Theorems 8 and 9 | [Elaboration 10](checks/complexity-and-extensions/README.md); Theorem 9 under H2 and Theorem 8(a) with every source in [`complexity-and-extensions`](checks/complexity-and-extensions/README.md); the known lower bounds of Theorem 8(c) and the existence of the proofs in Theorem 9 in [`complexity-and-extensions`](checks/complexity-and-extensions/README.md) |
 | §4.5, Table 4 | Forming and checking the extract; the same block and a late change of rule | Fabric case C5 |
 | §§4.6.1, 4.6.2, Tables 5, 6 | The payment model: 355 orders, 997 pairs | [Elaborations 1](elaborations/01-payment-model.md) and [2](elaborations/02-outcome-and-history.md) |
 | §4.6.4, Table 7 | Renewal of consent, the supplement in 170 pairs | [Elaboration 4](elaborations/04-renewal-of-consent.md); Fabric cases C2 and C3 |
@@ -75,10 +91,10 @@ is Elaboration 18 and appears in §§3.6, 7.3 and 9.1, Table 6 and companion §S
 | §4.8, Tables 9, 10, Appendix A.9 | Two experiments on ZTES Minimal, Propositions 10 and 10′ | [Elaboration 9](elaborations/09-executed-on-ztes.md); the registered study [X4](experiments/order-evidence/README.md); Fabric case C4 |
 | §4.9, Table 11 | Verification on Hyperledger Fabric; what a verifier receives from the ledger | [Elaborations 12](fabric/README.md) (study X23, [guide for reviewers](fabric/REVIEWING.md)) [14](experiments/fabric-disclosure/README.md) (study X25) and [15](experiments/fabric-read-set/README.md) (study X28, which corrects X25) |
 | §§1.4, 5.3, Table 12, Proposition 11 | Transfer to other domains | text only; the [cold-chain probe](experiments/cold-chain/README.md) is a small example outside payments, not part of the paper |
-| §5.3, Proposition 12 | Purpose limitation and readiness for audit | [Elaborations 13](experiments/purpose-limitation/README.md) (study X24, d = 1) and [10](checks/review-v1.31/README.md); inclusion and the number of bases in [`checks/review-v1.38`](checks/review-v1.38/README.md) |
-| §5.3, Proposition 12′ | Checking the ground of a decision without the contents of the events | [`checks/review-v1.36`](checks/review-v1.36/README.md) (Elaboration 10) |
-| §5.2 | Branches of a chain and the finality of the block of the decision | [`checks/review-v1.36`](checks/review-v1.36/README.md) (Elaboration 10) |
-| §5.4, Propositions 13–15 | Weighted costs, a partial order of admission, several decisions | [Elaboration 10](checks/review-v1.31/README.md) |
+| §5.3, Proposition 12 | Purpose limitation and readiness for audit | [Elaborations 13](experiments/purpose-limitation/README.md) (study X24, d = 1) and [10](checks/complexity-and-extensions/README.md); inclusion and the number of bases in [`complexity-and-extensions`](checks/complexity-and-extensions/README.md) |
+| §5.3, Proposition 12′ | Checking the ground of a decision without the contents of the events | [`complexity-and-extensions`](checks/complexity-and-extensions/README.md) (Elaboration 10) |
+| §5.2 | Branches of a chain and the finality of the block of the decision | [`complexity-and-extensions`](checks/complexity-and-extensions/README.md) (Elaboration 10) |
+| §5.4, Propositions 13–15 | Weighted costs, a partial order of admission, several decisions | [Elaboration 10](checks/complexity-and-extensions/README.md) |
 | Appendix B, Tables 13, 14 | The list of elaborations; statements, programs and extent of the checks | [`elaborations/README.md`](elaborations/README.md), [`checks/README.md`](checks/README.md) |
 | Appendix C, Table 15 | The execution model of the base paper and its use here | text only |
 | Appendix D, Tables 16, 17 | Notation; the assumptions of each result | text only |

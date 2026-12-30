@@ -1,6 +1,6 @@
-"""Verify the realizability and disclosure examples of manuscript EN 0.9.16.
+"""Verify the examples with local witnesses and the comparison of one branch under two rules (article §§7.3 and 9.2).
 
-Run python checks/en-0.9.16/verify.py from the repository root.
+Run python checks/local-witnesses/verify.py from the repository root.
 Python 3.10 or later, standard library only. No files are written.
 """
 import argparse
@@ -9,7 +9,7 @@ from itertools import permutations
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-PREVIOUS = HERE.parent / "en-0.9.15"
+PREVIOUS = HERE.parent / "realizability"
 previous = runpy.run_path(str(PREVIOUS / "verify.py"))
 require = previous["require"]
 subsets = previous["subsets"]
@@ -19,7 +19,7 @@ def baseline():
     """Repeat the earlier examples, including both H2 constructions and study X30."""
     rows = [*previous["examples"](), *previous["settlement"]()]
     expected = (PREVIOUS / "expected.txt").read_text(encoding="utf-8").splitlines()[1:]
-    require(rows == expected, "EN 0.9.15 examples or X30 data changed")
+    require(rows == expected, "checks/realizability or the X30 data changed")
     return rows
 
 
@@ -158,14 +158,14 @@ def main():
     earlier = baseline()
     rows = ["Case | Cuts | (a, b, d) | Message counts by excess, starting at zero",
             *fixed_branch(), *local_witnesses(), *governance(), *swaps(),
-            "EN 0.9.15 cases reproduced", *earlier]
+            "cases of checks/realizability reproduced", *earlier]
     if args.show:
         print(*rows, sep="\n")
         return
     if rows != (HERE / "expected.txt").read_text(encoding="utf-8").splitlines():
         raise SystemExit("FAIL: results differ from expected.txt. Use --show to inspect the computed rows.")
     print("PASS: disclosure, local witnesses, projection, activation and adjacent swaps")
-    print("PASS: EN 0.9.15 examples, ZTES settlement records and Table 6")
+    print("PASS: examples of checks/realizability, ZTES settlement records and Table 6")
 
 
 if __name__ == "__main__":

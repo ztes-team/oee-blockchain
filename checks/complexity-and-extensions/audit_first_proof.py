@@ -1,7 +1,7 @@
-"""Checks of the statements added or strengthened in manuscript 1.35.
+"""Checks of Proposition 7′ (longer initial messages), of Theorem 9 under H2 and of Theorem 8(a) with every source.
 
-    python checks/review-v1.35/audit_first_proof.py            # compute and write results.json
-    python checks/review-v1.35/audit_first_proof.py --check    # compute again and compare
+    python checks/complexity-and-extensions/audit_first_proof.py            # compute and write audit_first_proof.json
+    python checks/complexity-and-extensions/audit_first_proof.py --check    # compute again and compare
 
 A history is reduced to its cut, the set of events before the decision, held as a bit mask. A set of
 confirmations proves a goal when every possible cut that agrees with the actual one on that set gives
@@ -283,14 +283,14 @@ def compute():
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--check", action="store_true", help="compare with results.json")
+    ap.add_argument("--check", action="store_true", help="compare with audit_first_proof.json")
     args = ap.parse_args(argv)
     text = json.dumps(compute(), indent=2, ensure_ascii=False) + "\n"
     if args.check:
-        same = text == (HERE / "results.json").read_text(encoding="utf-8")
+        same = text == (HERE / "audit_first_proof.json").read_text(encoding="utf-8")
         print("results agree" if same else "results DIFFER")
         return 0 if same else 1
-    (HERE / "results.json").write_text(text, encoding="utf-8")
+    (HERE / "audit_first_proof.json").write_text(text, encoding="utf-8")
     print(text)
     return 0
 

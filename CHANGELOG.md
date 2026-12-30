@@ -1,7 +1,17 @@
 # Changelog
 
-## Unreleased
+No version has been released yet. Release 0.1.0 will contain everything below. Entries are grouped by the manuscript they
+accompany, newest first. Entries before EN 0.9.19 name some folders as they were called then, and
+[`LEGACY-NUMBERS.md`](LEGACY-NUMBERS.md#folders) translates the names.
 
+## With EN 0.9.19
+
+* The repository is arranged by subject. The folders in [`checks/`](checks/README.md) carry the names of what they check
+  instead of manuscript versions, and four folders on complexity and extensions became
+  [one](checks/complexity-and-extensions/README.md). [`checks/verify.py`](checks/verify.py) runs all finite checks, or the
+  studies, with one command. The README, the [map of the article](PAPER.md), the [index of elaborations](elaborations/README.md)
+  and the [validation record](checks/VERIFICATION.md) are shorter and written anew. No statement, computation, stored result
+  or registered design changed.
 * EN 0.9.19 states the subject again in the abstract, §1 and the conclusion:
   the evidence of event order that blockchain communication requires when a party
   must justify a decision with limited disclosure. Machine-to-machine payments are
@@ -10,23 +20,25 @@
   uses the same labels. Results, proofs, numbering and study data are unchanged.
   [`make_pdf.py`](supplement/make_pdf.py) keeps the caption of every table with its rows.
 
+## With EN 0.9.15 to 0.9.18
+
 * EN 0.9.18 clarifies the projected histories in Lemma 8, the edge and
   detour counts in Theorem 7D, and the two incidence cases in Theorem 7E.
-  The [new X31 check](checks/en-0.9.18/README.md) verifies the audit boundary
+  The [new X31 check](checks/citation-savings/README.md) verifies the audit boundary
   at every realized cut and explains the savings in the 60 matched pairs.
   The study data and the six EN 0.9.17 verification programs are unchanged.
 
 * EN 0.9.17 adds Lemma 8 on linked rule changes and Theorems 7D and 7E on
   sets of excesses at equal costs. The [companion](supplement/README.md)
   reports X31 in §S3.8 and gives the full proof for U = 8 in §S5.5.
-  The [checks](checks/en-0.9.17/verify.py) accompany the new results.
+  The [checks](checks/linked-rules-and-cycles/verify.py) accompany the new results.
 * [Study X31](experiments/citations-on-ztes/README.md) tests citations in a
   payment record on ZTES Minimal. Among 60 matched cuts, checking citations
   saves one to three audit comparisons at all 48 cuts after the first change.
   The guide distinguishes the two goals for terms as data and identifies
   the two cuts attaining the bound with five data events. The registered
   design, systems and 396 runs are unchanged.
-* EN 0.9.16. The [new checks](checks/en-0.9.16/README.md)
+* EN 0.9.16. The [new checks](checks/local-witnesses/README.md)
   compare the two rules for the same branch XYZ (§9.2) and distinguish local
   audit witnesses from the projection used in Appendix A.7.3. In the proof of
   Lemma 7 the cost shift applies to corresponding shortest messages. The
@@ -35,11 +47,13 @@
 * EN 0.9.15. The article uses ZTES Minimal to analyze evidence
   for M2M payments on a blockchain. Sections 2.3 and 9.2 distinguish the optimum
   for Li’s given branch from the costs that can coexist across all shortest messages
-  of one decision. The [new checks](checks/en-0.9.15/README.md) reproduce the two
+  of one decision. The [new checks](checks/realizability/README.md) reproduce the two
   constructions of §7.3, illustrate why the bounds need their realizability assumption,
   and distinguish cut coverage in [X30](experiments/settlement-on-ztes/README.md) from
   the design argument for H2. The manuscript retains the section and result numbers
   of EN 0.9.14. The software version remains 0.1.0.
+## With EN 0.9.2 to 0.9.14
+
 * EN 0.9.14. §3.6 states in fewer words how ZTES supplies the model: requirement R1 puts changes of
   the rule and the acts they govern into one record, and R2 gives the audit the inputs that it must recover. The conclusion
   turns the results into advice for the design of such systems. One term, *shortest message*, replaces *shortest initial message* in the
@@ -93,15 +107,17 @@
 * EN 0.9.2 integrates the bibliographic and attribution corrections with the
   comparison to Li, the scope of the boundary and monotonicity assumptions,
   and the revised [companion](supplement/README.md). It adds the
-  [fixed-branch analysis](checks/en-0.9.2/fixed-branch.md) and
-  [two finite reports](checks/en-0.9.2/README.md). All changes are relative
+  [fixed-branch analysis](checks/fixed-branch/fixed-branch.md) and
+  [two finite reports](checks/fixed-branch/README.md). All changes are relative
   to [EN 0.9](https://github.com/ztes-team/oee-blockchain/tree/4c933af117992e0db3b522edc9a951a5c717b7d4).
   The 23 programs and 27 reference outputs in `checks/en-0.9/` are unchanged.
+
+## With EN 0.9
 
 * EN 0.9 places the technical application studies, complete validation guide and
   reference tables in the [companion](supplement/README.md). The [manuscript map](PAPER.md)
   preserves the links to earlier versions and the sixteen elaborations.
-* The [maintained suite](checks/en-0.9/README.md) now runs 23 programs against 27 references.
+* The [maintained suite](checks/minima/README.md) now runs 23 programs against 27 references.
   It checks the factor n_U in the lower bound, the correction at rank zero and the
   adjacent-rank incidence inequalities. The five-event census covers U = 2 beyond
   the earlier four-event exhaustive search. Three further tests cover the
@@ -112,7 +128,7 @@
 * The program directory supersedes `checks/en-0.8/`. The original registered studies
   and archival supplements keep their earlier numbering and data.
 
-### Earlier EN 0.8 work
+## With EN 0.8
 
 * The [manuscript map](PAPER.md) now covers *Event Order and the Cost of Auditing Decisions
   under Evolving Rules* (EN 0.8) and retains the Serbian 1.40 map.
@@ -126,6 +142,8 @@
 * CI ran the EN 0.8 checks under Python 3.12. The original check driver uses UTF-8
   for child processes on Windows. Git preserves line endings in the archived material
   covered by the five SHA256SUMS manifests.
+
+## With the internal manuscripts 1.25 to 1.40
 
 * PAPER.md and the index of elaborations map manuscript version 1.40: corrections found while the text was translated
   into English. No number, formula or theorem changes, and the results stored here stay as they are.
@@ -250,3 +268,14 @@
 * ZTES Minimal is installed at the revision of release 0.1.5 (`requirements.txt`).
 * README, citation metadata with the ZTES team as the author, licenses (MIT for code, CC BY 4.0 for
   records, results and documentation) and CI.
+
+## How the repository came about
+
+* **24 December 2026.** The order-evidence study was registered and first run in ZTES Minimal, as its study X4. It moved here
+  the same day with its history. The commit that registered the design comes first.
+* **25 December 2026.** The finite checks and the cold-chain probe came from the working material of the authors. Study X23 on
+  Hyperledger Fabric was registered, executed and recorded twice, in the cloud and on a laptop. Studies X24 and X25 followed.
+* **After an independent review.** The review of manuscript 1.34 and of this repository found one error in study X25 and
+  several gaps. Studies X28 and X29, the check of the signatures and the checks written for manuscript 1.35 answer it.
+* **With the English manuscripts.** The numbers 1.25 to 1.40 belong to a series of internal manuscripts. The English series
+  EN 0.x began after it. Studies X30 and X31 belong to the English series.

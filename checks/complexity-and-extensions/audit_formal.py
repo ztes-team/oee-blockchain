@@ -1,9 +1,9 @@
-"""Finite checks of the statements added in manuscript 1.31 (Theorems 8 and 9, Propositions 12-15).
+"""Finite checks of Theorems 8 and 9 and of Propositions 12-15 of the companion.
 
 Every statement is checked from the definitions: a history is reduced to its cut (the events before the
 decision D), a set S of events is a proof of a goal T when every possible cut that agrees with the actual
 one on S gives the same T, and costs are minima over all S. The program uses only the standard library
-and imports nothing from the other checks. It writes results.json; with --check it computes everything
+and imports nothing from the other checks. It writes audit_formal.json; with --check it computes everything
 again and compares. The checks test the statements and the reductions on small cases; they do not
 replace the proofs.
 """
@@ -510,10 +510,10 @@ def main(argv=None):
         print(text)
         return 0
     if args.check:
-        same = text == (HERE / "results.json").read_text(encoding="utf-8")
+        same = text == (HERE / "audit_formal.json").read_text(encoding="utf-8")
         print("results agree" if same else "results DIFFER")
         return 0 if same else 1
-    (HERE / "results.json").write_text(text, encoding="utf-8")
+    (HERE / "audit_formal.json").write_text(text, encoding="utf-8")
     print(text)
     return 0
 

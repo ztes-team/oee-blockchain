@@ -1,7 +1,7 @@
-"""Checks of the statements added in manuscript 1.36.
+"""Checks of Proposition 12′ (hidden contents) and of the statements on branches and finality (companion S5.2).
 
-    python checks/review-v1.36/audit_names_and_branches.py            # compute and write results.json
-    python checks/review-v1.36/audit_names_and_branches.py --check    # compute again and compare
+    python checks/complexity-and-extensions/audit_names_and_branches.py            # compute and write audit_names_and_branches.json
+    python checks/complexity-and-extensions/audit_names_and_branches.py --check    # compute again and compare
 
 A history is a linear order of the events and the decision D. The control stream is a chain; each
 activation names the streams that its ground B needs and has its own evaluation of their prefixes. A set
@@ -206,9 +206,9 @@ def compute():
 
 def main():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    p.add_argument("--check", action="store_true", help="compare with results.json instead of writing it")
+    p.add_argument("--check", action="store_true", help="compare with audit_names_and_branches.json instead of writing it")
     args = p.parse_args()
-    res, path = compute(), HERE / "results.json"
+    res, path = compute(), HERE / "audit_names_and_branches.json"
     if args.check:
         same = json.loads(path.read_text(encoding="utf-8")) == res
         print("results agree" if same else "results differ")

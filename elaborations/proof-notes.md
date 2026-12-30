@@ -100,7 +100,7 @@ and the cuts omitting one x and one y. A set certifies Q exactly when it meets e
 y. The unique shortest message is X, and single omissions force all y for B even given Q. This realizes E = {5} on eleven
 events. H2 fails, and the modified cut used in the projection argument of Appendix A.7.3 may be unrealizable.
 
-The [EN 0.9.15 examples](../checks/en-0.9.15/README.md) keep (a, b, d) = (3, 4, 4)
+The [examples on realizability](../checks/realizability/README.md) keep (a, b, d) = (3, 4, 4)
 and show how changing the permitted cuts affects both the gap and the unavoidable
 excess. A restriction that removes orders but retains every cut preserves the costs
 of cut-dependent goals. Indeed, for each message S the agreement test depends only
@@ -108,7 +108,7 @@ on the cut restricted to S. If each cut still has a representative, the possible
 values of Q and B after S are unchanged. This argument does not preserve adjacency
 between orders (Appendix A.4).
 
-**Local witnesses at the actual cut.** In the [117-cut example](../checks/en-0.9.16/README.md)
+**Local witnesses at the actual cut.** In the [117-cut example](../checks/local-witnesses/README.md)
 the required events are A, B, C and T. At least three must precede D for acceptance.
 All seven events are incomparable with one another and with D. The only restriction
 is that XYZ together before D require at least three of ABCT there. At the full cut

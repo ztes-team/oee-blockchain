@@ -1,6 +1,6 @@
-"""Check the examples on realizability and disclosure in EN 0.9.15.
+"""Check the examples on realizability and disclosure (article §§3.6, 7.3 and 9.1).
 
-Run python checks/en-0.9.15/verify.py from the repository root.
+Run python checks/realizability/verify.py from the repository root.
 Python 3.10 or later, standard library only. No files are written.
 """
 import argparse

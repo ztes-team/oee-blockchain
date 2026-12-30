@@ -11,48 +11,15 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python }}
-      - name: Recompute the small examples of the article and of the notes to its proofs
-        run: |
-          python checks/examples/article.py --check
-          python checks/examples/notes.py --check
-          python checks/examples/changing_rule.py --check
-          python checks/examples/appendix.py --check
-          python checks/examples/table6.py --check
-      - name: Verify X31 abstract order counts and matched savings
-        run: python checks/en-0.9.18/check_X31_orders.py
-      - name: Check linked rule changes, equal-cost constructions and the X31 records
-        run: python checks/en-0.9.17/verify.py
-      - name: Verify local witnesses, fixed branches and recorded settlement costs
-        run: python checks/en-0.9.16/verify.py
-      - name: Verify fixed disclosures and six-event families
-        run: python checks/en-0.9.2/verify.py
-      - run: python checks/en-0.9/verify.py
+      - name: Run the finite checks and verify the recorded Fabric ledgers
+        run: python checks/verify.py
+      - name: Run the 23 programs on minima
         if: matrix.python == '3.12'
-      - name: Compare the governance adjustment with direct search
-        if: matrix.python == '3.12'
-        shell: python
-        run: |
-          import json
-          import subprocess
-          import sys
-          from pathlib import Path
-          output = subprocess.check_output([sys.executable, 'supplement/governance_dp.py'])
-          expected = Path('supplement/governance_dp.json').read_text(encoding='utf8')
-          assert json.loads(output) == json.loads(expected)
+        run: python checks/minima/verify.py
       - run: pip install -r requirements.txt
       - run: python -m pytest -q
-      - run: python fabric/verify.py fabric/ledgers/cloud-2026-12-25 --quiet
-      - run: python fabric/verify.py fabric/ledgers/testnet-2026-12-25 --quiet
-      - run: python fabric/signatures.py fabric/ledgers/cloud-2026-12-25 fabric/ledgers/testnet-2026-12-25
-      - run: python experiments/fabric-read-set/run.py --check
-      - run: python experiments/consent-on-ztes/run.py --check
-      - run: python experiments/settlement-on-ztes/run.py --check
-      - run: python experiments/citations-on-ztes/run.py --check
-      - run: python checks/review-v1.31/audit_formal.py --check
-        if: matrix.python == '3.12'
-      - run: python experiments/order-evidence/run.py --check
-      - run: python experiments/purpose-limitation/run.py --check
-      - run: python experiments/fabric-disclosure/run.py --check
+      - name: Execute the studies again and compare them with the stored results
+        run: python checks/verify.py --studies
       # the checks that execute systems read an unmodified checkout of ZTES Minimal 0.1.5
       - run: |
           git clone --quiet https://github.com/ztes-team/ztes-minimal .ztes-minimal

@@ -8,7 +8,7 @@ Local witnesses | 117 | (3, 4, 4) | (4, 0, 0, 1)
 Local witnesses | 40 approving cuts | 7 events | H2 minimum for these parameters = 13
 Governance | K(G2) = 1 | K(G1) = 2 | fixed K(empty) = 0
 Appendix A.4 | 4 of 6 orders | 4 cuts | 2 adjacent D swaps
-EN 0.9.15 cases reproduced
+cases of checks/realizability reproduced
 Three grants | 54 | (3, 4, 4) | (1, 3, 3, 1)
 Three grants with G | 108 | (4, 5, 4) | (1, 3, 3, 1)
 Thirteen events | 610 | (3, 4, 4) | (4, 0, 0, 1)

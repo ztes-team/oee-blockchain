@@ -1,13 +1,13 @@
 # Realizability, event counts and disclosure
 
-These checks accompany EN 0.9.15 of *Event Order and the Cost of Auditing Decisions under Evolving Rules*.
+These checks accompany §§3.6, 7.3 and 9.1 of the article. They show what the bounds of Theorem 7′(i) owe to H2.
 They relate the costs of evidence for a machine-to-machine payment to the event order available to a
 blockchain auditor. The two-device settlement uses recorded executions on ZTES Minimal.
 
 From the repository root, with Python 3.10 or later, run
 
 ```sh
-python checks/en-0.9.15/verify.py
+python checks/realizability/verify.py
 ```
 
 The program uses the standard library, reads the local X30 data and the settlement row of Table 6, and

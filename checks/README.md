@@ -1,132 +1,68 @@
-# Finite checks of the manuscript
+# Finite checks
 
-The article and its companion prove the general results. These programs check finite instances,
-test constructions against independently computed certificates and reproduce the
-reported counts. The examples use synthetic events. The platform checks also
-read the recorded executions of those examples.
+The article and its companion prove the general results. The programs here test the statements on finite cases, build the
+constructions from their wording and compare them with independently computed certificates. They recompute every stored
+number and stop at the first difference. The [validation record](VERIFICATION.md) states which cases were covered.
 
-## X31 orders and audit boundaries in EN 0.9.18
+## Run them
 
-Run [the order check](en-0.9.18/check_X31_orders.py) from the repository root.
-The [guide](en-0.9.18/README.md) explains the scope of H2 and the exact
-savings for each relative position of D. All EN 0.9.17 checks remain applicable.
-
-## Linked changes, cycle constructions and X31 in EN 0.9.17
-
-Run [`python checks/en-0.9.17/verify.py`](en-0.9.17/verify.py) at the repository
-root. The [guide](en-0.9.17/README.md) describes the constructions for Lemma 8
-and Theorem 7D, the four witnesses and two incidence tests for Theorem 7E,
-and the independent calculation of costs in [X31](../experiments/citations-on-ztes/README.md).
-The full argument at U = 8 appears in [companion §S5.5](../supplement/README.md).
-The X31 check reads the stored records. To run the payment systems and check
-replay on ZTES Minimal, use `python experiments/citations-on-ztes/run.py --check`.
-
-## Local witnesses and fixed branches in EN 0.9.16
-
-Run [`python checks/en-0.9.16/verify.py`](en-0.9.16/verify.py) from the repository
-root. The [guide](en-0.9.16/README.md) explains how local witnesses can settle
-the audit while the projection in Appendix A.7.3 fails. It also compares
-the two rules for XYZ (§9.2) and checks the scope of the cost shift in Lemma 7.
-See the [verification record](VERIFICATION.md) for the counts.
-
-## Scope of H2 in EN 0.9.15
-
-Run [`python checks/en-0.9.15/verify.py`](en-0.9.15/verify.py) from the repository
-root. The [guide](en-0.9.15/README.md) compares the seven- and thirteen-event
-constructions of Theorem 7′(i) under H2 with the costs on a restricted family of
-cuts. It also covers the governance adjustment of Lemma 7, the choice of boundary
-signs and the difference between a disclosed comparison and what it implies.
-For the [settlement on ZTES](../experiments/settlement-on-ztes/README.md), the
-program compares the permitted cuts with the recorded executions. To repeat the
-executions themselves, run `python experiments/settlement-on-ztes/run.py --check` with
-the [specified ZTES version](../README.md#run-it).
-
-## Small examples
-
-`python checks/examples/article.py` prints the costs and the shortest messages of the small examples in §§4.3, 5.1,
-6.1, 7.3, 7.5 and A.7.3 of the article. With `--check` it compares them with the [stored table](examples/article.txt).
-`python checks/examples/notes.py` does the same for the [notes to the proofs](../elaborations/proof-notes.md)
-([table](examples/notes.txt)), and `python checks/examples/changing_rule.py` tests Lemma 7 on changing rules
-([table](examples/changing_rule.txt)). `python checks/examples/appendix.py` builds the constructions of Appendix A from their
-wording, finds all shortest certificates and compares the costs with the proofs ([table](examples/appendix.txt)). `python checks/examples/table6.py` derives
-Table 6 from the stored executions on ZTES Minimal ([X29](../experiments/consent-on-ztes/README.md), [X30](../experiments/settlement-on-ztes/README.md),
-[X31](../experiments/citations-on-ztes/README.md) and the [second transfer](../elaborations/09-executed-on-ztes.md)) and from the recorded Fabric ledgers with [study X28](../experiments/fabric-read-set/README.md).
-It compares costs where both platforms supplied measurements. The [table](examples/table6.txt) uses dashes for unavailable Fabric measurements in X31.
-
-## English manuscript EN 0.9.2
-
-Run `python checks/en-0.9.2/verify.py` from the repository root with Python 3.10
-or later and assertions enabled. Read the [new guide](en-0.9.2/README.md)
-for its JSON summary and CSV of the 81 families, and the
-[fixed-branch comparison](en-0.9.2/fixed-branch.md) for the precise scope.
-The two new reports supplement the full checks below.
-
-## English manuscript EN 0.9
-
-The [verification guide](en-0.9/README.md) gives the precise domains, controls and
-reference files. Run these commands at the repository root with Python 3.10 or later
-and assertions enabled. The finite suite uses only the standard library.
+From the repository root, with Python 3.10 or later and assertions enabled:
 
 ```bash
-python checks/en-0.9/verify.py --interval
-python checks/en-0.9/verify.py profiles criterion profile_realizations
-python checks/en-0.9/verify.py
+python checks/verify.py            # all finite checks and the recorded Fabric ledgers, under a minute
+python checks/verify.py --long     # also the two long suites, several minutes
+python checks/verify.py --list     # the commands, without running them
 ```
 
-The first command runs eight tests for [Theorem 7C and Lemma 6](../elaborations/full-interval.md).
-The second checks the [joint-profile note](../supplement/profiles.md). The third
-runs all 23 programs and compares 27 outputs with the stored references. The
-[validation record](VERIFICATION.md) covers this suite, the original checks,
-the recorded ledgers and the executable studies. The [manuscript map](../PAPER.md)
-connects each part to the English article and its technical companion.
+Nothing in the repository is written. Every program can also be run by itself, as the guide in its folder explains.
 
-## Earlier supplements and reviews
+## What each folder checks
 
-The tables below use statement numbers, which have not changed, and the numbers of the
-[elaborations](../elaborations/README.md). [`LEGACY-NUMBERS.md`](../LEGACY-NUMBERS.md) translates the section and
-table numbers inside the archived programs.
+| Folder | Subject | Statements |
+|---|---|---|
+| [`examples/`](examples/article.txt) | the small examples of the article and of the [notes to the proofs](../elaborations/proof-notes.md), the constructions of Appendix A, changing rules and Table 6 | §§4.3, 5.1, 6.1, 7.3 and 7.5, Lemma 7, Appendix A, Table 6 |
+| [`realizability/`](realizability/README.md) | what the event bounds owe to H2: seven and thirteen events, and seven without H2 | Theorem 7′(i), §§3.6 and 7.3 |
+| [`local-witnesses/`](local-witnesses/README.md) | an audit settled by local witnesses alone, and one branch under two rules | §§7.3 and 9.2, Appendices A.4 and A.7.3 |
+| [`linked-rules-and-cycles/`](linked-rules-and-cycles/README.md) | rule changes with known relations to data, cycle constructions, successive minima at U = 8 | Lemma 8, Theorems 7D and 7E |
+| [`citation-savings/`](citation-savings/README.md) | the audit boundary at every cut of study X31 and the comparisons saved by citations | §9.1, companion §S3.8 |
+| [`fixed-branch/`](fixed-branch/README.md) | the audit of one given certificate as [minimum disclosure after Li](fixed-branch/fixed-branch.md), and all nondecreasing rules on a six-event order | §§2.3, 5.3, 7.6 and 9.2 |
+| [`complexity-and-extensions/`](complexity-and-extensions/README.md) | reductions, longer messages, weights, partially ordered histories, hidden contents | Theorems 8 and 9, Proposition 7′, companion Propositions 12–15 and 12′ |
+| [`minima/`](minima/README.md) (long) | least numbers of events and messages, cycles, auxiliary signs and circuits: 23 programs | Theorems 7′–7C, 9(C) and 9′, Lemma 6, Proposition 9″ |
+| [`supplement-v1.25/`](supplement-v1.25/README.md), [`review-v1.25/`](review-v1.25/README.md) (long) | the original supplement of the article and its independent review, unchanged: 15 programs, run by [`run.py`](run.py) | Theorems 1–7, Propositions 1–10′ |
 
-The original twelve programs and their outputs are in [`supplement-v1.25/`](supplement-v1.25),
-taken from `Admission_Semantics_M2M_Blockchain_v1.25_provera.zip` (SHA-256
-`e19b2bca83a2cc99c50f5ce0a44f5aa6cc99964f5be914a7b8a1611a2ba7025b`).
-That directory has its own `SHA256SUMS` and [README](supplement-v1.25/README.md). The guide and the
-messages of `bounds.py` and `extensions.py` were later translated from Serbian; no computation and no
-stored result changed. The [glossary](#glossary) explains the original labels of files and columns.
+[`runs/`](runs) holds transcripts of an earlier complete run. The transcripts name some folders as they were called then;
+[`LEGACY-NUMBERS.md`](../LEGACY-NUMBERS.md#folders) translates the names.
 
-Manuscript version 1.26 uses the same twelve programs and adds statements that came from its internal
-review: Lemma 5, Propositions 8′, 9′ and 10′, and a construction of linear size for Theorem 7. Three
-independent programs of that review check them; they are in [`review-v1.25/`](review-v1.25), with unchanged
-programs and tables, their own `SHA256SUMS` and their [README](review-v1.25/README.md) ([below](#checks-of-the-statements-added-in-manuscript-126)).
+### The examples folder
 
-Manuscript version 1.31 adds Theorems 8 and 9 and Propositions 12–15, on complexity, purpose limitation
-and three extensions of the model; [`review-v1.31/`](review-v1.31/README.md) checks them on small cases
-with one program of its own. Version 1.35 adds Proposition 7′ and strengthens Theorems 8(a) and 9;
-[`review-v1.35/`](review-v1.35/README.md) checks them. Version 1.36 adds Proposition 12′ and a paragraph on
-branches; [`review-v1.36/`](review-v1.36/README.md) checks them. Version 1.38 changes the assumptions of Theorem 9 and
-the wording around Theorem 8(c) and Proposition 12(b); [`review-v1.38/`](review-v1.38/README.md) checks the reasons.
+| Program | What it recomputes | Table |
+|---|---|---|
+| [`article.py`](examples/article.py) | costs and shortest messages of the small examples in the article | [table](examples/article.txt) |
+| [`notes.py`](examples/notes.py) | the numbered examples of the notes to the proofs | [table](examples/notes.txt) |
+| [`appendix.py`](examples/appendix.py) | the constructions of Appendix A, built from their wording | [table](examples/appendix.txt) |
+| [`changing_rule.py`](examples/changing_rule.py) | Lemma 7, and a case in which a known relation makes it fail | [table](examples/changing_rule.txt) |
+| [`table6.py`](examples/table6.py) | Table 6, from the stored executions on ZTES Minimal ([X29](../experiments/consent-on-ztes/README.md), [X30](../experiments/settlement-on-ztes/README.md), [X31](../experiments/citations-on-ztes/README.md) and the [second transfer](../elaborations/09-executed-on-ztes.md)) and the recorded Fabric ledgers ([X28](../experiments/fabric-read-set/README.md)) | [table](examples/table6.txt) |
 
-## Run it
+Each accepts `--check` to compare its output with the table.
 
-The following commands run the original supplement and its review separately from
-the English checks above. Twelve programs use only the Python standard library.
-Three more run systems from a checkout of ZTES Minimal 0.1.5.
+## The original supplement
+
+The twelve programs of [`supplement-v1.25/`](supplement-v1.25/README.md) and the three of
+[`review-v1.25/`](review-v1.25/README.md) keep the names, words and numbers of the manuscript they were written for. The
+supplement comes from `Admission_Semantics_M2M_Blockchain_v1.25_provera.zip` (SHA-256
+`e19b2bca83a2cc99c50f5ce0a44f5aa6cc99964f5be914a7b8a1611a2ba7025b`). Each folder has its own `SHA256SUMS`. Statement numbers have not changed since. The guide and the messages of `bounds.py` and
+`extensions.py` were later translated from Serbian; no computation and no stored result changed.
 
 ```bash
-python checks/run.py                    # the twelve programs that need only Python 3.10+
-
-git clone https://github.com/ztes-team/ztes-minimal .ztes-minimal
-git -C .ztes-minimal checkout f322459a95062d5c5587058584c4009d8eedc51f
-python checks/run.py --ztes .ztes-minimal   # all fifteen
+python checks/run.py                       # twelve programs, Python only
+python checks/run.py --ztes .ztes-minimal  # all fifteen; see "Run it" in the README for the checkout
+python checks/run.py --only bounds audit7  # single programs
 ```
 
-[`run.py`](run.py) checks the digests, copies the supplement to a temporary directory, runs each
-program there with the options of its README and compares each output with the stored one: the
-JSON of seven programs must equal the stored file, and the other five compare every table
-themselves and stop at the first difference. Nothing in the repository is written. To run one
-program by hand, unpack the supplement anywhere and follow its README, for example
-`python -I -B bounds.py --compare .`.
+[`run.py`](run.py) checks the digests, copies both folders to a temporary directory, runs each program there and compares
+its output with the stored one.
 
-## The programs
+### The twelve programs
 
 | Program | What it checks | Statements; elaborations | Compared with |
 |---|---|---|---|
@@ -148,7 +84,7 @@ systems `payment` and `passage/snapshot` and need an unmodified checkout of ZTES
 0.1.5 (revision `f322459a`) with NumPy; they also check the published digests of its experiments
 `inheritance` and `passage`.
 
-## Checks of the statements added in manuscript 1.26
+### The three programs of the review
 
 | Program | What it checks | Statements; elaborations | Compared with |
 |---|---|---|---|
@@ -160,7 +96,7 @@ The three programs use only the standard library and import nothing from the sup
 Minimal. `run.py` runs each with a new output folder and `--paper` pointing at the copy of the
 supplement, and requires its six tables to equal the stored ones byte for byte.
 
-## The results in brief
+### Results in brief
 
 * **Verdict and basis.** Of 355 partial orders of the payment model, 74 accept the instruction for 30 in every
   completion, 81 reject it in every completion and 200 depend on the order; in 15 of the 74 the
@@ -181,7 +117,7 @@ supplement, and requires its six tables to equal the stored ones byte for byte.
   placements of the passage, ten of them in the primary series. Of the 192 pairs of a nonempty
   subfamily of the six cuts and its actual cut, two force a total cost above b.
 
-* **The statements of manuscript 1.26.** When two shortest messages have the greatest cost, at
+* **The review.** When two shortest messages have the greatest cost, at
   least 3·2^(U−1) shortest messages are needed, and the bound is attained (Proposition 9′). The criterion
   for an unavoidable excess holds for any number n of positions of the decision; for n = 3 it gives 2
   and 46 pairs, as for the second transfer, and for n = 4, 36 and 320 of 1,024 (Proposition 10′).
@@ -194,6 +130,8 @@ The data of the two experiments are also reached, independently, by the register
 [X4](../experiments/order-evidence/README.md), with the same orders, placements and costs.
 
 ## Glossary
+
+The archived programs and tables keep their original labels, some of them Serbian.
 
 **Events and rules.** `G` activates rule d2, `H` replaces it with d3; `A` grants consent and `B`
 revokes it (Ā in the article; in the experiments marked 011, `C` renews consent, A′ in the article); `D` is the evaluated

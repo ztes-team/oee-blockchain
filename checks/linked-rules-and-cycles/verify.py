@@ -1,4 +1,4 @@
-"""Recompute and compare the finite checks for EN 0.9.17."""
+"""Recompute and compare the finite checks of Lemma 8, Theorems 7D and 7E and study X31."""
 import argparse
 from difflib import unified_diff
 from pathlib import Path

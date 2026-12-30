@@ -1,4 +1,4 @@
-"""Finite checks for EN 0.9.2. Python 3.10+, standard library only.
+"""Finite checks of fixed certificates and of the six-event order. Python 3.10+, standard library only.
 
 Each bit denotes a data event. A cut records events preceding D. A message
 records which true comparisons with D are sent, including negative signs.
@@ -135,7 +135,7 @@ def inspect(n, edges, verdict):
 
 
 # Low to high bits on the six-event order. The ordering of bits in the
-# earlier EN 0.9 program six_events.py is different.
+# program checks/minima/six_events.py is different.
 X1, Y1, X2, Y2, Y3, Y4 = (1 << i for i in range(6))
 X = X1 | X2
 T = Y1 | Y2 | Y3 | Y4

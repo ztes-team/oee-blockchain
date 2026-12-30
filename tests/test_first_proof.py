@@ -1,11 +1,11 @@
-"""The checks of the statements added in manuscript 1.35 (checks/review-v1.35)."""
+"""Proposition 7′ and Theorems 8(a) and 9 under H2 (checks/complexity-and-extensions/audit_first_proof.py)."""
 import json
 import subprocess
 import sys
 
 from conftest import ROOT
 
-CHECK = ROOT / "checks" / "review-v1.35"
+CHECK = ROOT / "checks" / "complexity-and-extensions"
 
 
 def test_the_checks_are_computed_again():
@@ -16,7 +16,7 @@ def test_the_checks_are_computed_again():
 
 
 def test_the_numbers_of_the_readme():
-    res = json.loads((CHECK / "results.json").read_text(encoding="utf-8"))
+    res = json.loads((CHECK / "audit_first_proof.json").read_text(encoding="utf-8"))
     text = (CHECK / "README.md").read_text(encoding="utf-8")
     second = res["Proposition 7', construction (ii)"]["choices_of_a_b_d_E"]
     first = res["Proposition 7', construction (i), E = {m}, under H2"]

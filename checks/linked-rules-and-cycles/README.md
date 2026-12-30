@@ -1,10 +1,10 @@
-# Related rule changes, cycle constructions and the two eight-unit profiles
+# Linked rule changes, cycle constructions and two successive minima
 
-These finite checks accompany Lemma 8, Theorems 7D and 7E and the [X31 study](../../experiments/citations-on-ztes/README.md) in EN 0.9.17. They use Python 3.10 or later and its standard library. Run from the repository root with assertions enabled.
+These finite checks accompany Lemma 8, Theorems 7D and 7E (§§7.3 and 7.5, companion §S5.5) and [study X31](../../experiments/citations-on-ztes/README.md). They use Python 3.10 or later and its standard library. Run from the repository root with assertions enabled.
 
 ```sh
-python checks/en-0.9.17/verify.py
-python checks/en-0.9.17/verify.py --show
+python checks/linked-rules-and-cycles/verify.py
+python checks/linked-rules-and-cycles/verify.py --show
 ```
 
 The first command runs all six programs in fresh Python processes and compares their output with [expected.txt](expected.txt). It prints two `PASS` lines on success. The second runs the same assertions and prints the computed rows in place of the comparison. A failed assertion, missing input or mismatch gives a nonzero exit status. The comparison accepts both LF and CRLF line endings and preserves the order of rows. Running with `-O` or `-OO` would disable assertions and is rejected. No command writes to the reference files.

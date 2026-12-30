@@ -82,7 +82,7 @@ The observed cuts in S exhaust the ideals of its stream and citation order.
 In the reduct, the comparisons and both targets factor through the cut, so
 adding linear extensions within each cut preserves every certificate. This
 use of H2 does not assume that the experiment executed every extension.
-See [the audit-boundary calculation](../../checks/en-0.9.18/README.md) for
+See [the audit-boundary calculation](../../checks/citation-savings/README.md) for
 the extension counts and the savings in the paired comparison.
 
 By Theorem 7′ the stated costs and totals at fixed activation require seven
@@ -91,9 +91,9 @@ two of these seven events. S thus attains the lower bound of five data events.
 The checked citations constrain the positions of the changes relative to the
 data, so the independence assumption of Lemma 7 does not apply.
 
-The [independent check](../../checks/en-0.9.17/verify_X31.py) reconstructs all
+The [independent check](../../checks/linked-rules-and-cycles/verify_X31.py) reconstructs all
 312 cost profiles from the stored rows and compares Q with Q* in T. Run
-`python checks/en-0.9.17/verify_X31.py` from the repository root.
+`python checks/linked-rules-and-cycles/verify_X31.py` from the repository root.
 
 The numbers belong to this scenario. A known relation never raises a or b, but in other records it can raise the largest total, because it can
 create new shortest messages. A citation is itself a disclosure, and neither what it reveals nor the cost of checking it is

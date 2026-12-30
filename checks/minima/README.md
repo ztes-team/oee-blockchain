@@ -1,6 +1,7 @@
-# Event Order and the Cost of Auditing Decisions under Evolving Rules
+# Least numbers of events and messages
 
-Supplementary finite checks for the English manuscript, EN 0.9 and companion S6
+Finite checks of Theorems 7′–7C, 9(C) and 9′, Lemma 6 and Proposition 9″, and of the joint-profile note. Companion §S6.3
+describes them. From the repository root the whole suite runs as `python checks/minima/verify.py` and takes a few minutes.
 
 ## Reproducing the results
 

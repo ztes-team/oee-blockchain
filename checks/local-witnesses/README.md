@@ -1,24 +1,24 @@
 # Local witnesses and the cost of a fixed branch
 
-These checks accompany §§3.6, 7.3, 9.2 and Appendices A.4 and A.7.3 of EN 0.9.16.
+These checks accompany §§3.6, 7.3, 9.2 and Appendices A.4 and A.7.3 of the article.
 Run either command from the repository root with Python 3.10 or later.
 
 ```sh
-python checks/en-0.9.16/verify.py
-python checks/en-0.9.16/verify.py --show
+python checks/local-witnesses/verify.py
+python checks/local-witnesses/verify.py --show
 ```
 
 The first command compares the calculations with [expected.txt](expected.txt) and prints two
 `PASS` lines on success. The second prints the calculated rows in place of the final comparison.
-Both commands check all intermediate results and repeat the [EN 0.9.15 checks](../en-0.9.15/README.md)
+Both commands check all intermediate results and repeat the [checks on realizability](../realizability/README.md)
 against their original output, including the two constructions under H2 and the recorded ZTES Minimal
 settlement (X30). A mismatch gives a nonzero exit code. Both use only the standard library and local
 files. For a fresh execution on ZTES Minimal, follow the [X30 instructions](../../experiments/settlement-on-ztes/README.md).
 
 In X30 the comparison counts refer to the verifier’s extract of the ZTES record.
 The full-cut case a = b = 3 has two shortest messages with totals 3 and 5.
-These are evidence costs in the reduct. For the scope of the open equal-cost
-problem see [the manuscript overview](../../README.md) and §9.3.
+These are evidence costs in the reduct, not the work of executing or replaying a payment.
+The open problem at equal costs is stated in §9.3.
 
 ## Seven events and two goals
 
