@@ -1,6 +1,6 @@
 # Online companion to Event Order and the Cost of Auditing Decisions under Evolving Rules
 
-Manuscript EN 0.9.5. The article contains the definitions, statements and proofs of Theorems 1–9′. This directory supplies the applications, extensions and computational evidence. All program commands below start at the repository root.
+Manuscript EN 0.9.7. The article contains the definitions, statements and proofs of Theorems 1–9′. This directory supplies the applications, extensions and computational evidence. All program commands below start at the repository root.
 
 ## Reading the companion
 
@@ -12,7 +12,7 @@ The [online companion](Companion.pdf) follows the article's notation. The [Word 
 | S2 | How do the verdict, activation and basis differ in the finite payment model? | Sections 4–6 |
 | S3 | How do retries and restrictions on schedules change the available cuts? | Sections 5–6, Propositions 10 and 10′ in S3 |
 | S4 | What do block positions and read sets add to an extract? | Sections 3 and 9 |
-| S5 | Which assumptions extend to other systems and costs? | Sections 3–6, Propositions 11–15 in S5 |
+| S5 | Which assumptions extend to other systems and costs? | Sections 3–6 and 9.1, Propositions 11–15 in S5 |
 | S6 | What has been checked and how can the checks be repeated? | Sections 4–8 and Appendix A |
 | S7 | How does the execution calculus supply the assumptions? | Section 3 |
 | S8 | Which parameters, source sets and hypotheses enter each result? | Sections 3–8 |

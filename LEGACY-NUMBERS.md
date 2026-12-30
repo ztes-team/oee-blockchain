@@ -16,7 +16,7 @@ became S5, Appendix B became S6, Appendix C became S7 and Appendix D became S8. 
 
 ## English manuscripts EN 0.9 to 0.9.3
 
-Statements, tables, figures and equations keep their numbers. Some sections moved in EN 0.9.4.
+Statements, tables, figures and equations keep their numbers. Some sections moved in EN 0.9.4. Lemma 7 (§7.3) is new in EN 0.9.7.
 
 | EN 0.9–0.9.3 | since EN 0.9.4 |
 |---|---|

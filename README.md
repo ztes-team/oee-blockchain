@@ -1,19 +1,29 @@
 # OEE Blockchain
 
 Executable supplement to *Event Order and the Cost of Auditing Decisions under Evolving Rules*
-(manuscript EN 0.9.5).
+(manuscript EN 0.9.7).
 
-An auditor may know which rule applied and what the agent decided while still lacking the
-event order needed to reconstruct the decision's historical basis. **How much more evidence
-will the audit require?** Two equally short initial messages can lead to different audit
-costs. The examples use machine-to-machine payments, with executions on
+**Subject.** A party that communicates over a blockchain must often justify a decision while
+disclosing no more data than the purpose requires. For personal data within its scope, the GDPR
+makes this limit a legal requirement. The subject is the evidence of event order that such
+communication needs, first to certify a decision and later to audit it.
+
+**Aim.** An auditor may know which rule applied and what was decided while still lacking the
+event order needed to reconstruct the decision's historical basis. How does the evidence chosen
+for the decision affect the cost of the audit? The article answers three questions.
+
+1. *Identification.* When does a certificate of the decision already identify its inputs?
+2. *Realization.* Which total costs can equally short certificates incur, and how few events does this take?
+3. *Complexity.* How hard is it to find, complete and compare such certificates?
+
+The examples use machine-to-machine payments, with executions on
 [ZTES Minimal](#related-repositories) and Hyperledger Fabric.
 
 For a fixed decision certificate the audit is an instance of minimum disclosure.
 The inverse problem asks which costs can coexist for **all shortest certificates**
 and how few data events can realize them. With the same individual costs (3, 4, 4),
 the excesses {0, 1, 2, 3} require seven events and {0, 3} require thirteen under
-Theorem 7′(i). See the [comparison with Li](checks/en-0.9.2/fixed-branch.md)
+Theorem 7′(i). [Lemma 7](checks/examples/changing_rule.py) extends such minima to changing rules. See the [comparison with Li](checks/en-0.9.2/fixed-branch.md)
 and the [finite checks](checks/en-0.9.2/README.md).
 
 The [manuscript map](PAPER.md) connects the proofs in the article to the
@@ -69,6 +79,7 @@ Run these commands from the repository root with assertions enabled.
 ```bash
 python checks/examples/article.py --check   # the small examples of the article
 python checks/examples/notes.py --check     # the examples of the notes to the proofs
+python checks/examples/changing_rule.py --check  # Lemma 7 on changing rules
 python checks/en-0.9.2/verify.py           # fixed certificates and six-event families
 python checks/en-0.9/verify.py --interval  # eight checks for excesses 0 through U
 python checks/en-0.9/verify.py profiles criterion profile_realizations

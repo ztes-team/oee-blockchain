@@ -1,6 +1,6 @@
 # Purpose limitation and readiness for audit (X24)
 
-*Elaboration 13, behind companion §S5.3. [All elaborations](../../elaborations/README.md).*
+*Elaboration 13, behind §9.1 of the article and companion §S5.3. [All elaborations](../../elaborations/README.md).*
 
 A verifier first asks for **Q**, the activation in force and the verdict, and may later ask for **B**, the
 activation and the exact prefixes of the streams the contract requires. A certificate for Q that also establishes B

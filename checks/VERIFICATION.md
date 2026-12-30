@@ -6,8 +6,12 @@
 constructions for E = {0} in §7.5 by complete enumeration and compares them with the
 [stored table](examples/article.txt). `python checks/examples/notes.py --check` does the same for the
 [notes to the proofs](../elaborations/proof-notes.md), among them 101 instances of the linear construction for
-Theorem 7(i) and 2,080 verdicts for the converse encoding. The statements of the article are the same as in EN 0.9.2, so the checks
-below apply unchanged.
+Theorem 7(i) and 2,080 verdicts for the converse encoding. Apart from Lemma 7 the statements of the article are the same as in EN 0.9.2,
+so the checks below apply unchanged.
+
+`python checks/examples/changing_rule.py --check` tests Lemma 7. It covers, up to renaming, all 229,888 instances with one rule change and up
+to two data events, of which 137,600 have finite b, and a sample with up to four data and three governance events. It also shows
+that the lemma can fail when a known relation connects the two kinds of events ([table](examples/changing_rule.txt)).
 
 ## Fixed certificates and the six-event order (EN 0.9.2)
 

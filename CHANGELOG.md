@@ -2,7 +2,11 @@
 
 ## Unreleased
 
-* The repository follows EN 0.9.5 of the article. Since EN 0.9.4 the state of the art stays in §2, the detailed comparison follows the
+* The repository follows EN 0.9.7 of the article. The article now opens with its motivation, subject and aim, and each part
+  states which of the three questions it answers. Lemma 7 extends the event and message minima to changing rules when no known
+  relation connects a change of the rule with a data event. [`checks/examples/changing_rule.py`](checks/examples/changing_rule.py)
+  tests it on every instance with one rule change and up to two data events and on a sample of larger ones. No other statement
+  and no number changed. Since EN 0.9.4 the state of the art stays in §2, the detailed comparison follows the
   results in §9.2, and §3.1 joins the former §§3.1–3.3. The [map](PAPER.md) lists the sections and statements of the current
   article and companion; [`LEGACY-NUMBERS.md`](LEGACY-NUMBERS.md) translates the numbers of earlier manuscripts, which the
   archived programs, designs and records keep. The guides and [elaborations](elaborations/README.md#terms-and-letters)

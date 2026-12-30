@@ -9,7 +9,8 @@ reported counts. All inputs are synthetic.
 `python checks/examples/article.py` prints the costs and the shortest messages of the small examples in §§4.3, 5.1,
 6.1, 7.3, 7.5 and A.7.3 of the article. With `--check` it compares them with the [stored table](examples/article.txt).
 `python checks/examples/notes.py` does the same for the [notes to the proofs](../elaborations/proof-notes.md)
-([table](examples/notes.txt)).
+([table](examples/notes.txt)), and `python checks/examples/changing_rule.py` tests Lemma 7 on changing rules
+([table](examples/changing_rule.txt)).
 
 ## English manuscript EN 0.9.2
 

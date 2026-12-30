@@ -1,0 +1,7 @@
+One rule change and up to two data events: every order, rule, requirement, actual cut and set of data signs
+  229888 instances, 137600 with finite b: all agree with Lemma 7
+Sample with up to four data and three governance events, some positions known
+  no relation between governance and data events: 4883 of 6000 instances with finite b, 4883 agree
+  random relations between them: 5109 of 6000 instances with finite b, 3747 agree
+The hypothesis is needed. For G < x < D the sign of x settles both events:
+  (a, b, d) = (1, 1, 0), whereas the lemma would give (2, 2, 0)
