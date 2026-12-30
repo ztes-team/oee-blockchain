@@ -13,7 +13,7 @@ which `--studies` repeats on ZTES Minimal. Counts from different programs overla
 |---|---|---|
 | Small examples of the article | complete enumeration in §§4.3, 5.1, 6.1, 7.3 and A.7.3; the constructions for E = {0} in §7.5 | [`examples/article.py`](examples/article.txt) |
 | Notes to the proofs | among them 101 instances of the linear construction for Theorem 7(i) and 2,080 verdicts for the converse encoding | [`examples/notes.py`](examples/notes.txt) |
-| Constructions of Appendix A | every row of Table 4 for b ≤ 6, every step of Theorem 7C for b ≤ 4, and the domains listed in the table | [`examples/appendix.py`](examples/appendix.txt) |
+| Constructions of Appendix A | every row of Table 5 for b ≤ 6, every step of Theorem 7C for b ≤ 4, and the domains listed in the table | [`examples/appendix.py`](examples/appendix.txt) |
 | Theorems 1–7, Propositions 1–10′ | the original supplement and its review: 15 programs | [the original programs](README.md#the-original-supplement) |
 | Theorem 7′(i) | the constructions with seven and thirteen events, and three rules on two restricted families of cuts without H2 | [`realizability`](realizability/README.md), [`local-witnesses`](local-witnesses/README.md) |
 | Theorems 7′–7B, 9(C) and 9′, Proposition 9″ | 12 programs, among them 2,525,603 realizable cuts for the direct checks of Theorem 7B | [`minima`](minima/README.md) |
@@ -24,7 +24,7 @@ which `--studies` repeats on ZTES Minimal. Counts from different programs overla
 | Theorem 7E | four witnesses, each confirmed by two searches for minimum covers; two implementations of the incidence tests exclude all 4,356,675 assignments in case I. Companion §S5.5 proves the reduction to 17 positions | [`linked-rules-and-cycles`](linked-rules-and-cycles/README.md) |
 | Theorems 8 and 9, Proposition 7′, companion Propositions 12–15 and 12′ | the tables in the guide | [`complexity-and-extensions`](complexity-and-extensions/README.md) |
 | Theorem 8(d) with governance | 51,840 instances; omitting the governance contribution changes 5,920 answers | [`supplement/governance_dp.py`](../supplement/governance_dp.py) |
-| Fixed certificates (§§5.3, 9.2) and the six-event order (§7.6) | 26,138 instances with up to three data events; all 8,790 nondecreasing rules on one order | [`fixed-branch`](fixed-branch/README.md) |
+| Fixed certificates (§§5.3, 10.2) and the six-event order (§7.6) | 26,138 instances with up to three data events; all 8,790 nondecreasing rules on one order | [`fixed-branch`](fixed-branch/README.md) |
 | Study X31 | the audit boundary at all 312 realized cuts, and the savings in the 60 matched pairs | [`citation-savings`](citation-savings/README.md) |
 | Joint profiles, outside the article | shadow inequalities, direct profile queries and 8,528 explicit realizations: 3 programs | [`minima`](minima/README.md), [note](../supplement/profiles.md) |
 
@@ -147,6 +147,7 @@ the fields that the verifier may read.
 
 | Date | Environment | What ran | Outcome |
 |---|---|---|---|
+| 30 December 2026, manuscript EN 0.9.20 | Linux, CPython 3.13.18, ZTES Minimal 0.1.5 | `checks/verify.py --long` and 160 tests | all agree |
 | 30 December 2026, manuscript EN 0.9.19 | Linux, CPython 3.13.18, ZTES Minimal 0.1.5 | `checks/verify.py --long`, `checks/verify.py --studies`, the three archived programs that execute systems, the cold-chain probe and 160 tests | all agree |
 | December 2026, manuscript EN 0.9 | Windows, CPython 3.12.16, pytest 9.2.0, ZTES Minimal 0.1.5 | the 23 programs, the 15 original programs, six studies, the ledgers and 151 tests | all agree; transcripts of the [programs](runs/en-0.9.txt), [studies](runs/studies.txt), [ledgers](runs/fabric.txt) and [tests](runs/pytest.txt) |
 

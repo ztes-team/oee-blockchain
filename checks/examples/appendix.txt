@@ -7,7 +7,7 @@ A.7.1  Proposition 9′ for U <= 4
 A.7.2  Theorem 7 (i) and (ii), every (a, b, d, E) with b <= 4: 121 and 121 instances
 A.7.3  Theorem 7′, every (a, b, d, E) with a < b <= 4: 64 instances, 5 with the parity rule; (ii) for b <= 4
 A.7.4  Theorem 7″(a), the three families for b <= 4: 49 instances
-A.7.5  Theorems 7″(c), 7A and 7B, every row of Table 4 in both classes for b <= 6: 140 instances
+A.7.5  Theorems 7″(c), 7A and 7B, every row of Table 5 in both classes for b <= 6: 140 instances
        two four-cycles and an equality chain, with and without e < x₁
 A.7.6  Lemma 6 and Theorem 7C: each step from the least to the greatest count for b <= 4, both ends for b = 5: 344 instances
 A.7.7  Proposition 8′ for b <= 4: 121 instances

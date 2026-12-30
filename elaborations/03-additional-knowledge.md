@@ -1,7 +1,7 @@
 # Elaboration 3. Additional knowledge
 
 *Companion §S2.3 states how a confirmed admission lowers the cost of the basis, when the
-weaker condition H2′ still holds, and why no comparison repairs a coarse time stamp (§3.5 of the article). This page adds the
+weaker condition H2′ still holds, and why no comparison repairs a coarse time stamp (companion §S9.1). This page adds the
 counts behind each statement and the example in full. [All elaborations](README.md).*
 
 *Programs: `verify.py`, `audit.py`, `criteria.py`. Data: `results.json`, `lema3.csv`, `vreme.csv`.

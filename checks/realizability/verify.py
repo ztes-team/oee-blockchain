@@ -1,4 +1,4 @@
-"""Check the examples on realizability and disclosure (article §§3.6, 7.3 and 9.1).
+"""Check the examples on realizability and disclosure (article §§3.5, 7.3 and 9.1, companion §S9.4).
 
 Run python checks/realizability/verify.py from the repository root.
 Python 3.10 or later, standard library only. No files are written.

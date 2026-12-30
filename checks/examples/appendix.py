@@ -367,7 +367,7 @@ def three_costs(b, d, u, j):
 
 
 def table4(b, d, u, j):
-    """(events, messages) of Table 4 for nondecreasing and for arbitrary verdicts."""
+    """(events, messages) of Table 5 for nondecreasing and for arbitrary verdicts."""
     r = d - u
     c = r if d == b else 0
     if u == 2:
@@ -440,7 +440,7 @@ def section_a7_table():
                     assert r.costs == (b, b, d) and r.E == {0, j, u}, (b, d, u, j, r.costs, r.profile)
                     assert (len(o.events), len(r.messages)) == arbitrary, (b, d, u, j, len(o.events), r.profile, arbitrary)
                     count += 2
-    yield f'A.7.5  Theorems 7″(c), 7A and 7B, every row of Table 4 in both classes for b <= 6: {count} instances'
+    yield f'A.7.5  Theorems 7″(c), 7A and 7B, every row of Table 5 in both classes for b <= 6: {count} instances'
     first, h = cycle(2, 'a')
     second, k = cycle(2, 'b')
     for extra in ([], [('e', 'xa1')]):

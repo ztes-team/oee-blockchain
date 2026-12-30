@@ -8,10 +8,10 @@ start from a section or statement of the article, use the [map](../PAPER.md).
 |---|---|---|---|
 | 1 | [Payment model](01-payment-model.md) | S2.1 | why every order is realizable, how the orders are enumerated, what varies |
 | 2 | [Verdict and basis](02-outcome-and-history.md) | §5.2, S2.2 | costs by verdict, why Q and B share their certificates, the control stream |
-| 3 | [Additional knowledge](03-additional-knowledge.md) | §3.5, S2.3 | confirmed admission, the weaker condition H2′, the resolution of time |
+| 3 | [Additional knowledge](03-additional-knowledge.md) | S2.3, S9.1 | confirmed admission, the weaker condition H2′, the resolution of time |
 | 4 | [Renewal of consent](04-renewal-of-consent.md) | S2.4 | renewal, revocation, the supplement in all 170 pairs, a known selection rule |
 | 5 | [Rule change](05-change-of-rule.md) | S2.5 | the eight rules, the count 2,232 from parity, monotone rules |
-| 6 | [Minimum evidence and comparison of goals](06-least-proof-and-criteria.md) | §§4, 5, 6.1 | checks of Theorems 2 and 3, Lemmas 3 and 4, Propositions 1–6 |
+| 6 | [Minimum evidence and comparison of goals](06-least-proof-and-criteria.md) | §§4, 5, 6.1, S9.2–S9.4 | checks of Theorems 2 and 3, Lemmas 3 and 4, Propositions 1–6 |
 | 7 | [Cost of two-step verification](07-two-step-cost.md) | §§6.2, 6.3 | checks of Theorems 4–6 and Propositions 7 and 8, the smallest instances |
 | 8 | [Sets of total costs](08-sets-of-costs.md) and [full-interval companion](full-interval.md) | §7, Appendix A.7 | both constructions of Theorem 7, event minima, message counts and the nested families in Theorem 7C |
 | 9 | [Executed on ZTES Minimal](09-executed-on-ztes.md) | S3 | the second transfer and the passage, the controls, all 63 subfamilies |
@@ -22,12 +22,12 @@ start from a section or statement of the article, use the [map](../PAPER.md).
 | 14 | [Blocks needed for comparisons on Fabric (X25)](../experiments/fabric-disclosure/README.md) | S4 | positions, blocks and bytes without the read sets; completed and corrected by Elaboration 15 |
 | 15 | [What the decision block reveals (X28)](../experiments/fabric-read-set/README.md) | S4 | comparisons, block numbers and read sets in the 20 recorded runs |
 | 16 | [Consent on ZTES Minimal (X29)](../experiments/consent-on-ztes/README.md) | S2.6 | the payment model executed in every order, the counts from the records |
-| 17 | [A settlement on ZTES Minimal (X30)](../experiments/settlement-on-ztes/README.md) | §§3.6, 7.2, 9.1 | two shortest certificates whose audits cost three and five comparisons, executed for every cut |
-| 18 | [Citations of the rule on ZTES Minimal (X31)](../experiments/citations-on-ztes/README.md) | §§3.6, 7.3 and 9.1, Table 6, companion §S3.8 | audit savings from checked citations and an example attaining the lower bound in Lemma 8(b) |
+| 17 | [A settlement on ZTES Minimal (X30)](../experiments/settlement-on-ztes/README.md) | §§3.5, 7.2, 9.1 | two shortest certificates whose audits cost three and five comparisons, executed for every cut |
+| 18 | [Citations of the rule on ZTES Minimal (X31)](../experiments/citations-on-ztes/README.md) | §§3.5, 7.3, 9.1 and 9.2, Table 6, companion §S3.8 | audit savings from checked citations and an example attaining the lower bound in Lemma 8(b) |
 
 Three notes accompany them.
 
-* The [notes to the proofs](proof-notes.md) hold remarks and examples for Appendix A and §9.2 that no proof needs.
+* The [notes to the proofs](proof-notes.md) hold remarks and examples for Appendix A and §10.2 that no proof needs.
 * The [full-interval construction](full-interval.md) extends Elaboration 8 to Theorem 7C and Lemma 6.
 * The [joint-profile note](../supplement/profiles.md) proves a separate result outside the article.
 
@@ -103,5 +103,5 @@ events.
 |---|---|---|
 | [1](figures/figure-1-two-histories.svg) | §1.1 | the same debit before and after a rule change |
 | [2](figures/figure-2-boundaries.svg) | §5.2 | the boundaries M and N, and the minimum certificates for B with and without the control stream |
-| [3](figures/figure-3-sets-of-costs.svg) | §7.7 | shortest messages by total cost for a = b = d = 5 |
+| [3](figures/figure-3-sets-of-costs.svg) | §7.6 | shortest messages by total cost for a = b = d = 5 |
 | [4](figures/figure-4-cycles.svg) | Appendix A.7.4 | why the excess three disappears at a = b = d = 5 |

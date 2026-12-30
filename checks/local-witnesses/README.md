@@ -1,6 +1,6 @@
 # Local witnesses and the cost of a fixed branch
 
-These checks accompany §§3.6, 7.3, 9.2 and Appendices A.4 and A.7.3 of the article.
+These checks accompany §§3.5, 7.3 and 10.2 and Appendix A.7.3 of the article and companion §§S9.2, S9.4 and S9.7.
 Run either command from the repository root with Python 3.10 or later.
 
 ```sh
@@ -18,11 +18,11 @@ files. For a fresh execution on ZTES Minimal, follow the [X30 instructions](../.
 In X30 the comparison counts refer to the verifier’s extract of the ZTES record.
 The full-cut case a = b = 3 has two shortest messages with totals 3 and 5.
 These are evidence costs in the reduct, not the work of executing or replaying a payment.
-The open problem at equal costs is stated in §9.3.
+The open problem at equal costs is stated in §10.5.
 
 ## Seven events and two goals
 
-In §7.3 each of A, B, C, T, X, Y and Z belongs to a separate stream. All precede the decision D
+In companion §S9.4 each of A, B, C, T, X, Y and Z belongs to a separate stream. All precede the decision D
 in the actual history. The activation is constant, the known order is empty and all comparisons are
 available. A string such as ABC denotes a set of positive signs. A message S leaves exactly the
 realizable cuts containing S. The program enumerates all 128 messages, since a set of confirmed signs need not itself be

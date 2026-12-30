@@ -34,7 +34,7 @@ subjects. The programs and stored results did not change. Transcripts, registere
 
 ## English manuscripts since EN 0.9
 
-Statements, tables, figures and equations have kept their numbers. These were added or moved:
+Statements, figures and equations have kept their numbers. These were added or moved:
 
 | Version | Change |
 |---|---|
@@ -46,12 +46,37 @@ Statements, tables, figures and equations have kept their numbers. These were ad
 | EN 0.9.14 | a shortest initial message is called a shortest message |
 | EN 0.9.17 | Lemma 8 (§7.3), Theorems 7D and 7E (§7.5), Appendix A.7.8 and companion §§S3.8 and S5.5 are new |
 | EN 0.9.19 | the article calls study X31 the metered payment |
+| EN 0.9.20 | the article has a new order of sections and tables, and companion S9 is new, as listed below |
+
+**Sections and tables in EN 0.9.20.** The executions have a section of their own, the discussion follows as §10, and results
+and examples that the main line does not use are in companion S9.
+
+| EN 0.9.4–0.9.19 | since EN 0.9.20 |
+|---|---|
+| §§1.1–1.3 | §§1.1–1.4; the assumptions of §1.2 are in §3.2, the inverse problem of §1.3 is in §7 |
+| §3.5, with the uniqueness criterion and the deadline | companion §S9.1 |
+| §3.6 | §3.5 |
+| §§4.6 and 4.7, Proposition 4 | companion §S9.2 |
+| §5.3, Lemma 4 | companion §S9.3 |
+| examples on the assumptions in §§4.4, 4.5, 5.3, 6.1 and 7.3 | companion §S9.4 |
+| two remarks at the end of §7.6 | companion §S9.5 |
+| §7.7, Figure 3 | §7.6; Proposition 8′ is in companion §S9.6 |
+| §9.1 | executions in §§9.1–9.3; consequences in §§10.3 and 10.4 |
+| §9.2 | §10.2; one paragraph on excluded worlds is in companion §S9.7 |
+| §9.3 | §10.5 |
+| §10 | §11 |
+| Table 1 | Table 2 |
+| Table 2 | replaced by Table 1 on the research gap |
+| Table 4 | Table 5; the new Table 4 lists the results of §7 |
+| Table 5 | the definition of e in Theorem 7C(i) |
 
 **Letters.** Since EN 0.9.13 the known predecessors and successors of D are P⁻ and P⁺ (before L_P and U_P), and the number
 of shortest messages is n (before g). In the proofs of Theorems 7′–7B the private positions are Ξ and the auxiliary signs
 number ξ (before H and h). Programs and earlier guides keep the old letters.
 
-| EN 0.9–0.9.3 | since EN 0.9.4 |
+**Sections in EN 0.9.4.**
+
+| EN 0.9–0.9.3 | EN 0.9.4–0.9.19 |
 |---|---|
 | 2.3 | 2.3; the correspondence with Li (2026) in 9.2 |
 | 2.4, 2.5, 2.6 | 2.4 in short, the comparison in 9.2; the encoding after Gamba et al. in the [notes to the proofs](elaborations/proof-notes.md#11-both-stages-as-one-optimization-problem) |

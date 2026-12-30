@@ -116,10 +116,10 @@ Theorem 7 minimizes the number of shortest messages for a prescribed set E of
 excesses. Theorems 7A–7C ask a different question. Once the number of data events
 has been minimized, how many shortest messages can the instance have?
 
-* **Three excesses at a = b.** Table 4 gives the two successive minima for
+* **Three excesses at a = b.** Table 5 gives the two successive minima for
   E = {0, j, U}. Appendix A.7 gives the cycle argument, which
   [Figure 4](figures/figure-4-cycles.svg) illustrates for E = {0, 2, 5}.
-* **A full interval at a < b.** At the minimum of b + U data events, Table 5
+* **A full interval at a < b.** At the minimum of b + U data events, Theorem 7C
   gives the sharp bounds for E = {0, …, U}. The [companion note](full-interval.md)
   explains the construction of nested message families on one fixed event order
   and the role of Lemma 6.

@@ -1,6 +1,6 @@
 # Notes to the proofs
 
-These notes accompany Appendix A and §9.2 of [the article](../PAPER.md). They hold remarks, examples and one construction
+These notes accompany Appendix A and §10.2 of [the article](../PAPER.md). They hold remarks, examples and one construction
 that no proof in the article needs. Terms and letters are those of the article. The numbered examples are recomputed by
 [`notes.py`](../checks/examples/notes.py), whose [table](../checks/examples/notes.txt) uses the same numbers.
 
@@ -8,7 +8,7 @@ that no proof in the article needs. Terms and letters are those of the article. 
 |---|---|---|
 | [1](#1-a-construction-of-linear-size-for-theorem-7) | Theorem 7, A.7.2 | a construction with a number of events linear in b |
 | [2](#2-an-added-source-can-invalidate-h2) | §5.3, A.2 | an added source can invalidate H2′(Z) |
-| [3](#3-local-witnesses-for-every-actual-order) | §5.3, A.4 | H2′(R) for every actual order; transitive reduction |
+| [3](#3-local-witnesses-for-every-actual-order) | §5.3, S9.2 | H2′(R) for every actual order; transitive reduction |
 | [4](#4-the-smallest-case-of-proposition-7) | Proposition 7, A.5 | the supplement falls from three signs to two |
 | [5](#5-an-example-of-theorem-5) | Theorem 5, A.5 | (a, b, d) = (3, 5, 4) with totals 6 and 7 |
 | [6](#6-the-parameter-λ-and-assumption-h2-in-theorem-7) | Theorem 7′, A.7.3 | why U alone gives too weak a bound; what fails without H2 |
@@ -16,7 +16,7 @@ that no proof in the article needs. Terms and letters are those of the article. 
 | [8](#8-restoring-the-comparison-with-g) | Propositions 7′ and 8′, A.7.7 | construction (ii) with and without the sign of G |
 | [9](#9-auxiliary-signs-that-contribute-to-verification) | Theorem 9(C), A.8.3 | hardness with auxiliary signs that verification can use |
 | [10](#10-cost-variation-and-shortest-certificates) | Theorem 9′, A.8.4 | the converse encoding; unequal branches |
-| [11](#11-both-stages-as-one-optimization-problem) | §9.2 | constrained unsatisfiable subsets after Gamba et al. |
+| [11](#11-both-stages-as-one-optimization-problem) | §10.2 | constrained unsatisfiable subsets after Gamba et al. |
 
 ## 1. A construction of linear size for Theorem 7
 
@@ -106,7 +106,7 @@ excess. A restriction that removes orders but retains every cut preserves the co
 of cut-dependent goals. Indeed, for each message S the agreement test depends only
 on the cut restricted to S. If each cut still has a representative, the possible
 values of Q and B after S are unchanged. This argument does not preserve adjacency
-between orders (Appendix A.4).
+between orders (companion §S9.2).
 
 **Local witnesses at the actual cut.** In the [117-cut example](../checks/local-witnesses/README.md)
 the required events are A, B, C and T. At least three must precede D for acceptance.

@@ -1,6 +1,6 @@
 # What a citation of the rule is worth to an auditor (X31)
 
-*Elaboration 18, article §§3.6, 7.3 and 9.1, Table 6 and [companion §S3.8](../../supplement/README.md).
+*Elaboration 18, article §§3.5, 7.3, 9.1 and 9.2, Table 6 and [companion §S3.8](../../supplement/README.md).
 [All elaborations](../../elaborations/README.md).*
 
 A payment uses data of three parties, and the terms change twice. The second party objects to a use of its readings, the

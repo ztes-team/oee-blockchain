@@ -11,7 +11,7 @@ src, out, head = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve(), sys.a
 W = Path(tempfile.mkdtemp()); T = 'c.tex'
 SUB = dict(zip('₀₁₂₃₄₅₆₇₈₉ₛₖₙₘᵢⱼₕ', '0123456789sknmijh')); SUP = dict(zip('⁰¹²³⁴⁵⁶⁷⁸⁹ᵖ', '0123456789p'))
 MATH = {'ℋ':r'\mathscr{H}','ℰ':r'\mathscr{E}','ℬ':r'\mathscr{B}','𝒜':r'\mathscr{A}','𝒟':r'\mathscr{D}','ℓ':r'\ell','∈':r'\in','∉':r'\notin','∪':r'\cup','∩':r'\cap','∖':r'\setminus','⊆':r'\subseteq','∅':r'\varnothing','⊥':r'\bot','∨':r'\lor','∧':r'\land','¬':r'\lnot','≤':r'\le','≥':r'\ge','≠':r'\ne','⇔':r'\Leftrightarrow','△':r'\triangle','∣':r'\mid','→':r'\to','≺':r'\prec','∞':r'\infty','□':r'\square','∀':r'\forall','∃':r'\exists','⌀':r'\varnothing','∘':r'\circ','⋯':r'\cdots','⋅':r'\cdot','↦':r'\mapsto','↑':r'\uparrow','↓':r'\downarrow','✓':r'\checkmark','⁺':'^{+}','⁻':'^{-}'}
-pre = r'''\usepackage{newunicodechar,fancyhdr,etoolbox,needspace,titlesec,caption,microtype}
+pre = r'''\usepackage{graphicx,newunicodechar,fancyhdr,etoolbox,needspace,titlesec,caption,microtype}
 \setmonofont{DejaVu Sans Mono}[Scale=0.8]
 \pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyhead[R]{\footnotesize\color{gray}HEAD}\fancyfoot[C]{\footnotesize\thepage}
 \setlength{\headheight}{14pt}\setlength{\emergencystretch}{3em}\setlength{\parskip}{4pt plus 1pt}\allowdisplaybreaks

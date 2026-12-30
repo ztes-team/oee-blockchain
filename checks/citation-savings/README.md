@@ -1,6 +1,6 @@
 # What checked citations save an audit
 
-These checks accompany §§7.3 and 9.1 of the article and study [X31](../../experiments/citations-on-ztes/README.md).
+These checks accompany §§7.3, 9.1 and 9.2 of the article and study [X31](../../experiments/citations-on-ztes/README.md).
 [Companion §S3.8](../../supplement/README.md) gives the exact savings at
 each matched cut. From the repository root run
 

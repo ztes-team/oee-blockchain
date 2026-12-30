@@ -1,4 +1,4 @@
-"""Direct cut enumeration for Theorem 7B and Table 4.
+"""Direct cut enumeration for Theorem 7B and Table 5.
 
 Run with Python 3.10+ and its standard library. The actual cut contains all
 events. Each distinct cut suffices since the goals depend only on the cut.
@@ -187,7 +187,7 @@ def solve(edges):
 
 
 def expected(kind, b, d, U, j):
-    """Read predictions separately from Table 4 and the interval claim."""
+    """Read predictions separately from Table 5 and the interval claim."""
     r, c = d-U, (d-U if d == b else 0)
     if j is None:
         counts = {i: comb(U, i) for i in range(U+1)}

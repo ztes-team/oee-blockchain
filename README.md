@@ -1,7 +1,7 @@
 # OEE Blockchain
 
 Programs, registered studies, recorded ledgers and the online companion of the article
-*Event Order and the Cost of Auditing Decisions under Evolving Rules* (manuscript EN 0.9.19).
+*Event Order and the Cost of Auditing Decisions under Evolving Rules* (manuscript EN 0.9.20).
 
 ## The subject
 
@@ -49,13 +49,24 @@ These terms and letters recur in all guides.
 | shortest message | a certificate for Q with the least possible number of comparisons, a |
 | excess | what an audit that starts from a given shortest message costs above b |
 
+## What follows for practice
+
+The article derives this guidance under stated conditions (§10.3).
+
+* **Issuers of evidence** should choose, among equally short certificates, one that confirms the last event establishing
+  each required fact. In the example above this is the renewal.
+* **Contract designers** should declare the streams that each rule reads and record changes of the rule together with the
+  acts they govern. Consents that cite the rule they accept shorten the audit.
+* **Auditors** need the last event before the decision and the first one after it on each required stream, and only where
+  the known order leaves the position open.
+
 ## The method
 
 [ZTES Minimal](#related-repositories) is the primary tool of the analysis, for two reasons. A change of the rule enters
 the same record as the acts it governs, so both compare with a decision in the same way. Every admitted decision can
 also be replayed deterministically, so its inputs are well defined. We execute a scenario in many event orders, read the
-decision and its inputs from each record and compute the costs from these observations (§3.6). Recorded runs on
-Hyperledger Fabric illustrate the same costs on an established platform (§9.1).
+decision and its inputs from each record and compute the costs from these observations (§3.5). Recorded runs on
+Hyperledger Fabric illustrate the same costs on an established platform (§9.3).
 
 Each study was registered in a `DESIGN.md` before its program was written.
 

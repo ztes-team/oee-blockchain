@@ -1,6 +1,6 @@
 # Realizability, event counts and disclosure
 
-These checks accompany §§3.6, 7.3 and 9.1 of the article. They show what the bounds of Theorem 7′(i) owe to H2.
+These checks accompany §§3.5, 7.3 and 9.1 of the article and companion §S9.4. They show what the bounds of Theorem 7′(i) owe to H2.
 They relate the costs of evidence for a machine-to-machine payment to the event order available to a
 blockchain auditor. The two-device settlement uses recorded executions on ZTES Minimal.
 
@@ -76,9 +76,9 @@ so b = d = 4. A message of at most three signs that contains no complete term of
 an admissible rejected cut. Thus a = 3 and the table lists
 all shortest messages. F1 attains the gap {0, 3} on seven events. For F2 the unavoidable excess is L = 3,
 yet 7 < b + 3L = 13. The restriction removes the hypothesis used for the event bounds of Theorem 7′(i).
-The missing-witness example in §6.1 gives the smaller instance b = d = 2 and L = 1 on three events.
+The missing-witness example on Proposition 6(b) in companion §S9.4 gives the smaller instance b = d = 2 and L = 1 on three events.
 
-## Choosing comparisons (§§5.1 and 9.1)
+## Choosing comparisons (§§5.1 and 10.3)
 
 With two required one-event streams, known x < y, actual x < y < D and verdict x < D, each event
 ends its own stream. Only y is maximal among the required predecessors. Confirming y costs one in total,
@@ -88,7 +88,7 @@ For x < z and y < z with all three events before D, suppose the verdict requires
 Confirming z also settles x and y. Disclosing x and y directly leaves z open. This example distinguishes
 the number of explicit comparisons from the facts that can be inferred.
 
-## Settlement on ZTES Minimal (§§3.6, 7.2 and 9.1)
+## Settlement on ZTES Minimal (§§3.5, 7.2 and 9.1)
 
 The [settlement design](../../systems/settlement/DESIGN.md) explains why each linear extension
 is executable. A recursion that removes a minimal event at each step gives 1,088 orders on the eight

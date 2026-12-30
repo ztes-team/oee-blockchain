@@ -1,6 +1,6 @@
 # A settlement whose audit costs three or five comparisons (X30)
 
-*Elaboration 17, behind §§3.6, 7.2 and 9.1 of the article. [All elaborations](../../elaborations/README.md).*
+*Elaboration 17, behind §§3.5, 7.2 and 9.1 of the article. [All elaborations](../../elaborations/README.md).*
 
 Two metering devices each record a reading and a signed consent for a billing period. The receipt of a device lists its two
 records, and the closing of a kind is entered once both devices have delivered that kind. A governing event puts in force the

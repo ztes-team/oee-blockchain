@@ -1,6 +1,6 @@
 # Elaboration 2. Verdict and basis
 
-*Companion §S2.2 gives the distribution of costs for the four goals of Table 1 and explains why, in the
+*Companion §S2.2 gives the distribution of costs for the four goals of Table 2 and explains why, in the
 payment model, the certificates for Q and B coincide. This page adds the division by verdict, the difference
 between a value and a certificate for it, and every cut of the example of §5.2 with a control stream.
 [All elaborations](README.md).*

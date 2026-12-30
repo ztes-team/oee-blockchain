@@ -21,11 +21,11 @@ Nothing in the repository is written. Every program can also be run by itself, a
 | Folder | Subject | Statements |
 |---|---|---|
 | [`examples/`](examples/article.txt) | the small examples of the article and of the [notes to the proofs](../elaborations/proof-notes.md), the constructions of Appendix A, changing rules and Table 6 | §§4.3, 5.1, 6.1, 7.3 and 7.5, Lemma 7, Appendix A, Table 6 |
-| [`realizability/`](realizability/README.md) | what the event bounds owe to H2: seven and thirteen events, and seven without H2 | Theorem 7′(i), §§3.6 and 7.3 |
-| [`local-witnesses/`](local-witnesses/README.md) | an audit settled by local witnesses alone, and one branch under two rules | §§7.3 and 9.2, Appendices A.4 and A.7.3 |
+| [`realizability/`](realizability/README.md) | what the event bounds owe to H2: seven and thirteen events, and seven without H2 | Theorem 7′(i), §§3.5 and 7.3, companion §S9.4 |
+| [`local-witnesses/`](local-witnesses/README.md) | an audit settled by local witnesses alone, and one branch under two rules | §7.3, Appendix A.7.3, companion §§S9.2, S9.4 and S9.7 |
 | [`linked-rules-and-cycles/`](linked-rules-and-cycles/README.md) | rule changes with known relations to data, cycle constructions, successive minima at U = 8 | Lemma 8, Theorems 7D and 7E |
-| [`citation-savings/`](citation-savings/README.md) | the audit boundary at every cut of study X31 and the comparisons saved by citations | §9.1, companion §S3.8 |
-| [`fixed-branch/`](fixed-branch/README.md) | the audit of one given certificate as [minimum disclosure after Li](fixed-branch/fixed-branch.md), and all nondecreasing rules on a six-event order | §§2.3, 5.3, 7.6 and 9.2 |
+| [`citation-savings/`](citation-savings/README.md) | the audit boundary at every cut of study X31 and the comparisons saved by citations | §9.2, companion §S3.8 |
+| [`fixed-branch/`](fixed-branch/README.md) | the audit of one given certificate as [minimum disclosure after Li](fixed-branch/fixed-branch.md), and all nondecreasing rules on a six-event order | §§2.3, 5.3, 7.6 and 10.2, companion §S9.7 |
 | [`complexity-and-extensions/`](complexity-and-extensions/README.md) | reductions, longer messages, weights, partially ordered histories, hidden contents | Theorems 8 and 9, Proposition 7′, companion Propositions 12–15 and 12′ |
 | [`minima/`](minima/README.md) (long) | least numbers of events and messages, cycles, auxiliary signs and circuits: 23 programs | Theorems 7′–7C, 9(C) and 9′, Lemma 6, Proposition 9″ |
 | [`supplement-v1.25/`](supplement-v1.25/README.md), [`review-v1.25/`](review-v1.25/README.md) (long) | the original supplement of the article and its independent review, unchanged: 15 programs, run by [`run.py`](run.py) | Theorems 1–7, Propositions 1–10′ |

@@ -55,7 +55,7 @@ declarations for each order, 3,504 configurations.
 All 255 nonempty families of cuts of G, x and y are tried with the 16 declarations. Edges are determined by
 looking for a third cut in each interval. On 59,990 partitions by Y the test of Proposition 4 always agrees with
 the exhaustive check; the families of certificates are equal in 12,475. For 44,084 Boolean functions each of the two
-tests of §4.7 gives the answer of the enumeration in its regime of sources.
+projection tests of companion §S9.2 gives the answer of the enumeration in its regime of sources.
 
 With a constant activation and three required events, 255 families and all 6,560 Boolean functions on them were
 checked again. In 209 families two functions preserve every certificate for the basis, in 46 none.

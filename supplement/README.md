@@ -1,9 +1,10 @@
 # Online companion
 
-*Companion to* Event Order and the Cost of Auditing Decisions under Evolving Rules, *manuscript EN 0.9.19*
+*Companion to* Event Order and the Cost of Auditing Decisions under Evolving Rules, *manuscript EN 0.9.20*
 
 The article states the results and gives the proofs. The companion contains the payment applications, the executions on ZTES
-Minimal and Hyperledger Fabric, the extensions of the model, the full argument for Theorem 7E and the tables of notation.
+Minimal and Hyperledger Fabric, the extensions of the model, the full argument for Theorem 7E, the tables of notation, and further results and
+examples that the main line of the article does not use.
 
 | File | Contents |
 |---|---|
@@ -16,21 +17,22 @@ Minimal and Hyperledger Fabric, the extensions of the model, the full argument f
 ## Reading the companion
 
 Section numbers with an S refer to the companion, and the others to the article. Tables S4–S18 are numbered apart from the
-tables of the article. Table 4 of the article, for example, gives event and message minima, and Table S4 describes the exchange
+tables of the article. Table 5 of the article, for example, gives event and message minima, and Table S4 describes the exchange
 of evidence. Page numbers in Word can differ from those in the PDF, so refer to sections and tables.
 
 | Companion | Question | Link to the article |
 | --- | --- | --- |
 | S1 | Which inputs must an auditor recover for a debit? | Sections 3–5, among them Corollary 3 |
 | S2 | How do the verdict, activation and basis differ in the finite payment model? | Sections 4–6 |
-| S3 | How do retries and restrictions on schedules change the available cuts, and how does the choice of evidence change the audit of a settlement? | Sections 3.6, 5–6, 7.2 and 9.1, Propositions 10 and 10′ in S3 |
-| S3.8 | How much can checked citations save in a payment record? | [Study X31](../experiments/citations-on-ztes/README.md), §§3.6, 7.3 and 9.1, Table 6 |
-| S4 | What do block positions and read sets add to an extract? | Sections 3 and 9 |
-| S5 | Which assumptions extend to other systems and costs? | Sections 3–6 and 9.1, Propositions 11–15 in S5 |
+| S3 | How do retries and restrictions on schedules change the available cuts, and how does the choice of evidence change the audit of a settlement? | Sections 3.5, 5–6, 7.2 and 9.1, Propositions 10 and 10′ in S3 |
+| S3.8 | How much can checked citations save in a payment record? | [Study X31](../experiments/citations-on-ztes/README.md), §§3.5, 7.3, 9.1 and 9.2, Table 6 |
+| S4 | What do block positions and read sets add to an extract? | Sections 3 and 9.3 |
+| S5 | Which assumptions extend to other systems and costs? | Sections 3–6, 10.3 and 10.4, Propositions 11–15 in S5 |
 | S5.5 | Which of two sets of excesses at U = 8 can occur with five shortest messages at the event minimum? | Theorem 7E, §7.5 and Appendix A.7.8 |
 | S6 | What has been checked and how can the checks be repeated? | Sections 4–8 and Appendix A |
 | S7 | How does the execution calculus supply the assumptions? | Section 3 |
 | S8 | Which parameters, source sets and hypotheses enter each result? | Sections 3–8 |
+| S9 | What holds when some orders are excluded or some content is hidden, and which examples show that the assumptions are needed? | Sections 3–7 and 10.2, Propositions 4 and 8′ and Lemma 4 in S9 |
 
 The [joint-profile note](profiles.md) derives a further consequence of Lemma 6. Theorem 7C describes the range of the **sum** of
 the multiplicities. The note characterizes the entire vector at the event minimum, for excesses 0 through U. No proof in the

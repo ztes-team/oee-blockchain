@@ -1,4 +1,4 @@
-"""Verify the examples with local witnesses and the comparison of one branch under two rules (article §§7.3 and 9.2).
+"""Verify the examples with local witnesses and the comparison of one branch under two rules (companion §§S9.4 and S9.7).
 
 Run python checks/local-witnesses/verify.py from the repository root.
 Python 3.10 or later, standard library only. No files are written.

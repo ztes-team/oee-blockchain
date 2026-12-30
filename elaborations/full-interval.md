@@ -31,7 +31,7 @@ n_max = sum of C(U,j) C(d − j,δ) over 0 ≤ j ≤ U
 
 Here nᵤ denotes the number of messages of maximum excess U.
 
-| Table 5 | e for nondecreasing verdicts | e for arbitrary Boolean verdicts |
+| Parameters | e for nondecreasing verdicts | e for arbitrary Boolean verdicts |
 |---|---:|---:|
 | δ ≥ 2 | 0 | 0 |
 | δ = 1, d < b | d − U − 1 | 0 |

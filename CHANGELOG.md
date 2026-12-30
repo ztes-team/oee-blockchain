@@ -4,6 +4,17 @@ No version has been released yet. Release 0.1.0 will contain everything below. E
 accompany, newest first. Entries before EN 0.9.19 name some folders as they were called then, and
 [`LEGACY-NUMBERS.md`](LEGACY-NUMBERS.md#folders) translates the names.
 
+## With EN 0.9.20
+
+* The article states its aim, the gap in earlier results, the method and six contributions in the introduction, reports
+  the executions in a section of their own (§9) and discusses significance, practical implications and limitations in
+  §10. Tables 1 and 4 are new. The numbers of statements are unchanged, and
+  [`LEGACY-NUMBERS.md`](LEGACY-NUMBERS.md#english-manuscripts-since-en-09) translates sections and tables.
+* Section S9 of the [companion](supplement/README.md) is new. It takes over Propositions 4 and 8′, Lemma 4 and examples
+  that the main line of the article does not use, with their proofs.
+* The guides, the [map of the article](PAPER.md) and the program that prints the checks of Appendix A name the new
+  sections and tables. No statement, computation, stored result of a study or registered design changed.
+
 ## With EN 0.9.19
 
 * The repository is arranged by subject. The folders in [`checks/`](checks/README.md) carry the names of what they check

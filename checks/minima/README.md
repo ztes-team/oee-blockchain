@@ -39,7 +39,7 @@ Counts from different programs can overlap. Each check has its own finite domain
 
 ## Direct construction checks for a = b
 
-`verify7b.py` enumerates realizable cuts for the two rule classes with 1 ≤ U ≤ d ≤ b ≤ 6. The output label `table3A` retains the earlier table number to preserve the reference file. The 256 rows cover 140 examples from Table 4 with E = {0, j, U} and 1 ≤ j < U, 112 full intervals, and four six-event controls. The two domains overlap at U = 2. The program computes N, a, b, d and the entire histogram for each witness, visiting 2,525,603 cuts in total. Its largest example has 25 data events.
+`verify7b.py` enumerates realizable cuts for the two rule classes with 1 ≤ U ≤ d ≤ b ≤ 6. The output label `table3A` retains the earlier table number to preserve the reference file. The 256 rows cover 140 examples from Table 5 with E = {0, j, U} and 1 ≤ j < U, 112 full intervals, and four six-event controls. The two domains overlap at U = 2. The program computes N, a, b, d and the entire histogram for each witness, visiting 2,525,603 cuts in total. Its largest example has 25 data events.
 
 ## Full intervals with a < b
 
