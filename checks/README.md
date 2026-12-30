@@ -101,7 +101,7 @@ program by hand, unpack the supplement anywhere and follow its README, for examp
 | `bounds.py` | the sharp bounds (5) of the two-step cost and construction (6) | Theorem 4; 4, 6, [7](../elaborations/07-two-step-cost.md) | `bounds-results.json`, `dopune.csv` |
 | `sharpness.py` | the cost of choosing the initial message, the sharp bounds and the bounds after an independent confirmation of admission | Proposition 7, Theorems 4–6; 7 | `sharpness-results.json`, `konstrukcije.csv`, `trojke.csv`, `prihvaceni.csv` |
 | `joint_prices.py` | which least and greatest total costs occur together; one unavailable governance comparison | Theorem 5, Proposition 8; 7 | `nove_provere/` |
-| `cost_sets.py` | the number of shortest initial messages by cost, and which sets of total costs one order and one rule can have | Proposition 9, Theorem 7; 7, [8](../elaborations/08-sets-of-costs.md) | `skupovi/` |
+| `cost_sets.py` | the number of shortest messages by cost, and which sets of total costs one order and one rule can have | Proposition 9, Theorem 7; 7, [8](../elaborations/08-sets-of-costs.md) | `skupovi/` |
 | `ztes_m2m.py` | the second transfer of `payment` in 168 orders and ten prefixes of `passage/snapshot`, executed on ZTES Minimal | the experiments; [9](../elaborations/09-executed-on-ztes.md) | `ztes_podaci/` |
 | `ztes_order.py` | the same with the visibility of the order varied, and 136 orders under a rule of the scheduler | the experiments; 9 | `nove_provere/` |
 | `cut_families.py` | which families of cuts force an unavoidable excess for the second transfer | Proposition 10; 9 | `porodice/` |

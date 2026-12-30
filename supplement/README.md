@@ -1,6 +1,6 @@
 # Online companion to Event Order and the Cost of Auditing Decisions under Evolving Rules
 
-Manuscript EN 0.9.13. The article contains the definitions, statements and proofs of Theorems 1–9′. This directory supplies the applications, extensions and computational evidence. All program commands below start at the repository root.
+Manuscript EN 0.9.14. The article contains the definitions, statements and proofs of Theorems 1–9′. This directory supplies the applications, extensions and computational evidence. All program commands below start at the repository root.
 
 ## Reading the companion
 

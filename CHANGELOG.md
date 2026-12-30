@@ -2,7 +2,11 @@
 
 ## Unreleased
 
-* The repository follows EN 0.9.13 of the article. §3.6 presents ZTES as the research mechanism: one admission law for changes of
+* The repository follows EN 0.9.14 of the article. §3.6 states in fewer words how ZTES supplies the model: requirement R1 puts changes of
+  the rule and the acts they govern into one record, and R2 gives the audit the inputs that it must recover. The conclusion
+  turns the results into advice for the design of such systems. One term, *shortest message*, replaces *shortest initial message* in the
+  article, the companion, Figure 3 and the guides; a *minimum certificate* belongs to a goal considered on its own. No statement, proof or number changed.
+* EN 0.9.13: §3.6 presents ZTES as the research mechanism: one admission law for changes of
   the rule and for the acts they govern, and deterministic replay of every decision. Table 6 now gives the costs of the executions on
   ZTES Minimal, and the runs on Hyperledger Fabric stand beside them as an illustration of use in an established environment.
   [`checks/examples/table6.py`](checks/examples/table6.py) derives both parts and stops if they disagree.

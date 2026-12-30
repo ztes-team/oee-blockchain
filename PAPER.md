@@ -1,6 +1,6 @@
 # The article and this repository
 
-The article *Event Order and the Cost of Auditing Decisions under Evolving Rules* (manuscript EN 0.9.13)
+The article *Event Order and the Cost of Auditing Decisions under Evolving Rules* (manuscript EN 0.9.14)
 contains the definitions, statements and proofs. The [companion](supplement/README.md) contains the payment
 applications, the extensions of the model and the tables of notation. This repository holds the programs, the data
 and the [elaborations](elaborations/README.md), with the complete tables and single cases. This page connects the

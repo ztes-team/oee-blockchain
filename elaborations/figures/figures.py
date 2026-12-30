@@ -7,7 +7,7 @@
 Figure 1: the same debit before and after a rule change (section 1.1).
 Figure 2: the boundaries M and N in the example with a control stream, and the minimum certificates for B from
           direct and from all sources (section 5.2, Theorem 3).
-Figure 3: shortest initial messages by total cost for a = b = d = 5: direct sources (Proposition 9) and two sets
+Figure 3: shortest messages by total cost for a = b = d = 5: direct sources (Proposition 9) and two sets
           of costs with auxiliary sources (section 7.7).
 Figure 4: why the excess three disappears at a = b = d = 5: two cycles and one added event (Theorem 7″(c),
           Appendix A.7.4).
@@ -36,7 +36,7 @@ TEXT = {
     "p1": "(a) Direct sources: four comparisons", "p2": "(b) Control stream allowed: two comparisons",
     "M": "M: last required events before D", "N": "N: first required events after D",
     "conf": "confirmed comparison with D", "known": "order known from the extract",
-    "x": "Total cost K(S)", "y": "Shortest initial messages",
+    "x": "Total cost K(S)", "y": "Shortest messages",
     "t": ["(a) Direct sources:\nevery cost, {0} messages", "(b) Auxiliary sources, E = {{0, …, 5}}:\nevery cost, {0} messages",
           "(c) Auxiliary sources, E = {{0, 2, 5}}:\ngaps, {0} messages"], "none": "none",
     "c1": "(a) Two cycles and one added event", "c2": "(b) The four pairs of sides",
@@ -90,7 +90,7 @@ def histogram(cell):
 
 
 def sets_of_costs():
-    """Total cost -> number of shortest initial messages, for a = b = d = 5."""
+    """Total cost -> number of shortest messages, for a = b = d = 5."""
     chain = next(r for r in rows("lanci.csv") if (r["U"], r["b"]) == ("5", "5"))
     shift = int(chain["a"])
     out = [{shift + r: n for r, n in histogram(chain["histogram"]).items()}]

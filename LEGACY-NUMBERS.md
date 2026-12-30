@@ -21,6 +21,7 @@ Corollary 3 moved from S1 of the companion to §5.2 of the article in EN 0.9.12 
 §3.6 and companion §S3.7 are new in EN 0.9.13. The same version gives each letter one meaning. The known predecessors and
 successors of D are P⁻ and P⁺ (before L_P and U_P), the number of shortest messages is n (before g), and in the proofs of
 Theorems 7′–7B the private positions are Ξ and the auxiliary signs number ξ (before H and h). Programs and earlier guides keep the old letters.
+Since EN 0.9.14 a shortest initial message is called a shortest message.
 
 | EN 0.9–0.9.3 | since EN 0.9.4 |
 |---|---|

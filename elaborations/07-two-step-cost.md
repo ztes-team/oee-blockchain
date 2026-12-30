@@ -71,7 +71,7 @@ minimum certificate stay the same; each added relation lowers the supplement by 
 
 For k = 2 the minimum certificates are {z₁, z₂} and {a₁, a₂, a₃} in both orders. With u₂ < z₁ the longer certificate
 {z₁, z₂, a₁, a₃} for B becomes available, and two new comparisons suffice. Formula (6) of the article was compared
-with the direct supplement in 56,952 checks of shortest initial messages.
+with the direct supplement in 56,952 checks of shortest messages.
 
 ## Theorem 5: least and greatest costs together
 

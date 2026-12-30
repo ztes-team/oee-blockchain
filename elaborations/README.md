@@ -64,7 +64,7 @@ the notation.
 | cut | the events before the decision | J |
 | historical basis | the activation and the exact prefixes of the required streams | B |
 | certificate for Q, audit certificate | a set of confirmed comparisons that establishes Q, or B | S, T |
-| minimum certificate for Q, shortest initial message | a certificate for Q of the smallest size a | S ∈ Γ |
+| minimum certificate for Q; shortest message | a certificate for Q of the smallest size a; the same certificate when it is sent and may later be supplemented | S ∈ Γ |
 | least certificate | a certificate contained in every certificate for the goal | |
 | supplement | the comparisons added to S to establish B | r(S) counts them |
 | total cost, excess | a + r(S), and its difference from b | K(S), K(S) − b |
@@ -101,5 +101,5 @@ events.
 |---|---|---|
 | [1](figures/figure-1-two-histories.svg) | §1.1 | the same debit before and after a rule change |
 | [2](figures/figure-2-boundaries.svg) | §5.2 | the boundaries M and N, and the minimum certificates for B with and without the control stream |
-| [3](figures/figure-3-sets-of-costs.svg) | §7.7 | shortest initial messages by total cost for a = b = d = 5 |
+| [3](figures/figure-3-sets-of-costs.svg) | §7.7 | shortest messages by total cost for a = b = d = 5 |
 | [4](figures/figure-4-cycles.svg) | Appendix A.7.4 | why the excess three disappears at a = b = d = 5 |

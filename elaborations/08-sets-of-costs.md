@@ -1,6 +1,6 @@
 # Elaboration 8. Sets of total costs
 
-A shortest initial message establishes the activation and verdict Q. Its total cost
+A shortest message establishes the activation and verdict Q. Its total cost
 includes the fewest additional comparisons needed to establish the historical basis B.
 This page counts the possible sets of total costs and describes the constructions of
 Theorem 7. [All elaborations](README.md).
@@ -12,7 +12,7 @@ and the [EN 0.9 verification guide](../checks/en-0.9/README.md).
 
 Figure 3 of the article shows three of these sets.
 
-![Shortest initial messages by total cost for a = b = d = 5](figures/figure-3-sets-of-costs.svg)
+![Shortest messages by total cost for a = b = d = 5](figures/figure-3-sets-of-costs.svg)
 
 ## How many sets there are
 
@@ -55,7 +55,7 @@ of 71. The path construction in Theorem 7′(i) attains the exact minimum of **2
 data events in this example.
 
 **An unavoidable excess even for the best choice.** With a = b − 1, d = b and E = {b − 1} in construction (ii), the only
-shortest initial message leads to the total 2b − 1:
+shortest message leads to the total 2b − 1:
 
 <!-- table: unavoidable -->
 | b | Cuts before | Cuts after confirmed admission | Total cost, G unavailable | Total cost, G available |
@@ -74,11 +74,11 @@ for all 629 choices.
 
 ## Proposition 9: direct sources
 
-On independent chains x < y the numbers of shortest initial messages are the binomial coefficients, so the bounds of
+On independent chains x < y the numbers of shortest messages are the binomial coefficients, so the bounds of
 (11) are attained at once:
 
 <!-- table: chains -->
-| U | Shortest initial messages, by excess 0, 1, …, U | Together |
+| U | Shortest messages, by excess 0, 1, …, U | Together |
 |---|---|---|
 | 0 | 1 | 1 |
 | 1 | 1, 1 | 2 |

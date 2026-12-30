@@ -10,7 +10,7 @@ Assume H1–H5, constant activation and all signs available. An initial message
 certifies Q, the activation and verdict, in the actual history. An audit must
 identify B, the required stream prefixes. Write a and b for the minimum costs
 of Q and B, and d for the minimum cost of B when only the answer Q is supplied.
-For each shortest initial message S, the auditor keeps S. The smallest total
+For each shortest message S, the auditor keeps S. The smallest total
 cost of identifying B subject to that requirement is K(S).
 
 Fix a < b, δ = b − a, δ ≤ d ≤ b and 0 ≤ U ≤ d − δ. Prescribe the set of excesses
@@ -18,7 +18,7 @@ K(S) − b to be exactly {0, …, U}. Theorem 7′(i) gives a minimum of **b + U
 events**. All counts below are conditional on attaining that minimum. Neither
 the decision D nor a governance event is a data event.
 
-Let Γ be the family of shortest initial messages, n its size and nⱼ the number
+Let Γ be the family of shortest messages, n its size and nⱼ the number
 at excess j. Messages are distinct sets of actual signs. Use C for binomial
 coefficients. The two verdict classes share the same maximum.
 
