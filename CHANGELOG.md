@@ -2,7 +2,9 @@
 
 ## Unreleased
 
-* The repository follows EN 0.9.8 of the article, a shortened text with the same statements, numbers, tables and formulas.
+* The repository follows EN 0.9.9 of the article. Its new Table 6 gives the least evidence in the 20 executions of study X28, and
+  [`checks/examples/table6.py`](checks/examples/table6.py) derives it from the stored results. §9.1 also discusses unequal costs and
+  informative selection of comparisons. EN 0.9.8 shortened the text with the same statements, numbers, tables and formulas.
   Appendix A defines the standard instance once and refers to it in each construction. Since EN 0.9.7 the article opens with its motivation, subject and aim, and each part
   states which of the three questions it answers. Lemma 7 extends the event and message minima to changing rules when no known
   relation connects a change of the rule with a data event. [`checks/examples/changing_rule.py`](checks/examples/changing_rule.py)

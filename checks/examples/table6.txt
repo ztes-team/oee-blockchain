@@ -1,0 +1,9 @@
+Scenario | Runs | Goal | Comparisons only | Block numbers | Read sets | Evidence (kB) | Share of channel
+Renewal of consent | 4 | Q | 0 | 0 | 0 | 5.1 | 13%
+Renewal of consent | 4 | B | 1 | 1 | 1 | 10.0–10.1 | 25%
+Renewal of consent and change of the rule | 4 | Q | 3 | 2 | 0 | 5.1 | 11%
+Renewal of consent and change of the rule | 4 | B | 3–4 | 2 | 1 | 10.1 | 22%
+Second transfer between the same accounts | 12 | Q | 1 | 1 | 0 | 5.2–5.3 | 9%
+Second transfer between the same accounts | 12 | B | 2–3 | 1–2 | 0 | 5.2–5.3 | 9%
+Block numbers lower the cost of B in 10 of 20 executions.
+The channels have 9–15 blocks. The model gives the same costs and least certificates in every execution.

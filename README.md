@@ -1,7 +1,7 @@
 # OEE Blockchain
 
 Executable supplement to *Event Order and the Cost of Auditing Decisions under Evolving Rules*
-(manuscript EN 0.9.8).
+(manuscript EN 0.9.9).
 
 **Subject.** A party that communicates over a blockchain must often justify a decision while
 disclosing no more data than the purpose requires. For personal data within its scope, the GDPR
@@ -65,7 +65,7 @@ Legal compliance and the reliability of external observations require separate e
 | See the same contract executed on Hyperledger Fabric | [Verification on Fabric](fabric/README.md) |
 | Check the Fabric results as a reviewer | [The reviewer's guide](fabric/REVIEWING.md) |
 | See whether a certificate can be purpose-limited and still audit-ready | [Purpose limitation (X24)](experiments/purpose-limitation/README.md) |
-| See what the block of a decision on Fabric already discloses | [The read set of the decision (X28)](experiments/fabric-read-set/README.md) |
+| See what the block of a decision on Fabric already discloses (Table 6) | [The read set of the decision (X28)](experiments/fabric-read-set/README.md) |
 | See the payment model executed in every order, with consent revoked or renewed | [Consent on ZTES Minimal (X29)](experiments/consent-on-ztes/README.md) |
 | Reproduce the studies and finite checks | [Run it](#run-it) |
 | Find the substrate and the other applications | [Related repositories](#related-repositories) |
@@ -80,6 +80,7 @@ Run these commands from the repository root with assertions enabled.
 python checks/examples/article.py --check   # the small examples of the article
 python checks/examples/notes.py --check     # the examples of the notes to the proofs
 python checks/examples/changing_rule.py --check  # Lemma 7 on changing rules
+python checks/examples/table6.py --check    # Table 6, the measurements on Hyperledger Fabric
 python checks/en-0.9.2/verify.py           # fixed certificates and six-event families
 python checks/en-0.9/verify.py --interval  # eight checks for excesses 0 through U
 python checks/en-0.9/verify.py profiles criterion profile_realizations
