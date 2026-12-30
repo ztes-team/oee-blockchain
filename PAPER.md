@@ -1,6 +1,6 @@
 # The article and this repository
 
-The article *Event Order and the Cost of Auditing Decisions under Evolving Rules* (manuscript EN 0.9.10)
+The article *Event Order and the Cost of Auditing Decisions under Evolving Rules* (manuscript EN 0.9.11)
 contains the definitions, statements and proofs. The [companion](supplement/README.md) contains the payment
 applications, the extensions of the model and the tables of notation. This repository holds the programs, the data
 and the [elaborations](elaborations/README.md), with the complete tables and single cases. This page connects the
@@ -50,7 +50,9 @@ The article relies on the companion in these places.
 
 The general statements rest on the proofs. The programs test them, and the constructions, on finite domains that the
 guides specify. The small examples of §§4.3, 5.1, 6.1, 7.3, 7.5 and A.7.3 are recomputed by
-[`checks/examples/article.py`](checks/examples/article.py), those of the notes to the proofs by [`notes.py`](checks/examples/notes.py). Names without a path are run by `python checks/run.py --only NAME`; names marked \* by
+[`checks/examples/article.py`](checks/examples/article.py), those of the notes to the proofs by [`notes.py`](checks/examples/notes.py).
+[`appendix.py`](checks/examples/appendix.py) builds the constructions of Appendix A from their wording and recomputes their costs
+([table](checks/examples/appendix.txt)). Names without a path are run by `python checks/run.py --only NAME`; names marked \* by
 `python checks/en-0.9/verify.py NAME`.
 
 | Statement | Programs |

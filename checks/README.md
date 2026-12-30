@@ -10,7 +10,8 @@ reported counts. All inputs are synthetic.
 6.1, 7.3, 7.5 and A.7.3 of the article. With `--check` it compares them with the [stored table](examples/article.txt).
 `python checks/examples/notes.py` does the same for the [notes to the proofs](../elaborations/proof-notes.md)
 ([table](examples/notes.txt)), and `python checks/examples/changing_rule.py` tests Lemma 7 on changing rules
-([table](examples/changing_rule.txt)). `python checks/examples/table6.py` derives Table 6 from the stored results of
+([table](examples/changing_rule.txt)). `python checks/examples/appendix.py` builds the constructions of Appendix A from their
+wording, finds all shortest certificates and compares the costs with the proofs ([table](examples/appendix.txt)). `python checks/examples/table6.py` derives Table 6 from the stored results of
 [study X28](../experiments/fabric-read-set/README.md) ([table](examples/table6.txt)).
 
 ## English manuscript EN 0.9.2

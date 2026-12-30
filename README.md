@@ -1,7 +1,7 @@
 # OEE Blockchain
 
 Executable supplement to *Event Order and the Cost of Auditing Decisions under Evolving Rules*
-(manuscript EN 0.9.10).
+(manuscript EN 0.9.11).
 
 **Subject.** A party that communicates over a blockchain must often justify a decision while
 disclosing no more data than the purpose requires. For personal data within its scope, the GDPR
@@ -80,6 +80,7 @@ Run these commands from the repository root with assertions enabled.
 python checks/examples/article.py --check   # the small examples of the article
 python checks/examples/notes.py --check     # the examples of the notes to the proofs
 python checks/examples/changing_rule.py --check  # Lemma 7 on changing rules
+python checks/examples/appendix.py --check  # the constructions of Appendix A
 python checks/examples/table6.py --check    # Table 6, the measurements on Hyperledger Fabric
 python checks/en-0.9.2/verify.py           # fixed certificates and six-event families
 python checks/en-0.9/verify.py --interval  # eight checks for excesses 0 through U
@@ -189,8 +190,8 @@ domains from the general claims established in the proofs.
 
 ## History
 
-The current manuscript is EN 0.9.10. The numbers 1.25 to 1.38 below belong to the series of internal manuscripts that ended with
-version 1.40, before the English series EN 0.x began. They are earlier than EN 0.9.10, and [`LEGACY-NUMBERS.md`](LEGACY-NUMBERS.md)
+The current manuscript is EN 0.9.11. The numbers 1.25 to 1.38 below belong to the series of internal manuscripts that ended with
+version 1.40, before the English series EN 0.x began. They are earlier than EN 0.9.11, and [`LEGACY-NUMBERS.md`](LEGACY-NUMBERS.md)
 translates their section and table numbers.
 
 The study was registered and first run in ZTES Minimal on 24 December 2026, as its study X4, and

@@ -13,6 +13,13 @@ so the checks below apply unchanged.
 to two data events, of which 137,600 have finite b, and a sample with up to four data and three governance events. It also shows
 that the lemma can fail when a known relation connects the two kinds of events ([table](examples/changing_rule.txt)).
 
+`python checks/examples/appendix.py --check` accompanies the reading of Appendix A for EN 0.9.11. It builds each construction from
+its wording, finds all shortest certificates and compares a, b, d, the multiplicity of each excess and the number of events with the
+proofs. The domains, among them every row of Table 4 for b ≤ 6 and every step of Theorem 7C for b ≤ 4, are in the
+[table](examples/appendix.txt). In 21 trials one construction, formula or condition was altered, and the program rejected 20 of them. The
+remaining change, which keeps the discarded sets C of Proposition 9″, leaves both minima unchanged, because an auxiliary sign can
+replace the unavailable one at no extra cost. The lower bounds on the numbers of events rest on the proofs.
+
 ## Fixed certificates and the six-event order (EN 0.9.2)
 
 The [new driver](en-0.9.2/verify.py) compares the [JSON results](en-0.9.2/expected/results.json)

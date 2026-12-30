@@ -2,7 +2,10 @@
 
 ## Unreleased
 
-* The repository follows EN 0.9.10 of the article. A comparison with EN 0.2, 0.8 and 0.9.2 showed that the article no
+* The repository follows EN 0.9.11 of the article. Appendix A was read line by line against its statements. No proof changed; one
+  repeated paragraph in the proof of Proposition 9 is gone. [`checks/examples/appendix.py`](checks/examples/appendix.py) builds the
+  constructions of Appendix A from their wording and recomputes the costs that the proofs state.
+* EN 0.9.10 restored links to the companion. A comparison with EN 0.2, 0.8 and 0.9.2 showed that the article no
   longer referred to several results of the companion. §1.2 now cites Propositions 11 and 14, §3.1 Corollary 3, §9.1 Proposition 12′
   and §9.3 Proposition 15, and [`PAPER.md`](PAPER.md) lists these places. §2.2 again covers decisions without a total order. Each
   complexity class, index and list has one notation in the article and the companion. The references print the full address of this repository and of the sources

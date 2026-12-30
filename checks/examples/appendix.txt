@@ -1,0 +1,22 @@
+Constructions of Appendix A, solved from their wording. Each line states what agrees with the proofs.
+A.1–A.2  bounds on prefixes against all histories, and the covering recursion: 3000 samples, 792 of them decided
+A.5  (A1) with the added relations of Proposition 7: 7 instances
+     Theorem 5, every admissible (a, b, d, L, U) with b <= 4: 91 instances
+A.6  Theorem 6 and Proposition 8, both examples and the restored sign of G, for b <= 5
+A.7.1  Proposition 9′ for U <= 4
+A.7.2  Theorem 7 (i) and (ii), every (a, b, d, E) with b <= 4: 121 and 121 instances
+A.7.3  Theorem 7′, every (a, b, d, E) with a < b <= 4: 64 instances, 5 with the parity rule; (ii) for b <= 4
+A.7.4  Theorem 7″(a), the three families for b <= 4: 49 instances
+A.7.5  Theorems 7″(c), 7A and 7B, every row of Table 4 in both classes for b <= 6: 140 instances
+       two four-cycles and an equality chain, with and without e < x₁
+A.7.6  Lemma 6 and Theorem 7C: each step from the least to the greatest count for b <= 4, both ends for b = 5: 344 instances
+A.7.7  Proposition 8′ for b <= 4: 121 instances
+       Proposition 7′, every (a, b, d) with a < b <= 4 and every t: 25 cases
+A.8.1  Theorem 8(c), every formula with up to three variables, one of each kind at least: 528 formulas
+       Theorem 8(d), the dynamic program against all certificates on a sample: 3000 instances
+A.8.2  Theorem 9(A) and (B), every pair of graphs on three vertices: 128 instances
+A.8.3  Theorem 9(C)(i), the array for one existential and up to two universal variables: 276 formulas
+       Theorems 9(C)(ii)–(iii) and 9′, every pair of circuits with two inputs true at all ones: 128 instances
+       equality with a fixed number of auxiliary signs: 48 instances
+       Theorem 3(c) and Proposition 9″ on a sample with arbitrary rules, cuts and sources: 2909 instances with finite b
+A.8.4  membership in a shortest certificate, every circuit with three inputs true at all ones: 128 circuits
