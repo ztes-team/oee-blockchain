@@ -1,0 +1,6 @@
+{
+  "note": "[ω] the next entry of the third party: its grant g₃, then its renewal r₃; ⊥ afterwards",
+  "inputs": {"context": ["consents_3"]},
+  "returns": "Consent",
+  "body": {"result": "THIRD[len(consents_3)] if len(consents_3) < 2 else None"}
+}

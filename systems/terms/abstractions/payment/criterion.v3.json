@@ -1,0 +1,5 @@
+{
+  "note": "[τ] d3: d2, and the consent of the second party",
+  "inputs": {"context": ["payments", "consents_1", "consents_2", "consents_3", "objections", "notices"], "candidate": {"name": "w", "type": "Order"}},
+  "body": {"result": "covered(w, BALANCE, payments) and len(consents_3) > 0 and signed(consents_1 + consents_2 + consents_3 + objections + notices) and len(consents_2) > 0"}
+}

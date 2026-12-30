@@ -1,0 +1,51 @@
+{
+  "system": "terms",
+  "title": "A payment under terms that change twice, with citations between consents, objections and rules",
+  "abstractions": ["governor", "consent_1", "objection", "consent_2", "consent_3", "notice", "payment"],
+  "types": {
+    "Citation": {"record": {"stream": "text", "no": "integer"}},
+    "Consent": {"record": {"party": "integer", "act": "text", "accepts": {"list": "Citation"}, "signed": "boolean"}},
+    "Objection": {"record": {"party": "integer", "to": "text", "signed": "boolean"}},
+    "Notice": {"record": {"period": "text", "amount": "integer", "signed": "boolean"}},
+    "Order": {"record": {"no": "integer", "period": "text", "amount": "integer", "to": "text", "sig_owner": "boolean"}},
+    "Change": {"record": {"by": "text", "answers": {"list": "Citation"}, "specifications": {"list": "specification"}}}
+  },
+  "constants": {
+    "BALANCE": 40,
+    "W": {"no": 1, "period": "2026-12", "amount": 30, "to": "operator", "sig_owner": true},
+    "R1": {"party": 1, "act": "accept", "accepts": [{"stream": "governor", "no": 1}], "signed": true},
+    "R2": {"party": 2, "act": "accept", "accepts": [{"stream": "governor", "no": 2}], "signed": true},
+    "THIRD": [
+      {"party": 3, "act": "grant", "accepts": [], "signed": true},
+      {"party": 3, "act": "renew", "accepts": [], "signed": true}
+    ],
+    "OBJECTION": {"party": 2, "to": "use of the readings for profiling", "signed": true},
+    "NOTICE": {"period": "2026-12", "amount": 30, "signed": true},
+    "ANSWERS": [[], [{"stream": "objection", "no": 1}]],
+    "GOV": "governor-1",
+    "D2": {"$specifications": ["payment/criterion.v2"]},
+    "D3": {"$specifications": ["payment/criterion.v3"]}
+  },
+  "bindings": {
+    "changes": {"note": "the governing events; each puts the next version of the rule in force", "from": "governor", "select": "all", "type": "json"},
+    "consents_1": {"note": "the consent of the first party, once recorded", "from": "consent_1", "select": "all", "type": "Consent"},
+    "consents_2": {"note": "the consent of the second party, once recorded", "from": "consent_2", "select": "all", "type": "Consent"},
+    "consents_3": {"note": "the grant of the third party and its renewal", "from": "consent_3", "select": "all", "type": "Consent"},
+    "objections": {"note": "the objections to the use of the data", "from": "objection", "select": "all", "type": "Objection"},
+    "notices": {"note": "the notices of the period", "from": "notice", "select": "all", "type": "Notice"},
+    "payments": {"note": "the admitted payments", "from": "payment", "select": "all", "type": "Order"}
+  },
+  "plan": [
+    {"phase": 1},
+    {"phase": 2},
+    {"phase": 3},
+    {"kpi": true, "note": "execution indicators, once, at the end"}
+  ],
+  "expect": {
+    "events": 27,
+    "states": {"governor": "wait", "consent_2": "wait", "payment": "wait"},
+    "values": {
+      "payment": [{"no": 1, "period": "2026-12", "amount": 30, "to": "operator", "sig_owner": true}]
+    }
+  }
+}

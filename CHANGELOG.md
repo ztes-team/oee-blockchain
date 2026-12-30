@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+* Study X31, registered before its systems and its program: [what a citation of the rule is worth to an auditor](experiments/citations-on-ztes/README.md).
+  In [`systems/terms`](systems/terms/DESIGN.md) a consent cites the terms it accepts, and a change of the rule cites the objection it answers. In 396
+  executions these citations save one to three comparisons of the least audit at every position of the decision after the first
+  change. [`systems/terms-as-data`](systems/terms-as-data/DESIGN.md) repeats the payment with one fixed criterion. The article does not refer to the study yet.
 * The repository follows EN 0.9.14 of the article. §3.6 states in fewer words how ZTES supplies the model: requirement R1 puts changes of
   the rule and the acts they govern into one record, and R2 gives the audit the inputs that it must recover. The conclusion
   turns the results into advice for the design of such systems. One term, *shortest message*, replaces *shortest initial message* in the

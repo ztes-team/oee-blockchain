@@ -1,0 +1,6 @@
+{
+  "note": "[ω] n: the notice of the period; ⊥ once it is recorded",
+  "inputs": {"context": ["notices"]},
+  "returns": "Notice",
+  "body": {"result": "NOTICE if len(notices) == 0 else None"}
+}

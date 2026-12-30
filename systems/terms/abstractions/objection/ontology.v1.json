@@ -1,0 +1,6 @@
+{
+  "note": "[ω] o: the objection of the second party; ⊥ once it is recorded",
+  "inputs": {"context": ["objections"]},
+  "returns": "Objection",
+  "body": {"result": "OBJECTION if len(objections) == 0 else None"}
+}

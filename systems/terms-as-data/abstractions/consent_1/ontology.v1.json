@@ -1,0 +1,6 @@
+{
+  "note": "[ω] r₁: the first party accepts terms 2; ⊥ once it is recorded",
+  "inputs": {"context": ["consents_1"]},
+  "returns": "Consent",
+  "body": {"result": "R1 if len(consents_1) == 0 else None"}
+}

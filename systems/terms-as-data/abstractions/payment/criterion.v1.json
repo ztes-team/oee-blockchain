@@ -1,0 +1,10 @@
+{
+  "note": "[τ] one fixed criterion: it reads the terms in force and applies d1, d2 or d3",
+  "inputs": {"context": ["payments", "terms", "consents_1", "consents_2", "consents_3", "objections", "notices"], "candidate": {"name": "w", "type": "Order"}},
+  "body": {
+    "d1": "covered(w, BALANCE, payments) and len(consents_3) > 0",
+    "d2": "d1 and signed(consents_1 + consents_2 + consents_3 + objections + notices)",
+    "d3": "d2 and len(consents_2) > 0",
+    "result": "[d1, d2, d3][len(terms)]"
+  }
+}

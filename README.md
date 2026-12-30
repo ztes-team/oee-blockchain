@@ -68,6 +68,7 @@ Legal compliance and the reliability of external observations require separate e
 | Check the Fabric results as a reviewer | [The reviewer's guide](fabric/REVIEWING.md) |
 | See whether a certificate can be purpose-limited and still audit-ready | [Purpose limitation (X24)](experiments/purpose-limitation/README.md) |
 | See two shortest certificates whose audits cost three and five comparisons, never four | [A settlement on ZTES Minimal (X30)](experiments/settlement-on-ztes/README.md) |
+| See what an audit saves when a consent cites the rule it accepts | [Citations on ZTES Minimal (X31)](experiments/citations-on-ztes/README.md) |
 | See what the block of a decision on Fabric already discloses (Table 6) | [The read set of the decision (X28)](experiments/fabric-read-set/README.md) |
 | See the payment model executed in every order, with consent revoked or renewed | [Consent on ZTES Minimal (X29)](experiments/consent-on-ztes/README.md) |
 | Reproduce the studies and finite checks | [Run it](#run-it) |
@@ -103,6 +104,7 @@ python experiments/fabric-disclosure/run.py --check   # study X25, on the record
 python experiments/fabric-read-set/run.py --check     # study X28, on the recorded ledgers
 python experiments/consent-on-ztes/run.py --check     # study X29, 69 executions
 python experiments/settlement-on-ztes/run.py --check  # study X30, 94 executions
+python experiments/citations-on-ztes/run.py --check   # study X31, 396 executions
 python checks/review-v1.31/audit_formal.py --check
 python fabric/verify.py fabric/ledgers/cloud-2026-12-25 --quiet
 python fabric/verify.py fabric/ledgers/testnet-2026-12-25 --quiet
@@ -124,7 +126,7 @@ python experiments/cold-chain/check.py --ztes .ztes-minimal
 | Path | Contents |
 |---|---|
 | [`experiments/order-evidence/`](experiments/order-evidence/README.md) | the study: its registered design, the driver `run.py`, the stored results and their digests |
-| [`elaborations/`](elaborations/README.md) | the index of 17 elaborations, detailed tables and cases, the [full-interval construction](elaborations/full-interval.md), the [notes to the proofs](elaborations/proof-notes.md) and the program that draws the four figures of the article |
+| [`elaborations/`](elaborations/README.md) | the index of 18 elaborations, detailed tables and cases, the [full-interval construction](elaborations/full-interval.md), the [notes to the proofs](elaborations/proof-notes.md) and the program that draws the four figures of the article |
 | [`checks/`](checks/README.md) | the [small examples](checks/examples/article.txt), the [EN 0.9.2 checks](checks/en-0.9.2/README.md), the [EN 0.9 checks](checks/en-0.9/README.md), the original finite checks and the reviews of earlier manuscript versions |
 | [`experiments/cold-chain/`](experiments/cold-chain/README.md) | an exploratory probe: a wrong maximum temperature, accepted or rejected depending on what the record keeps |
 | [`examples/`](examples/README.md) | `payment` and `passage/snapshot`, copied unchanged from ZTES Minimal 0.1.5, with their digests |
@@ -134,8 +136,8 @@ python experiments/cold-chain/check.py --ztes .ztes-minimal
 | [`experiments/fabric-read-set/`](experiments/fabric-read-set/README.md) | study X28: what the block of the decision itself discloses, and the minimum number of blocks that establish the decision and its basis |
 | [`experiments/consent-on-ztes/`](experiments/consent-on-ztes/README.md) | study X29: the payment model with revocation and renewal of consent, executed in every order; the counts in companion S2 from the records |
 | [`experiments/settlement-on-ztes/`](experiments/settlement-on-ztes/README.md) | study X30: a settlement for two metering devices under a changing rule, executed for every cut; the gap in the audit costs of §7.2 |
-| [`experiments/citations-on-ztes/`](experiments/citations-on-ztes/DESIGN.md) | study X31, registered and not yet executed: what an audit saves when consents cite the terms they accept and changes of the rule cite the objections they answer |
-| `systems/` | systems of this repository, executed on ZTES Minimal: [a debit under a changing rule](systems/debit-rule-change/DESIGN.md), [consent under a changing rule](systems/consent-renewal/DESIGN.md) and [a settlement for two devices](systems/settlement/DESIGN.md) |
+| [`experiments/citations-on-ztes/`](experiments/citations-on-ztes/README.md) | study X31: what an audit saves when consents cite the terms they accept and changes of the rule cite the objections they answer, executed for every cut |
+| `systems/` | systems of this repository, executed on ZTES Minimal: [a debit under a changing rule](systems/debit-rule-change/DESIGN.md), [consent under a changing rule](systems/consent-renewal/DESIGN.md), [a settlement for two devices](systems/settlement/DESIGN.md) and a payment under terms that change twice, [with citations](systems/terms/DESIGN.md) and with [the terms as data](systems/terms-as-data/DESIGN.md) |
 | `tests/` | the copies match their digests, each system meets its expected end and replays, every prediction of the study holds, the finite checks give their stored results, and every table of the elaborations equals the stored numbers |
 | [`PAPER.md`](PAPER.md) | the map from the sections, statements, tables and figures of the article and its companion to the repository; [`LEGACY-NUMBERS.md`](LEGACY-NUMBERS.md) translates the numbers of earlier manuscripts |
 

@@ -1,0 +1,5 @@
+{
+  "note": "[τ] r₁: the first party accepts terms 2, once, and every entry it cites is in the record",
+  "inputs": {"context": ["consents_1", "changes"], "candidate": {"name": "w", "type": "Consent"}},
+  "body": {"result": "len(consents_1) == 0 and w == R1 and recorded(w['accepts'], 'governor', changes)"}
+}

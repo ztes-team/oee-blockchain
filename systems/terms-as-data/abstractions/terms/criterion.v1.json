@@ -1,0 +1,5 @@
+{
+  "note": "[τ] the publisher issues the next version of the terms, and every objection it answers is in the record",
+  "inputs": {"context": ["terms", "objections"], "candidate": {"name": "w", "type": "Terms"}},
+  "body": {"result": "len(terms) < 2 and w == VERSIONS[len(terms)] and recorded(w['answers'], 'objection', objections)"}
+}

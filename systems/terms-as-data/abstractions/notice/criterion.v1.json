@@ -1,0 +1,5 @@
+{
+  "note": "[τ] n: the notice of the period, once",
+  "inputs": {"context": ["notices"], "candidate": {"name": "w", "type": "Notice"}},
+  "body": {"result": "len(notices) == 0 and w == NOTICE"}
+}

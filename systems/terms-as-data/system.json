@@ -1,0 +1,48 @@
+{
+  "system": "terms-as-data",
+  "title": "The same payment with one fixed criterion that reads the terms in force as an input",
+  "abstractions": ["terms", "consent_1", "objection", "consent_2", "consent_3", "notice", "payment"],
+  "types": {
+    "Citation": {"record": {"stream": "text", "no": "integer"}},
+    "Consent": {"record": {"party": "integer", "act": "text", "accepts": {"list": "Citation"}, "signed": "boolean"}},
+    "Objection": {"record": {"party": "integer", "to": "text", "signed": "boolean"}},
+    "Notice": {"record": {"period": "text", "amount": "integer", "signed": "boolean"}},
+    "Order": {"record": {"no": "integer", "period": "text", "amount": "integer", "to": "text", "sig_owner": "boolean"}},
+    "Terms": {"record": {"version": "integer", "answers": {"list": "Citation"}}}
+  },
+  "constants": {
+    "BALANCE": 40,
+    "W": {"no": 1, "period": "2026-12", "amount": 30, "to": "operator", "sig_owner": true},
+    "R1": {"party": 1, "act": "accept", "accepts": [{"stream": "terms", "no": 1}], "signed": true},
+    "R2": {"party": 2, "act": "accept", "accepts": [{"stream": "terms", "no": 2}], "signed": true},
+    "THIRD": [
+      {"party": 3, "act": "grant", "accepts": [], "signed": true},
+      {"party": 3, "act": "renew", "accepts": [], "signed": true}
+    ],
+    "OBJECTION": {"party": 2, "to": "use of the readings for profiling", "signed": true},
+    "NOTICE": {"period": "2026-12", "amount": 30, "signed": true},
+    "VERSIONS": [{"version": 2, "answers": []}, {"version": 3, "answers": [{"stream": "objection", "no": 1}]}]
+  },
+  "bindings": {
+    "terms": {"note": "the published versions of the terms after the first", "from": "terms", "select": "all", "type": "Terms"},
+    "consents_1": {"note": "the consent of the first party, once recorded", "from": "consent_1", "select": "all", "type": "Consent"},
+    "consents_2": {"note": "the consent of the second party, once recorded", "from": "consent_2", "select": "all", "type": "Consent"},
+    "consents_3": {"note": "the grant of the third party and its renewal", "from": "consent_3", "select": "all", "type": "Consent"},
+    "objections": {"note": "the objections to the use of the data", "from": "objection", "select": "all", "type": "Objection"},
+    "notices": {"note": "the notices of the period", "from": "notice", "select": "all", "type": "Notice"},
+    "payments": {"note": "the admitted payments", "from": "payment", "select": "all", "type": "Order"}
+  },
+  "plan": [
+    {"phase": 1},
+    {"phase": 2},
+    {"phase": 3},
+    {"kpi": true, "note": "execution indicators, once, at the end"}
+  ],
+  "expect": {
+    "events": 27,
+    "states": {"terms": "wait", "consent_2": "wait", "payment": "wait"},
+    "values": {
+      "payment": [{"no": 1, "period": "2026-12", "amount": 30, "to": "operator", "sig_owner": true}]
+    }
+  }
+}

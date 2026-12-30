@@ -1,0 +1,5 @@
+{
+  "note": "[τ] the next entry of the third party, in the order of its stream",
+  "inputs": {"context": ["consents_3"], "candidate": {"name": "w", "type": "Consent"}},
+  "body": {"result": "len(consents_3) < 2 and w == THIRD[len(consents_3)]"}
+}

@@ -1,0 +1,183 @@
+{
+  "executions": 396,
+  "orders_and_cuts": {
+    "C": [
+      144,
+      60
+    ],
+    "N": [
+      144,
+      144
+    ],
+    "T": [
+      60,
+      60
+    ],
+    "S": [
+      48,
+      48
+    ]
+  },
+  "relations_read_from_the_records": [
+    "G < H",
+    "g3 < r3",
+    "G < r1",
+    "H < r2",
+    "o < H"
+  ],
+  "refused_entries_in_C": {
+    "H": 24,
+    "r1": 24,
+    "r2": 72
+  },
+  "positions_of_D": {
+    "before both changes": {
+      "C": {
+        "a": 2,
+        "b": 2,
+        "d": 1,
+        "totals": {
+          "2": 1,
+          "3": 1
+        }
+      },
+      "N": {
+        "a": 2,
+        "b": 2,
+        "d": 1,
+        "totals": {
+          "2": 1,
+          "3": 1
+        }
+      },
+      "T": {
+        "a": 2,
+        "b": 4,
+        "d": 3,
+        "totals": {
+          "4": 1,
+          "5": 1
+        }
+      }
+    },
+    "between the changes": {
+      "C": {
+        "a": 3,
+        "b": 4,
+        "d": 4,
+        "totals": {
+          "4": 1,
+          "5": 3,
+          "6": 3,
+          "7": 1
+        }
+      },
+      "N": {
+        "a": 3,
+        "b": 7,
+        "d": 5,
+        "totals": {
+          "7": 1,
+          "8": 1
+        }
+      },
+      "T": {
+        "a": 3,
+        "b": 4,
+        "d": 4,
+        "totals": {
+          "4": 1,
+          "5": 3,
+          "6": 3,
+          "7": 1
+        }
+      }
+    },
+    "after all events": {
+      "C": {
+        "a": 2,
+        "b": 4,
+        "d": 3,
+        "totals": {
+          "4": 1,
+          "5": 1
+        }
+      },
+      "N": {
+        "a": 3,
+        "b": 6,
+        "d": 4,
+        "totals": {
+          "6": 1,
+          "7": 1
+        }
+      },
+      "T": {
+        "a": 2,
+        "b": 4,
+        "d": 3,
+        "totals": {
+          "4": 1,
+          "5": 1
+        }
+      }
+    }
+  },
+  "messages_after_all_events": {
+    "C": {
+      "r2 g3": 5,
+      "r2 r3": 4
+    },
+    "N": {
+      "H r2 g3": 7,
+      "H r2 r3": 6
+    }
+  },
+  "saved_in_the_least_audit": {
+    "0": 12,
+    "1": 18,
+    "2": 24,
+    "3": 6
+  },
+  "saved_in_the_decision": {
+    "0": 52,
+    "1": 8
+  },
+  "saved_in_the_dearest_total": {
+    "0": 12,
+    "1": 40,
+    "2": 8
+  },
+  "mean_least_audit": {
+    "C": 4.53,
+    "N": 5.93
+  },
+  "more_different_totals_in_C": 22,
+  "fewer_different_totals_in_C": 0,
+  "cuts_after_G": 48,
+  "dearest_C_at_most_cheapest_N_after_G": 48,
+  "T_equals_C_after_G": 48,
+  "T_minus_C_before_G": {
+    "a 0, b 2": 12
+  },
+  "short_scenario_between_the_changes": {
+    "a": 3,
+    "b": 4,
+    "d": 4,
+    "totals": {
+      "4": 1,
+      "5": 3,
+      "6": 3,
+      "7": 1
+    }
+  },
+  "expected": {
+    "W1": true,
+    "W2": true,
+    "W3": true,
+    "W4": true,
+    "W5": true,
+    "W6": true,
+    "W7": true
+  }
+}

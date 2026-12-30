@@ -1,0 +1,397 @@
+variant,cut,occurs,refused,terms,admitted,required_before_D,events,replayed,a,b,d,totals
+C,∅,True,,1,False,∅,23,True,2,2,0,2:1
+C,G,True,,2,False,G,23,True,3,5,3,5:1 6:1
+C,r1,False,r1,1,False,∅,22,True,,,,
+C,o,True,,1,False,∅,23,True,2,2,0,2:1
+C,r2,False,r2,1,False,∅,22,True,,,,
+C,g3,True,,1,True,g3,24,True,2,3,1,3:1
+C,n,True,,1,False,∅,23,True,2,2,0,2:1
+C,G r1,True,,2,False,G r1,23,True,3,4,3,4:1 5:2 6:1
+C,G o,True,,2,False,G o,23,True,3,6,3,6:1
+C,G H,False,H r2,2,False,G,21,True,,,,
+C,G r2,False,r2,2,False,G,22,True,,,,
+C,G g3,True,,2,True,G g3,24,True,3,6,4,6:1 7:1
+C,G n,True,,2,False,G n,23,True,3,5,3,5:1 6:1
+C,r1 o,False,r1,1,False,∅,22,True,,,,
+C,r1 r2,False,r1 r2,1,False,∅,21,True,,,,
+C,r1 g3,False,r1,1,True,g3,23,True,,,,
+C,r1 n,False,r1,1,False,∅,22,True,,,,
+C,o r2,False,r2,1,False,∅,22,True,,,,
+C,o g3,True,,1,True,g3,24,True,2,3,1,3:1
+C,o n,True,,1,False,∅,23,True,2,2,0,2:1
+C,r2 g3,False,r2,1,True,g3,23,True,,,,
+C,r2 n,False,r2,1,False,∅,22,True,,,,
+C,g3 r3,True,,1,True,g3 r3,24,True,2,2,1,2:1 3:1
+C,g3 n,True,,1,True,g3,24,True,2,3,1,3:1
+C,G r1 o,True,,2,False,G r1 o,23,True,3,5,3,5:1 6:1
+C,G r1 H,False,H r2,2,False,G r1,21,True,,,,
+C,G r1 r2,False,r2,2,False,G r1,22,True,,,,
+C,G r1 g3,True,,2,True,G r1 g3,24,True,3,5,4,5:1 6:2 7:1
+C,G r1 n,True,,2,False,G r1 n,23,True,3,4,3,4:1 5:2 6:1
+C,G o H,True,,3,False,G o H,23,True,2,5,4,5:2
+C,G o r2,False,r2,2,False,G o,22,True,,,,
+C,G o g3,True,,2,True,G o g3,24,True,3,7,4,7:1
+C,G o n,True,,2,False,G o n,23,True,3,6,3,6:1
+C,G H r2,False,H r2,2,False,G,21,True,,,,
+C,G H g3,False,H r2,2,True,G g3,22,True,,,,
+C,G H n,False,H r2,2,False,G n,21,True,,,,
+C,G r2 g3,False,r2,2,True,G g3,23,True,,,,
+C,G r2 n,False,r2,2,False,G n,22,True,,,,
+C,G g3 r3,True,,2,True,G g3 r3,24,True,3,5,4,5:1 6:2 7:1
+C,G g3 n,True,,2,True,G g3 n,24,True,3,6,4,6:1 7:1
+C,r1 o r2,False,r1 r2,1,False,∅,21,True,,,,
+C,r1 o g3,False,r1,1,True,g3,23,True,,,,
+C,r1 o n,False,r1,1,False,∅,22,True,,,,
+C,r1 r2 g3,False,r1 r2,1,True,g3,22,True,,,,
+C,r1 r2 n,False,r1 r2,1,False,∅,21,True,,,,
+C,r1 g3 r3,False,r1,1,True,g3 r3,23,True,,,,
+C,r1 g3 n,False,r1,1,True,g3,23,True,,,,
+C,o r2 g3,False,r2,1,True,g3,23,True,,,,
+C,o r2 n,False,r2,1,False,∅,22,True,,,,
+C,o g3 r3,True,,1,True,g3 r3,24,True,2,2,1,2:1 3:1
+C,o g3 n,True,,1,True,g3,24,True,2,3,1,3:1
+C,r2 g3 r3,False,r2,1,True,g3 r3,23,True,,,,
+C,r2 g3 n,False,r2,1,True,g3,23,True,,,,
+C,g3 r3 n,True,,1,True,g3 r3,24,True,2,2,1,2:1 3:1
+C,G r1 o H,True,,3,False,G r1 o H,23,True,2,5,4,5:2
+C,G r1 o r2,False,r2,2,False,G r1 o,22,True,,,,
+C,G r1 o g3,True,,2,True,G r1 o g3,24,True,3,6,4,6:1 7:1
+C,G r1 o n,True,,2,False,G r1 o n,23,True,3,5,3,5:1 6:1
+C,G r1 H r2,False,H r2,2,False,G r1,21,True,,,,
+C,G r1 H g3,False,H r2,2,True,G r1 g3,22,True,,,,
+C,G r1 H n,False,H r2,2,False,G r1 n,21,True,,,,
+C,G r1 r2 g3,False,r2,2,True,G r1 g3,23,True,,,,
+C,G r1 r2 n,False,r2,2,False,G r1 n,22,True,,,,
+C,G r1 g3 r3,True,,2,True,G r1 g3 r3,24,True,3,4,4,4:1 5:3 6:3 7:1
+C,G r1 g3 n,True,,2,True,G r1 g3 n,24,True,3,5,4,5:1 6:2 7:1
+C,G o H r2,True,,3,False,G o H r2,23,True,2,4,3,4:1 5:1
+C,G o H g3,True,,3,False,G o H g3,23,True,2,6,4,6:1
+C,G o H n,True,,3,False,G o H n,23,True,2,5,4,5:2
+C,G o r2 g3,False,r2,2,True,G o g3,23,True,,,,
+C,G o r2 n,False,r2,2,False,G o n,22,True,,,,
+C,G o g3 r3,True,,2,True,G o g3 r3,24,True,3,6,4,6:1 7:1
+C,G o g3 n,True,,2,True,G o g3 n,24,True,3,7,4,7:1
+C,G H r2 g3,False,H r2,2,True,G g3,22,True,,,,
+C,G H r2 n,False,H r2,2,False,G n,21,True,,,,
+C,G H g3 r3,False,H r2,2,True,G g3 r3,22,True,,,,
+C,G H g3 n,False,H r2,2,True,G g3 n,22,True,,,,
+C,G r2 g3 r3,False,r2,2,True,G g3 r3,23,True,,,,
+C,G r2 g3 n,False,r2,2,True,G g3 n,23,True,,,,
+C,G g3 r3 n,True,,2,True,G g3 r3 n,24,True,3,5,4,5:1 6:2 7:1
+C,r1 o r2 g3,False,r1 r2,1,True,g3,22,True,,,,
+C,r1 o r2 n,False,r1 r2,1,False,∅,21,True,,,,
+C,r1 o g3 r3,False,r1,1,True,g3 r3,23,True,,,,
+C,r1 o g3 n,False,r1,1,True,g3,23,True,,,,
+C,r1 r2 g3 r3,False,r1 r2,1,True,g3 r3,22,True,,,,
+C,r1 r2 g3 n,False,r1 r2,1,True,g3,22,True,,,,
+C,r1 g3 r3 n,False,r1,1,True,g3 r3,23,True,,,,
+C,o r2 g3 r3,False,r2,1,True,g3 r3,23,True,,,,
+C,o r2 g3 n,False,r2,1,True,g3,23,True,,,,
+C,o g3 r3 n,True,,1,True,g3 r3,24,True,2,2,1,2:1 3:1
+C,r2 g3 r3 n,False,r2,1,True,g3 r3,23,True,,,,
+C,G r1 o H r2,True,,3,False,G r1 o H r2,23,True,2,4,3,4:1 5:1
+C,G r1 o H g3,True,,3,False,G r1 o H g3,23,True,2,6,4,6:1
+C,G r1 o H n,True,,3,False,G r1 o H n,23,True,2,5,4,5:2
+C,G r1 o r2 g3,False,r2,2,True,G r1 o g3,23,True,,,,
+C,G r1 o r2 n,False,r2,2,False,G r1 o n,22,True,,,,
+C,G r1 o g3 r3,True,,2,True,G r1 o g3 r3,24,True,3,5,4,5:1 6:2 7:1
+C,G r1 o g3 n,True,,2,True,G r1 o g3 n,24,True,3,6,4,6:1 7:1
+C,G r1 H r2 g3,False,H r2,2,True,G r1 g3,22,True,,,,
+C,G r1 H r2 n,False,H r2,2,False,G r1 n,21,True,,,,
+C,G r1 H g3 r3,False,H r2,2,True,G r1 g3 r3,22,True,,,,
+C,G r1 H g3 n,False,H r2,2,True,G r1 g3 n,22,True,,,,
+C,G r1 r2 g3 r3,False,r2,2,True,G r1 g3 r3,23,True,,,,
+C,G r1 r2 g3 n,False,r2,2,True,G r1 g3 n,23,True,,,,
+C,G r1 g3 r3 n,True,,2,True,G r1 g3 r3 n,24,True,3,4,4,4:1 5:3 6:3 7:1
+C,G o H r2 g3,True,,3,True,G o H r2 g3,24,True,2,5,3,5:1
+C,G o H r2 n,True,,3,False,G o H r2 n,23,True,2,4,3,4:1 5:1
+C,G o H g3 r3,True,,3,False,G o H g3 r3,23,True,2,5,3,5:1
+C,G o H g3 n,True,,3,False,G o H g3 n,23,True,2,6,4,6:1
+C,G o r2 g3 r3,False,r2,2,True,G o g3 r3,23,True,,,,
+C,G o r2 g3 n,False,r2,2,True,G o g3 n,23,True,,,,
+C,G o g3 r3 n,True,,2,True,G o g3 r3 n,24,True,3,6,4,6:1 7:1
+C,G H r2 g3 r3,False,H r2,2,True,G g3 r3,22,True,,,,
+C,G H r2 g3 n,False,H r2,2,True,G g3 n,22,True,,,,
+C,G H g3 r3 n,False,H r2,2,True,G g3 r3 n,22,True,,,,
+C,G r2 g3 r3 n,False,r2,2,True,G g3 r3 n,23,True,,,,
+C,r1 o r2 g3 r3,False,r1 r2,1,True,g3 r3,22,True,,,,
+C,r1 o r2 g3 n,False,r1 r2,1,True,g3,22,True,,,,
+C,r1 o g3 r3 n,False,r1,1,True,g3 r3,23,True,,,,
+C,r1 r2 g3 r3 n,False,r1 r2,1,True,g3 r3,22,True,,,,
+C,o r2 g3 r3 n,False,r2,1,True,g3 r3,23,True,,,,
+C,G r1 o H r2 g3,True,,3,True,G r1 o H r2 g3,24,True,2,5,3,5:1
+C,G r1 o H r2 n,True,,3,False,G r1 o H r2 n,23,True,2,4,3,4:1 5:1
+C,G r1 o H g3 r3,True,,3,False,G r1 o H g3 r3,23,True,2,5,3,5:1
+C,G r1 o H g3 n,True,,3,False,G r1 o H g3 n,23,True,2,6,4,6:1
+C,G r1 o r2 g3 r3,False,r2,2,True,G r1 o g3 r3,23,True,,,,
+C,G r1 o r2 g3 n,False,r2,2,True,G r1 o g3 n,23,True,,,,
+C,G r1 o g3 r3 n,True,,2,True,G r1 o g3 r3 n,24,True,3,5,4,5:1 6:2 7:1
+C,G r1 H r2 g3 r3,False,H r2,2,True,G r1 g3 r3,22,True,,,,
+C,G r1 H r2 g3 n,False,H r2,2,True,G r1 g3 n,22,True,,,,
+C,G r1 H g3 r3 n,False,H r2,2,True,G r1 g3 r3 n,22,True,,,,
+C,G r1 r2 g3 r3 n,False,r2,2,True,G r1 g3 r3 n,23,True,,,,
+C,G o H r2 g3 r3,True,,3,True,G o H r2 g3 r3,24,True,2,4,3,4:1 5:1
+C,G o H r2 g3 n,True,,3,True,G o H r2 g3 n,24,True,2,5,3,5:1
+C,G o H g3 r3 n,True,,3,False,G o H g3 r3 n,23,True,2,5,3,5:1
+C,G o r2 g3 r3 n,False,r2,2,True,G o g3 r3 n,23,True,,,,
+C,G H r2 g3 r3 n,False,H r2,2,True,G g3 r3 n,22,True,,,,
+C,r1 o r2 g3 r3 n,False,r1 r2,1,True,g3 r3,22,True,,,,
+C,G r1 o H r2 g3 r3,True,,3,True,G r1 o H r2 g3 r3,24,True,2,4,3,4:1 5:1
+C,G r1 o H r2 g3 n,True,,3,True,G r1 o H r2 g3 n,24,True,2,5,3,5:1
+C,G r1 o H g3 r3 n,True,,3,False,G r1 o H g3 r3 n,23,True,2,5,3,5:1
+C,G r1 o r2 g3 r3 n,False,r2,2,True,G r1 o g3 r3 n,23,True,,,,
+C,G r1 H r2 g3 r3 n,False,H r2,2,True,G r1 g3 r3 n,22,True,,,,
+C,G o H r2 g3 r3 n,True,,3,True,G o H r2 g3 r3 n,24,True,2,4,3,4:1 5:1
+C,G r1 o H r2 g3 r3 n,True,,3,True,G r1 o H r2 g3 r3 n,24,True,2,4,3,4:1 5:1
+N,∅,True,,1,False,∅,23,True,2,2,0,2:1
+N,G,True,,2,False,G,23,True,3,7,4,7:1
+N,r1,True,,1,False,∅,23,True,2,2,0,2:1
+N,o,True,,1,False,∅,23,True,2,2,0,2:1
+N,r2,True,,1,False,∅,23,True,2,2,0,2:1
+N,g3,True,,1,True,g3,24,True,2,3,1,3:1
+N,n,True,,1,False,∅,23,True,2,2,0,2:1
+N,G r1,True,,2,False,G r1,23,True,3,7,4,7:1
+N,G o,True,,2,False,G o,23,True,3,7,4,7:1
+N,G H,True,,3,False,G H,23,True,2,6,5,6:2
+N,G r2,True,,2,False,G r2,23,True,3,7,4,7:1
+N,G g3,True,,2,True,G g3,24,True,3,8,5,8:1
+N,G n,True,,2,False,G n,23,True,3,7,4,7:1
+N,r1 o,True,,1,False,∅,23,True,2,2,0,2:1
+N,r1 r2,True,,1,False,∅,23,True,2,2,0,2:1
+N,r1 g3,True,,1,True,g3,24,True,2,3,1,3:1
+N,r1 n,True,,1,False,∅,23,True,2,2,0,2:1
+N,o r2,True,,1,False,∅,23,True,2,2,0,2:1
+N,o g3,True,,1,True,g3,24,True,2,3,1,3:1
+N,o n,True,,1,False,∅,23,True,2,2,0,2:1
+N,r2 g3,True,,1,True,g3,24,True,2,3,1,3:1
+N,r2 n,True,,1,False,∅,23,True,2,2,0,2:1
+N,g3 r3,True,,1,True,g3 r3,24,True,2,2,1,2:1 3:1
+N,g3 n,True,,1,True,g3,24,True,2,3,1,3:1
+N,G r1 o,True,,2,False,G r1 o,23,True,3,7,4,7:1
+N,G r1 H,True,,3,False,G r1 H,23,True,2,6,5,6:2
+N,G r1 r2,True,,2,False,G r1 r2,23,True,3,7,4,7:1
+N,G r1 g3,True,,2,True,G r1 g3,24,True,3,8,5,8:1
+N,G r1 n,True,,2,False,G r1 n,23,True,3,7,4,7:1
+N,G o H,True,,3,False,G o H,23,True,2,6,5,6:2
+N,G o r2,True,,2,False,G o r2,23,True,3,7,4,7:1
+N,G o g3,True,,2,True,G o g3,24,True,3,8,5,8:1
+N,G o n,True,,2,False,G o n,23,True,3,7,4,7:1
+N,G H r2,True,,3,False,G H r2,23,True,2,6,4,6:1
+N,G H g3,True,,3,False,G H g3,23,True,2,7,5,7:1
+N,G H n,True,,3,False,G H n,23,True,2,6,5,6:2
+N,G r2 g3,True,,2,True,G r2 g3,24,True,3,8,5,8:1
+N,G r2 n,True,,2,False,G r2 n,23,True,3,7,4,7:1
+N,G g3 r3,True,,2,True,G g3 r3,24,True,3,7,5,7:1 8:1
+N,G g3 n,True,,2,True,G g3 n,24,True,3,8,5,8:1
+N,r1 o r2,True,,1,False,∅,23,True,2,2,0,2:1
+N,r1 o g3,True,,1,True,g3,24,True,2,3,1,3:1
+N,r1 o n,True,,1,False,∅,23,True,2,2,0,2:1
+N,r1 r2 g3,True,,1,True,g3,24,True,2,3,1,3:1
+N,r1 r2 n,True,,1,False,∅,23,True,2,2,0,2:1
+N,r1 g3 r3,True,,1,True,g3 r3,24,True,2,2,1,2:1 3:1
+N,r1 g3 n,True,,1,True,g3,24,True,2,3,1,3:1
+N,o r2 g3,True,,1,True,g3,24,True,2,3,1,3:1
+N,o r2 n,True,,1,False,∅,23,True,2,2,0,2:1
+N,o g3 r3,True,,1,True,g3 r3,24,True,2,2,1,2:1 3:1
+N,o g3 n,True,,1,True,g3,24,True,2,3,1,3:1
+N,r2 g3 r3,True,,1,True,g3 r3,24,True,2,2,1,2:1 3:1
+N,r2 g3 n,True,,1,True,g3,24,True,2,3,1,3:1
+N,g3 r3 n,True,,1,True,g3 r3,24,True,2,2,1,2:1 3:1
+N,G r1 o H,True,,3,False,G r1 o H,23,True,2,6,5,6:2
+N,G r1 o r2,True,,2,False,G r1 o r2,23,True,3,7,4,7:1
+N,G r1 o g3,True,,2,True,G r1 o g3,24,True,3,8,5,8:1
+N,G r1 o n,True,,2,False,G r1 o n,23,True,3,7,4,7:1
+N,G r1 H r2,True,,3,False,G r1 H r2,23,True,2,6,4,6:1
+N,G r1 H g3,True,,3,False,G r1 H g3,23,True,2,7,5,7:1
+N,G r1 H n,True,,3,False,G r1 H n,23,True,2,6,5,6:2
+N,G r1 r2 g3,True,,2,True,G r1 r2 g3,24,True,3,8,5,8:1
+N,G r1 r2 n,True,,2,False,G r1 r2 n,23,True,3,7,4,7:1
+N,G r1 g3 r3,True,,2,True,G r1 g3 r3,24,True,3,7,5,7:1 8:1
+N,G r1 g3 n,True,,2,True,G r1 g3 n,24,True,3,8,5,8:1
+N,G o H r2,True,,3,False,G o H r2,23,True,2,6,4,6:1
+N,G o H g3,True,,3,False,G o H g3,23,True,2,7,5,7:1
+N,G o H n,True,,3,False,G o H n,23,True,2,6,5,6:2
+N,G o r2 g3,True,,2,True,G o r2 g3,24,True,3,8,5,8:1
+N,G o r2 n,True,,2,False,G o r2 n,23,True,3,7,4,7:1
+N,G o g3 r3,True,,2,True,G o g3 r3,24,True,3,7,5,7:1 8:1
+N,G o g3 n,True,,2,True,G o g3 n,24,True,3,8,5,8:1
+N,G H r2 g3,True,,3,True,G H r2 g3,24,True,3,7,4,7:1
+N,G H r2 n,True,,3,False,G H r2 n,23,True,2,6,4,6:1
+N,G H g3 r3,True,,3,False,G H g3 r3,23,True,2,6,4,6:1
+N,G H g3 n,True,,3,False,G H g3 n,23,True,2,7,5,7:1
+N,G r2 g3 r3,True,,2,True,G r2 g3 r3,24,True,3,7,5,7:1 8:1
+N,G r2 g3 n,True,,2,True,G r2 g3 n,24,True,3,8,5,8:1
+N,G g3 r3 n,True,,2,True,G g3 r3 n,24,True,3,7,5,7:1 8:1
+N,r1 o r2 g3,True,,1,True,g3,24,True,2,3,1,3:1
+N,r1 o r2 n,True,,1,False,∅,23,True,2,2,0,2:1
+N,r1 o g3 r3,True,,1,True,g3 r3,24,True,2,2,1,2:1 3:1
+N,r1 o g3 n,True,,1,True,g3,24,True,2,3,1,3:1
+N,r1 r2 g3 r3,True,,1,True,g3 r3,24,True,2,2,1,2:1 3:1
+N,r1 r2 g3 n,True,,1,True,g3,24,True,2,3,1,3:1
+N,r1 g3 r3 n,True,,1,True,g3 r3,24,True,2,2,1,2:1 3:1
+N,o r2 g3 r3,True,,1,True,g3 r3,24,True,2,2,1,2:1 3:1
+N,o r2 g3 n,True,,1,True,g3,24,True,2,3,1,3:1
+N,o g3 r3 n,True,,1,True,g3 r3,24,True,2,2,1,2:1 3:1
+N,r2 g3 r3 n,True,,1,True,g3 r3,24,True,2,2,1,2:1 3:1
+N,G r1 o H r2,True,,3,False,G r1 o H r2,23,True,2,6,4,6:1
+N,G r1 o H g3,True,,3,False,G r1 o H g3,23,True,2,7,5,7:1
+N,G r1 o H n,True,,3,False,G r1 o H n,23,True,2,6,5,6:2
+N,G r1 o r2 g3,True,,2,True,G r1 o r2 g3,24,True,3,8,5,8:1
+N,G r1 o r2 n,True,,2,False,G r1 o r2 n,23,True,3,7,4,7:1
+N,G r1 o g3 r3,True,,2,True,G r1 o g3 r3,24,True,3,7,5,7:1 8:1
+N,G r1 o g3 n,True,,2,True,G r1 o g3 n,24,True,3,8,5,8:1
+N,G r1 H r2 g3,True,,3,True,G r1 H r2 g3,24,True,3,7,4,7:1
+N,G r1 H r2 n,True,,3,False,G r1 H r2 n,23,True,2,6,4,6:1
+N,G r1 H g3 r3,True,,3,False,G r1 H g3 r3,23,True,2,6,4,6:1
+N,G r1 H g3 n,True,,3,False,G r1 H g3 n,23,True,2,7,5,7:1
+N,G r1 r2 g3 r3,True,,2,True,G r1 r2 g3 r3,24,True,3,7,5,7:1 8:1
+N,G r1 r2 g3 n,True,,2,True,G r1 r2 g3 n,24,True,3,8,5,8:1
+N,G r1 g3 r3 n,True,,2,True,G r1 g3 r3 n,24,True,3,7,5,7:1 8:1
+N,G o H r2 g3,True,,3,True,G o H r2 g3,24,True,3,7,4,7:1
+N,G o H r2 n,True,,3,False,G o H r2 n,23,True,2,6,4,6:1
+N,G o H g3 r3,True,,3,False,G o H g3 r3,23,True,2,6,4,6:1
+N,G o H g3 n,True,,3,False,G o H g3 n,23,True,2,7,5,7:1
+N,G o r2 g3 r3,True,,2,True,G o r2 g3 r3,24,True,3,7,5,7:1 8:1
+N,G o r2 g3 n,True,,2,True,G o r2 g3 n,24,True,3,8,5,8:1
+N,G o g3 r3 n,True,,2,True,G o g3 r3 n,24,True,3,7,5,7:1 8:1
+N,G H r2 g3 r3,True,,3,True,G H r2 g3 r3,24,True,3,6,4,6:1 7:1
+N,G H r2 g3 n,True,,3,True,G H r2 g3 n,24,True,3,7,4,7:1
+N,G H g3 r3 n,True,,3,False,G H g3 r3 n,23,True,2,6,4,6:1
+N,G r2 g3 r3 n,True,,2,True,G r2 g3 r3 n,24,True,3,7,5,7:1 8:1
+N,r1 o r2 g3 r3,True,,1,True,g3 r3,24,True,2,2,1,2:1 3:1
+N,r1 o r2 g3 n,True,,1,True,g3,24,True,2,3,1,3:1
+N,r1 o g3 r3 n,True,,1,True,g3 r3,24,True,2,2,1,2:1 3:1
+N,r1 r2 g3 r3 n,True,,1,True,g3 r3,24,True,2,2,1,2:1 3:1
+N,o r2 g3 r3 n,True,,1,True,g3 r3,24,True,2,2,1,2:1 3:1
+N,G r1 o H r2 g3,True,,3,True,G r1 o H r2 g3,24,True,3,7,4,7:1
+N,G r1 o H r2 n,True,,3,False,G r1 o H r2 n,23,True,2,6,4,6:1
+N,G r1 o H g3 r3,True,,3,False,G r1 o H g3 r3,23,True,2,6,4,6:1
+N,G r1 o H g3 n,True,,3,False,G r1 o H g3 n,23,True,2,7,5,7:1
+N,G r1 o r2 g3 r3,True,,2,True,G r1 o r2 g3 r3,24,True,3,7,5,7:1 8:1
+N,G r1 o r2 g3 n,True,,2,True,G r1 o r2 g3 n,24,True,3,8,5,8:1
+N,G r1 o g3 r3 n,True,,2,True,G r1 o g3 r3 n,24,True,3,7,5,7:1 8:1
+N,G r1 H r2 g3 r3,True,,3,True,G r1 H r2 g3 r3,24,True,3,6,4,6:1 7:1
+N,G r1 H r2 g3 n,True,,3,True,G r1 H r2 g3 n,24,True,3,7,4,7:1
+N,G r1 H g3 r3 n,True,,3,False,G r1 H g3 r3 n,23,True,2,6,4,6:1
+N,G r1 r2 g3 r3 n,True,,2,True,G r1 r2 g3 r3 n,24,True,3,7,5,7:1 8:1
+N,G o H r2 g3 r3,True,,3,True,G o H r2 g3 r3,24,True,3,6,4,6:1 7:1
+N,G o H r2 g3 n,True,,3,True,G o H r2 g3 n,24,True,3,7,4,7:1
+N,G o H g3 r3 n,True,,3,False,G o H g3 r3 n,23,True,2,6,4,6:1
+N,G o r2 g3 r3 n,True,,2,True,G o r2 g3 r3 n,24,True,3,7,5,7:1 8:1
+N,G H r2 g3 r3 n,True,,3,True,G H r2 g3 r3 n,24,True,3,6,4,6:1 7:1
+N,r1 o r2 g3 r3 n,True,,1,True,g3 r3,24,True,2,2,1,2:1 3:1
+N,G r1 o H r2 g3 r3,True,,3,True,G r1 o H r2 g3 r3,24,True,3,6,4,6:1 7:1
+N,G r1 o H r2 g3 n,True,,3,True,G r1 o H r2 g3 n,24,True,3,7,4,7:1
+N,G r1 o H g3 r3 n,True,,3,False,G r1 o H g3 r3 n,23,True,2,6,4,6:1
+N,G r1 o r2 g3 r3 n,True,,2,True,G r1 o r2 g3 r3 n,24,True,3,7,5,7:1 8:1
+N,G r1 H r2 g3 r3 n,True,,3,True,G r1 H r2 g3 r3 n,24,True,3,6,4,6:1 7:1
+N,G o H r2 g3 r3 n,True,,3,True,G o H r2 g3 r3 n,24,True,3,6,4,6:1 7:1
+N,G r1 o H r2 g3 r3 n,True,,3,True,G r1 o H r2 g3 r3 n,24,True,3,6,4,6:1 7:1
+T,∅,True,,1,False,∅,23,True,2,4,2,4:1
+T,G,True,,2,False,G,23,True,3,5,3,5:1 6:1
+T,o,True,,1,False,o,23,True,2,4,2,4:1
+T,g3,True,,1,True,g3,24,True,2,5,3,5:1
+T,n,True,,1,False,n,23,True,2,4,2,4:1
+T,G r1,True,,2,False,G r1,23,True,3,4,3,4:1 5:2 6:1
+T,G o,True,,2,False,G o,23,True,3,6,3,6:1
+T,G g3,True,,2,True,G g3,24,True,3,6,4,6:1 7:1
+T,G n,True,,2,False,G n,23,True,3,5,3,5:1 6:1
+T,o g3,True,,1,True,o g3,24,True,2,5,3,5:1
+T,o n,True,,1,False,o n,23,True,2,4,2,4:1
+T,g3 r3,True,,1,True,g3 r3,24,True,2,4,3,4:1 5:1
+T,g3 n,True,,1,True,g3 n,24,True,2,5,3,5:1
+T,G r1 o,True,,2,False,G r1 o,23,True,3,5,3,5:1 6:1
+T,G r1 g3,True,,2,True,G r1 g3,24,True,3,5,4,5:1 6:2 7:1
+T,G r1 n,True,,2,False,G r1 n,23,True,3,4,3,4:1 5:2 6:1
+T,G o H,True,,3,False,G o H,23,True,2,5,4,5:2
+T,G o g3,True,,2,True,G o g3,24,True,3,7,4,7:1
+T,G o n,True,,2,False,G o n,23,True,3,6,3,6:1
+T,G g3 r3,True,,2,True,G g3 r3,24,True,3,5,4,5:1 6:2 7:1
+T,G g3 n,True,,2,True,G g3 n,24,True,3,6,4,6:1 7:1
+T,o g3 r3,True,,1,True,o g3 r3,24,True,2,4,3,4:1 5:1
+T,o g3 n,True,,1,True,o g3 n,24,True,2,5,3,5:1
+T,g3 r3 n,True,,1,True,g3 r3 n,24,True,2,4,3,4:1 5:1
+T,G r1 o H,True,,3,False,G r1 o H,23,True,2,5,4,5:2
+T,G r1 o g3,True,,2,True,G r1 o g3,24,True,3,6,4,6:1 7:1
+T,G r1 o n,True,,2,False,G r1 o n,23,True,3,5,3,5:1 6:1
+T,G r1 g3 r3,True,,2,True,G r1 g3 r3,24,True,3,4,4,4:1 5:3 6:3 7:1
+T,G r1 g3 n,True,,2,True,G r1 g3 n,24,True,3,5,4,5:1 6:2 7:1
+T,G o H r2,True,,3,False,G o H r2,23,True,2,4,3,4:1 5:1
+T,G o H g3,True,,3,False,G o H g3,23,True,2,6,4,6:1
+T,G o H n,True,,3,False,G o H n,23,True,2,5,4,5:2
+T,G o g3 r3,True,,2,True,G o g3 r3,24,True,3,6,4,6:1 7:1
+T,G o g3 n,True,,2,True,G o g3 n,24,True,3,7,4,7:1
+T,G g3 r3 n,True,,2,True,G g3 r3 n,24,True,3,5,4,5:1 6:2 7:1
+T,o g3 r3 n,True,,1,True,o g3 r3 n,24,True,2,4,3,4:1 5:1
+T,G r1 o H r2,True,,3,False,G r1 o H r2,23,True,2,4,3,4:1 5:1
+T,G r1 o H g3,True,,3,False,G r1 o H g3,23,True,2,6,4,6:1
+T,G r1 o H n,True,,3,False,G r1 o H n,23,True,2,5,4,5:2
+T,G r1 o g3 r3,True,,2,True,G r1 o g3 r3,24,True,3,5,4,5:1 6:2 7:1
+T,G r1 o g3 n,True,,2,True,G r1 o g3 n,24,True,3,6,4,6:1 7:1
+T,G r1 g3 r3 n,True,,2,True,G r1 g3 r3 n,24,True,3,4,4,4:1 5:3 6:3 7:1
+T,G o H r2 g3,True,,3,True,G o H r2 g3,24,True,2,5,3,5:1
+T,G o H r2 n,True,,3,False,G o H r2 n,23,True,2,4,3,4:1 5:1
+T,G o H g3 r3,True,,3,False,G o H g3 r3,23,True,2,5,3,5:1
+T,G o H g3 n,True,,3,False,G o H g3 n,23,True,2,6,4,6:1
+T,G o g3 r3 n,True,,2,True,G o g3 r3 n,24,True,3,6,4,6:1 7:1
+T,G r1 o H r2 g3,True,,3,True,G r1 o H r2 g3,24,True,2,5,3,5:1
+T,G r1 o H r2 n,True,,3,False,G r1 o H r2 n,23,True,2,4,3,4:1 5:1
+T,G r1 o H g3 r3,True,,3,False,G r1 o H g3 r3,23,True,2,5,3,5:1
+T,G r1 o H g3 n,True,,3,False,G r1 o H g3 n,23,True,2,6,4,6:1
+T,G r1 o g3 r3 n,True,,2,True,G r1 o g3 r3 n,24,True,3,5,4,5:1 6:2 7:1
+T,G o H r2 g3 r3,True,,3,True,G o H r2 g3 r3,24,True,2,4,3,4:1 5:1
+T,G o H r2 g3 n,True,,3,True,G o H r2 g3 n,24,True,2,5,3,5:1
+T,G o H g3 r3 n,True,,3,False,G o H g3 r3 n,23,True,2,5,3,5:1
+T,G r1 o H r2 g3 r3,True,,3,True,G r1 o H r2 g3 r3,24,True,2,4,3,4:1 5:1
+T,G r1 o H r2 g3 n,True,,3,True,G r1 o H r2 g3 n,24,True,2,5,3,5:1
+T,G r1 o H g3 r3 n,True,,3,False,G r1 o H g3 r3 n,23,True,2,5,3,5:1
+T,G o H r2 g3 r3 n,True,,3,True,G o H r2 g3 r3 n,24,True,2,4,3,4:1 5:1
+T,G r1 o H r2 g3 r3 n,True,,3,True,G r1 o H r2 g3 r3 n,24,True,2,4,3,4:1 5:1
+S,∅,True,,1,False,∅,22,True,2,2,0,2:1
+S,G,True,,2,False,G,22,True,3,5,3,5:1 6:1
+S,o,True,,1,False,∅,22,True,2,2,0,2:1
+S,g3,True,,1,True,g3,23,True,2,3,1,3:1
+S,n,True,,1,False,∅,22,True,2,2,0,2:1
+S,G r1,True,,2,False,G r1,22,True,3,4,3,4:1 5:2 6:1
+S,G o,True,,2,False,G o,22,True,3,6,3,6:1
+S,G g3,True,,2,True,G g3,23,True,3,6,4,6:1 7:1
+S,G n,True,,2,False,G n,22,True,3,5,3,5:1 6:1
+S,o g3,True,,1,True,g3,23,True,2,3,1,3:1
+S,o n,True,,1,False,∅,22,True,2,2,0,2:1
+S,g3 r3,True,,1,True,g3 r3,23,True,2,2,1,2:1 3:1
+S,g3 n,True,,1,True,g3,23,True,2,3,1,3:1
+S,G r1 o,True,,2,False,G r1 o,22,True,3,5,3,5:1 6:1
+S,G r1 g3,True,,2,True,G r1 g3,23,True,3,5,4,5:1 6:2 7:1
+S,G r1 n,True,,2,False,G r1 n,22,True,3,4,3,4:1 5:2 6:1
+S,G o H,True,,3,False,G o H,22,True,1,4,3,4:1
+S,G o g3,True,,2,True,G o g3,23,True,3,7,4,7:1
+S,G o n,True,,2,False,G o n,22,True,3,6,3,6:1
+S,G g3 r3,True,,2,True,G g3 r3,23,True,3,5,4,5:1 6:2 7:1
+S,G g3 n,True,,2,True,G g3 n,23,True,3,6,4,6:1 7:1
+S,o g3 r3,True,,1,True,g3 r3,23,True,2,2,1,2:1 3:1
+S,o g3 n,True,,1,True,g3,23,True,2,3,1,3:1
+S,g3 r3 n,True,,1,True,g3 r3,23,True,2,2,1,2:1 3:1
+S,G r1 o H,True,,3,False,G r1 o H,22,True,1,4,3,4:1
+S,G r1 o g3,True,,2,True,G r1 o g3,23,True,3,6,4,6:1 7:1
+S,G r1 o n,True,,2,False,G r1 o n,22,True,3,5,3,5:1 6:1
+S,G r1 g3 r3,True,,2,True,G r1 g3 r3,23,True,3,4,4,4:1 5:3 6:3 7:1
+S,G r1 g3 n,True,,2,True,G r1 g3 n,23,True,3,5,4,5:1 6:2 7:1
+S,G o H g3,True,,3,False,G o H g3,22,True,1,5,4,5:1
+S,G o H n,True,,3,False,G o H n,22,True,1,4,3,4:1
+S,G o g3 r3,True,,2,True,G o g3 r3,23,True,3,6,4,6:1 7:1
+S,G o g3 n,True,,2,True,G o g3 n,23,True,3,7,4,7:1
+S,G g3 r3 n,True,,2,True,G g3 r3 n,23,True,3,5,4,5:1 6:2 7:1
+S,o g3 r3 n,True,,1,True,g3 r3,23,True,2,2,1,2:1 3:1
+S,G r1 o H g3,True,,3,False,G r1 o H g3,22,True,1,5,4,5:1
+S,G r1 o H n,True,,3,False,G r1 o H n,22,True,1,4,3,4:1
+S,G r1 o g3 r3,True,,2,True,G r1 o g3 r3,23,True,3,5,4,5:1 6:2 7:1
+S,G r1 o g3 n,True,,2,True,G r1 o g3 n,23,True,3,6,4,6:1 7:1
+S,G r1 g3 r3 n,True,,2,True,G r1 g3 r3 n,23,True,3,4,4,4:1 5:3 6:3 7:1
+S,G o H g3 r3,True,,3,False,G o H g3 r3,22,True,1,4,3,4:1
+S,G o H g3 n,True,,3,False,G o H g3 n,22,True,1,5,4,5:1
+S,G o g3 r3 n,True,,2,True,G o g3 r3 n,23,True,3,6,4,6:1 7:1
+S,G r1 o H g3 r3,True,,3,False,G r1 o H g3 r3,22,True,1,4,3,4:1
+S,G r1 o H g3 n,True,,3,False,G r1 o H g3 n,22,True,1,5,4,5:1
+S,G r1 o g3 r3 n,True,,2,True,G r1 o g3 r3 n,23,True,3,5,4,5:1 6:2 7:1
+S,G o H g3 r3 n,True,,3,False,G o H g3 r3 n,22,True,1,4,3,4:1
+S,G r1 o H g3 r3 n,True,,3,False,G r1 o H g3 r3 n,22,True,1,4,3,4:1

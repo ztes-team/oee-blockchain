@@ -1,0 +1,6 @@
+{
+  "note": "[ω] the next version of the terms: G with terms 2, then H with terms 3; ⊥ afterwards",
+  "inputs": {"context": ["terms"]},
+  "returns": "Terms",
+  "body": {"result": "VERSIONS[len(terms)] if len(terms) < 2 else None"}
+}

@@ -1,0 +1,5 @@
+{
+  "note": "[τ] o: the objection of the second party, once",
+  "inputs": {"context": ["objections"], "candidate": {"name": "w", "type": "Objection"}},
+  "body": {"result": "len(objections) == 0 and w == OBJECTION"}
+}
