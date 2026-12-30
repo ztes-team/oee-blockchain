@@ -2,7 +2,8 @@
 
 ## Unreleased
 
-* The repository follows EN 0.9.7 of the article. The article now opens with its motivation, subject and aim, and each part
+* The repository follows EN 0.9.8 of the article, a shortened text with the same statements, numbers, tables and formulas.
+  Appendix A defines the standard instance once and refers to it in each construction. Since EN 0.9.7 the article opens with its motivation, subject and aim, and each part
   states which of the three questions it answers. Lemma 7 extends the event and message minima to changing rules when no known
   relation connects a change of the rule with a data event. [`checks/examples/changing_rule.py`](checks/examples/changing_rule.py)
   tests it on every instance with one rule change and up to two data events and on a sample of larger ones. No other statement

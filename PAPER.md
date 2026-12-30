@@ -1,6 +1,6 @@
 # The article and this repository
 
-The article *Event Order and the Cost of Auditing Decisions under Evolving Rules* (manuscript EN 0.9.7)
+The article *Event Order and the Cost of Auditing Decisions under Evolving Rules* (manuscript EN 0.9.8)
 contains the definitions, statements and proofs. The [companion](supplement/README.md) contains the payment
 applications, the extensions of the model and the tables of notation. This repository holds the programs, the data
 and the [elaborations](elaborations/README.md), with the complete tables and single cases. This page connects the
@@ -22,7 +22,7 @@ Archived programs, registered designs and recorded cases keep the numbers of ear
 | §7, Appendix A.7 | sets of costs, minimum event counts, changing rules (Lemma 7) and message counts; Tables 4 and 5, Figures [3](elaborations/figures/figure-3-sets-of-costs.svg) and [4](elaborations/figures/figure-4-cycles.svg) | [Elaboration 8](elaborations/08-sets-of-costs.md), the [full-interval construction](elaborations/full-interval.md) and the [profile note](supplement/profiles.md) |
 | §8, Appendix A.8 | complexity | [Elaboration 10](checks/review-v1.31/README.md), the [comparison proof](checks/en-0.9/comparison-proof.md) and the [governance adjustment](supplement/governance_dp.py); companion Table S18 |
 | §9 | §9.1 draws the consequences for communication under disclosure limits; §9.2 compares the theorems with the closest earlier results | companion S5; [Elaboration 13](experiments/purpose-limitation/README.md); [comparison with Li (2026)](checks/en-0.9.2/fixed-branch.md) and the [encoding after Gamba et al.](elaborations/proof-notes.md#11-both-stages-as-one-optimization-problem) for §9.2 |
-| Appendix A | the proofs | the [notes to the proofs](elaborations/proof-notes.md): remarks and examples, a construction of linear size for Theorem 7 |
+| Appendix A | the conventions for constructions and the proofs | the [notes to the proofs](elaborations/proof-notes.md): remarks and examples, a construction of linear size for Theorem 7 |
 
 ## By section of the companion
 
