@@ -1,0 +1,5 @@
+{
+  "note": "[τ] d2: d1, and both kinds of record complete",
+  "inputs": {"context": ["settlements", "readings_1", "readings_2", "consents_1", "consents_2", "closings_reading", "closings_consent"], "candidate": {"name": "w", "type": "Order"}},
+  "body": {"result": "signed(w, BALANCE, settlements) and complete(closings_reading, readings_1, readings_2) and complete(closings_consent, consents_1, consents_2)"}
+}

@@ -106,7 +106,9 @@ Four required events are the cells of a 2 × 2 matrix; each cell precedes the co
 column. All eight events are before D. The verdict asks for the four cells, the contract requires the cells and both
 columns, and the comparisons of the rows are permitted too. Of the 256 sets of comparisons over 47 ideals,
 the two minimum certificates for Q are the two columns and the two rows. The columns also certify B; the rows need two more.
-The total is two or four and never three.
+The total is two or four and never three. In §7.2 of the article the cells are the readings and consents of two metering devices,
+the columns are the closings of the two kinds and the rows the receipts of the two devices.
+[Elaboration 17](../experiments/settlement-on-ztes/README.md) executes this settlement on ZTES Minimal with a change of the rule.
 
 ## Shortest messages at the minimum event count
 

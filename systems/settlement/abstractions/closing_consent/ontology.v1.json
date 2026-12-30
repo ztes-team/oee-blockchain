@@ -1,0 +1,6 @@
+{
+  "note": "[ω] the closing of the consents; ⊥ before both records are there and afterwards",
+  "inputs": {"context": ["closings_consent", "consents_1", "consents_2"]},
+  "returns": "Summary",
+  "body": {"result": "{'of': 'consents', 'period': PERIOD, 'records': consents_1 + consents_2} if len(closings_consent) == 0 and len(consents_1) == 1 and len(consents_2) == 1 else None"}
+}

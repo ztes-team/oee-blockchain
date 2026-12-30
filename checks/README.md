@@ -11,8 +11,10 @@ reported counts. All inputs are synthetic.
 `python checks/examples/notes.py` does the same for the [notes to the proofs](../elaborations/proof-notes.md)
 ([table](examples/notes.txt)), and `python checks/examples/changing_rule.py` tests Lemma 7 on changing rules
 ([table](examples/changing_rule.txt)). `python checks/examples/appendix.py` builds the constructions of Appendix A from their
-wording, finds all shortest certificates and compares the costs with the proofs ([table](examples/appendix.txt)). `python checks/examples/table6.py` derives Table 6 from the stored results of
-[study X28](../experiments/fabric-read-set/README.md) ([table](examples/table6.txt)).
+wording, finds all shortest certificates and compares the costs with the proofs ([table](examples/appendix.txt)). `python checks/examples/table6.py` derives
+Table 6 from the stored executions on ZTES Minimal ([X29](../experiments/consent-on-ztes/README.md), [X30](../experiments/settlement-on-ztes/README.md)
+and the [second transfer](../elaborations/09-executed-on-ztes.md)) and from the recorded Fabric ledgers with [study X28](../experiments/fabric-read-set/README.md).
+It stops if the two platforms disagree on a cost ([table](examples/table6.txt)).
 
 ## English manuscript EN 0.9.2
 

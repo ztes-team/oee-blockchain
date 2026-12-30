@@ -1,0 +1,95 @@
+cut,activation,activated_by,admitted,basis,cut_as_chosen,others_admitted,events,replayed
+∅,d1,initial,True,∅,True,True,31,True
+governor,d2,governor,False,governor,True,True,30,True
+reading_1,d1,initial,True,∅,True,True,31,True
+consent_1,d1,initial,True,∅,True,True,31,True
+reading_2,d1,initial,True,∅,True,True,31,True
+consent_2,d1,initial,True,∅,True,True,31,True
+governor reading_1,d2,governor,False,governor reading_1,True,True,30,True
+governor consent_1,d2,governor,False,governor consent_1,True,True,30,True
+governor reading_2,d2,governor,False,governor reading_2,True,True,30,True
+governor consent_2,d2,governor,False,governor consent_2,True,True,30,True
+reading_1 consent_1,d1,initial,True,∅,True,True,31,True
+reading_1 reading_2,d1,initial,True,∅,True,True,31,True
+reading_1 consent_2,d1,initial,True,∅,True,True,31,True
+consent_1 reading_2,d1,initial,True,∅,True,True,31,True
+consent_1 consent_2,d1,initial,True,∅,True,True,31,True
+reading_2 consent_2,d1,initial,True,∅,True,True,31,True
+governor reading_1 consent_1,d2,governor,False,governor reading_1 consent_1,True,True,30,True
+governor reading_1 reading_2,d2,governor,False,governor reading_1 reading_2,True,True,30,True
+governor reading_1 consent_2,d2,governor,False,governor reading_1 consent_2,True,True,30,True
+governor consent_1 reading_2,d2,governor,False,governor consent_1 reading_2,True,True,30,True
+governor consent_1 consent_2,d2,governor,False,governor consent_1 consent_2,True,True,30,True
+governor reading_2 consent_2,d2,governor,False,governor reading_2 consent_2,True,True,30,True
+reading_1 consent_1 reading_2,d1,initial,True,∅,True,True,31,True
+reading_1 consent_1 consent_2,d1,initial,True,∅,True,True,31,True
+reading_1 consent_1 receipt_1,d1,initial,True,∅,True,True,31,True
+reading_1 reading_2 consent_2,d1,initial,True,∅,True,True,31,True
+reading_1 reading_2 closing_reading,d1,initial,True,∅,True,True,31,True
+consent_1 reading_2 consent_2,d1,initial,True,∅,True,True,31,True
+consent_1 consent_2 closing_consent,d1,initial,True,∅,True,True,31,True
+reading_2 consent_2 receipt_2,d1,initial,True,∅,True,True,31,True
+governor reading_1 consent_1 reading_2,d2,governor,False,governor reading_1 consent_1 reading_2,True,True,30,True
+governor reading_1 consent_1 consent_2,d2,governor,False,governor reading_1 consent_1 consent_2,True,True,30,True
+governor reading_1 consent_1 receipt_1,d2,governor,False,governor reading_1 consent_1,True,True,30,True
+governor reading_1 reading_2 consent_2,d2,governor,False,governor reading_1 reading_2 consent_2,True,True,30,True
+governor reading_1 reading_2 closing_reading,d2,governor,False,governor reading_1 reading_2 closing_reading,True,True,30,True
+governor consent_1 reading_2 consent_2,d2,governor,False,governor consent_1 reading_2 consent_2,True,True,30,True
+governor consent_1 consent_2 closing_consent,d2,governor,False,governor consent_1 consent_2 closing_consent,True,True,30,True
+governor reading_2 consent_2 receipt_2,d2,governor,False,governor reading_2 consent_2,True,True,30,True
+reading_1 consent_1 reading_2 consent_2,d1,initial,True,∅,True,True,31,True
+reading_1 consent_1 reading_2 receipt_1,d1,initial,True,∅,True,True,31,True
+reading_1 consent_1 reading_2 closing_reading,d1,initial,True,∅,True,True,31,True
+reading_1 consent_1 consent_2 receipt_1,d1,initial,True,∅,True,True,31,True
+reading_1 consent_1 consent_2 closing_consent,d1,initial,True,∅,True,True,31,True
+reading_1 reading_2 consent_2 receipt_2,d1,initial,True,∅,True,True,31,True
+reading_1 reading_2 consent_2 closing_reading,d1,initial,True,∅,True,True,31,True
+consent_1 reading_2 consent_2 receipt_2,d1,initial,True,∅,True,True,31,True
+consent_1 reading_2 consent_2 closing_consent,d1,initial,True,∅,True,True,31,True
+governor reading_1 consent_1 reading_2 consent_2,d2,governor,True,governor reading_1 consent_1 reading_2 consent_2,True,True,31,True
+governor reading_1 consent_1 reading_2 receipt_1,d2,governor,False,governor reading_1 consent_1 reading_2,True,True,30,True
+governor reading_1 consent_1 reading_2 closing_reading,d2,governor,False,governor reading_1 consent_1 reading_2 closing_reading,True,True,30,True
+governor reading_1 consent_1 consent_2 receipt_1,d2,governor,False,governor reading_1 consent_1 consent_2,True,True,30,True
+governor reading_1 consent_1 consent_2 closing_consent,d2,governor,False,governor reading_1 consent_1 consent_2 closing_consent,True,True,30,True
+governor reading_1 reading_2 consent_2 receipt_2,d2,governor,False,governor reading_1 reading_2 consent_2,True,True,30,True
+governor reading_1 reading_2 consent_2 closing_reading,d2,governor,False,governor reading_1 reading_2 consent_2 closing_reading,True,True,30,True
+governor consent_1 reading_2 consent_2 receipt_2,d2,governor,False,governor consent_1 reading_2 consent_2,True,True,30,True
+governor consent_1 reading_2 consent_2 closing_consent,d2,governor,False,governor consent_1 reading_2 consent_2 closing_consent,True,True,30,True
+reading_1 consent_1 reading_2 consent_2 receipt_1,d1,initial,True,∅,True,True,31,True
+reading_1 consent_1 reading_2 consent_2 receipt_2,d1,initial,True,∅,True,True,31,True
+reading_1 consent_1 reading_2 consent_2 closing_reading,d1,initial,True,∅,True,True,31,True
+reading_1 consent_1 reading_2 consent_2 closing_consent,d1,initial,True,∅,True,True,31,True
+reading_1 consent_1 reading_2 receipt_1 closing_reading,d1,initial,True,∅,True,True,31,True
+reading_1 consent_1 consent_2 receipt_1 closing_consent,d1,initial,True,∅,True,True,31,True
+reading_1 reading_2 consent_2 receipt_2 closing_reading,d1,initial,True,∅,True,True,31,True
+consent_1 reading_2 consent_2 receipt_2 closing_consent,d1,initial,True,∅,True,True,31,True
+governor reading_1 consent_1 reading_2 consent_2 receipt_1,d2,governor,True,governor reading_1 consent_1 reading_2 consent_2,True,True,31,True
+governor reading_1 consent_1 reading_2 consent_2 receipt_2,d2,governor,True,governor reading_1 consent_1 reading_2 consent_2,True,True,31,True
+governor reading_1 consent_1 reading_2 consent_2 closing_reading,d2,governor,True,governor reading_1 consent_1 reading_2 consent_2 closing_reading,True,True,31,True
+governor reading_1 consent_1 reading_2 consent_2 closing_consent,d2,governor,True,governor reading_1 consent_1 reading_2 consent_2 closing_consent,True,True,31,True
+governor reading_1 consent_1 reading_2 receipt_1 closing_reading,d2,governor,False,governor reading_1 consent_1 reading_2 closing_reading,True,True,30,True
+governor reading_1 consent_1 consent_2 receipt_1 closing_consent,d2,governor,False,governor reading_1 consent_1 consent_2 closing_consent,True,True,30,True
+governor reading_1 reading_2 consent_2 receipt_2 closing_reading,d2,governor,False,governor reading_1 reading_2 consent_2 closing_reading,True,True,30,True
+governor consent_1 reading_2 consent_2 receipt_2 closing_consent,d2,governor,False,governor consent_1 reading_2 consent_2 closing_consent,True,True,30,True
+reading_1 consent_1 reading_2 consent_2 receipt_1 receipt_2,d1,initial,True,∅,True,True,31,True
+reading_1 consent_1 reading_2 consent_2 receipt_1 closing_reading,d1,initial,True,∅,True,True,31,True
+reading_1 consent_1 reading_2 consent_2 receipt_1 closing_consent,d1,initial,True,∅,True,True,31,True
+reading_1 consent_1 reading_2 consent_2 receipt_2 closing_reading,d1,initial,True,∅,True,True,31,True
+reading_1 consent_1 reading_2 consent_2 receipt_2 closing_consent,d1,initial,True,∅,True,True,31,True
+reading_1 consent_1 reading_2 consent_2 closing_reading closing_consent,d1,initial,True,∅,True,True,31,True
+governor reading_1 consent_1 reading_2 consent_2 receipt_1 receipt_2,d2,governor,True,governor reading_1 consent_1 reading_2 consent_2,True,True,31,True
+governor reading_1 consent_1 reading_2 consent_2 receipt_1 closing_reading,d2,governor,True,governor reading_1 consent_1 reading_2 consent_2 closing_reading,True,True,31,True
+governor reading_1 consent_1 reading_2 consent_2 receipt_1 closing_consent,d2,governor,True,governor reading_1 consent_1 reading_2 consent_2 closing_consent,True,True,31,True
+governor reading_1 consent_1 reading_2 consent_2 receipt_2 closing_reading,d2,governor,True,governor reading_1 consent_1 reading_2 consent_2 closing_reading,True,True,31,True
+governor reading_1 consent_1 reading_2 consent_2 receipt_2 closing_consent,d2,governor,True,governor reading_1 consent_1 reading_2 consent_2 closing_consent,True,True,31,True
+governor reading_1 consent_1 reading_2 consent_2 closing_reading closing_consent,d2,governor,True,governor reading_1 consent_1 reading_2 consent_2 closing_reading closing_consent,True,True,31,True
+reading_1 consent_1 reading_2 consent_2 receipt_1 receipt_2 closing_reading,d1,initial,True,∅,True,True,31,True
+reading_1 consent_1 reading_2 consent_2 receipt_1 receipt_2 closing_consent,d1,initial,True,∅,True,True,31,True
+reading_1 consent_1 reading_2 consent_2 receipt_1 closing_reading closing_consent,d1,initial,True,∅,True,True,31,True
+reading_1 consent_1 reading_2 consent_2 receipt_2 closing_reading closing_consent,d1,initial,True,∅,True,True,31,True
+governor reading_1 consent_1 reading_2 consent_2 receipt_1 receipt_2 closing_reading,d2,governor,True,governor reading_1 consent_1 reading_2 consent_2 closing_reading,True,True,31,True
+governor reading_1 consent_1 reading_2 consent_2 receipt_1 receipt_2 closing_consent,d2,governor,True,governor reading_1 consent_1 reading_2 consent_2 closing_consent,True,True,31,True
+governor reading_1 consent_1 reading_2 consent_2 receipt_1 closing_reading closing_consent,d2,governor,True,governor reading_1 consent_1 reading_2 consent_2 closing_reading closing_consent,True,True,31,True
+governor reading_1 consent_1 reading_2 consent_2 receipt_2 closing_reading closing_consent,d2,governor,True,governor reading_1 consent_1 reading_2 consent_2 closing_reading closing_consent,True,True,31,True
+reading_1 consent_1 reading_2 consent_2 receipt_1 receipt_2 closing_reading closing_consent,d1,initial,True,∅,True,True,31,True
+governor reading_1 consent_1 reading_2 consent_2 receipt_1 receipt_2 closing_reading closing_consent,d2,governor,True,governor reading_1 consent_1 reading_2 consent_2 closing_reading closing_consent,True,True,31,True

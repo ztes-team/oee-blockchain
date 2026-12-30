@@ -1,6 +1,6 @@
 # The article and this repository
 
-The article *Event Order and the Cost of Auditing Decisions under Evolving Rules* (manuscript EN 0.9.12)
+The article *Event Order and the Cost of Auditing Decisions under Evolving Rules* (manuscript EN 0.9.13)
 contains the definitions, statements and proofs. The [companion](supplement/README.md) contains the payment
 applications, the extensions of the model and the tables of notation. This repository holds the programs, the data
 and the [elaborations](elaborations/README.md), with the complete tables and single cases. This page connects the
@@ -15,13 +15,13 @@ Archived programs, registered designs and recorded cases keep the numbers of ear
 |---|---|---|
 | §1 | the motivation, subject, aim and three questions; the scope on a ledger (§1.2) and the main results; Table 1, [Figure 1](elaborations/figures/figure-1-two-histories.svg) | Fabric case C1 in [Elaboration 12](fabric/README.md) |
 | §2 | the state of the art; Table 2 | text only |
-| §3 | the model: admission, deterministic replay, the debit contract and the extract (§3.1), H1–H5 (Table 3), the basis, certificates and their cost | companion S1, S7 and S8; [Elaboration 3](elaborations/03-additional-knowledge.md) for §3.5; [Elaboration 11](systems/debit-rule-change/DESIGN.md) for §3.1 |
+| §3 | the model: admission, deterministic replay, the debit contract and the extract (§3.1), H1–H5 (Table 3), the basis, certificates and their cost; ZTES as the research mechanism (§3.6) | companion S1, S3, S7 and S8; [Elaboration 3](elaborations/03-additional-knowledge.md) for §3.5; [Elaboration 11](systems/debit-rule-change/DESIGN.md) for §3.1; [Elaborations 9](elaborations/09-executed-on-ztes.md), [16](experiments/consent-on-ztes/README.md) and [17](experiments/settlement-on-ztes/README.md) for the executions of §3.6 |
 | §4 | when a certificate for Q identifies the basis | [Elaborations 5](elaborations/05-change-of-rule.md) and [6](elaborations/06-least-proof-and-criteria.md) |
 | §5, Appendices A.1–A.4 | the boundary of an audit certificate and deterministic replay from it (Corollary 3); [Figure 2](elaborations/figures/figure-2-boundaries.svg) | [Elaborations 2](elaborations/02-outcome-and-history.md) and [6](elaborations/06-least-proof-and-criteria.md) |
 | §6, Appendices A.5, A.6 | the cost of retaining a certificate, its sharp bounds, confirmed admission | [Elaborations 6](elaborations/06-least-proof-and-criteria.md) and [7](elaborations/07-two-step-cost.md) |
-| §7, Appendix A.7 | sets of costs, minimum event counts, changing rules (Lemma 7) and message counts; Tables 4 and 5, Figures [3](elaborations/figures/figure-3-sets-of-costs.svg) and [4](elaborations/figures/figure-4-cycles.svg) | [Elaboration 8](elaborations/08-sets-of-costs.md), the [full-interval construction](elaborations/full-interval.md) and the [profile note](supplement/profiles.md) |
+| §7, Appendix A.7 | sets of costs, minimum event counts, changing rules (Lemma 7) and message counts; Tables 4 and 5, Figures [3](elaborations/figures/figure-3-sets-of-costs.svg) and [4](elaborations/figures/figure-4-cycles.svg) | [Elaboration 8](elaborations/08-sets-of-costs.md), [Elaboration 17](experiments/settlement-on-ztes/README.md) for the settlement of §7.2, the [full-interval construction](elaborations/full-interval.md) and the [profile note](supplement/profiles.md) |
 | §8, Appendix A.8 | complexity | [Elaboration 10](checks/review-v1.31/README.md), the [comparison proof](checks/en-0.9/comparison-proof.md) and the [governance adjustment](supplement/governance_dp.py); companion Table S18 |
-| §9 | §9.1 draws the consequences for communication under disclosure limits and gives the measurements on Hyperledger Fabric ([Table 6](checks/examples/table6.txt), [study X28](experiments/fabric-read-set/README.md)); §9.2 compares the theorems with the closest earlier results | companion S5; [Elaboration 13](experiments/purpose-limitation/README.md); [comparison with Li (2026)](checks/en-0.9.2/fixed-branch.md) and the [encoding after Gamba et al.](elaborations/proof-notes.md#11-both-stages-as-one-optimization-problem) for §9.2 |
+| §9 | §9.1 draws the consequences for communication under disclosure limits and gives the costs of the executions on ZTES, with Hyperledger Fabric as an illustration ([Table 6](checks/examples/table6.txt), [study X28](experiments/fabric-read-set/README.md)); §9.2 compares the theorems with the closest earlier results | companion S5; [Elaboration 13](experiments/purpose-limitation/README.md); [comparison with Li (2026)](checks/en-0.9.2/fixed-branch.md) and the [encoding after Gamba et al.](elaborations/proof-notes.md#11-both-stages-as-one-optimization-problem) for §9.2 |
 | Appendix A | the conventions for constructions and the proofs | the [notes to the proofs](elaborations/proof-notes.md): remarks and examples, a construction of linear size for Theorem 7 |
 
 The article relies on the companion in these places.
@@ -38,7 +38,7 @@ The article relies on the companion in these places.
 |---|---|---|
 | S1 | verifying a debit under an evolving contract; Corollary 3 in the notation of the base paper, Table S4 | [Elaboration 11](systems/debit-rule-change/DESIGN.md); Fabric case C5 |
 | S2 | the payment model, Tables S5–S7 | [Elaborations 1](elaborations/01-payment-model.md)–[5](elaborations/05-change-of-rule.md) and [16](experiments/consent-on-ztes/README.md); Fabric cases C2 and C3 |
-| S3 | executions on ZTES Minimal, Tables S8–S10, Propositions 10 and 10′ | [Elaborations 9](elaborations/09-executed-on-ztes.md) and [11](systems/debit-rule-change/DESIGN.md); the registered study [X4](experiments/order-evidence/README.md); Fabric cases C4 and C6 |
+| S3 | executions on ZTES Minimal, Tables S8–S10, Propositions 10 and 10′ | [Elaborations 9](elaborations/09-executed-on-ztes.md), [11](systems/debit-rule-change/DESIGN.md) and [17](experiments/settlement-on-ztes/README.md) (S3.7); the registered study [X4](experiments/order-evidence/README.md); Fabric cases C4 and C6 |
 | S4 | executions on Hyperledger Fabric, Table S11 | [Elaborations 12](fabric/README.md) with the [reviewer's guide](fabric/REVIEWING.md), [14](experiments/fabric-disclosure/README.md) and [15](experiments/fabric-read-set/README.md) |
 | S5 | scope, limitations and extensions, Table S12, Propositions 11–15 | [Elaborations 10](checks/review-v1.31/README.md) and [13](experiments/purpose-limitation/README.md); the [cold-chain probe](experiments/cold-chain/README.md) is a small example outside payments and outside the article |
 | S6 | elaborations, programs and domains, Tables S13, S14 and S14A | [Checks](checks/README.md), [validation record](checks/VERIFICATION.md) |
@@ -57,7 +57,7 @@ guides specify. The small examples of §§4.3, 5.1, 6.1, 7.3, 7.5 and A.7.3 are 
 | Statement | Programs |
 |---|---|
 | Theorems 1 and 3, Lemma 3 | `audit` |
-| Corollary 3 | no separate program; it follows from Theorem 1, Lemma 2 and the requirements R1 and R2 of the base paper |
+| Corollary 3 | no separate program; it follows from Theorem 1, Lemma 2 and the requirements R1 and R2 (§3.1); R2 is checked on every record of studies X29 and X30 |
 | Theorem 2, Propositions 1–3, Corollary 2 | `criteria`, `evidence`, `extensions`, `bounds` |
 | Proposition 4, Lemma 4 | `evidence`, `extensions`; for §5.3 also [`checks/en-0.9.2/verify.py`](checks/en-0.9.2/verify.py) |
 | Propositions 5 and 6 | `extensions`, `bounds` |
@@ -68,7 +68,7 @@ guides specify. The small examples of §§4.3, 5.1, 6.1, 7.3, 7.5 and A.7.3 are 
 | Theorem 7, Propositions 8′, 9 and 9′, Lemma 5 | `cost_sets`, `audit7`, `audit9` |
 | Theorems 7′ and 7″ | `recheck`\*, `checks`\*, `two_blocks`\*, `parity`\*, `families`\* |
 | Theorems 7A and 7B | `three`\*, `boolean`\*, `grid`\*, `finite`\*, `verify7b`\* |
-| Lemma 7 | [`checks/examples/changing_rule.py`](checks/examples/changing_rule.py) |
+| Lemma 7 | [`checks/examples/changing_rule.py`](checks/examples/changing_rule.py); the settlement with and without an open change of the rule in [study X30](experiments/settlement-on-ztes/README.md) |
 | Theorem 7C, Lemma 6 | `python checks/en-0.9/verify.py --interval`; the 81 families of §7.6 by [`checks/en-0.9.2/verify.py`](checks/en-0.9.2/verify.py) |
 | Theorem 8(a)–(e), Theorem 9(A) and (B) | [`checks/review-v1.31`](checks/review-v1.31/README.md), [`review-v1.35`](checks/review-v1.35/README.md) and [`review-v1.38`](checks/review-v1.38/README.md); 8(d) with governance by [`supplement/governance_dp.py`](supplement/governance_dp.py) |
 | Proposition 9″, Theorem 9(C) | `recheck`\* |

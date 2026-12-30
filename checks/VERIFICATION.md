@@ -132,6 +132,7 @@ python experiments/purpose-limitation/run.py --check
 python experiments/fabric-disclosure/run.py --check
 python experiments/fabric-read-set/run.py --check
 python experiments/consent-on-ztes/run.py --check
+python experiments/settlement-on-ztes/run.py --check
 python experiments/cold-chain/check.py --ztes .ztes-minimal
 ```
 
@@ -141,6 +142,7 @@ their stored results. In the cold-chain study, all 26 regenerated records agreed
 with the stored records and all 26 replayed. The [execution log](runs/studies.txt)
 includes these outcomes. The read-set study X28 qualifies the disclosure estimates
 from X25. The two studies differ in the fields available to the verifier.
+Study X30 was added for EN 0.9.13, after that log. Its 94 executions give the five registered values, and `--check` agrees.
 
 ## Recorded Fabric data
 

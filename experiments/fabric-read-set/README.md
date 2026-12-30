@@ -1,6 +1,6 @@
 # What the block of the decision itself discloses on Fabric (X28)
 
-*Elaboration 15, behind Table 6 of the article and companion §S4. [All elaborations](../../elaborations/README.md).*
+*Elaboration 15, behind the block columns of Table 6 of the article and companion §S4. [All elaborations](../../elaborations/README.md).*
 
 On Hyperledger Fabric the evidence is made of blocks, and the block of the decision D is always one of them.
 That block also holds the read set of D: every key it read, with the block and index of the transaction

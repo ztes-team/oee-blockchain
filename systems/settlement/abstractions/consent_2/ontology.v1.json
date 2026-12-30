@@ -1,0 +1,6 @@
+{
+  "note": "[ω] the consent of device 2; ⊥ once it is recorded",
+  "inputs": {"context": ["consents_2"]},
+  "returns": "Record",
+  "body": {"result": "{'device': 2, 'kind': 'consent', 'period': PERIOD, 'value': 1} if len(consents_2) == 0 else None"}
+}

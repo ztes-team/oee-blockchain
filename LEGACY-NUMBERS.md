@@ -18,6 +18,9 @@ became S5, Appendix B became S6, Appendix C became S7 and Appendix D became S8. 
 
 Statements, tables, figures and equations keep their numbers. Some sections moved in EN 0.9.4. Lemma 7 (§7.3) is new in EN 0.9.7.
 Corollary 3 moved from S1 of the companion to §5.2 of the article in EN 0.9.12 and keeps its number.
+§3.6 and companion §S3.7 are new in EN 0.9.13. The same version gives each letter one meaning. The known predecessors and
+successors of D are P⁻ and P⁺ (before L_P and U_P), the number of shortest messages is n (before g), and in the proofs of
+Theorems 7′–7B the private positions are Ξ and the auxiliary signs number ξ (before H and h). Programs and earlier guides keep the old letters.
 
 | EN 0.9–0.9.3 | since EN 0.9.4 |
 |---|---|

@@ -1,0 +1,5 @@
+{
+  "note": "[τ] the receipt of device 1, once both records are there",
+  "inputs": {"context": ["receipts_1", "readings_1", "consents_1"], "candidate": {"name": "w", "type": "Summary"}},
+  "body": {"result": "len(receipts_1) == 0 and len(readings_1) == 1 and len(consents_1) == 1 and w == {'of': 'device 1', 'period': PERIOD, 'records': readings_1 + consents_1}"}
+}

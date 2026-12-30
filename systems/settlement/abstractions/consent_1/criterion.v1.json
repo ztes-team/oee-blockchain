@@ -1,0 +1,5 @@
+{
+  "note": "[τ] the consent of device 1 for the period, once",
+  "inputs": {"context": ["consents_1"], "candidate": {"name": "w", "type": "Record"}},
+  "body": {"result": "len(consents_1) == 0 and w == {'device': 1, 'kind': 'consent', 'period': PERIOD, 'value': 1}"}
+}

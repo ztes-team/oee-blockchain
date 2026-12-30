@@ -1,0 +1,6 @@
+{
+  "note": "[ω] the closing of the readings; ⊥ before both records are there and afterwards",
+  "inputs": {"context": ["closings_reading", "readings_1", "readings_2"]},
+  "returns": "Summary",
+  "body": {"result": "{'of': 'readings', 'period': PERIOD, 'records': readings_1 + readings_2} if len(closings_reading) == 0 and len(readings_1) == 1 and len(readings_2) == 1 else None"}
+}

@@ -18,15 +18,15 @@ K(S) − b to be exactly {0, …, U}. Theorem 7′(i) gives a minimum of **b + U
 events**. All counts below are conditional on attaining that minimum. Neither
 the decision D nor a governance event is a data event.
 
-Let Γ be the family of shortest initial messages, g its size and nⱼ the number
+Let Γ be the family of shortest initial messages, n its size and nⱼ the number
 at excess j. Messages are distinct sets of actual signs. Use C for binomial
 coefficients. The two verdict classes share the same maximum.
 
 ```text
 n₀ ≥ 1 + e
 nᵤ C(U,j) ≤ nⱼ ≤ C(U,j) C(d − j,δ)       for 0 ≤ j ≤ U
-g_min = 2^U + e
-g_max = sum of C(U,j) C(d − j,δ) over 0 ≤ j ≤ U
+n_min = 2^U + e
+n_max = sum of C(U,j) C(d − j,δ) over 0 ≤ j ≤ U
 ```
 
 Here nᵤ denotes the number of messages of maximum excess U.

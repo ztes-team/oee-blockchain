@@ -2,7 +2,19 @@
 
 ## Unreleased
 
-* The repository follows EN 0.9.12 of the article. Corollary 3 on deterministic replay from an audit certificate moved from the
+* The repository follows EN 0.9.13 of the article. §3.6 presents ZTES as the research mechanism: one admission law for changes of
+  the rule and for the acts they govern, and deterministic replay of every decision. Table 6 now gives the costs of the executions on
+  ZTES Minimal, and the runs on Hyperledger Fabric stand beside them as an illustration of use in an established environment.
+  [`checks/examples/table6.py`](checks/examples/table6.py) derives both parts and stops if they disagree.
+* Study X30, registered before its program: [a settlement for two metering devices](experiments/settlement-on-ztes/README.md),
+  executed for every cut of nine events with the new system [`systems/settlement`](systems/settlement/DESIGN.md). It replaces the abstract
+  array of §7.2 by a natural example whose audits cost three and five comparisons, never four.
+* Following an independent review, the article states early that only the order of known events is priced, gives the condition
+  d ≤ b − γ for changing rules and the attainment of the minima, and derives Corollary 3 from R1 and R2 alone. §2 adds
+  the spectrum of forcing numbers of perfect matchings (Afshani, Hatami and Mahmoodian, 2004), PeerReview (2007) and tamper-evident logs (Crosby and
+  Wallach, 2009). Each letter has one meaning ([list](LEGACY-NUMBERS.md)), and nine references have complete page numbers.
+  No statement, proof or earlier number changed.
+* EN 0.9.12: Corollary 3 on deterministic replay from an audit certificate moved from the
   companion to §5.2 of the article and keeps its number. It assumes only a certificate for the basis, so H2′(Z) is not needed.
 * For EN 0.9.11 Appendix A was read line by line against its statements. No proof changed; one
   repeated paragraph in the proof of Proposition 9 is gone. [`checks/examples/appendix.py`](checks/examples/appendix.py) builds the

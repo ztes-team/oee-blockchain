@@ -1,0 +1,5 @@
+{
+  "note": "[τ] the closing of the readings, once both records are there",
+  "inputs": {"context": ["closings_reading", "readings_1", "readings_2"], "candidate": {"name": "w", "type": "Summary"}},
+  "body": {"result": "len(closings_reading) == 0 and len(readings_1) == 1 and len(readings_2) == 1 and w == {'of': 'readings', 'period': PERIOD, 'records': readings_1 + readings_2}"}
+}

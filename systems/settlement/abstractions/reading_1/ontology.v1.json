@@ -1,0 +1,6 @@
+{
+  "note": "[ω] the reading of device 1; ⊥ once it is recorded",
+  "inputs": {"context": ["readings_1"]},
+  "returns": "Record",
+  "body": {"result": "{'device': 1, 'kind': 'reading', 'period': PERIOD, 'value': METERED['1']} if len(readings_1) == 0 else None"}
+}

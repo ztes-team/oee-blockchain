@@ -1,0 +1,5 @@
+{
+  "note": "[τ] the reading of device 1 for the period, once",
+  "inputs": {"context": ["readings_1"], "candidate": {"name": "w", "type": "Record"}},
+  "body": {"result": "len(readings_1) == 0 and w == {'device': 1, 'kind': 'reading', 'period': PERIOD, 'value': METERED['1']}"}
+}

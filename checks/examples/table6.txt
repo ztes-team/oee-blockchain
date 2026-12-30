@@ -1,9 +1,11 @@
-Scenario | Runs | Goal | Comparisons only | Block numbers | Read sets | Evidence (kB) | Share of channel
-Renewal of consent | 4 | Q | 0 | 0 | 0 | 5.1 | 13%
-Renewal of consent | 4 | B | 1 | 1 | 1 | 10.0–10.1 | 25%
-Renewal of consent and change of the rule | 4 | Q | 3 | 2 | 0 | 5.1 | 11%
-Renewal of consent and change of the rule | 4 | B | 3–4 | 2 | 1 | 10.1 | 22%
-Second transfer between the same accounts | 12 | Q | 1 | 1 | 0 | 5.2–5.3 | 9%
-Second transfer between the same accounts | 12 | B | 2–3 | 1–2 | 0 | 5.2–5.3 | 9%
-Block numbers lower the cost of B in 10 of 20 executions.
-The channels have 9–15 blocks. The model gives the same costs and least certificates in every execution.
+Scenario and position of the decision | ZTES executions | Fabric runs | a | b | d | K(S) | Block numbers (Q, B) | Read sets (Q, B)
+Consent renewed under a fixed rule, grant known to precede the decision | 2 of 2 | 4 | 0 | 1 | 1 | 1 | 0, 1 | 0, 1
+Rule changed, consent renewed before the decision | 3 of 30 | 2 | 3 | 3 | 1 | 3, 4 | 2, 2 | 0, 1
+Rule changed, consent renewed after the decision | 4 of 30 | 2 | 3 | 4 | 1 | 4 | 2, 2 | 0, 1
+Second transfer, decision between the last request and its check | 62 of 168 | 4 | 1 | 3 | 2 | 3 | 1, 2 | 0, 0
+Second transfer, other positions of the decision | 106 of 168 | 8 | 1 | 2 | 1 | 2 | 1, 1–2 | 0, 0
+Second transfer, decision between the two under the scheduling rule | 30 of 136 | — | 1 | 2 | 2 | 3 | — | —
+Settlement for two devices, all nine events before the decision | 1 of 94 | — | 3 | 3 | 2 | 3, 5 | — | —
+ZTES executions: those with the decision at the stated position, of all executions of the scenario.
+Block numbers lower the cost of B in 10 of the 20 runs on Fabric.
+With read sets the evidence has 5–10 kB, 9–25% of a channel; the channels have 9–15 blocks.

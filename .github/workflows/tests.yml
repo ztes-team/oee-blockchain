@@ -40,6 +40,7 @@ jobs:
       - run: python fabric/signatures.py fabric/ledgers/cloud-2026-12-25 fabric/ledgers/testnet-2026-12-25
       - run: python experiments/fabric-read-set/run.py --check
       - run: python experiments/consent-on-ztes/run.py --check
+      - run: python experiments/settlement-on-ztes/run.py --check
       - run: python checks/review-v1.31/audit_formal.py --check
         if: matrix.python == '3.12'
       - run: python experiments/order-evidence/run.py --check

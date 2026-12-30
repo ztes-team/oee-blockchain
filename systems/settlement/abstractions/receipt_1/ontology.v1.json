@@ -1,0 +1,6 @@
+{
+  "note": "[ω] the receipt of device 1; ⊥ before both records are there and afterwards",
+  "inputs": {"context": ["receipts_1", "readings_1", "consents_1"]},
+  "returns": "Summary",
+  "body": {"result": "{'of': 'device 1', 'period': PERIOD, 'records': readings_1 + consents_1} if len(receipts_1) == 0 and len(readings_1) == 1 and len(consents_1) == 1 else None"}
+}

@@ -30,6 +30,7 @@ The [joint-profile note](../supplement/profiles.md) is a separate extension.
 | 14 | [Blocks needed for comparisons on Fabric (X25)](../experiments/fabric-disclosure/README.md) | S4 | positions, blocks and bytes without the read sets; completed and corrected by Elaboration 15 |
 | 15 | [What the decision block reveals (X28)](../experiments/fabric-read-set/README.md) | S4 | comparisons, block numbers and read sets in the 20 recorded runs |
 | 16 | [Consent on ZTES Minimal (X29)](../experiments/consent-on-ztes/README.md) | S2.6 | the payment model executed in every order, the counts from the records |
+| 17 | [A settlement on ZTES Minimal (X30)](../experiments/settlement-on-ztes/README.md) | §§3.6, 7.2, 9.1 | two shortest certificates whose audits cost three and five comparisons, executed for every cut |
 
 ## How to read them
 

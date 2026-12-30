@@ -31,11 +31,14 @@ fix = t[body:]
 ps = fix.split('\n\n'); caps = 0
 for i, p in enumerate(ps):
     if re.fullmatch(r'\\\((?:(?!\\\)).)*\\\)[.,]?', p.strip(), flags=re.S): ps[i] = '\\[' + p.strip().replace('\\(', '').replace('\\)', '') + '\\]'     # a formula on its own line
-    if re.match(r'\\textbf\{Table S?\d+\.', p.strip()): ps[i] = '\\needspace{9\\baselineskip}\n' + p; caps += 1
+    if re.match(r'\\textbf\{Table S?\d+\.', p.strip()):     # the caption stays with its table, and a short table stays on one page
+        table = ''.join(ps[i+1:i+3]); rows = table.count(' \\\\\n'); words = len(re.sub(r'\\[a-zA-Z]+|[\W_]+', ' ', table).split())
+        ps[i] = '\\needspace{%d\\baselineskip}\n' % (5 + 2*rows if rows <= 10 and words < 260 else 9) + p; caps += 1
 fix = '\n\n'.join(ps)
 fix = fix.replace('⁻¹', r'\ensuremath{^{-1}}')
 fix = re.sub(r'\\includegraphics\[[^\]]*\]', r'\\noindent\\includegraphics[width=\\linewidth]', fix)
 fix = re.sub(r'(\\noindent\\includegraphics\[[^\]]*\]\{[^}]*\})\n\n(\\textbf\{Figure .*?)(?=\n\n)', r'\\noindent\\begin{minipage}{\\linewidth}\1\\par\\smallskip \2\\end{minipage}\\par\\medskip', fix, flags=re.S)
+fix = re.sub(r'\\begin\{longtable\}.*?\\end\{longtable\}', lambda m: re.sub(r' \\\\\n(?!\\)', r' \\\\\\addlinespace[2.5pt]\n', m.group()), fix, flags=re.S)     # rows of several lines stay apart
 fix = re.sub(r'\\textbf\{(Event Order and the Cost of Auditing Decisions under Evolving\s+Rules)\}', r'{\\LARGE\\bfseries \1\\par}\\medskip', fix, count=1)
 t = t[:body] + fix
 (W/T).write_text(t)

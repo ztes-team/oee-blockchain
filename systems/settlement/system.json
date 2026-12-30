@@ -1,0 +1,45 @@
+{
+  "system": "settlement",
+  "title": "A settlement for two metering devices under a changing rule",
+  "abstractions": ["governor", "reading_1", "consent_1", "reading_2", "consent_2", "receipt_1", "receipt_2", "closing_reading", "closing_consent", "settlement"],
+  "types": {
+    "Record": {"record": {"device": "integer", "kind": "text", "period": "text", "value": "integer"}},
+    "Summary": {"record": {"of": "text", "period": "text", "records": {"list": "Record"}}},
+    "Order": {"record": {"no": "integer", "period": "text", "amount": "integer", "to": "text", "sig_owner": "boolean"}},
+    "Change": {"record": {"by": "text", "specifications": {"list": "specification"}}}
+  },
+  "constants": {
+    "BALANCE": 40,
+    "PERIOD": "2026-12",
+    "W": {"no": 1, "period": "2026-12", "amount": 30, "to": "operator", "sig_owner": true},
+    "METERED": {"1": 12, "2": 18},
+    "GOV": "governor-1",
+    "D2": {"$specifications": ["settlement/criterion.v2"]}
+  },
+  "bindings": {
+    "changes": {"note": "the governing events; each puts the next version of the rule in force", "from": "governor", "select": "all", "type": "json"},
+    "readings_1": {"note": "the reading of device 1 for the period, once recorded", "from": "reading_1", "select": "all", "type": "Record"},
+    "consents_1": {"note": "the consent of device 1 for the period, once recorded", "from": "consent_1", "select": "all", "type": "Record"},
+    "readings_2": {"note": "the reading of device 2 for the period, once recorded", "from": "reading_2", "select": "all", "type": "Record"},
+    "consents_2": {"note": "the consent of device 2 for the period, once recorded", "from": "consent_2", "select": "all", "type": "Record"},
+    "receipts_1": {"note": "the receipt of device 1", "from": "receipt_1", "select": "all", "type": "Summary"},
+    "receipts_2": {"note": "the receipt of device 2", "from": "receipt_2", "select": "all", "type": "Summary"},
+    "closings_reading": {"note": "the closing of the readings of the period", "from": "closing_reading", "select": "all", "type": "Summary"},
+    "closings_consent": {"note": "the closing of the consents of the period", "from": "closing_consent", "select": "all", "type": "Summary"},
+    "settlements": {"note": "the admitted settlements", "from": "settlement", "select": "all", "type": "Order"}
+  },
+  "plan": [
+    {"phase": 1},
+    {"phase": 2},
+    {"phase": 3},
+    {"kpi": true, "note": "execution indicators, once, at the end"}
+  ],
+  "expect": {
+    "events": 34,
+    "states": {"governor": "wait", "receipt_1": "wait", "closing_reading": "wait", "settlement": "wait"},
+    "values": {
+      "reading_1": [{"device": 1, "kind": "reading", "period": "2026-12", "value": 12}],
+      "settlement": [{"no": 1, "period": "2026-12", "amount": 30, "to": "operator", "sig_owner": true}]
+    }
+  }
+}

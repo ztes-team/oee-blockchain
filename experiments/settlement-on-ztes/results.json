@@ -1,0 +1,54 @@
+{
+  "executions": 94,
+  "admitted": 63,
+  "data_events": 8,
+  "all_before_D": {
+    "a": 3,
+    "b": 3,
+    "d": 2,
+    "totals": {
+      "governor receipt_1 receipt_2": 5,
+      "governor closing_reading closing_consent": 3
+    }
+  },
+  "all_before_D_and_G_known": {
+    "a": 2,
+    "b": 2,
+    "d": 2,
+    "totals": {
+      "receipt_1 receipt_2": 4,
+      "closing_reading closing_consent": 2
+    }
+  },
+  "all_before_D_required_streams_only": {
+    "a": 3,
+    "b": 3,
+    "d": 2,
+    "totals": {
+      "governor closing_reading closing_consent": 3
+    }
+  },
+  "costs_over_all_cuts": {
+    "a 1, b 1, d 0, totals [1]": 47,
+    "a 2, b 4, d 2, totals [4]": 8,
+    "a 2, b 4, d 3, totals [4]": 4,
+    "a 2, b 5, d 3, totals [5]": 4,
+    "a 2, b 5, d 4, totals [5]": 9,
+    "a 2, b 6, d 4, totals [6]": 4,
+    "a 2, b 6, d 5, totals [6]": 2,
+    "a 3, b 3, d 2, totals [3, 5]": 1,
+    "a 3, b 3, d 2, totals [3]": 3,
+    "a 3, b 5, d 2, totals [5]": 3,
+    "a 4, b 5, d 2, totals [5, 6]": 4,
+    "a 4, b 5, d 2, totals [5]": 2,
+    "a 4, b 6, d 2, totals [6]": 2,
+    "a 5, b 7, d 2, totals [7]": 1
+  },
+  "expected": {
+    "W1": true,
+    "W2": true,
+    "W3": true,
+    "W4": true,
+    "W5": true
+  }
+}

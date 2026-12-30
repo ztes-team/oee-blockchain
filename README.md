@@ -1,7 +1,7 @@
 # OEE Blockchain
 
 Executable supplement to *Event Order and the Cost of Auditing Decisions under Evolving Rules*
-(manuscript EN 0.9.12).
+(manuscript EN 0.9.13).
 
 **Subject.** A party that communicates over a blockchain must often justify a decision while
 disclosing no more data than the purpose requires. For personal data within its scope, the GDPR
@@ -16,8 +16,10 @@ for the decision affect the cost of the audit? The article answers three questio
 2. *Realization.* Which total costs can equally short certificates incur, and how few events does this take?
 3. *Complexity.* How hard is it to find, complete and compare such certificates?
 
-The examples use machine-to-machine payments, with executions on
-[ZTES Minimal](#related-repositories) and Hyperledger Fabric.
+**Research mechanism.** The examples are executed on [ZTES Minimal](#related-repositories), for two reasons. A change of the rule
+passes the same admission as the acts that the rule governs, so both lie in one record and compare with a decision in the same
+way. Every decision can also be replayed deterministically, so the inputs that an audit must recover are well defined (§3.6 of
+the article). Runs on Hyperledger Fabric illustrate that the results can be applied in an established environment (§9.1).
 
 For a fixed decision certificate the audit is an instance of minimum disclosure.
 The inverse problem asks which costs can coexist for **all shortest certificates**
@@ -65,6 +67,7 @@ Legal compliance and the reliability of external observations require separate e
 | See the same contract executed on Hyperledger Fabric | [Verification on Fabric](fabric/README.md) |
 | Check the Fabric results as a reviewer | [The reviewer's guide](fabric/REVIEWING.md) |
 | See whether a certificate can be purpose-limited and still audit-ready | [Purpose limitation (X24)](experiments/purpose-limitation/README.md) |
+| See two shortest certificates whose audits cost three and five comparisons, never four | [A settlement on ZTES Minimal (X30)](experiments/settlement-on-ztes/README.md) |
 | See what the block of a decision on Fabric already discloses (Table 6) | [The read set of the decision (X28)](experiments/fabric-read-set/README.md) |
 | See the payment model executed in every order, with consent revoked or renewed | [Consent on ZTES Minimal (X29)](experiments/consent-on-ztes/README.md) |
 | Reproduce the studies and finite checks | [Run it](#run-it) |
@@ -81,7 +84,7 @@ python checks/examples/article.py --check   # the small examples of the article
 python checks/examples/notes.py --check     # the examples of the notes to the proofs
 python checks/examples/changing_rule.py --check  # Lemma 7 on changing rules
 python checks/examples/appendix.py --check  # the constructions of Appendix A
-python checks/examples/table6.py --check    # Table 6, the measurements on Hyperledger Fabric
+python checks/examples/table6.py --check    # Table 6, the costs on ZTES Minimal and on Hyperledger Fabric
 python checks/en-0.9.2/verify.py           # fixed certificates and six-event families
 python checks/en-0.9/verify.py --interval  # eight checks for excesses 0 through U
 python checks/en-0.9/verify.py profiles criterion profile_realizations
@@ -99,6 +102,7 @@ python experiments/purpose-limitation/run.py --check  # study X24
 python experiments/fabric-disclosure/run.py --check   # study X25, on the recorded ledgers
 python experiments/fabric-read-set/run.py --check     # study X28, on the recorded ledgers
 python experiments/consent-on-ztes/run.py --check     # study X29, 69 executions
+python experiments/settlement-on-ztes/run.py --check  # study X30, 94 executions
 python checks/review-v1.31/audit_formal.py --check
 python fabric/verify.py fabric/ledgers/cloud-2026-12-25 --quiet
 python fabric/verify.py fabric/ledgers/testnet-2026-12-25 --quiet
@@ -120,7 +124,7 @@ python experiments/cold-chain/check.py --ztes .ztes-minimal
 | Path | Contents |
 |---|---|
 | [`experiments/order-evidence/`](experiments/order-evidence/README.md) | the study: its registered design, the driver `run.py`, the stored results and their digests |
-| [`elaborations/`](elaborations/README.md) | the index of 16 elaborations, detailed tables and cases, the [full-interval construction](elaborations/full-interval.md), the [notes to the proofs](elaborations/proof-notes.md) and the program that draws the four figures of the article |
+| [`elaborations/`](elaborations/README.md) | the index of 17 elaborations, detailed tables and cases, the [full-interval construction](elaborations/full-interval.md), the [notes to the proofs](elaborations/proof-notes.md) and the program that draws the four figures of the article |
 | [`checks/`](checks/README.md) | the [small examples](checks/examples/article.txt), the [EN 0.9.2 checks](checks/en-0.9.2/README.md), the [EN 0.9 checks](checks/en-0.9/README.md), the original finite checks and the reviews of earlier manuscript versions |
 | [`experiments/cold-chain/`](experiments/cold-chain/README.md) | an exploratory probe: a wrong maximum temperature, accepted or rejected depending on what the record keeps |
 | [`examples/`](examples/README.md) | `payment` and `passage/snapshot`, copied unchanged from ZTES Minimal 0.1.5, with their digests |
@@ -129,7 +133,8 @@ python experiments/cold-chain/check.py --ztes .ztes-minimal
 | [`experiments/fabric-disclosure/`](experiments/fabric-disclosure/README.md) | study X25: positions, pairs, blocks and bytes that the comparisons of the model cost on the recorded Fabric ledgers, without the read sets; corrected by X28 |
 | [`experiments/fabric-read-set/`](experiments/fabric-read-set/README.md) | study X28: what the block of the decision itself discloses, and the minimum number of blocks that establish the decision and its basis |
 | [`experiments/consent-on-ztes/`](experiments/consent-on-ztes/README.md) | study X29: the payment model with revocation and renewal of consent, executed in every order; the counts in companion S2 from the records |
-| `systems/` | systems of this repository, executed on ZTES Minimal: [a debit under a changing rule](systems/debit-rule-change/DESIGN.md) and [consent under a changing rule](systems/consent-renewal/DESIGN.md) |
+| [`experiments/settlement-on-ztes/`](experiments/settlement-on-ztes/README.md) | study X30: a settlement for two metering devices under a changing rule, executed for every cut; the gap in the audit costs of §7.2 |
+| `systems/` | systems of this repository, executed on ZTES Minimal: [a debit under a changing rule](systems/debit-rule-change/DESIGN.md), [consent under a changing rule](systems/consent-renewal/DESIGN.md) and [a settlement for two devices](systems/settlement/DESIGN.md) |
 | `tests/` | the copies match their digests, each system meets its expected end and replays, every prediction of the study holds, the finite checks give their stored results, and every table of the elaborations equals the stored numbers |
 | [`PAPER.md`](PAPER.md) | the map from the sections, statements, tables and figures of the article and its companion to the repository; [`LEGACY-NUMBERS.md`](LEGACY-NUMBERS.md) translates the numbers of earlier manuscripts |
 
@@ -166,6 +171,8 @@ compare the combinatorial conditions with direct enumeration.
   considers 170 pairs from [Elaboration 4](elaborations/04-renewal-of-consent.md).
   Restricting the first disclosure costs zero, one or two additional comparisons at
   audit in 104, 60 and 6 pairs, respectively.
+* In [the settlement](experiments/settlement-on-ztes/README.md), 94 executions cover every cut of nine events. Two shortest
+  certificates of the same decision lead to audits of three and five comparisons in total, and none to four.
 * The [Fabric read-set study](experiments/fabric-read-set/README.md) clarifies how
   the disclosure unit changes the cost. Including the recorded read versions, the
   decision block suffices for the verdict and the basis may need one further block.
@@ -190,8 +197,8 @@ domains from the general claims established in the proofs.
 
 ## History
 
-The current manuscript is EN 0.9.12. The numbers 1.25 to 1.38 below belong to the series of internal manuscripts that ended with
-version 1.40, before the English series EN 0.x began. They are earlier than EN 0.9.12, and [`LEGACY-NUMBERS.md`](LEGACY-NUMBERS.md)
+The current manuscript is EN 0.9.13. The numbers 1.25 to 1.38 below belong to the series of internal manuscripts that ended with
+version 1.40, before the English series EN 0.x began. They are earlier than EN 0.9.13, and [`LEGACY-NUMBERS.md`](LEGACY-NUMBERS.md)
 translates their section and table numbers.
 
 The study was registered and first run in ZTES Minimal on 24 December 2026, as its study X4, and
