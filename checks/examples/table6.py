@@ -132,10 +132,10 @@ def lines():
         ('Second transfer, other positions of the decision', transfer(False), 'C4', [r for c, r in ledgers if c == 'C4' and r not in middle]),
         ('Second transfer, decision between the two under the scheduling rule', scheduled(), None, []),
         ('Settlement for two devices, all nine events before the decision', settlement(), None, []),
-        ('X31, J, with citations', cited_payment('C'), None, []),
-        ('X31, J, without citations', cited_payment('N'), None, []),
-        ('X31, full cut, with citations', cited_payment('C', full=True), None, []),
-        ('X31, full cut, without citations', cited_payment('N', full=True), None, []),
+        ('Metered payment, cut J, with citations', cited_payment('C'), None, []),
+        ('Metered payment, cut J, without citations', cited_payment('N'), None, []),
+        ('Metered payment, full cut, with citations', cited_payment('C', full=True), None, []),
+        ('Metered payment, full cut, without citations', cited_payment('N', full=True), None, []),
     ]
     yield 'Scenario and position of the decision | ZTES executions | Fabric runs | a | b | d | K(S) | Block numbers (Q, B) | Read sets (Q, B)'
     for name, (executions, ztes), case, runs in chosen:
@@ -147,7 +147,7 @@ def lines():
         yield ' | '.join([name, str(executions), str(len(found) or '—'), str(a), str(b), str(d),
                           ', '.join(map(str, totals)), column('with_block_numbers'), column('with_read_sets')])
     fewer = sum(int(r['with_block_numbers']) < int(r['sides_only']) for r in sets if r['goal'] == 'B')
-    yield 'X31 uses J = {G, r1, g3, r3, n} or the full cut. Denominators count realized cuts in each variant.'
+    yield 'The metered payment (study X31) uses J = {G, r1, g3, r3, n} or the full cut. Denominators count realized cuts in each variant.'
     yield 'Other ZTES counts give executions at the stated position out of all executions of the scenario.'
     yield f'Block numbers lower the cost of B in {fewer} of the {len(sets) // 2} runs on Fabric.'
     size = spread([round(int(r['bytes']) / 1000) for r in sets])

@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+* EN 0.9.19 states the subject again in the abstract, §1 and the conclusion:
+  the evidence of event order that blockchain communication requires when a party
+  must justify a decision with limited disclosure. Machine-to-machine payments are
+  the running example. The conclusion reports what checked citations save an audit.
+  The article calls study X31 the metered payment, and [Table 6](checks/examples/table6.txt)
+  uses the same labels. Results, proofs, numbering and study data are unchanged.
+  [`make_pdf.py`](supplement/make_pdf.py) keeps the caption of every table with its rows.
+
 * EN 0.9.18 clarifies the projected histories in Lemma 8, the edge and
   detour counts in Theorem 7D, and the two incidence cases in Theorem 7E.
   The [new X31 check](checks/en-0.9.18/README.md) verifies the audit boundary

@@ -6,11 +6,11 @@ Second transfer, decision between the last request and its check | 62 of 168 | 4
 Second transfer, other positions of the decision | 106 of 168 | 8 | 1 | 2 | 1 | 2 | 1, 1–2 | 0, 0
 Second transfer, decision between the two under the scheduling rule | 30 of 136 | — | 1 | 2 | 2 | 3 | — | —
 Settlement for two devices, all nine events before the decision | 1 of 94 | — | 3 | 3 | 2 | 3, 5 | — | —
-X31, J, with citations | 1 of 60 | — | 3 | 4 | 4 | 4, 5, 6, 7 | — | —
-X31, J, without citations | 1 of 144 | — | 3 | 7 | 5 | 7, 8 | — | —
-X31, full cut, with citations | 1 of 60 | — | 2 | 4 | 3 | 4, 5 | — | —
-X31, full cut, without citations | 1 of 144 | — | 3 | 6 | 4 | 6, 7 | — | —
-X31 uses J = {G, r1, g3, r3, n} or the full cut. Denominators count realized cuts in each variant.
+Metered payment, cut J, with citations | 1 of 60 | — | 3 | 4 | 4 | 4, 5, 6, 7 | — | —
+Metered payment, cut J, without citations | 1 of 144 | — | 3 | 7 | 5 | 7, 8 | — | —
+Metered payment, full cut, with citations | 1 of 60 | — | 2 | 4 | 3 | 4, 5 | — | —
+Metered payment, full cut, without citations | 1 of 144 | — | 3 | 6 | 4 | 6, 7 | — | —
+The metered payment (study X31) uses J = {G, r1, g3, r3, n} or the full cut. Denominators count realized cuts in each variant.
 Other ZTES counts give executions at the stated position out of all executions of the scenario.
 Block numbers lower the cost of B in 10 of the 20 runs on Fabric.
 With read sets the evidence has 5–10 kB, 9–25% of a channel; the channels have 9–15 blocks.

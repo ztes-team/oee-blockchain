@@ -31,9 +31,9 @@ fix = t[body:]
 ps = fix.split('\n\n'); caps = 0
 for i, p in enumerate(ps):
     if re.fullmatch(r'\\\((?:(?!\\\)).)*\\\)[.,]?', p.strip(), flags=re.S): ps[i] = '\\[' + p.strip().replace('\\(', '').replace('\\)', '') + '\\]'     # a formula on its own line
-    if re.match(r'\\textbf\{Table S?\d+\.', p.strip()):     # the caption stays with its table, and a short table stays on one page
+    if re.match(r'\\textbf\{Table S?\d+[A-Z]?\.', p.strip()):     # the caption stays with its table, and a short table stays on one page
         table = ''.join(ps[i+1:i+3]); rows = table.count(' \\\\\n'); words = len(re.sub(r'\\[a-zA-Z]+|[\W_]+', ' ', table).split())
-        ps[i] = '\\needspace{%d\\baselineskip}\n' % (5 + 2*rows if rows <= 10 and words < 260 else 9) + p; caps += 1
+        ps[i] = '\\Needspace{%d\\baselineskip}\n' % (5 + 2*rows if rows <= 10 and words < 260 else 7 + 2*rows if 10 < rows <= 14 and words < 500 else 14) + p; caps += 1
 fix = '\n\n'.join(ps)
 fix = fix.replace('⁻¹', r'\ensuremath{^{-1}}')
 fix = re.sub(r'\\includegraphics\[[^\]]*\]', r'\\noindent\\includegraphics[width=\\linewidth]', fix)

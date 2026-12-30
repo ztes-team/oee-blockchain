@@ -1,10 +1,10 @@
 # Online companion to Event Order and the Cost of Auditing Decisions under Evolving Rules
 
-Manuscript EN 0.9.18. The article states the results and gives the proofs, with the full argument for Theorem 7E in §S5.5 of the companion. The companion uses ZTES Minimal to analyze the order evidence needed for machine-to-machine payments on a blockchain. The archived Hyperledger Fabric runs illustrate how additional ledger evidence affects audit costs. All program commands below start at the repository root.
+Manuscript EN 0.9.19. The article states the results and gives the proofs, with the full argument for Theorem 7E in §S5.5 of the companion. The companion uses ZTES Minimal to analyze the evidence of event order that blockchain communication requires when disclosure is limited, with machine-to-machine payments as the running example. The archived Hyperledger Fabric runs illustrate how additional ledger evidence affects audit costs. All program commands below start at the repository root.
 
 ## Reading the companion
 
-The [online companion](Companion.pdf) follows the article's notation. The PDF was exported from the [Word source](Companion.docx) with Microsoft Word. [`make_pdf.py`](make_pdf.py) provides an alternative layout using Pandoc and XeLaTeX. Use section and table numbers when comparing renderings. Section numbers with an S refer to the companion. Unprefixed section numbers refer to the article unless an external source is named. Tables S4–S18 retain the numeric identifiers used by the older application reports. For example, the article's Table 4 gives event and message minima, while Table S4 describes the evidence exchange.
+The [online companion](Companion.pdf) follows the article's notation. The PDF is typeset from the [Word source](Companion.docx) by [`make_pdf.py`](make_pdf.py) with Pandoc and XeLaTeX. Page numbers can differ from those in Word, so refer to sections and tables. Section numbers with an S refer to the companion. Unprefixed section numbers refer to the article unless an external source is named. Tables S4–S18 retain the numeric identifiers used by the older application reports. For example, the article's Table 4 gives event and message minima, while Table S4 describes the evidence exchange.
 
 | Companion | Question | Link to the article |
 | --- | --- | --- |

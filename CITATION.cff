@@ -12,9 +12,11 @@ authors:
     website: "https://github.com/ztes-team"
 abstract: >-
   Executable supplement to the manuscript “Event Order and the Cost of Auditing
-  Decisions under Evolving Rules”. We use ZTES Minimal 0.1.5 to analyze evidence
-  of event order in machine-to-machine payments on a blockchain. The verifier
-  knows each local stream and part of the order across streams. The study asks
+  Decisions under Evolving Rules”. A party that communicates over a
+  blockchain must often justify a decision while disclosing no more data than the
+  purpose requires. We use ZTES Minimal 0.1.5 to analyze the evidence of event order
+  that this requires, with machine-to-machine payments as the running example. The
+  verifier knows each local stream and part of the order across streams. The study asks
   which audit costs can occur across all shortest certificates of one decision
   and how few data events can realize them. The supplement contains the
   technical companion, 18 elaborations, notes on proofs and multiplicities,

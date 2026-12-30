@@ -1,6 +1,6 @@
 # The article and this repository
 
-The article *Event Order and the Cost of Auditing Decisions under Evolving Rules* (manuscript EN 0.9.18)
+The article *Event Order and the Cost of Auditing Decisions under Evolving Rules* (manuscript EN 0.9.19)
 states the results and gives the proofs, with the full argument for Theorem 7E in companion §S5.5. The [companion](supplement/README.md) contains the payment
 applications, the extensions of the model and the tables of notation. This repository holds the programs, the data
 and the [elaborations](elaborations/README.md), with the complete tables and single cases. This page connects the
@@ -13,7 +13,7 @@ Archived programs, registered designs and recorded cases keep the numbers of ear
 
 | Article | Content | In the companion and here |
 |---|---|---|
-| §1 | blockchain evidence for M2M payments, the three questions, scope and main results, Table 1 and [Figure 1](elaborations/figures/figure-1-two-histories.svg) | Fabric case C1 in [Elaboration 12](fabric/README.md) |
+| §1 | evidence of event order for blockchain communication with limited disclosure, M2M payments as the running example, the three questions, scope and main results, Table 1 and [Figure 1](elaborations/figures/figure-1-two-histories.svg) | Fabric case C1 in [Elaboration 12](fabric/README.md) |
 | §2 | related work and the inverse problem (Table 2) | [Li’s fixed branch and the family of shortest certificates](checks/en-0.9.2/fixed-branch.md) (§§2.3 and 9.2) |
 | §3 | the model: admission, deterministic replay, the debit contract and the verifier’s extract (the reduct in §3.1), H1–H5 (Table 3), the basis, certificates and their cost; ZTES as the primary tool of analysis (§3.6) | companion S1, S3, S7 and S8; [Elaboration 3](elaborations/03-additional-knowledge.md) for §3.5; [Elaboration 11](systems/debit-rule-change/DESIGN.md) for §3.1; [Elaborations 9](elaborations/09-executed-on-ztes.md), [16](experiments/consent-on-ztes/README.md), [17](experiments/settlement-on-ztes/README.md) and [18](experiments/citations-on-ztes/README.md) for the executions of §3.6 |
 | §4 | when a certificate for Q identifies the basis | [Elaborations 5](elaborations/05-change-of-rule.md) and [6](elaborations/06-least-proof-and-criteria.md) |

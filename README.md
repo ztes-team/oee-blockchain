@@ -1,14 +1,18 @@
 # OEE Blockchain
 
 Executable supplement to *Event Order and the Cost of Auditing Decisions under Evolving Rules*
-(manuscript EN 0.9.18).
+(manuscript EN 0.9.19).
 
-**Subject.** In a machine-to-machine (M2M) payment on a blockchain, a device may have
-to establish that a user granted consent before the payment. A later audit may also
-have to establish whether the user renewed that consent by then. We study how much
-evidence of event order these two purposes require when the parties know the events
-but see only part of their order. Data minimization under the GDPR motivates
-the disclosure question when personal data are involved (§§1 and 9.1).
+**Subject.** A party that communicates over a blockchain must often justify a decision
+while disclosing no more data than the purpose requires. When personal data fall within
+the scope of the GDPR, this limit is a legal requirement. We study the evidence of event
+order that such communication requires, first to certify a decision and later to audit it
+(§§1 and 9.1).
+
+Machine-to-machine (M2M) payments are the running example. A device may have to establish
+that a user granted consent before the payment. A later audit may also have to establish
+whether the user had renewed that consent by then. The parties know the events but see
+only part of their order.
 
 **Aim.** An auditor may know which rule applied and what was decided while still lacking the
 event order needed to reconstruct the decision's historical basis. How does the evidence chosen
@@ -268,8 +272,8 @@ domains from the general claims established in the proofs.
 
 ## History
 
-The current manuscript is EN 0.9.18. The numbers 1.25 to 1.38 below belong to the series of internal manuscripts that ended with
-version 1.40, before the English series EN 0.x began. They are earlier than EN 0.9.18, and [`LEGACY-NUMBERS.md`](LEGACY-NUMBERS.md)
+The current manuscript is EN 0.9.19. The numbers 1.25 to 1.38 below belong to the series of internal manuscripts that ended with
+version 1.40, before the English series EN 0.x began. They are earlier than EN 0.9.19, and [`LEGACY-NUMBERS.md`](LEGACY-NUMBERS.md)
 translates their section and table numbers.
 
 The study was registered and first run in ZTES Minimal on 24 December 2026, as its study X4, and

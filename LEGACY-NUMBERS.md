@@ -28,6 +28,7 @@ EN 0.9.16 keeps this numbering. [Local witnesses alone](checks/en-0.9.16/README.
 uses 117 cuts. The two rules F₁ and F₂ in the preceding paragraph use 121 cuts and supply the
 fixed-branch comparison in §9.2.
 EN 0.9.18 retains the numbering of EN 0.9.17 and adds a check for X31 in companion §S3.8.
+EN 0.9.19 retains the numbering of EN 0.9.18. The article calls study X31 the metered payment.
 
 EN 0.9.17 adds Lemma 8 (§7.3) and Theorems 7D and 7E (§7.5).
 See Appendix A.7.8 and [companion §S5.5](supplement/README.md) for the
