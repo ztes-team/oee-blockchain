@@ -4,6 +4,13 @@ No version has been released yet. Release 0.1.0 will contain everything below. E
 accompany, newest first. Entries before EN 0.9.19 name some folders as they were called then, and
 [`LEGACY-NUMBERS.md`](LEGACY-NUMBERS.md#folders) translates the names.
 
+## With EN 0.9.21
+
+* A full reading compared EN 0.9.21 with EN 0.9.19. Every statement, equation and reference is in the article or in
+  companion S9. Several sentences that the new arrangement had made inexact are corrected, among them the guidance for
+  auditors, which the README repeats. Section 3.5 and the acknowledgments state how AI tools were used. Statements,
+  proofs, computations and study data are unchanged.
+
 ## With EN 0.9.20
 
 * The article states its aim, the gap in earlier results, the method and six contributions in the introduction, reports

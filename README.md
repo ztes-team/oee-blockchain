@@ -1,7 +1,7 @@
 # OEE Blockchain
 
 Programs, registered studies, recorded ledgers and the online companion of the article
-*Event Order and the Cost of Auditing Decisions under Evolving Rules* (manuscript EN 0.9.20).
+*Event Order and the Cost of Auditing Decisions under Evolving Rules* (manuscript EN 0.9.21).
 
 ## The subject
 
@@ -57,8 +57,8 @@ The article derives this guidance under stated conditions (§10.3).
   each required fact. In the example above this is the renewal.
 * **Contract designers** should declare the streams that each rule reads and record changes of the rule together with the
   acts they govern. Consents that cite the rule they accept shorten the audit.
-* **Auditors** need the last event before the decision and the first one after it on each required stream, and only where
-  the known order leaves the position open.
+* **Auditors** need the last events before the decision and the first ones after it on the required streams, but only
+  those whose position neither the known order nor another such event settles.
 
 ## The method
 
