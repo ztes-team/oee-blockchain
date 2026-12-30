@@ -2,7 +2,9 @@
 
 ## Unreleased
 
-* The repository follows EN 0.9.11 of the article. Appendix A was read line by line against its statements. No proof changed; one
+* The repository follows EN 0.9.12 of the article. Corollary 3 on deterministic replay from an audit certificate moved from the
+  companion to §5.2 of the article and keeps its number. It assumes only a certificate for the basis, so H2′(Z) is not needed.
+* For EN 0.9.11 Appendix A was read line by line against its statements. No proof changed; one
   repeated paragraph in the proof of Proposition 9 is gone. [`checks/examples/appendix.py`](checks/examples/appendix.py) builds the
   constructions of Appendix A from their wording and recomputes the costs that the proofs state.
 * EN 0.9.10 restored links to the companion. A comparison with EN 0.2, 0.8 and 0.9.2 showed that the article no

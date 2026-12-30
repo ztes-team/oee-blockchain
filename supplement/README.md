@@ -1,6 +1,6 @@
 # Online companion to Event Order and the Cost of Auditing Decisions under Evolving Rules
 
-Manuscript EN 0.9.11. The article contains the definitions, statements and proofs of Theorems 1–9′. This directory supplies the applications, extensions and computational evidence. All program commands below start at the repository root.
+Manuscript EN 0.9.12. The article contains the definitions, statements and proofs of Theorems 1–9′. This directory supplies the applications, extensions and computational evidence. All program commands below start at the repository root.
 
 ## Reading the companion
 
@@ -8,7 +8,7 @@ The [online companion](Companion.pdf) follows the article's notation. The [Word 
 
 | Companion | Question | Link to the article |
 | --- | --- | --- |
-| S1 | Which inputs must an auditor recover for a debit? | Sections 3–5, Corollary 3 in S1 |
+| S1 | Which inputs must an auditor recover for a debit? | Sections 3–5, among them Corollary 3 |
 | S2 | How do the verdict, activation and basis differ in the finite payment model? | Sections 4–6 |
 | S3 | How do retries and restrictions on schedules change the available cuts? | Sections 5–6, Propositions 10 and 10′ in S3 |
 | S4 | What do block positions and read sets add to an extract? | Sections 3 and 9 |

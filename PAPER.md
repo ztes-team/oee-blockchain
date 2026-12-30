@@ -1,6 +1,6 @@
 # The article and this repository
 
-The article *Event Order and the Cost of Auditing Decisions under Evolving Rules* (manuscript EN 0.9.11)
+The article *Event Order and the Cost of Auditing Decisions under Evolving Rules* (manuscript EN 0.9.12)
 contains the definitions, statements and proofs. The [companion](supplement/README.md) contains the payment
 applications, the extensions of the model and the tables of notation. This repository holds the programs, the data
 and the [elaborations](elaborations/README.md), with the complete tables and single cases. This page connects the
@@ -17,7 +17,7 @@ Archived programs, registered designs and recorded cases keep the numbers of ear
 | §2 | the state of the art; Table 2 | text only |
 | §3 | the model: admission, deterministic replay, the debit contract and the extract (§3.1), H1–H5 (Table 3), the basis, certificates and their cost | companion S1, S7 and S8; [Elaboration 3](elaborations/03-additional-knowledge.md) for §3.5; [Elaboration 11](systems/debit-rule-change/DESIGN.md) for §3.1 |
 | §4 | when a certificate for Q identifies the basis | [Elaborations 5](elaborations/05-change-of-rule.md) and [6](elaborations/06-least-proof-and-criteria.md) |
-| §5, Appendices A.1–A.4 | the boundary of an audit certificate; [Figure 2](elaborations/figures/figure-2-boundaries.svg) | [Elaborations 2](elaborations/02-outcome-and-history.md) and [6](elaborations/06-least-proof-and-criteria.md) |
+| §5, Appendices A.1–A.4 | the boundary of an audit certificate and deterministic replay from it (Corollary 3); [Figure 2](elaborations/figures/figure-2-boundaries.svg) | [Elaborations 2](elaborations/02-outcome-and-history.md) and [6](elaborations/06-least-proof-and-criteria.md) |
 | §6, Appendices A.5, A.6 | the cost of retaining a certificate, its sharp bounds, confirmed admission | [Elaborations 6](elaborations/06-least-proof-and-criteria.md) and [7](elaborations/07-two-step-cost.md) |
 | §7, Appendix A.7 | sets of costs, minimum event counts, changing rules (Lemma 7) and message counts; Tables 4 and 5, Figures [3](elaborations/figures/figure-3-sets-of-costs.svg) and [4](elaborations/figures/figure-4-cycles.svg) | [Elaboration 8](elaborations/08-sets-of-costs.md), the [full-interval construction](elaborations/full-interval.md) and the [profile note](supplement/profiles.md) |
 | §8, Appendix A.8 | complexity | [Elaboration 10](checks/review-v1.31/README.md), the [comparison proof](checks/en-0.9/comparison-proof.md) and the [governance adjustment](supplement/governance_dp.py); companion Table S18 |
@@ -29,7 +29,6 @@ The article relies on the companion in these places.
 | Article | Result of the companion |
 |---|---|
 | §1.2, scope beyond payments and ledgers with a partial order | Propositions 11 and 14 (S5) |
-| §3.1, deterministic replay on the recovered prefixes | Corollary 3 (S1) |
 | §9.1, purpose limitation, confidential contents and unequal costs | Propositions 12, 12′ and 13 (S5) |
 | §9.3, several decisions in a known order | Proposition 15 (S5) |
 
@@ -37,7 +36,7 @@ The article relies on the companion in these places.
 
 | Companion | Content | Here |
 |---|---|---|
-| S1 | verifying a debit under an evolving contract; Corollary 3, Table S4 | [Elaboration 11](systems/debit-rule-change/DESIGN.md); Fabric case C5 |
+| S1 | verifying a debit under an evolving contract; Corollary 3 in the notation of the base paper, Table S4 | [Elaboration 11](systems/debit-rule-change/DESIGN.md); Fabric case C5 |
 | S2 | the payment model, Tables S5–S7 | [Elaborations 1](elaborations/01-payment-model.md)–[5](elaborations/05-change-of-rule.md) and [16](experiments/consent-on-ztes/README.md); Fabric cases C2 and C3 |
 | S3 | executions on ZTES Minimal, Tables S8–S10, Propositions 10 and 10′ | [Elaborations 9](elaborations/09-executed-on-ztes.md) and [11](systems/debit-rule-change/DESIGN.md); the registered study [X4](experiments/order-evidence/README.md); Fabric cases C4 and C6 |
 | S4 | executions on Hyperledger Fabric, Table S11 | [Elaborations 12](fabric/README.md) with the [reviewer's guide](fabric/REVIEWING.md), [14](experiments/fabric-disclosure/README.md) and [15](experiments/fabric-read-set/README.md) |
@@ -58,6 +57,7 @@ guides specify. The small examples of §§4.3, 5.1, 6.1, 7.3, 7.5 and A.7.3 are 
 | Statement | Programs |
 |---|---|
 | Theorems 1 and 3, Lemma 3 | `audit` |
+| Corollary 3 | no separate program; it follows from Theorem 1, Lemma 2 and the requirements R1 and R2 of the base paper |
 | Theorem 2, Propositions 1–3, Corollary 2 | `criteria`, `evidence`, `extensions`, `bounds` |
 | Proposition 4, Lemma 4 | `evidence`, `extensions`; for §5.3 also [`checks/en-0.9.2/verify.py`](checks/en-0.9.2/verify.py) |
 | Propositions 5 and 6 | `extensions`, `bounds` |

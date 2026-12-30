@@ -1,7 +1,7 @@
 # OEE Blockchain
 
 Executable supplement to *Event Order and the Cost of Auditing Decisions under Evolving Rules*
-(manuscript EN 0.9.11).
+(manuscript EN 0.9.12).
 
 **Subject.** A party that communicates over a blockchain must often justify a decision while
 disclosing no more data than the purpose requires. For personal data within its scope, the GDPR
@@ -190,8 +190,8 @@ domains from the general claims established in the proofs.
 
 ## History
 
-The current manuscript is EN 0.9.11. The numbers 1.25 to 1.38 below belong to the series of internal manuscripts that ended with
-version 1.40, before the English series EN 0.x began. They are earlier than EN 0.9.11, and [`LEGACY-NUMBERS.md`](LEGACY-NUMBERS.md)
+The current manuscript is EN 0.9.12. The numbers 1.25 to 1.38 below belong to the series of internal manuscripts that ended with
+version 1.40, before the English series EN 0.x began. They are earlier than EN 0.9.12, and [`LEGACY-NUMBERS.md`](LEGACY-NUMBERS.md)
 translates their section and table numbers.
 
 The study was registered and first run in ZTES Minimal on 24 December 2026, as its study X4, and
