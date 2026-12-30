@@ -1,7 +1,7 @@
 # OEE Blockchain
 
 Programs, registered studies, recorded ledgers and the online companion of the article
-*Event Order and the Cost of Auditing Decisions under Evolving Rules* (manuscript EN 0.9.21).
+*Event Order and the Cost of Auditing Decisions under Evolving Rules* (manuscript EN 0.9.22).
 
 ## The subject
 
@@ -18,8 +18,9 @@ latest. Both parties know the events. Their order relative to the payment is wha
 | the grant precedes the payment | yes | the place of the renewal | 2 |
 | the renewal precedes the payment | yes, because the grant came earlier | nothing | 1 |
 
-Both messages are equally short, and yet one audit costs twice as much as the other. The article asks when this
-happens, how large the difference can be and how hard it is to find the best choice.
+Both messages are equally short, and yet one audit costs twice as much as the other. The cheaper audit has a price. The
+second message reveals which consent was the latest, although the decision does not require it. The article asks when such
+differences occur, how large they can be and how hard it is to find the best choice.
 
 The rule itself can change too. In the figure the debit D leaves the same balance in both histories. Only its order
 relative to the rule change G shows which rule applied.
@@ -53,10 +54,13 @@ These terms and letters recur in all guides.
 
 The article derives this guidance under stated conditions (§10.3).
 
-* **Issuers of evidence** should choose, among equally short certificates, one that confirms the last event establishing
-  each required fact. In the example above this is the renewal.
+* **Issuers of evidence** should first settle whether the evidence serves the decision alone or also a later audit. If an
+  audit is expected and the purpose allows the disclosure, they confirm the last event establishing each required fact, in
+  the example above the renewal. If the purpose covers the decision alone, they confirm the grant, and the audit costs more.
+  A shortest certificate that reveals nothing beyond the decision always leads to the largest total, a + d (§6.2).
 * **Contract designers** should declare the streams that each rule reads and record changes of the rule together with the
-  acts they govern. Consents that cite the rule they accept shorten the audit.
+  acts they govern. Consents that cite the rule they accept shorten the audit, but they
+  disclose the citation and exclude the orders in which a proposal precedes the entry it cites.
 * **Auditors** need the last events before the decision and the first ones after it on the required streams, but only
   those whose position neither the known order nor another such event settles.
 

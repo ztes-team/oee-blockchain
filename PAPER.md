@@ -1,11 +1,11 @@
 # The article and this repository
 
 This page leads from a section or statement of the article to the place in this repository that supports it. It follows
-manuscript EN 0.9.21 of *Event Order and the Cost of Auditing Decisions under Evolving Rules*.
+manuscript EN 0.9.22 of *Event Order and the Cost of Auditing Decisions under Evolving Rules*.
 
 * **The article** states the results and gives the proofs.
 * **The [companion](supplement/README.md)** contains the payment applications, the extensions of the model, the tables of
-  notation and the full argument for Theorem 7E (§S5.5). Its sections begin with S.
+  notation and the proof of Theorem 7E (§S5.5). Its sections begin with S.
 * **This repository** holds the programs, the data and the [elaborations](elaborations/README.md), which give complete
   tables and single cases.
 
@@ -21,7 +21,7 @@ Archived programs, registered designs and recorded cases keep the numbers of ear
 | §3 | the four goals (Table 2) and the model: admission, deterministic replay, the debit contract and the verifier’s extract (the reduct in §3.1), H1–H5 (Table 3), the basis, certificates and their cost; the method: proof, enumeration, executions on ZTES and the comparison with Fabric (§3.5) | companion S1, S3, S7, S8 and S9.1; [Elaboration 11](systems/debit-rule-change/DESIGN.md) for §3.1; [Elaborations 9](elaborations/09-executed-on-ztes.md), [16](experiments/consent-on-ztes/README.md), [17](experiments/settlement-on-ztes/README.md) and [18](experiments/citations-on-ztes/README.md) for the executions of §3.5 |
 | §4 | when a certificate for Q identifies the basis | [Elaborations 5](elaborations/05-change-of-rule.md) and [6](elaborations/06-least-proof-and-criteria.md); companion S9.2–S9.4 for restricted histories and sources |
 | §5, Appendices A.1–A.4 | the boundary of an audit certificate and deterministic replay from it (Corollary 3); [Figure 2](elaborations/figures/figure-2-boundaries.svg) | [Elaborations 2](elaborations/02-outcome-and-history.md) and [6](elaborations/06-least-proof-and-criteria.md) |
-| §6, Appendices A.5, A.6 | the cost of retaining a certificate, its sharp bounds, confirmed admission | [Elaborations 6](elaborations/06-least-proof-and-criteria.md) and [7](elaborations/07-two-step-cost.md) |
+| §6, Appendices A.5, A.6 | the cost of retaining a certificate, its sharp bounds, what a cheaper audit reveals (§6.2), confirmed admission | [Elaborations 6](elaborations/06-least-proof-and-criteria.md) and [7](elaborations/07-two-step-cost.md), [Elaboration 13](experiments/purpose-limitation/README.md) for §6.2 |
 | §7, Appendix A.7 | sets of costs, minimum event counts, independent and linked rule changes (Lemmas 7 and 8) and message counts; Table 4 lists the results, Table 5 the minima for three costs; Figures [3](elaborations/figures/figure-3-sets-of-costs.svg) and [4](elaborations/figures/figure-4-cycles.svg) | [Elaboration 8](elaborations/08-sets-of-costs.md), [Elaboration 17](experiments/settlement-on-ztes/README.md) for the settlement of §7.2, the [full-interval construction](elaborations/full-interval.md) and the [profile note](supplement/profiles.md) |
 | §7.5, Appendix A.7.8 | cycle constructions and successive minima for U = 8 (Theorems 7D and 7E) | [Construction checks and finite witnesses](checks/linked-rules-and-cycles/README.md), companion §S5.5 |
 | §8, Appendix A.8 | complexity | [Elaboration 10](checks/complexity-and-extensions/README.md), the programs on [auxiliary signs and circuits](checks/minima/README.md), the [comparison proof](checks/minima/comparison-proof.md) and the [governance adjustment](supplement/governance_dp.py); companion Table S18 |
@@ -41,8 +41,8 @@ The article relies on the companion in these places.
 | §§6.1 and 7.3, what fails without local witnesses or H2 | Examples on Proposition 6(b) and Theorem 7′ (S9.4) |
 | §7.6, message counts beyond the event minimum, and an excess in every choice | S9.5, Proposition 8′ (S9.6) |
 | §§3.5, 7.3, 9.1 and 9.2, Table 6 | Checked citations in the payment record (S3.8), including the five-data-event case of Lemma 8(b) |
-| §7.5, Appendix A.7.8 | Full argument for Theorem 7E at U = 8 (S5.5) |
-| §§10.3 and 10.4, purpose limitation, confidential contents and unequal costs | Propositions 12, 12′ and 13 (S5) |
+| §7.5 | Proof of Theorem 7E (S5.5) |
+| §§6.2, 10.3 and 10.4, purpose limitation, confidential contents and unequal costs | Propositions 12, 12′ and 13 (S5) |
 | §10.2, completion of a fixed branch after Li (2026) | Excluded worlds and their complexity (S9.7) |
 | §10.5, several decisions in a known order | Proposition 15 (S5) |
 
@@ -98,5 +98,5 @@ The general statements rest on the proofs. The programs test them, and the const
 | Proposition 9″, Theorem 9(C) | `recheck`\* |
 | Theorem 9′ | `worst`\*, `worst_direct`\* |
 | Propositions 10 and 10′ (companion) | `cut_families`, `audit10` |
-| Propositions 12–15 and 12′ (companion) | [`complexity-and-extensions`](checks/complexity-and-extensions/README.md) |
+| Propositions 12–15 and 12′ (companion) | [`complexity-and-extensions`](checks/complexity-and-extensions/README.md); purpose-limited shortest messages (§6.2) by [`purpose.py`](checks/examples/purpose.py) |
 | Joint multiplicities, outside the article | `profiles`\*, `criterion`\*, `profile_realizations`\*; the [profile note](supplement/profiles.md) |

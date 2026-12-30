@@ -1,0 +1,9 @@
+The renewed consent: grant x < renewal y, both before the decision, the rule asks for the grant
+a = 1, b = 1, d = 1, bases compatible with the decision: 2
+  confirm the grant: total 2, bases left 2, purpose-limited
+  confirm the renewal: total 1, bases left 1
+1 data events, every case: cases 12, totals differ 0, purpose-limited messages 12
+2 data events, every case: cases 212, totals differ 8, purpose-limited messages 180
+3 data events, every case: cases 10428, totals differ 876, purpose-limited messages 5184
+4 data events, sample: cases 20000, totals differ 3929, purpose-limited messages 7975
+Every purpose-limited shortest message has the total a + d, and no total exceeds it.

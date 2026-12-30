@@ -1,9 +1,9 @@
 # Online companion
 
-*Companion to* Event Order and the Cost of Auditing Decisions under Evolving Rules, *manuscript EN 0.9.21*
+*Companion to* Event Order and the Cost of Auditing Decisions under Evolving Rules, *manuscript EN 0.9.22*
 
 The article states the results and gives the proofs. The companion contains the payment applications, the executions on ZTES
-Minimal and Hyperledger Fabric, the extensions of the model, the full argument for Theorem 7E, the tables of notation, and further results and
+Minimal and Hyperledger Fabric, the extensions of the model, the proof of Theorem 7E, the tables of notation, and further results and
 examples that the main line of the article does not use.
 
 | File | Contents |
@@ -28,7 +28,7 @@ of evidence. Page numbers in Word can differ from those in the PDF, so refer to 
 | S3.8 | How much can checked citations save in a payment record? | [Study X31](../experiments/citations-on-ztes/README.md), §§3.5, 7.3, 9.1 and 9.2, Table 6 |
 | S4 | What do block positions and read sets add to an extract? | Sections 3 and 9.3 |
 | S5 | Which assumptions extend to other systems and costs? | Sections 3–6, 10.3 and 10.4, Propositions 11–15 in S5 |
-| S5.5 | Which of two sets of excesses at U = 8 can occur with five shortest messages at the event minimum? | Theorem 7E, §7.5 and Appendix A.7.8 |
+| S5.5 | Which of two sets of excesses at U = 8 can occur with five shortest messages at the event minimum? | Theorem 7E, §7.5, whose proof is here |
 | S6 | What has been checked and how can the checks be repeated? | Sections 4–8 and Appendix A |
 | S7 | How does the execution calculus supply the assumptions? | Section 3 |
 | S8 | Which parameters, source sets and hypotheses enter each result? | Sections 3–8 |

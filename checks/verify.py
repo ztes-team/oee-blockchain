@@ -25,6 +25,7 @@ FINITE = [
     ("checks/examples/notes.py --check", "the examples of the notes to the proofs"),
     ("checks/examples/appendix.py --check", "the constructions of Appendix A"),
     ("checks/examples/changing_rule.py --check", "Lemma 7, independent changes of the rule"),
+    ("checks/examples/purpose.py --check", "what a cheaper audit reveals (§6.2)"),
     ("checks/examples/table6.py --check", "Table 6, costs on ZTES Minimal and Hyperledger Fabric"),
     ("checks/realizability/verify.py", "Theorem 7′(i) with and without H2; the cuts of study X30"),
     ("checks/local-witnesses/verify.py", "local witnesses and one branch under two rules (companion §§S9.4, S9.7)"),

@@ -4,6 +4,19 @@ No version has been released yet. Release 0.1.0 will contain everything below. E
 accompany, newest first. Entries before EN 0.9.19 name some folders as they were called then, and
 [`LEGACY-NUMBERS.md`](LEGACY-NUMBERS.md#folders) translates the names.
 
+## With EN 0.9.22
+
+* EN 0.9.22 answers an independent review. Section 6.2 states what a cheaper audit reveals: a shortest message that reveals
+  nothing beyond the decision has the total a + d, the largest possible. The advice to issuers in §10.3 and in the README now
+  distinguishes evidence for the decision alone from evidence for a later audit. Study [X24](experiments/purpose-limitation/README.md)
+  had measured this conflict. [`checks/examples/purpose.py`](checks/examples/purpose.py) tests the statement on finite cases.
+* The article reports what checked citations cost as well as what they save (§9.2), and it corrects a percentage in §9.3.
+  The evidence on Fabric is 4–16% of the channel, or 9–25% without the configuration blocks, as
+  [X28](experiments/fabric-read-set/README.md) and companion §S4 already said.
+* The proof of Theorem 7E stands only in companion §S5.5. The article keeps the statement and the idea of the proof.
+  A paragraph on Li’s model moved to companion §S9.7. Four references on data minimization and defining sets are new.
+* Statements, their numbers, proofs, stored results and registered designs are unchanged.
+
 ## With EN 0.9.21
 
 * A full reading compared EN 0.9.21 with EN 0.9.19. Every statement, equation and reference is in the article or in

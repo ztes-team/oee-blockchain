@@ -20,7 +20,7 @@ Nothing in the repository is written. Every program can also be run by itself, a
 
 | Folder | Subject | Statements |
 |---|---|---|
-| [`examples/`](examples/article.txt) | the small examples of the article and of the [notes to the proofs](../elaborations/proof-notes.md), the constructions of Appendix A, changing rules and Table 6 | §§4.3, 5.1, 6.1, 7.3 and 7.5, Lemma 7, Appendix A, Table 6 |
+| [`examples/`](examples/article.txt) | the small examples of the article and of the [notes to the proofs](../elaborations/proof-notes.md), the constructions of Appendix A, changing rules, purpose-limited messages and Table 6 | §§4.3, 5.1, 6.1, 6.2, 7.3 and 7.5, Lemma 7, Appendix A, Table 6 |
 | [`realizability/`](realizability/README.md) | what the event bounds owe to H2: seven and thirteen events, and seven without H2 | Theorem 7′(i), §§3.5 and 7.3, companion §S9.4 |
 | [`local-witnesses/`](local-witnesses/README.md) | an audit settled by local witnesses alone, and one branch under two rules | §7.3, Appendix A.7.3, companion §§S9.2, S9.4 and S9.7 |
 | [`linked-rules-and-cycles/`](linked-rules-and-cycles/README.md) | rule changes with known relations to data, cycle constructions, successive minima at U = 8 | Lemma 8, Theorems 7D and 7E |
@@ -41,6 +41,7 @@ Nothing in the repository is written. Every program can also be run by itself, a
 | [`notes.py`](examples/notes.py) | the numbered examples of the notes to the proofs | [table](examples/notes.txt) |
 | [`appendix.py`](examples/appendix.py) | the constructions of Appendix A, built from their wording | [table](examples/appendix.txt) |
 | [`changing_rule.py`](examples/changing_rule.py) | Lemma 7, and a case in which a known relation makes it fail | [table](examples/changing_rule.txt) |
+| [`purpose.py`](examples/purpose.py) | the total of a shortest message that reveals nothing beyond the decision (§6.2) | [table](examples/purpose.txt) |
 | [`table6.py`](examples/table6.py) | Table 6, from the stored executions on ZTES Minimal ([X29](../experiments/consent-on-ztes/README.md), [X30](../experiments/settlement-on-ztes/README.md), [X31](../experiments/citations-on-ztes/README.md) and the [second transfer](../elaborations/09-executed-on-ztes.md)) and the recorded Fabric ledgers ([X28](../experiments/fabric-read-set/README.md)) | [table](examples/table6.txt) |
 
 Each accepts `--check` to compare its output with the table.
