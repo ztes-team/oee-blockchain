@@ -1,7 +1,7 @@
 # OEE Blockchain
 
 Executable supplement to *Event Order and the Cost of Auditing Decisions under Evolving Rules*
-(manuscript EN 0.9.9).
+(manuscript EN 0.9.10).
 
 **Subject.** A party that communicates over a blockchain must often justify a decision while
 disclosing no more data than the purpose requires. For personal data within its scope, the GDPR

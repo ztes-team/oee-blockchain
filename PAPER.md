@@ -1,6 +1,6 @@
 # The article and this repository
 
-The article *Event Order and the Cost of Auditing Decisions under Evolving Rules* (manuscript EN 0.9.9)
+The article *Event Order and the Cost of Auditing Decisions under Evolving Rules* (manuscript EN 0.9.10)
 contains the definitions, statements and proofs. The [companion](supplement/README.md) contains the payment
 applications, the extensions of the model and the tables of notation. This repository holds the programs, the data
 and the [elaborations](elaborations/README.md), with the complete tables and single cases. This page connects the
@@ -23,6 +23,15 @@ Archived programs, registered designs and recorded cases keep the numbers of ear
 | §8, Appendix A.8 | complexity | [Elaboration 10](checks/review-v1.31/README.md), the [comparison proof](checks/en-0.9/comparison-proof.md) and the [governance adjustment](supplement/governance_dp.py); companion Table S18 |
 | §9 | §9.1 draws the consequences for communication under disclosure limits and gives the measurements on Hyperledger Fabric ([Table 6](checks/examples/table6.txt), [study X28](experiments/fabric-read-set/README.md)); §9.2 compares the theorems with the closest earlier results | companion S5; [Elaboration 13](experiments/purpose-limitation/README.md); [comparison with Li (2026)](checks/en-0.9.2/fixed-branch.md) and the [encoding after Gamba et al.](elaborations/proof-notes.md#11-both-stages-as-one-optimization-problem) for §9.2 |
 | Appendix A | the conventions for constructions and the proofs | the [notes to the proofs](elaborations/proof-notes.md): remarks and examples, a construction of linear size for Theorem 7 |
+
+The article relies on the companion in these places.
+
+| Article | Result of the companion |
+|---|---|
+| §1.2, scope beyond payments and ledgers with a partial order | Propositions 11 and 14 (S5) |
+| §3.1, deterministic replay on the recovered prefixes | Corollary 3 (S1) |
+| §9.1, purpose limitation, confidential contents and unequal costs | Propositions 12, 12′ and 13 (S5) |
+| §9.3, several decisions in a known order | Proposition 15 (S5) |
 
 ## By section of the companion
 
