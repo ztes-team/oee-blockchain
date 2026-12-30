@@ -1,8 +1,45 @@
 # Finite checks of the manuscript
 
-The article proves the general results. These programs check finite instances,
+The article and its companion prove the general results. These programs check finite instances,
 test constructions against independently computed certificates and reproduce the
-reported counts. All inputs are synthetic.
+reported counts. The examples use synthetic events. The platform checks also
+read the recorded executions of those examples.
+
+## X31 orders and audit boundaries in EN 0.9.18
+
+Run [the order check](en-0.9.18/check_X31_orders.py) from the repository root.
+The [guide](en-0.9.18/README.md) explains the scope of H2 and the exact
+savings for each relative position of D. All EN 0.9.17 checks remain applicable.
+
+## Linked changes, cycle constructions and X31 in EN 0.9.17
+
+Run [`python checks/en-0.9.17/verify.py`](en-0.9.17/verify.py) at the repository
+root. The [guide](en-0.9.17/README.md) describes the constructions for Lemma 8
+and Theorem 7D, the four witnesses and two incidence tests for Theorem 7E,
+and the independent calculation of costs in [X31](../experiments/citations-on-ztes/README.md).
+The full argument at U = 8 appears in [companion §S5.5](../supplement/README.md).
+The X31 check reads the stored records. To run the payment systems and check
+replay on ZTES Minimal, use `python experiments/citations-on-ztes/run.py --check`.
+
+## Local witnesses and fixed branches in EN 0.9.16
+
+Run [`python checks/en-0.9.16/verify.py`](en-0.9.16/verify.py) from the repository
+root. The [guide](en-0.9.16/README.md) explains how local witnesses can settle
+the audit while the projection in Appendix A.7.3 fails. It also compares
+the two rules for XYZ (§9.2) and checks the scope of the cost shift in Lemma 7.
+See the [verification record](VERIFICATION.md) for the counts.
+
+## Scope of H2 in EN 0.9.15
+
+Run [`python checks/en-0.9.15/verify.py`](en-0.9.15/verify.py) from the repository
+root. The [guide](en-0.9.15/README.md) compares the seven- and thirteen-event
+constructions of Theorem 7′(i) under H2 with the costs on a restricted family of
+cuts. It also covers the governance adjustment of Lemma 7, the choice of boundary
+signs and the difference between a disclosed comparison and what it implies.
+For the [settlement on ZTES](../experiments/settlement-on-ztes/README.md), the
+program compares the permitted cuts with the recorded executions. To repeat the
+executions themselves, run `python experiments/settlement-on-ztes/run.py --check` with
+the [specified ZTES version](../README.md#run-it).
 
 ## Small examples
 
@@ -12,9 +49,9 @@ reported counts. All inputs are synthetic.
 ([table](examples/notes.txt)), and `python checks/examples/changing_rule.py` tests Lemma 7 on changing rules
 ([table](examples/changing_rule.txt)). `python checks/examples/appendix.py` builds the constructions of Appendix A from their
 wording, finds all shortest certificates and compares the costs with the proofs ([table](examples/appendix.txt)). `python checks/examples/table6.py` derives
-Table 6 from the stored executions on ZTES Minimal ([X29](../experiments/consent-on-ztes/README.md), [X30](../experiments/settlement-on-ztes/README.md)
-and the [second transfer](../elaborations/09-executed-on-ztes.md)) and from the recorded Fabric ledgers with [study X28](../experiments/fabric-read-set/README.md).
-It stops if the two platforms disagree on a cost ([table](examples/table6.txt)).
+Table 6 from the stored executions on ZTES Minimal ([X29](../experiments/consent-on-ztes/README.md), [X30](../experiments/settlement-on-ztes/README.md),
+[X31](../experiments/citations-on-ztes/README.md) and the [second transfer](../elaborations/09-executed-on-ztes.md)) and from the recorded Fabric ledgers with [study X28](../experiments/fabric-read-set/README.md).
+It compares costs where both platforms supplied measurements. The [table](examples/table6.txt) uses dashes for unavailable Fabric measurements in X31.
 
 ## English manuscript EN 0.9.2
 
@@ -150,7 +187,7 @@ supplement, and requires its six tables to equal the stored ones byte for byte.
   and 46 pairs, as for the second transfer, and for n = 4, 36 and 320 of 1,024 (Proposition 10′).
 
 The enumerations check the model and the constructions; the statements for every finite order rest on
-the proofs in the article. The numbers do not measure throughput, the cost of a transaction or the
+the proofs in the article and its companion. The numbers do not measure throughput, the cost of a transaction or the
 reliability of a network.
 
 The data of the two experiments are also reached, independently, by the registered study

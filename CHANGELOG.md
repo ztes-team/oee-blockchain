@@ -2,11 +2,37 @@
 
 ## Unreleased
 
-* Study X31, registered before its systems and its program: [what a citation of the rule is worth to an auditor](experiments/citations-on-ztes/README.md).
-  In [`systems/terms`](systems/terms/DESIGN.md) a consent cites the terms it accepts, and a change of the rule cites the objection it answers. In 396
-  executions these citations save one to three comparisons of the least audit at every position of the decision after the first
-  change. [`systems/terms-as-data`](systems/terms-as-data/DESIGN.md) repeats the payment with one fixed criterion. The article does not refer to the study yet.
-* The repository follows EN 0.9.14 of the article. §3.6 states in fewer words how ZTES supplies the model: requirement R1 puts changes of
+* EN 0.9.18 clarifies the projected histories in Lemma 8, the edge and
+  detour counts in Theorem 7D, and the two incidence cases in Theorem 7E.
+  The [new X31 check](checks/en-0.9.18/README.md) verifies the audit boundary
+  at every realized cut and explains the savings in the 60 matched pairs.
+  The study data and the six EN 0.9.17 verification programs are unchanged.
+
+* EN 0.9.17 adds Lemma 8 on linked rule changes and Theorems 7D and 7E on
+  sets of excesses at equal costs. The [companion](supplement/README.md)
+  reports X31 in §S3.8 and gives the full proof for U = 8 in §S5.5.
+  The [checks](checks/en-0.9.17/verify.py) accompany the new results.
+* [Study X31](experiments/citations-on-ztes/README.md) tests citations in a
+  payment record on ZTES Minimal. Among 60 matched cuts, checking citations
+  saves one to three audit comparisons at all 48 cuts after the first change.
+  The guide distinguishes the two goals for terms as data and identifies
+  the two cuts attaining the bound with five data events. The registered
+  design, systems and 396 runs are unchanged.
+* EN 0.9.16. The [new checks](checks/en-0.9.16/README.md)
+  compare the two rules for the same branch XYZ (§9.2) and distinguish local
+  audit witnesses from the projection used in Appendix A.7.3. In the proof of
+  Lemma 7 the cost shift applies to corresponding shortest messages. The
+  [settlement study](experiments/settlement-on-ztes/README.md) distinguishes
+  coverage of cuts from realizability of orders. Software version 0.1.0 is unchanged.
+* EN 0.9.15. The article uses ZTES Minimal to analyze evidence
+  for M2M payments on a blockchain. Sections 2.3 and 9.2 distinguish the optimum
+  for Li’s given branch from the costs that can coexist across all shortest messages
+  of one decision. The [new checks](checks/en-0.9.15/README.md) reproduce the two
+  constructions of §7.3, illustrate why the bounds need their realizability assumption,
+  and distinguish cut coverage in [X30](experiments/settlement-on-ztes/README.md) from
+  the design argument for H2. The manuscript retains the section and result numbers
+  of EN 0.9.14. The software version remains 0.1.0.
+* EN 0.9.14. §3.6 states in fewer words how ZTES supplies the model: requirement R1 puts changes of
   the rule and the acts they govern into one record, and R2 gives the audit the inputs that it must recover. The conclusion
   turns the results into advice for the design of such systems. One term, *shortest message*, replaces *shortest initial message* in the
   article, the companion, Figure 3 and the guides; a *minimum certificate* belongs to a goal considered on its own. No statement, proof or number changed.

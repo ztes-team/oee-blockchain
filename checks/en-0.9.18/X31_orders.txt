@@ -1,0 +1,10 @@
+C abstract orders incl. D 10584 cuts 60 decisions admitted at realized cuts 32
+N abstract orders incl. D 90720 cuts 144 decisions admitted at realized cuts 80
+T abstract orders incl. D 10584 cuts 60 decisions admitted at realized cuts 32
+S abstract orders incl. D 4200 cuts 48 decisions admitted at realized cuts 24
+Refused surrounding proposals in C 120 across 84 attempts
+C and N agree in terms, verdict and required event labels on all 60 common cuts.
+Terms 1 matched cuts 12 audit savings [(0, 12)]
+Terms 2 matched cuts 24 audit savings [(1, 6), (2, 12), (3, 6)]
+Terms 3 matched cuts 24 audit savings [(1, 12), (2, 12)]
+PASS. All 396 schedules, all cut families and all 312 audit boundaries checked.

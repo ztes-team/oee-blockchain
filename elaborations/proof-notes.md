@@ -100,6 +100,24 @@ and the cuts omitting one x and one y. A set certifies Q exactly when it meets e
 y. The unique shortest message is X, and single omissions force all y for B even given Q. This realizes E = {5} on eleven
 events. H2 fails, and the modified cut used in the projection argument of Appendix A.7.3 may be unrealizable.
 
+The [EN 0.9.15 examples](../checks/en-0.9.15/README.md) keep (a, b, d) = (3, 4, 4)
+and show how changing the permitted cuts affects both the gap and the unavoidable
+excess. A restriction that removes orders but retains every cut preserves the costs
+of cut-dependent goals. Indeed, for each message S the agreement test depends only
+on the cut restricted to S. If each cut still has a representative, the possible
+values of Q and B after S are unchanged. This argument does not preserve adjacency
+between orders (Appendix A.4).
+
+**Local witnesses at the actual cut.** In the [117-cut example](../checks/en-0.9.16/README.md)
+the required events are A, B, C and T. At least three must precede D for acceptance.
+All seven events are incomparable with one another and with D. The only restriction
+is that XYZ together before D require at least three of ABCT there. At the full cut
+each required event can move past D alone, so H2′(V) holds there. By Lemma 3,
+certifying the basis requires all four direct signs. Yet XYZ certifies the decision.
+In the notation of Appendix A.7.3 take the message S = XYZ and the empty cut J.
+Then C(S) is empty, since P gives no implications. The proposed cut J′ = XYZ is
+excluded. This prevents the projection argument even though the boundary test works.
+
 **Number of messages in the construction for a < b.** Each admissible j < λ has a unique shortest message, with one
 exception. In the final block, choosing j − λ lower signs on the independent chains yields C(U − λ, j − λ) messages. The
 exception is excess zero when δ = 1 and 0 ∈ E. There the d sets T ∖ {y} tie, and the message already counted at zero omits y₁,

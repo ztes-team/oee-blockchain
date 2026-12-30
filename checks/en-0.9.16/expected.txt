@@ -1,0 +1,22 @@
+Case | Cuts | (a, b, d) | Message counts by excess, starting at zero
+F1 | 121 | (3, 4, 4) | (1, 0, 0, 1)
+F1 all cuts | 128 | (3, 7, 7) | (2,)
+F2 | 121 | (3, 4, 4) | (0, 0, 0, 1)
+F2 all cuts | 128 | (3, 7, 4) | (1,)
+XYZ under F1 and F2 | 120 excluded worlds | 1 feasible disclosure | K = 7 | supplement = 4
+Local witnesses | 117 | (3, 4, 4) | (4, 0, 0, 1)
+Local witnesses | 40 approving cuts | 7 events | H2 minimum for these parameters = 13
+Governance | K(G2) = 1 | K(G1) = 2 | fixed K(empty) = 0
+Appendix A.4 | 4 of 6 orders | 4 cuts | 2 adjacent D swaps
+EN 0.9.15 cases reproduced
+Three grants | 54 | (3, 4, 4) | (1, 3, 3, 1)
+Three grants with G | 108 | (4, 5, 4) | (1, 3, 3, 1)
+Thirteen events | 610 | (3, 4, 4) | (4, 0, 0, 1)
+Thirteen events with G | 1220 | (4, 5, 4) | (4, 0, 0, 1)
+Restricted cuts, F1 | 121 | (3, 4, 4) | (1, 0, 0, 1)
+Restricted cuts, F2 | 121 | (3, 4, 4) | (0, 0, 0, 1)
+Missing local witness | 5 | (1, 2, 2) | (0, 1)
+Two one-event streams | 3 | (1, 1, 1) | (1, 1)
+Explicit disclosure | 5 | (1, 1, 1) | (1,)
+X30 all before D | 94 | (3, 3, 2) | (1, 0, 1)
+X30 | 1088 data orders | 97920 linear extensions | 94 cuts | 63 approvals

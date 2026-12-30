@@ -1,0 +1,119 @@
+[check_lemma8.py]
+PASS: 158 cases, 77639 cuts, 387 shortest messages
+  base r1: 64
+  base x1: 20
+  extra G: 10
+  isolated W: 53
+  parity base r1: 11
+
+[check_7d.py]
+PASS 7D(b,d) arithmetic, including all subset sums and arc budgets, 4 <= U <= 4096
+PASS 7D(a) 32 sets at U=8, including five messages for I on 34 events
+PASS 7D(c) 56 cases at U <= 10 {'two cycles': 12, 'one extra position': 31, 'three paths': 13}
+PASS 7D(d) 256 paired-detour tests at U <= 9, with and without one idle triple
+
+[u8_witnesses.py]
+Instance I with 33 data events
+  main has 2 minimum covers
+    {0, 2, 4, 6, 8, 10, 12, 14} excess 0
+    {1, 3, 5, 7, 9, 11, 13, 15} excess 8
+  path 2 has 2 minimum covers
+    {0, 2, 4, 6, 8, 10, 12, 14} excess 0
+    {2, 4, 6, 8, 10, 12, 13, 15} excess 2
+  path 5 has 4 minimum covers
+    {0, 2, 4, 6, 8, 10, 12, 14} excess 0
+    {1, 3, 5, 7, 8, 10, 12, 14} excess 4
+    {1, 3, 5, 7, 9, 10, 12, 14} excess 5
+    {1, 3, 5, 7, 10, 12, 14, p(8,9)} excess 5
+  (a,b,d)=(8,8,8), |Gamma|= 6 counts by excess [(0, 1), (2, 1), (4, 1), (5, 2), (8, 1)]
+Instance I-five with 34 data events
+  main has 2 minimum covers
+    {0, 2, 4, 6, 8, 10, 12, 14} excess 0
+    {1, 3, 5, 7, 9, 11, 13, 15} excess 8
+  cycle 2 has 2 minimum covers
+    {0, 2, 4, 6, 8, 10, 12, 14} excess 0
+    {2, 4, 5, 7, 8, 10, 12, 14} excess 2
+  cycle 4 has 2 minimum covers
+    {0, 2, 4, 6, 8, 10, 12, 14} excess 0
+    {1, 3, 5, 7, 8, 10, 12, 14} excess 4
+  cycle 5 has 2 minimum covers
+    {0, 2, 4, 6, 8, 10, 12, 14} excess 0
+    {2, 4, 6, 7, 9, 11, 13, 15} excess 5
+  (a,b,d)=(8,8,8), |Gamma|= 5 counts by excess [(0, 1), (2, 1), (4, 1), (5, 1), (8, 1)]
+Instance II with 33 data events
+  main has 2 minimum covers
+    {0, 2, 4, 6, 8, 10, 12, 14} excess 0
+    {1, 3, 5, 7, 9, 11, 13, 15} excess 8
+  path 4 has 4 minimum covers
+    {0, 2, 4, 6, 8, 10, 12, 14} excess 0
+    {3, 4, 5, 7, 8, 10, 12, 14} excess 3
+    {1, 3, 5, 7, 8, 10, 12, 14} excess 4
+    {3, 5, 7, 8, 10, 12, 14, p(1,4)} excess 4
+  path 6 has 2 minimum covers
+    {0, 2, 4, 6, 8, 10, 12, 14} excess 0
+    {1, 3, 4, 6, 9, 11, 13, 15} excess 6
+  (a,b,d)=(8,8,8), |Gamma|= 6 counts by excess [(0, 1), (3, 1), (4, 2), (6, 1), (8, 1)]
+Instance II-five with 33 data events
+  main has 2 minimum covers
+    {0, 2, 4, 6, 8, 10, 12, 14} excess 0
+    {1, 3, 5, 7, 9, 11, 13, 15} excess 8
+  path 3 has 2 minimum covers
+    {0, 2, 4, 6, 8, 10, 12, 14} excess 0
+    {1, 3, 5, 6, 8, 10, 12, 14} excess 3
+  path 4 has 2 minimum covers
+    {0, 2, 4, 6, 8, 10, 12, 14} excess 0
+    {1, 3, 6, 8, 10, 12, 13, 15} excess 4
+  cycle 6 has 2 minimum covers
+    {0, 2, 4, 6, 8, 10, 12, 14} excess 0
+    {0, 2, 5, 7, 9, 11, 13, 15} excess 6
+  (a,b,d)=(8,8,8), |Gamma|= 5 counts by excess [(0, 1), (3, 1), (4, 1), (6, 1), (8, 1)]
+PASS. Both event minima are attained at 33. Exactly five is attained at 34 in I and 33 in II. For the lower bounds see Theorem 7E.
+
+[incidence_check.py]
+I  missing excesses outside {0,2,4,5,8}
+r = 0 cores 22 survivors 0
+r = 1 cores 15 survivors 0
+r = 2 cores 11 survivors 0
+r = 3 cores 7 survivors 0
+r = 4 cores 5 survivors 0
+r = 5 cores 3 survivors 0
+r = 6 cores 2 survivors 0
+r = 7 cores 1 survivors 0
+r = 8 cores 1 survivors 0
+cores 67 labeled support pairs including isomorphic copies 4356675 survivors 0
+II positive control {0,3,4,6,8}
+r = 0 cores 22 survivors 0
+r = 1 cores 15 survivors 0
+r = 2 cores 11 survivors 96
+r = 3 cores 7 survivors 0
+r = 4 cores 5 survivors 0
+r = 5 cores 3 survivors 0
+r = 6 cores 2 survivors 0
+r = 7 cores 1 survivors 0
+r = 8 cores 1 survivors 16
+cores 67 labeled support pairs including isomorphic copies 4356675 survivors 112
+
+[incidence_independent.py]
+Normal templates: 67
+Templates with all supports, before quotienting orientations: 4356675
+After whole-component test: 181152
+After additionally requiring excess 2 : 24729
+After additionally requiring excess 4 : 1322
+After additionally requiring excess 5 : 0
+PASS: no surviving incidence system for {0,2,4,5,8}.
+
+[verify_X31.py]
+C 144 attempts, 60 realized cuts, all profiles verified
+N 144 attempts, 144 realized cuts, all profiles verified
+T 60 attempts, 60 realized cuts, all profiles verified
+S 48 attempts, 48 realized cuts, all profiles verified
+Matched savings after G [(1, 18), (2, 24), (3, 6)] and none before G
+C profile at selected cut occurs in 2 of 24 intermediate cuts
+N profile at selected cut occurs in 16 of 48 intermediate cuts
+S profile at selected cut occurs in 2 of 24 intermediate cuts
+T at selected cut, Q*: (3, 4, 4, ((4, 1), (5, 3), (6, 3), (7, 1))) , Q: (2, 4, 4, ((4, 1), (5, 2), (6, 1)))
+T profile differs at 52/60 cuts, including 40/48 after G
+C full-cut minimum audit: r1 r2 r3 n
+N full-cut minimum audit: H r1 o r2 r3 n
+T costs less for the verdict alone in 36/60 cuts, including 32/48 after G
+PASS. All 312 cost profiles agree with the stated goals.

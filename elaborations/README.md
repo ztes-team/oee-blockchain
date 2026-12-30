@@ -8,6 +8,8 @@ each section and statement to its page. Registered designs keep the numbers of t
 time, which [`LEGACY-NUMBERS.md`](../LEGACY-NUMBERS.md) translates.
 
 For Theorem 7C and Lemma 6, see the [full-interval construction](full-interval.md).
+For Lemma 8 and Theorems 7D and 7E see the [new checks](../checks/en-0.9.17/README.md)
+and [companion §S5.5](../supplement/README.md) for the proof at U = 8.
 The [verification guide](../checks/en-0.9/README.md) covers the finite tests.
 The [notes to the proofs](proof-notes.md) hold remarks and examples that accompany Appendix A and §9.2.
 The [joint-profile note](../supplement/profiles.md) is a separate extension.
@@ -31,7 +33,7 @@ The [joint-profile note](../supplement/profiles.md) is a separate extension.
 | 15 | [What the decision block reveals (X28)](../experiments/fabric-read-set/README.md) | S4 | comparisons, block numbers and read sets in the 20 recorded runs |
 | 16 | [Consent on ZTES Minimal (X29)](../experiments/consent-on-ztes/README.md) | S2.6 | the payment model executed in every order, the counts from the records |
 | 17 | [A settlement on ZTES Minimal (X30)](../experiments/settlement-on-ztes/README.md) | §§3.6, 7.2, 9.1 | two shortest certificates whose audits cost three and five comparisons, executed for every cut |
-| 18 | [Citations of the rule on ZTES Minimal (X31)](../experiments/citations-on-ztes/README.md) | §§7.3, 9.1 | what an audit saves when consents cite the terms and changes of the rule cite objections; not yet cited in the article |
+| 18 | [Citations of the rule on ZTES Minimal (X31)](../experiments/citations-on-ztes/README.md) | §§3.6, 7.3 and 9.1, Table 6, companion §S3.8 | audit savings from checked citations and an example attaining the lower bound in Lemma 8(b) |
 
 ## How to read them
 
@@ -52,7 +54,14 @@ For each S ∈ Γ, r(S) counts the fewest additional comparisons that establish 
 The total cost is K(S) = a + r(S). The excess over the minimum audit cost is K(S) − b,
 and nⱼ counts shortest messages of excess j. See [Elaboration 8](08-sets-of-costs.md)
 for examples and the [full-interval note](full-interval.md) for the local notation of
-Lemma 6. Assumption H2 makes every order in L(P) realizable.
+Lemma 6. H2 requires every linear extension in L(P) to be realizable.
+To compute these costs, one representative of each realizable cut suffices
+because Q, B and the disclosed comparisons depend only on the cut.
+[Elaboration 17](../experiments/settlement-on-ztes/README.md) explains the
+distinction for the settlement on ZTES. The [restricted examples](../checks/en-0.9.15/README.md)
+show how missing cuts can change the event bounds. The [additional example](../checks/en-0.9.16/README.md)
+isolates the projection step in Appendix A.7.3 while preserving local witnesses for
+each required event at the full cut.
 
 ### Terms and letters
 
@@ -89,7 +98,7 @@ In Lemma 6 the letter O denotes the residual set of omitted boundary signs. See
 [Elaboration 8](08-sets-of-costs.md#shortest-messages-at-the-minimum-event-count).
 
 **Limits.** All inputs are synthetic. The enumerations test the model, the statements and the
-constructions on small cases; statements for every finite order rest on the proofs in the article. The
+constructions on small cases; statements for every finite order rest on the proofs in the article and companion. The
 counts describe the cases enumerated and are not estimates of frequencies in real payments.
 
 ## Figures

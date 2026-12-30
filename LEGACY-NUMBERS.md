@@ -22,6 +22,17 @@ Corollary 3 moved from S1 of the companion to §5.2 of the article in EN 0.9.12 
 successors of D are P⁻ and P⁺ (before L_P and U_P), the number of shortest messages is n (before g), and in the proofs of
 Theorems 7′–7B the private positions are Ξ and the auxiliary signs number ξ (before H and h). Programs and earlier guides keep the old letters.
 Since EN 0.9.14 a shortest initial message is called a shortest message.
+EN 0.9.15 retains the section and result numbers. The [checks of H2](checks/en-0.9.15/README.md)
+supplement §§3.6, 7.3 and 9.1. The fixed-branch objective is stated in §2.3 and derived in §9.2.
+EN 0.9.16 keeps this numbering. [Local witnesses alone](checks/en-0.9.16/README.md) in §7.3
+uses 117 cuts. The two rules F₁ and F₂ in the preceding paragraph use 121 cuts and supply the
+fixed-branch comparison in §9.2.
+EN 0.9.18 retains the numbering of EN 0.9.17 and adds a check for X31 in companion §S3.8.
+
+EN 0.9.17 adds Lemma 8 (§7.3) and Theorems 7D and 7E (§7.5).
+See Appendix A.7.8 and [companion §S5.5](supplement/README.md) for the
+arguments at equal costs. [Study X31](experiments/citations-on-ztes/README.md)
+is Elaboration 18 and appears in §§3.6, 7.3 and 9.1, Table 6 and companion §S3.8.
 
 | EN 0.9–0.9.3 | since EN 0.9.4 |
 |---|---|

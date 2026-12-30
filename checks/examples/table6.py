@@ -3,9 +3,9 @@
     python checks/examples/table6.py            prints the table
     python checks/examples/table6.py --check    compares it with table6.txt
 
-Python 3.10+, standard library only. The ZTES rows come from the stored records of studies X29 and X30 and of the
+Python 3.10+, standard library only. The ZTES rows come from the stored records of studies X29, X30 and X31 and of the
 second transfer (checks/supplement-v1.25), which their own programs execute again. The Fabric rows are computed from the
-recorded ledgers with the independent verifier fabric/verify.py; block numbers and read sets come from study X28. A row
+recorded ledgers with the independent verifier fabric/verify.py; block numbers and read sets come from study X28. A paired row
 is accepted only if both platforms give the same a, b, d and totals. K(S) lists the totals of the shortest certificates for Q.
 """
 import csv
@@ -77,6 +77,23 @@ def settlement():
     return f"1 of {s['executions']}", {(c['a'], c['b'], c['d'], tuple(sorted(c['totals'].values())))}
 
 
+def cited_payment(variant, full=False):
+    """One specified cut among realized cuts of this X31 variant."""
+    rows = [r for r in read('experiments', 'citations-on-ztes', 'runs.csv')
+            if r['variant'] == variant and r['occurs'] == 'True']
+    sources = 'G r1 o H r2 g3 r3 n'.split()
+    actual = frozenset(sources) if full else cut('G r1 g3 r3 n')
+    q = {cut(r['cut']): (r['terms'], r['admitted']) for r in rows}
+    b = {cut(r['cut']): (r['terms'], r['required_before_D']) for r in rows}
+    assert len(rows) == len(q) == (60 if variant == 'C' else 144)
+    assert all(r['replayed'] == 'True' for r in rows)
+    answer = costs(q, b, actual, sources)
+    match, = [r for r in rows if cut(r['cut']) == actual]
+    assert answer[:3] == tuple(int(match[k]) for k in ('a', 'b', 'd'))
+    assert answer[3] == tuple(int(x.split(':')[0]) for x in match['totals'].split())
+    return f'1 of {len(rows)}', {answer}
+
+
 # ---- Fabric
 
 def fabric():
@@ -115,6 +132,10 @@ def lines():
         ('Second transfer, other positions of the decision', transfer(False), 'C4', [r for c, r in ledgers if c == 'C4' and r not in middle]),
         ('Second transfer, decision between the two under the scheduling rule', scheduled(), None, []),
         ('Settlement for two devices, all nine events before the decision', settlement(), None, []),
+        ('X31, J, with citations', cited_payment('C'), None, []),
+        ('X31, J, without citations', cited_payment('N'), None, []),
+        ('X31, full cut, with citations', cited_payment('C', full=True), None, []),
+        ('X31, full cut, without citations', cited_payment('N', full=True), None, []),
     ]
     yield 'Scenario and position of the decision | ZTES executions | Fabric runs | a | b | d | K(S) | Block numbers (Q, B) | Read sets (Q, B)'
     for name, (executions, ztes), case, runs in chosen:
@@ -126,7 +147,8 @@ def lines():
         yield ' | '.join([name, str(executions), str(len(found) or '—'), str(a), str(b), str(d),
                           ', '.join(map(str, totals)), column('with_block_numbers'), column('with_read_sets')])
     fewer = sum(int(r['with_block_numbers']) < int(r['sides_only']) for r in sets if r['goal'] == 'B')
-    yield 'ZTES executions: those with the decision at the stated position, of all executions of the scenario.'
+    yield 'X31 uses J = {G, r1, g3, r3, n} or the full cut. Denominators count realized cuts in each variant.'
+    yield 'Other ZTES counts give executions at the stated position out of all executions of the scenario.'
     yield f'Block numbers lower the cost of B in {fewer} of the {len(sets) // 2} runs on Fabric.'
     size = spread([round(int(r['bytes']) / 1000) for r in sets])
     share = spread([round(100 * int(r['bytes']) / int(r['bytes_ledger_without_config'])) for r in sets])

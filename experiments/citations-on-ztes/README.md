@@ -1,6 +1,6 @@
 # What a citation of the rule is worth to an auditor (X31)
 
-*Elaboration 18, behind §7.3 (Lemma 7) and §9.1 of the article, which does not refer to it yet.
+*Elaboration 18, article §§3.6, 7.3 and 9.1, Table 6 and [companion §S3.8](../../supplement/README.md).
 [All elaborations](../../elaborations/README.md).*
 
 A payment uses data of three parties, and the terms change twice. The second party objects to a use of its readings, the
@@ -20,7 +20,18 @@ python -m ztes run systems/terms                          # one run on the syste
 
 ## Results
 
-All seven expected values hold in the 396 executions, and R2 replays every record.
+We scheduled one run per candidate cut in each variant, fixing the order on each
+side of D. In N (no citations) all 144 cuts occurred. In C (checked citations)
+60 of 144 occurred. In the other 84 runs a proposal preceded its cited entry
+and was refused. We used only the 60 matched cuts to compare C with N.
+Variants T (terms as data) and S (shorter payment) contributed 60 and 48 runs.
+R2 replayed the resulting records in all 396 runs. The execution log also
+records refusals, which cannot be recovered from the admitted events alone.
+
+The table gives the three selected cuts of W3 with the control T added.
+Before both changes the cut is {g₃, r₃, n}. Between changes it is
+J = {G, r₁, g₃, r₃, n}. The last cut includes all payment events.
+Each row describes one cut. T uses the goal Q* defined below.
 
 | Position of D | Variant | a | b | d | Total costs (number of shortest messages) |
 |---|---|---|---|---|---|
@@ -34,25 +45,55 @@ All seven expected values hold in the 396 executions, and R2 replays every recor
 | after all events | without citations | 3 | 6 | 4 | 6 (1), 7 (1) |
 | after all events | terms as data | 2 | 4 | 3 | 4 (1), 5 (1) |
 
-Here a is the least number of comparisons that establish the decision and the rule in force, b the least number that establish the
-historical basis, and d the least number for the basis once the decision is known. A total cost is that of a shortest message and
-its cheapest completion to an audit.
+Here a is the minimum cost of establishing the stated goal, b is the minimum
+audit cost, and d is the minimum cost of establishing the basis given the goal.
+A total cost includes a shortest message and its cheapest completion to an audit.
 
 * **One to three comparisons saved.** With citations the least audit is cheaper at every position of D after the first change of
   the rule: by one comparison in 18 cuts, by two in 24 and by three in 6. In the 12 cuts before it nothing is saved, because the
   first rule reads only a stream without citations.
 * **One comparison can settle a whole chain.** After all events, r₂ < D also places the change H that the consent cites, the objection o that H
   cites, and the earlier change G. Without citations H and o need comparisons of their own.
-* **More ways to choose, none of them dearer.** Between the changes there are eight shortest messages with citations and two without. Their
-  totals spread from 4 to 7, so the choice of the message matters more. Still, at all 48 positions after the first change even
-  the dearest choice with citations costs no more than the cheapest one without.
-* **The order between rules and data is enforced, not assumed.** In 84 of the 144 orders an entry is asked for before the one it cites. The criterion
-  refuses it, and the chosen cut does not occur. The relations used for the costs are read from the citations in the records.
-* **A governing event and a rule read as data cost the same, except before the change.** After the first change the variant with one fixed criterion has
-  the same costs at all 48 positions. Before it the audit needs two more comparisons, because a fixed criterion must declare
-  every stream that any later rule may need. A governing event lets each version of the rule declare only its own inputs.
-* **Costs that Lemma 7 excludes.** Without the last consent, D between the changes has the costs (3, 4, 4) and totals from 4 to 7 on five data
-  events. A constant rule needs seven for them, and they are impossible when a change of the rule has no known relation to the data.
+* **Completion totals.** At J there are eight shortest messages with citations
+  and two without. The number of distinct totals increases at 22 of the 60
+  matched cuts. At all 48 cuts after G the largest total with citations is at
+  most the smallest total without them.
+
+## W6. Which goal is being certified?
+
+For T the registered comparison uses Q* = (version of the terms, verdict).
+With this goal the costs a, b, d and the distribution of totals agree with C
+at all 48 cuts after G. Before G a fixed criterion declares all the streams
+that any later version may need. This increases b by two.
+
+Under the article’s goal Q the activation in T is constant. Only the verdict
+needs to be established. This reduces a on 36 of 60 cuts, including 32 of the
+48 after G. At J the triple changes from (3, 4, 4) to (2, 4, 4) and the totals
+from 4, 5, 5, 5, 6, 6, 6, 7 to 4, 5, 5, 6. The stored T rows use Q*.
+
+## W7. Which cuts attain the minimum?
+
+S omits the last consent r₂ from C. Of the 24 cuts between G and H, exactly
+J and J ∖ {n} have (a, b, d) = (3, 4, 4) with totals 4 through 7
+and multiplicities 1, 3, 3 and 1. The cut {G}, for example, gives (3, 5, 3)
+with totals 5 and 6. The result in W7 concerns a particular placement of D.
+
+The observed cuts in S exhaust the ideals of its stream and citation order.
+In the reduct, the comparisons and both targets factor through the cut, so
+adding linear extensions within each cut preserves every certificate. This
+use of H2 does not assume that the experiment executed every extension.
+See [the audit-boundary calculation](../../checks/en-0.9.18/README.md) for
+the extension counts and the savings in the paired comparison.
+
+By Theorem 7′ the stated costs and totals at fixed activation require seven
+data events. Lemma 8(b) allows two open governance boundaries to contribute
+two of these seven events. S thus attains the lower bound of five data events.
+The checked citations constrain the positions of the changes relative to the
+data, so the independence assumption of Lemma 7 does not apply.
+
+The [independent check](../../checks/en-0.9.17/verify_X31.py) reconstructs all
+312 cost profiles from the stored rows and compares Q with Q* in T. Run
+`python checks/en-0.9.17/verify_X31.py` from the repository root.
 
 The numbers belong to this scenario. A known relation never raises a or b, but in other records it can raise the largest total, because it can
 create new shortest messages. A citation is itself a disclosure, and neither what it reveals nor the cost of checking it is

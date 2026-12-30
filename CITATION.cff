@@ -12,14 +12,15 @@ authors:
     website: "https://github.com/ztes-team"
 abstract: >-
   Executable supplement to the manuscript “Event Order and the Cost of Auditing
-  Decisions under Evolving Rules”. The verifier knows the order within each recorded stream
-  and only part of the order between streams. The study measures the additional comparisons
-  needed to recover the historical basis of a decision while retaining a shortest certificate
-  of the decision. The supplement includes the 23 original programs with 27 reference
-  outputs, checks of fixed certificates, of a six-event order and of the small examples, a technical
-  companion, notes to the proofs, a separate note on multiplicity profiles and 16 detailed elaborations. The executable studies use ZTES Minimal 0.1.5 and two archived Hyperledger
-  Fabric recordings. The original experiments, earlier reviews and version map preserve the
-  provenance of the data. The software version is independent of the manuscript version.
+  Decisions under Evolving Rules”. We use ZTES Minimal 0.1.5 to analyze evidence
+  of event order in machine-to-machine payments on a blockchain. The verifier
+  knows each local stream and part of the order across streams. The study asks
+  which audit costs can occur across all shortest certificates of one decision
+  and how few data events can realize them. The supplement contains the
+  technical companion, 18 elaborations, notes on proofs and multiplicities,
+  finite checks of the constructions and their assumptions, and the executable
+  studies. Two archived Hyperledger Fabric recordings illustrate the effects
+  of additional evidence on the ledger.
 keywords:
   - OEE calculus
   - Zero Tier Execution Substrate (ZTES)

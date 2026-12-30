@@ -1,13 +1,87 @@
 # Verification record
 
+## X31 orders and audit boundaries in EN 0.9.18
+
+Run [the order check](en-0.9.18/check_X31_orders.py) from the repository root.
+The [guide](en-0.9.18/README.md) explains the scope of H2 and the exact
+savings for each relative position of D. All EN 0.9.17 checks remain applicable.
+
+## Linked rule changes, equal costs and X31 (EN 0.9.17)
+
+Run [`python checks/en-0.9.17/verify.py`](en-0.9.17/verify.py) at the repository
+root. The [guide](en-0.9.17/README.md) defines the domains and the
+[reference output](en-0.9.17/expected.txt) gives the results of all six programs.
+
+| Result | Finite verification |
+|---|---|
+| Lemma 8(c) | 158 parameter choices with 1 ≤ a < b ≤ 5, 77,639 cuts and 387 shortest messages |
+| Theorem 7D | 32 prescribed sets at U = 8, 56 four-cost cases through U = 10 and 256 detour tests through U = 9. The arithmetic of the logarithmic bounds is checked through U = 4096. |
+| Theorem 7E | Two minimum-cover searches agree on the four witnesses. Two implementations of the incidence tests exclude all 4,356,675 assignments in case I. The proof in companion §S5.5 explains the reduction to 17 positions. |
+| Study X31 | 312 cost profiles reconstructed from the 396 stored runs, with 84 refused placements kept separate. The control T uses Q* in the registered calculation. The article’s Q gives a smaller decision cost in 36 of the 60 T cuts. |
+
+The [study guide](../experiments/citations-on-ztes/README.md) specifies the
+goal used in W6 and the two cuts attaining the profile in W7. To execute
+the payment systems again, run `python experiments/citations-on-ztes/run.py --check`
+with the pinned ZTES Minimal release.
+
+## Local witnesses, fixed branches and activation (EN 0.9.16)
+
+Run [`python checks/en-0.9.16/verify.py`](en-0.9.16/verify.py) from the repository root.
+The [guide](en-0.9.16/README.md) describes the checks. The [reference output](en-0.9.16/expected.txt)
+includes the EN 0.9.15 cases as a control. The two restricted families of §7.3
+have the same full actual cut and (a, b, d) = (3, 4, 4). All comparisons are available.
+
+| Family and rule | Required events | Cuts | H2′(V) at the full cut | Total costs over shortest messages |
+|---|---|---:|---|---|
+| F₁, ABC or XYZ | ABCTXYZ | 121 | No | 4, 7 |
+| F₂, XYZ | ABCTXYZ | 121 | No | 7 |
+| At least three of ABCT | ABCT | 117 | Yes | 4, 4, 4, 4, 7 |
+
+For F₁ and F₂ the branch XYZ has only one feasible audit disclosure, all seven signs.
+Its supplement costs four. F₁ also has the shortest message ABC, completed by adding T.
+With all 128 cuts restored, the triples (a, b, d) are (3, 7, 7) and (3, 7, 4) respectively.
+
+In the last row, 40 cuts give acceptance. The counts by excess match those of the
+thirteen-event construction below. Projecting XYZ onto the empty required cut fails,
+as explained in the [proof notes](../elaborations/proof-notes.md#6-the-parameter-λ-and-assumption-h2-in-theorem-7).
+Lemma 7 compares K for corresponding members of Γ. An arbitrary retained set may
+include a redundant governance sign and lose more than γ comparisons.
+
+## Realizability and the scope of the bounds (EN 0.9.15)
+
+Run [`python checks/en-0.9.15/verify.py`](en-0.9.15/verify.py) from the repository root.
+The [guide](en-0.9.15/README.md) gives the orders, the two verdicts on the restricted
+family and the checks on boundary choice and inference. The following four rows of
+the [reference output](en-0.9.15/expected.txt) fix (a, b, d) = (3, 4, 4). The last
+column counts shortest messages at excesses 0, 1, 2 and 3.
+
+| Case | Data events | Cuts | Counts |
+|---|---:|---:|---|
+| Three grants, their renewals and a notice, §7.3 | 7 | 54 | (1, 3, 3, 1) |
+| Construction of Appendix A.7.3 | 13 | 610 | (4, 0, 0, 1) |
+| Restricted family, F1 | 7 | 121 | (1, 0, 0, 1) |
+| Restricted family, F2 | 7 | 121 | (0, 0, 0, 1) |
+
+The first two rows verify attainment. The lower bounds follow from the proof of
+Theorem 7′(i), which assumes H1–H5, constant activation and all comparisons
+available. Inserting an independent governance event with an unresolved sign
+raises the costs in those two rows to (4, 5, 4) without changing the counts
+(Lemma 7). In the last two rows the missing cuts invalidate H2. The last row
+gives an unavoidable excess L = 3 on seven data events, below b + 3L = 13.
+
+For [X30](../experiments/settlement-on-ztes/README.md) the program counts
+97,920 linear extensions and 94 cuts and checks the [run log](../experiments/settlement-on-ztes/runs.csv).
+ZTES executes one order per cut. The [system design](../systems/settlement/DESIGN.md)
+establishes that every extension is possible.
+
 ## Small examples of the article
 
 `python checks/examples/article.py --check` recomputes the examples of §§4.3, 5.1, 6.1, 7.3 and A.7.3 and the
 constructions for E = {0} in §7.5 by complete enumeration and compares them with the
 [stored table](examples/article.txt). `python checks/examples/notes.py --check` does the same for the
 [notes to the proofs](../elaborations/proof-notes.md), among them 101 instances of the linear construction for
-Theorem 7(i) and 2,080 verdicts for the converse encoding. Apart from Lemma 7 the statements of the article are the same as in EN 0.9.2,
-so the checks below apply unchanged.
+Theorem 7(i) and 2,080 verdicts for the converse encoding. The checks below still apply to the statements carried forward from EN 0.9.2.
+The new results in EN 0.9.17 have separate checks above.
 
 `python checks/examples/changing_rule.py --check` tests Lemma 7. It covers, up to renaming, all 229,888 instances with one rule change and up
 to two data events, of which 137,600 have finite b, and a sample with up to four data and three governance events. It also shows
@@ -22,7 +96,7 @@ replace the unavailable one at no extra cost. The lower bounds on the numbers of
 
 ## Fixed certificates and the six-event order (EN 0.9.2)
 
-The [new driver](en-0.9.2/verify.py) compares the [JSON results](en-0.9.2/expected/results.json)
+The [EN 0.9.2 driver](en-0.9.2/verify.py) compares the [JSON results](en-0.9.2/expected/results.json)
 and [CSV of families](en-0.9.2/expected/families.csv) against fresh computations.
 See the [domain definitions](en-0.9.2/README.md) and [comparison with Li](en-0.9.2/fixed-branch.md).
 
@@ -144,7 +218,7 @@ with the stored records and all 26 replayed. The [execution log](runs/studies.tx
 includes these outcomes. The read-set study X28 qualifies the disclosure estimates
 from X25. The two studies differ in the fields available to the verifier.
 Study X30 was added for EN 0.9.13, after that log. Its 94 executions give the five registered values, and `--check` agrees.
-Study X31 followed for the version after EN 0.9.14. Its 396 executions give the seven registered values, and `--check` agrees.
+For the 396 executions of study X31, `--check` compares the stored results with a new run. The section on EN 0.9.17 above states the scope of W6 and W7.
 
 ## Recorded Fabric data
 
