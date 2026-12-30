@@ -5,7 +5,8 @@
 * The repository follows EN 0.9.10 of the article. A comparison with EN 0.2, 0.8 and 0.9.2 showed that the article no
   longer referred to several results of the companion. §1.2 now cites Propositions 11 and 14, §3.1 Corollary 3, §9.1 Proposition 12′
   and §9.3 Proposition 15, and [`PAPER.md`](PAPER.md) lists these places. §2.2 again covers decisions without a total order. Each
-  complexity class, index and list has one notation in the article and the companion. No statement, table or number changed.
+  complexity class, index and list has one notation in the article and the companion. The references print the full address of this repository and of the sources
+  that exist only on the web. The README explains the two series of manuscript numbers. No statement, table or number changed.
 * EN 0.9.9 added Table 6, which gives the least evidence in the 20 executions of study X28, and
   [`checks/examples/table6.py`](checks/examples/table6.py) derives it from the stored results. §9.1 also discusses unequal costs and
   informative selection of comparisons. EN 0.9.8 shortened the text with the same statements, numbers, tables and formulas.

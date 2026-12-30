@@ -189,6 +189,10 @@ domains from the general claims established in the proofs.
 
 ## History
 
+The current manuscript is EN 0.9.10. The numbers 1.25 to 1.38 below belong to the series of internal manuscripts that ended with
+version 1.40, before the English series EN 0.x began. They are earlier than EN 0.9.10, and [`LEGACY-NUMBERS.md`](LEGACY-NUMBERS.md)
+translates their section and table numbers.
+
 The study was registered and first run in ZTES Minimal on 24 December 2026, as its study X4, and
 moved here the same day with its history: the commit that registered the design comes first. Its
 results are the same, computed again on ZTES Minimal 0.1.5 with the copied systems.
