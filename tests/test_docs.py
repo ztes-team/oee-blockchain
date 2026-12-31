@@ -81,3 +81,17 @@ def test_every_command_names_a_program_that_exists():
             if not any((base / program).exists() for base in (ROOT, d.parent)):
                 missing.append(f"{d.relative_to(ROOT)}: {program}")
     assert not missing, "\n".join(missing)
+
+
+def test_the_descriptions_agree_with_the_index_and_the_manuscript():
+    """The number of elaborations is stated in three places, and the manuscript in three more."""
+    index = (ROOT / "elaborations" / "README.md").read_text(encoding="utf8")
+    n = len(re.findall(r"(?m)^\| \d+ \| \[", index))
+    words = {18: "eighteen", 19: "nineteen", 20: "twenty", 21: "twenty-one", 22: "twenty-two"}
+    assert f" {n} elaborations" in " ".join((ROOT / "CITATION.cff").read_text(encoding="utf8").split())
+    assert f"{words[n]} elaborations" in (ROOT / ".zenodo.json").read_text(encoding="utf8")
+    assert f"{words[n]} numbered elaborations" in (ROOT / "README.md").read_text(encoding="utf8")
+    named = {re.search(r"manuscript EN (\d+\.\d+\.\d+)", (ROOT / p).read_text(encoding="utf8")).group(1)
+             for p in ("README.md", "PAPER.md", "supplement/README.md")}
+    newest = re.search(r"(?m)^## With EN (\S+)", (ROOT / "CHANGELOG.md").read_text(encoding="utf8")).group(1)
+    assert named == {newest}

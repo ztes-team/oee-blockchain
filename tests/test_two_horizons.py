@@ -27,7 +27,7 @@ def test_the_expected_values_and_the_tables():
         assert f"| {regime} | {x['a']} | {', '.join(x['certificates for Q'])} | {cells[0]} | {cells[1]} |" in page
     p = [res["permissions"][a] for a in ("consent audit", "full audit")]
     for label, key in (("cases", "cases"), ("partner and auditor can both decide", "both"), ("only the auditor can", "audit only"),
-                       ("only the partner can", "decision only"), ("some total exceeds 2b", "some total above 2b")):
+                       ("only the partner can", "decision only"), ("neither can", "neither"), ("some total exceeds 2b", "some total above 2b")):
         assert f"| {label} | {p[0][key]:,} | {p[1][key]:,} |" in page
 
 

@@ -40,7 +40,8 @@ counts a message with its cheapest supplement.
   receive it, the decision alone costs three comparisons, although the whole audit costs one. The bound 2b on the total,
   which holds when both may receive the same comparisons, then fails.
 * **A narrower audit costs less.** After the message G A K1 the full audit needs two more comparisons and the audit of the
-  consent one. The message G A K1 reveals neither which consent was the last nor which credits had arrived.
+  consent one. The message G A K1 reveals neither which consent was the last nor which credits had arrived, and for both
+  audits its total is the largest in its row. Proposition 8″(iv) of the article shows that this is no accident.
 * **A verifier decides exactly when its horizon suffices.** In 126 executions the partner stays pending until the last
   comparison of the message, and the auditor until the last one of the supplement. Every finding equals the value read from the
   record of the decision.
@@ -55,6 +56,7 @@ counts a message with its cheapest supplement.
 | partner and auditor can both decide | 1,683 | 1,382 |
 | only the auditor can | 4,311 | 3,304 |
 | only the partner can | 152 | 453 |
+| neither can | 7,705 | 8,712 |
 | some total exceeds 2b | 25 | 25 |
 
 In every case a total lies between the larger of a and b and their sum, and the audit of the consent never costs more than the

@@ -42,7 +42,7 @@ Nothing in the repository is written. Every program can also be run by itself, a
 | [`appendix.py`](examples/appendix.py) | the constructions of Appendix A, built from their wording | [table](examples/appendix.txt) |
 | [`changing_rule.py`](examples/changing_rule.py) | Lemma 7, and a case in which a known relation makes it fail | [table](examples/changing_rule.txt) |
 | [`purpose.py`](examples/purpose.py) | the total of a shortest message that reveals nothing beyond the decision (§6.2) | [table](examples/purpose.txt) |
-| [`two_horizons.py`](examples/two_horizons.py) | Proposition 8″: a partner and an auditor with different permissions, audits of a part of the basis (§6.4) | [table](examples/two_horizons.txt) |
+| [`two_horizons.py`](examples/two_horizons.py) | Proposition 8″: a partner and an auditor with different permissions, audits of a part of the basis, messages limited to the decision (§6.4) | [table](examples/two_horizons.txt) |
 | [`table6.py`](examples/table6.py) | Table 6, from the stored executions on ZTES Minimal ([X29](../experiments/consent-on-ztes/README.md), [X30](../experiments/settlement-on-ztes/README.md), [X31](../experiments/citations-on-ztes/README.md) and the [second transfer](../elaborations/09-executed-on-ztes.md)) and the recorded Fabric ledgers ([X28](../experiments/fabric-read-set/README.md)) | [table](examples/table6.txt) |
 
 Each accepts `--check` to compare its output with the table.

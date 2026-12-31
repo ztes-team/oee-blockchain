@@ -1,7 +1,7 @@
 # OEE Blockchain
 
 Programs, registered studies, recorded ledgers and the online companion of the article
-*Event Order and the Cost of Auditing Decisions under Evolving Rules* (manuscript EN 0.9.23).
+*Event Order and the Cost of Auditing Decisions under Evolving Rules* (manuscript EN 0.9.24).
 
 ## The subject
 
@@ -59,7 +59,8 @@ The article derives this guidance under stated conditions (§10.3).
 * **Issuers of evidence** should first settle whether the evidence serves the decision alone or also a later audit. If an
   audit is expected and the purpose allows the disclosure, they confirm the last event establishing each required fact, in
   the example above the renewal. If the purpose covers the decision alone, they confirm the grant, and the audit costs more.
-  A shortest certificate that reveals nothing beyond the decision always leads to the largest total, a + d (§6.2).
+  If every order compatible with the known one can occur, a shortest certificate that reveals nothing beyond the decision
+  leads to the largest total, a + d, for all permissions and for partial audits too (§§6.2 and 6.4).
 * **Contract designers** should declare the streams that each rule reads and the comparisons that each verifier may receive,
   and record changes of the rule and of these permissions together with the acts they govern. Consents that cite the rule they accept shorten the audit, but they
   disclose the citation and exclude the orders in which a proposal precedes the entry it cites.

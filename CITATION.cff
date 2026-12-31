@@ -14,12 +14,13 @@ abstract: >-
   Executable supplement to the manuscript “Event Order and the Cost of Auditing
   Decisions under Evolving Rules”. A party that communicates over a
   blockchain must often justify a decision while disclosing no more data than the
-  purpose requires. We use ZTES Minimal 0.1.5 to analyze the evidence of event order
-  that this requires, with machine-to-machine payments as the running example. The
-  verifier knows each local stream and part of the order across streams. The study asks
-  which audit costs can occur across all shortest certificates of one decision
-  and how few data events can realize them. The supplement contains the
-  technical companion, 18 elaborations, notes on proofs and multiplicities,
+  purpose requires. The partner who accepts the decision and a later auditor see
+  different parts of its history, their event horizons. We use ZTES Minimal 0.1.5 to
+  analyze the evidence of event order that each of them needs, with machine-to-machine
+  payments as the running example. The study asks which audit costs can occur across
+  all shortest certificates of one decision, how few data events can realize them, and
+  what changes when the two verifiers have different permissions. The supplement
+  contains the technical companion, 19 elaborations, notes on proofs and multiplicities,
   finite checks of the constructions and their assumptions, and the executable
   studies. Two archived Hyperledger Fabric recordings illustrate the effects
   of additional evidence on the ledger.

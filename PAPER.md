@@ -1,7 +1,7 @@
 # The article and this repository
 
 This page leads from a section or statement of the article to the place in this repository that supports it. It follows
-manuscript EN 0.9.23 of *Event Order and the Cost of Auditing Decisions under Evolving Rules*.
+manuscript EN 0.9.24 of *Event Order and the Cost of Auditing Decisions under Evolving Rules*.
 
 * **The article** states the results and gives the proofs.
 * **The [companion](supplement/README.md)** contains the payment applications, the extensions of the model, the tables of
@@ -86,7 +86,7 @@ The general statements rest on the proofs. The programs test them, and the const
 | Theorem 4, Proposition 7 | `bounds`, `sharpness` |
 | Theorem 5 | `joint_prices`, `cost_sets` |
 | Theorem 6, Proposition 8 | `sharpness`, `joint_prices`, `cost_sets` |
-| Proposition 8″ | [`two_horizons.py`](checks/examples/two_horizons.py) ([table](checks/examples/two_horizons.txt)); every pair of permissions in one payment by [study X34](experiments/two-horizons/README.md) |
+| Proposition 8″ | [`two_horizons.py`](checks/examples/two_horizons.py) ([table](checks/examples/two_horizons.txt)), parts (i)–(iv); parts (i)–(iii) for every pair of permissions in one payment by [study X34](experiments/two-horizons/README.md) |
 | Proposition 7′ | [`audit_first_proof.py`](checks/complexity-and-extensions/README.md) |
 | Theorem 7, Propositions 9 and 9′, Lemma 5, Proposition 8′ (companion §S9.6) | `cost_sets`, `audit7`, `audit9` |
 | Theorem 7′(i), scope of H2 | [Seven and thirteen events, and a restricted family on seven events](checks/realizability/verify.py), [local witnesses and projection in Appendix A.7.3](checks/local-witnesses/verify.py) |

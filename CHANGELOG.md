@@ -4,6 +4,23 @@ No version has been released yet. Release 0.1.0 will contain everything below. E
 accompany, newest first. Entries before EN 0.9.19 name some folders as they were called then, and
 [`LEGACY-NUMBERS.md`](LEGACY-NUMBERS.md#folders) translates the names.
 
+## With EN 0.9.24
+
+* EN 0.9.24 answers a review of the material on two horizons. Proposition 8″ has a new part (iv). Under H2 a shortest message
+  that reveals nothing beyond the decision has the total a + d, for all permissions and also when the audit asks for a part of
+  the basis. The proof is that of companion Proposition 12(b). [`checks/examples/two_horizons.py`](checks/examples/two_horizons.py)
+  tests the new part and has a second sample, in which one event changes the rule.
+* Four sentences are corrected. The bound 2b on the total needs equal permissions (§10.4). The first horizon is that of the
+  partner in every section (§3). That the contract and data protection decide what another party may see is a statement of the
+  article and not of the base paper (§3). A wider permission in the example of Proposition 8 raises the least total and lowers
+  the greatest (§6.4).
+* The article says how a comparison extends a horizon, that permissions are fixed before the decision, and which questions it
+  leaves open. Section 2.3 relates the permissions to earlier work, with three new references. Several sentences are shorter,
+  and the volume is unchanged.
+* `CITATION.cff` and `.zenodo.json` name both horizons and the right number of elaborations, and a test compares them with the
+  index. The report on [X34](experiments/two-horizons/README.md) also counts the cases in which neither verifier can decide.
+  Stored results and registered designs are unchanged.
+
 ## With EN 0.9.23
 
 * The article states its subject as the design of two event horizons on one history. The partner must be able to accept the
