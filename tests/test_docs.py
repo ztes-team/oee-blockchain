@@ -3,6 +3,8 @@
 clicks from the README, and every command names a program that exists. Documents of test fixtures
 and caches are not documentation."""
 import re
+import subprocess
+import sys
 import unicodedata
 from collections import deque
 from pathlib import Path
@@ -95,3 +97,12 @@ def test_the_descriptions_agree_with_the_index_and_the_manuscript():
              for p in ("README.md", "PAPER.md", "supplement/README.md")}
     newest = re.search(r"(?m)^## With EN (\S+)", (ROOT / "CHANGELOG.md").read_text(encoding="utf8")).group(1)
     assert named == {newest}
+
+
+def test_the_checks_refuse_to_run_without_assertions():
+    """With python -O a check could not fail, so each program that compares its table must stop instead."""
+    programs = sorted((ROOT / "checks" / "examples").glob("*.py"))
+    assert len(programs) == 7
+    for p in programs:
+        r = subprocess.run([sys.executable, "-O", str(p), "--check"], capture_output=True, text=True, encoding="utf-8", timeout=60)
+        assert r.returncode != 0 and "assertions" in r.stderr, p.name

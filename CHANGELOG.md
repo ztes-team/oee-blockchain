@@ -4,6 +4,25 @@ No version has been released yet. Release 0.1.0 will contain everything below. E
 accompany, newest first. Entries before EN 0.9.19 name some folders as they were called then, and
 [`LEGACY-NUMBERS.md`](LEGACY-NUMBERS.md#folders) translates the names.
 
+## With EN 0.9.25
+
+* EN 0.9.25 answers an independent review of EN 0.9.24, which found no false statement. Definition 5′ says what the horizon of
+  the partner and of the auditor is: an extract and the comparisons with the decision that the verifier may receive.
+* The article cites Corollary 12 of the base paper, by which two comparisons per stream suffice for a replay, and claims only
+  the least evidence, the auxiliary sources and the restricted families as its own. A sentence on data protection no longer
+  cites the base paper.
+* Conditions that some sentences had lost are back: H2 in §§10.1, 10.3 and 11, the possible absence of a message that reveals
+  nothing beyond the decision in the abstract, and the fixed rule in §10.4. The price of a purpose limit is the excess of a + d
+  over the least total. *Audit cost* now means K(S) and *audit minimum* means b.
+* Section 1.3 gives a case in which a verifier knows the events and not their common order. Three references are new, two on
+  time stamps and one on occurrence nets.
+* [`checks/examples/two_horizons.py`](checks/examples/two_horizons.py) also tests Proposition 8″(i)–(iii) without H2 and shows
+  an instance in which part (iv) fails without it. The programs in `checks/examples` refuse to run when Python is told to skip
+  assertions, and `checks/verify.py` switches them on for the programs that it starts.
+* Two sentences of the README are corrected. Theorem 7A and Lemma 8(a) are worded differently and state the same, and
+  Proposition 8″(ii) gives the bound 2b whenever a ≤ b. All other statements, all numbers, stored results and registered designs
+  are unchanged.
+
 ## With EN 0.9.24
 
 * EN 0.9.24 answers a review of the material on two horizons. Proposition 8″ has a new part (iv). Under H2 a shortest message

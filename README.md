@@ -1,7 +1,7 @@
 # OEE Blockchain
 
 Programs, registered studies, recorded ledgers and the online companion of the article
-*Event Order and the Cost of Auditing Decisions under Evolving Rules* (manuscript EN 0.9.24).
+*Event Order and the Cost of Auditing Decisions under Evolving Rules* (manuscript EN 0.9.25).
 
 ## The subject
 
@@ -20,7 +20,7 @@ latest. Both parties know the events. Their order relative to the payment is wha
 | the grant precedes the payment | yes | the place of the renewal | 2 |
 | the renewal precedes the payment | yes, because the grant came earlier | nothing | 1 |
 
-Both messages are equally short, and yet one audit costs twice as much as the other. The cheaper audit has a price. The
+Both messages are equally short, and yet the first leads to twice as many comparisons in total. The cheaper way has a price. The
 second message reveals which consent was the latest, although the decision does not require it. The article asks when such
 differences occur, how large they can be and how hard it is to find the best choice.
 
@@ -34,7 +34,7 @@ relative to the rule change G shows which rule applied.
 | Question | Answer in the article |
 |---|---|
 | **Identification.** When does a certificate of the decision already identify what the rule had read? | Exactly when every exchange of the decision with a neighboring event that changes the rule's inputs also changes the decision (Proposition 1, §4). |
-| **Realization.** Which audit costs can equally short certificates have, and how few events does this take? | Theorem 7 (§7.2) lists the possible sets of costs. Theorem 7′ (§7.3) gives the least number of data events for each set when the decision costs less than the audit. When the decision costs 3 and the audit 4, for example, the excesses {0, 1, 2, 3} need seven events and {0, 3} need thirteen. When the two costs are equal, cycles in a graph decide (Theorems 7″–7E, §§7.4 and 7.5). If the partner may see less than the auditor, the decision can cost more than the whole audit (Proposition 8″, §6.4). |
+| **Realization.** Which audit costs can equally short certificates have, and how few events does this take? | Theorem 7 (§7.2) lists the possible sets of costs. Theorem 7′ (§7.3) gives the least number of data events for each set when the decision costs less than the audit. When the decision costs 3 and the audit 4, for example, the excesses {0, 1, 2, 3} need seven events and {0, 3} need thirteen. When the two costs are equal, the least number can depend on the cycles of a graph (Theorems 7″–7E, §§7.4 and 7.5). If the partner may see less than the auditor, the decision can cost more than the whole audit (Proposition 8″, §6.4). |
 | **Complexity.** How hard is it to find and compare such certificates? | Detecting that two shortest certificates differ in audit cost is Θ₃ᵖ-complete for Boolean circuits (Theorem 9′, §8.4). |
 
 Each answer holds under stated assumptions, listed in Table 3 of the article. In the first two rows all comparisons are
@@ -49,6 +49,8 @@ These terms and letters recur in all guides.
 | Q | what the certificate shows: the rule in force and its verdict |
 | B, historical basis | what the audit reconstructs: the rule in force and the exact events it had read |
 | a, b, d | the least numbers of comparisons that establish Q, that establish B, and that establish B once Q is known |
+| horizon of a verifier | the events it knows with the known part of their order, and the comparisons with D that it may receive (Definition 5′) |
+| K(S), audit cost of S | the comparisons disclosed by the end of the audit when the message S comes first; b is the audit minimum |
 | shortest message | a certificate for Q with the least possible number of comparisons, a |
 | excess | what an audit that starts from a given shortest message costs above b |
 
