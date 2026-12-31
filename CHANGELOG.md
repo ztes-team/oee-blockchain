@@ -1,7 +1,7 @@
 # Changelog
 
-No version has been released yet. Release 0.1.0 will contain everything below. Entries are grouped by the manuscript they
-accompany, newest first. Entries before EN 0.9.19 name some folders as they were called then, and
+Version 0.1.0 is the first release and contains everything below. Entries are grouped by the manuscript they accompany,
+newest first. Entries before EN 0.9.19 name some folders as they were called then, and
 [`LEGACY-NUMBERS.md`](LEGACY-NUMBERS.md#folders) translates the names.
 
 ## With EN 0.9.29
