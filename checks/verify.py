@@ -26,12 +26,13 @@ FINITE = [
     ("checks/examples/appendix.py --check", "the constructions of Appendix A"),
     ("checks/examples/changing_rule.py --check", "Lemma 7, independent changes of the rule"),
     ("checks/examples/purpose.py --check", "what a cheaper audit reveals (§6.2)"),
+    ("checks/examples/two_horizons.py --check", "Proposition 8″, separate permissions and partial audits (§6.4)"),
     ("checks/examples/table6.py --check", "Table 6, costs on ZTES Minimal and Hyperledger Fabric"),
     ("checks/realizability/verify.py", "Theorem 7′(i) with and without H2; the cuts of study X30"),
     ("checks/local-witnesses/verify.py", "local witnesses and one branch under two rules (companion §§S9.4, S9.7)"),
     ("checks/linked-rules-and-cycles/verify.py", "Lemma 8, Theorems 7D and 7E, the records of study X31"),
     ("checks/citation-savings/check_X31_orders.py", "what checked citations save an audit (§9.2)"),
-    ("checks/fixed-branch/verify.py", "fixed certificates (§§5.3, 10.2); the six-event order (§7.6)"),
+    ("checks/fixed-branch/verify.py", "fixed certificates (§§5.3, 10.2); the six-event order (companion §S9.5)"),
     (EXTRA + "audit_formal.py --check", "Theorems 8 and 9, Propositions 12–15"),
     (EXTRA + "audit_first_proof.py --check", "Proposition 7′; Theorems 8(a) and 9 under H2"),
     (EXTRA + "audit_names_and_branches.py --check", "Proposition 12′; branches and finality"),
@@ -53,6 +54,7 @@ STUDIES = [
     ("experiments/consent-on-ztes/run.py --check", "X29, consent revoked or renewed, 69 executions"),
     ("experiments/settlement-on-ztes/run.py --check", "X30, a settlement for two devices, 94 executions"),
     ("experiments/citations-on-ztes/run.py --check", "X31, citations of the rule, 396 executions"),
+    ("experiments/two-horizons/run.py --check", "X34, a partner and two auditors, 347 executions"),
 ]
 STORED = {"supplement/governance_dp.py": "supplement/governance_dp.json"}      # it prints; the others compare by themselves
 

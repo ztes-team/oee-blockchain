@@ -1,13 +1,15 @@
 # OEE Blockchain
 
 Programs, registered studies, recorded ledgers and the online companion of the article
-*Event Order and the Cost of Auditing Decisions under Evolving Rules* (manuscript EN 0.9.22).
+*Event Order and the Cost of Auditing Decisions under Evolving Rules* (manuscript EN 0.9.23).
 
 ## The subject
 
 A party that communicates over a blockchain must often justify a decision while disclosing no more data than the
-purpose requires. When personal data fall within the scope of the GDPR, this limit is a legal requirement. We study
-the evidence of event order that such communication requires, first to certify a decision and later to audit it.
+purpose requires. When personal data fall within the scope of the GDPR, this limit is a legal requirement. The ledger keeps
+the history on which the decision was made. A business partner and a later auditor each see only a part of it, their *event
+horizon*. We study the design of these two horizons: which evidence of event order the partner needs to accept the decision, and
+what the auditor needs in addition to reconstruct what the rule had read, all of it or a part.
 
 Machine-to-machine payments are the running example. Suppose that a user grants consent and later renews it, that both
 events precede a payment, and that the rule asks only for the grant. The auditor must also learn which consent was the
@@ -32,7 +34,7 @@ relative to the rule change G shows which rule applied.
 | Question | Answer in the article |
 |---|---|
 | **Identification.** When does a certificate of the decision already identify what the rule had read? | Exactly when every exchange of the decision with a neighboring event that changes the rule's inputs also changes the decision (Proposition 1, §4). |
-| **Realization.** Which audit costs can equally short certificates have, and how few events does this take? | Theorem 7 (§7.2) lists the possible sets of costs. Theorem 7′ (§7.3) gives the least number of data events for each set when the decision costs less than the audit. When the decision costs 3 and the audit 4, for example, the excesses {0, 1, 2, 3} need seven events and {0, 3} need thirteen. When the two costs are equal, cycles in a graph decide (Theorems 7″–7E, §§7.4 and 7.5). |
+| **Realization.** Which audit costs can equally short certificates have, and how few events does this take? | Theorem 7 (§7.2) lists the possible sets of costs. Theorem 7′ (§7.3) gives the least number of data events for each set when the decision costs less than the audit. When the decision costs 3 and the audit 4, for example, the excesses {0, 1, 2, 3} need seven events and {0, 3} need thirteen. When the two costs are equal, cycles in a graph decide (Theorems 7″–7E, §§7.4 and 7.5). If the partner may see less than the auditor, the decision can cost more than the whole audit (Proposition 8″, §6.4). |
 | **Complexity.** How hard is it to find and compare such certificates? | Detecting that two shortest certificates differ in audit cost is Θ₃ᵖ-complete for Boolean circuits (Theorem 9′, §8.4). |
 
 Each answer holds under stated assumptions, listed in Table 3 of the article. In the first two rows all comparisons are
@@ -58,11 +60,12 @@ The article derives this guidance under stated conditions (§10.3).
   audit is expected and the purpose allows the disclosure, they confirm the last event establishing each required fact, in
   the example above the renewal. If the purpose covers the decision alone, they confirm the grant, and the audit costs more.
   A shortest certificate that reveals nothing beyond the decision always leads to the largest total, a + d (§6.2).
-* **Contract designers** should declare the streams that each rule reads and record changes of the rule together with the
-  acts they govern. Consents that cite the rule they accept shorten the audit, but they
+* **Contract designers** should declare the streams that each rule reads and the comparisons that each verifier may receive,
+  and record changes of the rule and of these permissions together with the acts they govern. Consents that cite the rule they accept shorten the audit, but they
   disclose the citation and exclude the orders in which a proposal precedes the entry it cites.
 * **Auditors** need the last events before the decision and the first ones after it on the required streams, but only
-  those whose position neither the known order nor another such event settles.
+  those whose position neither the known order nor another such event settles. An audit with a narrower purpose should ask
+  only for the streams it examines (§6.4).
 
 ## The method
 
@@ -80,6 +83,7 @@ Each study was registered in a `DESIGN.md` before its program was written.
 | [X29, consent](experiments/consent-on-ztes/README.md) | What happens when consent is revoked or renewed? | 69 executions reproduce the costs for all 355 partial orders of the model. |
 | [X30, settlement](experiments/settlement-on-ztes/README.md) | Can the audit costs of one decision have a gap? | Yes. Two shortest certificates lead to three and five comparisons, and none to four. |
 | [X31, citations](experiments/citations-on-ztes/README.md) | What does an audit save when consents cite the rule and rule changes cite the objection? | One to three comparisons at every one of the 48 positions after the first change. The article calls this study the metered payment. |
+| [X34, two horizons](experiments/two-horizons/README.md) | What must a partner see to accept a payment, and what an auditor to examine it? | The partner and two auditors are abstractions and wait until their horizons suffice. If one comparison is withheld from the partner alone, the decision costs three comparisons and the whole audit one. |
 | [X24, purpose limitation](experiments/purpose-limitation/README.md) | Can a certificate disclose nothing beyond its purpose and still be ready for audit? | Only when d = 0. In the payment model the restriction adds zero, one or two comparisons at audit. |
 | [X23, Hyperledger Fabric](fabric/README.md) | Do the costs reappear on an established platform? | Yes, in six cases recorded on two networks. All registered predictions hold. |
 | [X28, read sets](experiments/fabric-read-set/README.md) | What does the block of a decision already disclose? | It suffices for the decision. The basis needs at most one further block. The design records one expected value that failed. |
@@ -113,7 +117,7 @@ The studies execute their systems on ZTES Minimal 0.1.5 and need Python 3.12 or 
 
 ```bash
 python -m pip install -r requirements.txt
-python checks/verify.py --studies     # seven studies, each compared with its stored results
+python checks/verify.py --studies     # eight studies, each compared with its stored results
 python -m pytest -q                   # the complete test suite, several minutes
 ```
 
@@ -133,10 +137,10 @@ The [guide to the checks](checks/README.md) explains each program and the two lo
 | Path | Contents |
 |---|---|
 | [`supplement/`](supplement/README.md) | the companion as Word and PDF, a note on [joint profiles](supplement/profiles.md) and the program that typesets the PDF |
-| [`elaborations/`](elaborations/README.md) | eighteen numbered elaborations, the [notes to the proofs](elaborations/proof-notes.md) and the figures of the article |
+| [`elaborations/`](elaborations/README.md) | nineteen numbered elaborations, the [notes to the proofs](elaborations/proof-notes.md) and the figures of the article |
 | [`checks/`](checks/README.md) | the finite checks of the theorems, by subject, and the original supplement |
 | `experiments/` | the studies in the table above: design, program, stored results |
-| `systems/` | the systems that X29–X31 and companion §S3.1 execute: [debit under a changing rule](systems/debit-rule-change/DESIGN.md), [consent](systems/consent-renewal/DESIGN.md), [settlement](systems/settlement/DESIGN.md), and a payment under changing terms, [with citations](systems/terms/DESIGN.md) and [with the terms as data](systems/terms-as-data/DESIGN.md) |
+| `systems/` | the systems that X29–X31, X34 and companion §S3.1 execute: [debit under a changing rule](systems/debit-rule-change/DESIGN.md), [consent](systems/consent-renewal/DESIGN.md), [settlement](systems/settlement/DESIGN.md), and a payment under changing terms, [with citations](systems/terms/DESIGN.md) and [with the terms as data](systems/terms-as-data/DESIGN.md), and [a payment with its partner and auditors](systems/two-horizons/DESIGN.md) |
 | [`examples/`](examples/README.md) | the two systems that X4 executes, copied unchanged from ZTES Minimal |
 | [`fabric/`](fabric/README.md) | chaincode, client, cases, recorded ledgers and an independent verifier |
 | `tests/` | tests of the systems, studies, checks, tables and links |

@@ -28,12 +28,22 @@ subprocess.run(['pandoc', str(src), '-t', 'latex', '--standalone', '--extract-me
 t = (W/T).read_text()
 body = t.index('\\begin{document}')
 fix = t[body:]
+def height(caption, table):
+    """The height of a caption and its table in lines of the text, estimated from the lengths of the cells"""
+    plain = lambda x: re.sub(r'\\[a-zA-Z]+|[{}$\\()]', '', x).strip()
+    parts = [float(x) for x in re.findall(r'\\real\{([\d.]+)\}', table.split('\\toprule')[0])]
+    need = 5 + len(plain(caption)) / 80
+    for row in table.split('\\endlastfoot')[-1].split(' \\\\\n')[:-1]:
+        cells = [plain(c) for c in row.split(' & ')]
+        need += 0.3 + 0.8 * max(1 + len(c) // int(118 * w) for c, w in zip(cells, parts or [1 / len(cells)] * len(cells)))
+    return round(need)
 ps = fix.split('\n\n'); caps = 0
 for i, p in enumerate(ps):
     if re.fullmatch(r'\\\((?:(?!\\\)).)*\\\)[.,]?', p.strip(), flags=re.S): ps[i] = '\\[' + p.strip().replace('\\(', '').replace('\\)', '') + '\\]'     # a formula on its own line
     if re.match(r'\\textbf\{Table S?\d+[A-Z]?\.', p.strip()):     # the caption stays with its table, and a short table stays on one page
         table = ''.join(ps[i+1:i+3]); rows = table.count(' \\\\\n'); words = len(re.sub(r'\\[a-zA-Z]+|[\W_]+', ' ', table).split())
-        ps[i] = '\\Needspace{%d\\baselineskip}\n' % (5 + 2*rows if rows <= 10 and words < 260 else 7 + 2*rows if 10 < rows <= 14 and words < 500 else 14) + p; caps += 1
+        whole = rows <= 10 and words < 260 or 10 < rows <= 14 and words < 500
+        ps[i] = '\\Needspace{%d\\baselineskip}\n' % (height(p, table) if whole else 14) + p; caps += 1
 fix = '\n\n'.join(ps)
 fix = fix.replace('⁻¹', r'\ensuremath{^{-1}}')
 fix = re.sub(r'\\includegraphics\[[^\]]*\]', r'\\noindent\\includegraphics[width=\\linewidth]', fix)

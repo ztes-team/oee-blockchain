@@ -24,6 +24,7 @@ start from a section or statement of the article, use the [map](../PAPER.md).
 | 16 | [Consent on ZTES Minimal (X29)](../experiments/consent-on-ztes/README.md) | S2.6 | the payment model executed in every order, the counts from the records |
 | 17 | [A settlement on ZTES Minimal (X30)](../experiments/settlement-on-ztes/README.md) | §§3.5, 7.2, 9.1 | two shortest certificates whose audits cost three and five comparisons, executed for every cut |
 | 18 | [Citations of the rule on ZTES Minimal (X31)](../experiments/citations-on-ztes/README.md) | §§3.5, 7.3, 9.1 and 9.2, Table 6, companion §S3.8 | audit savings from checked citations and an example attaining the lower bound in Lemma 8(b) |
+| 19 | [One horizon for a partner and one for an auditor (X34)](../experiments/two-horizons/README.md) | §6.4, S3.9 | verifiers as abstractions that wait for their evidence, separate permissions, an audit of the consent alone |
 
 Three notes accompany them.
 
@@ -47,7 +48,8 @@ the exact prefixes of the required streams.
 
 **Costs.** The least numbers of comparisons are a for Q, b for B, and d for B when the value of Q is already known. Γ is
 the family of all shortest messages, that is, certificates for Q with a comparisons. For S ∈ Γ, r(S) is the least number of
-further comparisons that establish B, and K(S) = a + r(S) is the total cost. The excess is K(S) − b, and nⱼ counts the
+further comparisons that establish B, and K(S) = a + r(S) is the total cost. The partner accepts the decision on S, and the
+auditor receives S and a supplement. Both are called verifiers. The excess is K(S) − b, and nⱼ counts the
 shortest messages of excess j. [Elaboration 8](08-sets-of-costs.md) gives examples.
 
 **Orders and cuts.** H2 requires every linear extension of P to be realizable. To compute the costs, one execution for each

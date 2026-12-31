@@ -1,6 +1,6 @@
 # Online companion
 
-*Companion to* Event Order and the Cost of Auditing Decisions under Evolving Rules, *manuscript EN 0.9.22*
+*Companion to* Event Order and the Cost of Auditing Decisions under Evolving Rules, *manuscript EN 0.9.23*
 
 The article states the results and gives the proofs. The companion contains the payment applications, the executions on ZTES
 Minimal and Hyperledger Fabric, the extensions of the model, the proof of Theorem 7E, the tables of notation, and further results and
@@ -26,6 +26,7 @@ of evidence. Page numbers in Word can differ from those in the PDF, so refer to 
 | S2 | How do the verdict, activation and basis differ in the finite payment model? | Sections 4–6 |
 | S3 | How do retries and restrictions on schedules change the available cuts, and how does the choice of evidence change the audit of a settlement? | Sections 3.5, 5–6, 7.2 and 9.1, Propositions 10 and 10′ in S3 |
 | S3.8 | How much can checked citations save in a payment record? | [Study X31](../experiments/citations-on-ztes/README.md), §§3.5, 7.3, 9.1 and 9.2, Table 6 |
+| S3.9 | What must a partner and an auditor see, and when can each of them decide? | [Study X34](../experiments/two-horizons/README.md), §6.4 |
 | S4 | What do block positions and read sets add to an extract? | Sections 3 and 9.3 |
 | S5 | Which assumptions extend to other systems and costs? | Sections 3–6, 10.3 and 10.4, Propositions 11–15 in S5 |
 | S5.5 | Which of two sets of excesses at U = 8 can occur with five shortest messages at the event minimum? | Theorem 7E, §7.5, whose proof is here |

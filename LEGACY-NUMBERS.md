@@ -47,6 +47,7 @@ Statements, figures and equations have kept their numbers. These were added or m
 | EN 0.9.17 | Lemma 8 (§7.3), Theorems 7D and 7E (§7.5), Appendix A.7.8 and companion §§S3.8 and S5.5 are new |
 | EN 0.9.19 | the article calls study X31 the metered payment |
 | EN 0.9.20 | the article has a new order of sections and tables, and companion S9 is new, as listed below |
+| EN 0.9.23 | §6.4 with Proposition 8″ and companion §S3.9 with Table S10A are new; Table 2 classifies the design problems, and its earlier content, the goals F, g, Q and B, is in §§3 and 3.3; the examples on symmetric sets (§7.4), on two rows of Table 5 (§7.5), and on the correction e and six events (§7.6) are in companion §S9.5 |
 
 **Sections and tables in EN 0.9.20.** The executions have a section of their own, the discussion follows as §10, and results
 and examples that the main line does not use are in companion S9.

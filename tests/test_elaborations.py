@@ -283,7 +283,7 @@ def test_the_figures_show_the_stored_numbers():
 def test_the_index_lists_every_page_and_the_paper_can_find_it():
     index = (PAGES / "README.md").read_text(encoding="utf-8")
     listed = re.findall(r"^\| (\d+) \| \[[^\]]+\]\(([^)]+)\)", index, re.M)
-    assert [int(k) for k, _ in listed] == list(range(1, 19))
+    assert [int(k) for k, _ in listed] == list(range(1, 20))
     assert {p.name for p in PAGES.glob("[0-9]*.md")} == {p for _, p in listed if "/" not in p}
     for number, page in listed:
         if "/" not in page:

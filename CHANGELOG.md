@@ -4,6 +4,21 @@ No version has been released yet. Release 0.1.0 will contain everything below. E
 accompany, newest first. Entries before EN 0.9.19 name some folders as they were called then, and
 [`LEGACY-NUMBERS.md`](LEGACY-NUMBERS.md#folders) translates the names.
 
+## With EN 0.9.23
+
+* The article states its subject as the design of two event horizons on one history. The partner must be able to accept the
+  decision, and the auditor must be able to reconstruct its basis, in full or in part. Execution keeps the history, and the
+  system decides how much of it each of them may see. Table 2 classifies the resulting problems.
+* Section 6.4 is new. Proposition 8″ gives the bounds on the total cost when the partner and the auditor have different
+  permissions, and it covers audits of a part of the basis. If the partner may see less, the decision can cost more than the
+  audit. [`checks/examples/two_horizons.py`](checks/examples/two_horizons.py) tests it on finite cases.
+* Study [X34](experiments/two-horizons/README.md) is new, with the system [`two-horizons`](systems/two-horizons/DESIGN.md) and
+  companion §S3.9. A partner and two auditors are abstractions that wait until their horizons suffice. The design was
+  registered before the code, and all seven expected values hold.
+* Four worked examples moved from §§7.4–7.6 to companion §S9.5. Section 10.3 gives its advice by horizon. Earlier statements,
+  their numbers, proofs, stored results and registered designs are unchanged.
+* [`supplement/make_pdf.py`](supplement/make_pdf.py) estimates the height of a table from its cells, so that fewer pages end early.
+
 ## With EN 0.9.22
 
 * EN 0.9.22 answers an independent review. Section 6.2 states what a cheaper audit reveals: a shortest message that reveals
