@@ -4,6 +4,12 @@ No version has been released yet. Release 0.1.0 will contain everything below. E
 accompany, newest first. Entries before EN 0.9.19 name some folders as they were called then, and
 [`LEGACY-NUMBERS.md`](LEGACY-NUMBERS.md#folders) translates the names.
 
+## With EN 0.9.26
+
+* Version 8 of the base paper is published. The article, the companion, the README and `CITATION.cff` cite it by its own DOI,
+  https://doi.org/10.5281/zenodo.25839099. The article names the AI tools as the base paper does.
+* No statement, number, stored result or registered design changes.
+
 ## With EN 0.9.25
 
 * EN 0.9.25 answers an independent review of EN 0.9.24, which found no false statement. Definition 5′ says what the horizon of

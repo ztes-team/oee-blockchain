@@ -1,7 +1,7 @@
 # OEE Blockchain
 
 Programs, registered studies, recorded ledgers and the online companion of the article
-*Event Order and the Cost of Auditing Decisions under Evolving Rules* (manuscript EN 0.9.25).
+*Event Order and the Cost of Auditing Decisions under Evolving Rules* (manuscript EN 0.9.26).
 
 ## The subject
 
@@ -170,7 +170,7 @@ specified cases. The general claims rest on the proofs in the article and its co
   *Evolutive consensus for agentic AI* (release 0.1.0, https://doi.org/10.5281/zenodo.25642899).
 * [The ZTES team](https://github.com/ztes-team): all repositories, the papers and the team.
 
-The article builds on version 8 of the [base paper](https://doi.org/10.5281/zenodo.20474341).
+The article builds on version 8 of the [base paper](https://doi.org/10.5281/zenodo.25839099).
 
 ## Citation, authorship and license
 

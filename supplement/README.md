@@ -1,6 +1,6 @@
 # Online companion
 
-*Companion to* Event Order and the Cost of Auditing Decisions under Evolving Rules, *manuscript EN 0.9.25*
+*Companion to* Event Order and the Cost of Auditing Decisions under Evolving Rules, *manuscript EN 0.9.26*
 
 The article states the results and gives the proofs. The companion contains the payment applications, the executions on ZTES
 Minimal and Hyperledger Fabric, the extensions of the model, the proof of Theorem 7E, the tables of notation, and further results and
