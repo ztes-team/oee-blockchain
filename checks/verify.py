@@ -10,6 +10,7 @@ is written. The exit status is 0 only if every check passes. --list prints the c
 """
 import argparse
 import json
+import os
 import subprocess
 import sys
 import time
@@ -60,7 +61,8 @@ STORED = {"supplement/governance_dp.py": "supplement/governance_dp.json"}      #
 
 
 def passes(command):
-    r = subprocess.run([sys.executable, "-X", "utf8", *command.split()], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
+    r = subprocess.run([sys.executable, "-X", "utf8", *command.split()], cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
+                       env={**os.environ, "PYTHONOPTIMIZE": ""})          # the checks are assertions, so they must not be switched off
     if r.returncode == 0 and command in STORED:
         if json.loads(r.stdout) != json.loads((ROOT / STORED[command]).read_text(encoding="utf-8")):
             return False, f"the output differs from {STORED[command]}"

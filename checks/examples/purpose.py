@@ -94,10 +94,13 @@ def run():
 
 
 if __name__ == '__main__':
+    if not __debug__:
+        sys.exit('The checks are assertions, and this Python runs without them (-O or PYTHONOPTIMIZE).')
     text = run()
     stored = Path(__file__).with_suffix('.txt')
     if '--check' in sys.argv:
-        assert stored.read_text(encoding='utf-8') == text, 'purpose.txt differs'
+        if stored.read_text(encoding='utf-8') != text:
+            sys.exit('purpose.txt differs')
         print('purpose.txt: PASS')
     else:
         print(text, end='')

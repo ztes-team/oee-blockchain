@@ -97,10 +97,13 @@ def lines():
 
 
 if __name__ == '__main__':
+    if not __debug__:
+        sys.exit('The checks are assertions, and this Python runs without them (-O or PYTHONOPTIMIZE).')
     text = '\n'.join(lines()) + '\n'
     stored = Path(__file__).with_name('article.txt')
     if '--check' in sys.argv:
-        assert text == stored.read_text(encoding='utf8'), 'the table differs from article.txt'
+        if text != stored.read_text(encoding='utf8'):
+            sys.exit('the table differs from article.txt')
         print('article.txt reproduced')
     else:
         sys.stdout.reconfigure(encoding='utf8')

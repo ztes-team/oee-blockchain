@@ -7,8 +7,9 @@ Python 3.10+, standard library only. The partner may receive the comparisons in 
 contains Z1. The audit asks for the verdict with the cut on the streams W, a part of the required streams R; W = R is the
 full audit. The program computes every certificate from the definition. It tests all parts of the proposition for every partial
 order, actual cut, set R, verdict, part W and pair of permissions on up to three data events, and on two fixed samples with four
-events. In the second sample one event changes the rule, and the two rules may require different streams. Every order that
-extends the partial order is possible (H2), as part (iv) assumes.
+events. In the second sample one event changes the rule, and the two rules may require different streams. In these cases every
+order that extends the partial order is possible (H2). Parts (i) to (iii) do not need H2, and a third sample tests them on
+arbitrary sets of possible cuts. One example shows that part (iv) needs it.
 """
 import random
 import sys
@@ -56,7 +57,7 @@ def totals(for_q, for_t, z1, z2):
 NAMES = ('cases', 'both decide', 'a above b', 'total above 2b', 'partial audit cheaper', 'messages limited to the decision')
 
 
-def test(n, family, q, basis, required, actual, pairs, count):
+def test(n, family, q, basis, required, actual, pairs, count, every_order=True):
     for_q = certificates(n, family, q, actual)
     given_q = [c for c in family if q[c] == q[actual]]
     parts = [w for w in range(1 << n) if w & ~required == 0]
@@ -80,7 +81,7 @@ def test(n, family, q, basis, required, actual, pairs, count):
                 after_s = {goals[w][c] for c in family if (c ^ actual) & s == 0}
                 if after_s == {goals[w][c] for c in given_q}:                                 # s reveals nothing beyond Q
                     count['messages limited to the decision'] += 1
-                    assert k == a + d                                                         # (iv)
+                    assert k == a + d or not every_order                                      # (iv)
             count['a above b'] += a > b
             count['total above 2b'] += max(K.values()) > 2 * b
             if full:
@@ -142,15 +143,37 @@ def run():
         q = {c: (c >> 3, verdict[c >> 3, basis[c]]) for c in family}
         test(4, family, q, basis, reads[0] | reads[1], draw.choice(family), pairs, count)
     out.append('3 data events and a change of the rule, sample: ' + ', '.join(f'{k} {v}' for k, v in count.items()))
-    out.append('Every part of the proposition holds in every case.')
+    count = dict.fromkeys(NAMES, 0)
+    for _ in range(2000):                                                 # arbitrary possible cuts: parts (i) to (iii)
+        family = draw.sample(range(16), draw.randint(2, 8))
+        reads = [sum(1 << i for i in range(3) if draw.random() < 0.7) for _ in range(2)]
+        basis = {c: c & reads[c >> 3] for c in family}
+        verdict = {x: draw.random() < 0.5 for x in sorted({(c >> 3, basis[c]) for c in family})}
+        q = {c: (c >> 3, verdict[c >> 3, basis[c]]) for c in family}
+        test(4, family, q, basis, reads[0] | reads[1], family[0], pairs, count, every_order=False)
+    out.append('the same without H2, sample: ' + ', '.join(f'{k} {v}' for k, v in count.items()))
+    p, q, r, s = 1, 2, 4, 8                                               # companion §S5.3, after Proposition 12
+    family = [p, r, p | q | r, p | q | s, q | r | s]
+    verdict = {c: bool(c & p or not c & q) for c in family}
+    basis = {c: (verdict[c], c & (p | q)) for c in family}
+    a, b, K = totals(certificates(4, family, verdict, p), certificates(4, family, basis, p), 15, 15)
+    given_q = [c for c in family if verdict[c]]
+    d = min(size[x] for x, ok in enumerate(certificates(4, given_q, basis, p)) if ok)
+    assert {basis[c] for c in family if not (c ^ p) & s} == {basis[c] for c in given_q}
+    out.append(f'part (iv) needs H2: a = {a}, b = {b}, d = {d}, and a message that reveals nothing beyond the decision has the total {K[s]}')
+    assert (a, b, d, K[s]) == (1, 2, 2, 2)
+    out.append('Every part of the proposition holds in every case to which it applies.')
     return '\n'.join(out) + '\n'
 
 
 if __name__ == '__main__':
+    if not __debug__:
+        sys.exit('The checks are assertions, and this Python runs without them (-O or PYTHONOPTIMIZE).')
     text = run()
     stored = Path(__file__).with_suffix('.txt')
     if '--check' in sys.argv:
-        assert stored.read_text(encoding='utf-8') == text, 'two_horizons.txt differs'
+        if stored.read_text(encoding='utf-8') != text:
+            sys.exit('two_horizons.txt differs')
         print('two_horizons.txt: PASS')
     else:
         print(text, end='')
