@@ -4,6 +4,18 @@ No version has been released yet. Release 0.1.0 will contain everything below. E
 accompany, newest first. Entries before EN 0.9.19 name some folders as they were called then, and
 [`LEGACY-NUMBERS.md`](LEGACY-NUMBERS.md#folders) translates the names.
 
+## With EN 0.9.27
+
+* Every passage that relies on the base paper is compared with its published version 8. The article and the companion now use
+  its names: the event horizon (Definition 10), the selected view (Definition 11), R1 as endogenous governance and at most two
+  comparisons per stream (Corollary 12).
+* A label of an early draft of the base paper, which version 8 does not contain, is replaced by its Definition 7 (monotone
+  criterion). Companion §S1.1 also says that monotonicity preserves verdicts only forward.
+* Companion §S7.3 derives a sufficient condition for H2 from Proposition 20 of the base paper, and §3.2 of the article refers to it.
+* Companion §S5.2 names the three policies for competing debits on one account (base paper, §5.7.3), and Table S15 has rows
+  for §§4.2.7, 5.6, 5.7 and 6.9 of the base paper.
+* No statement, number, stored result or registered design changes.
+
 ## With EN 0.9.26
 
 * Version 8 of the base paper is published. The article, the companion, the README and `CITATION.cff` cite it by its own DOI,

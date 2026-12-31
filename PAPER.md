@@ -1,7 +1,7 @@
 # The article and this repository
 
 This page leads from a section or statement of the article to the place in this repository that supports it. It follows
-manuscript EN 0.9.26 of *Event Order and the Cost of Auditing Decisions under Evolving Rules*.
+manuscript EN 0.9.27 of *Event Order and the Cost of Auditing Decisions under Evolving Rules*.
 
 * **The article** states the results and gives the proofs.
 * **The [companion](supplement/README.md)** contains the payment applications, the extensions of the model, the tables of
@@ -60,7 +60,7 @@ The article relies on the companion in these places.
 | S5 | scope, limitations and extensions, Table S12, Propositions 11–15 | [Elaborations 10](checks/complexity-and-extensions/README.md) and [13](experiments/purpose-limitation/README.md); the [cold-chain probe](experiments/cold-chain/README.md) is a small example outside payments and outside the article |
 | S5.5 | successive minima for the two sets at U = 8 | [Witnesses and incidence tests](checks/linked-rules-and-cycles/README.md) |
 | S6 | elaborations, programs and domains, Tables S13, S14 and S14A | [Checks](checks/README.md), [validation record](checks/VERIFICATION.md) |
-| S7 | relation to the execution calculus, Table S15 | text only |
+| S7 | relation to version 8 of the base paper, Table S15; a sufficient condition for H2 (§S7.3) | text only |
 | S8 | notation, assumptions and complexity, Tables S16–S18 | text only |
 | S9 | further results and examples: hidden content and time (S9.1), Proposition 4 (S9.2), Lemma 4 (S9.3), the role of the assumptions (S9.4), message counts, two rows of Table 5 and an order on six events (S9.5), Proposition 8′ (S9.6), a fixed branch (S9.7) | [Elaborations 3](elaborations/03-additional-knowledge.md), [6](elaborations/06-least-proof-and-criteria.md) and [8](elaborations/08-sets-of-costs.md); [realizability](checks/realizability/README.md), [local witnesses](checks/local-witnesses/README.md) and [fixed branch](checks/fixed-branch/README.md) |
 
