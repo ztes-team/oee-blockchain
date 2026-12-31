@@ -1,7 +1,7 @@
 # The article and this repository
 
 This page leads from a section or statement of the article to the place in this repository that supports it. It follows
-manuscript EN 0.9.27 of *Event Order and the Cost of Auditing Decisions under Evolving Rules*.
+manuscript EN 0.9.28 of *Event Order and the Cost of Auditing Decisions under Evolving Rules*.
 
 * **The article** states the results and gives the proofs.
 * **The [companion](supplement/README.md)** contains the payment applications, the extensions of the model, the tables of

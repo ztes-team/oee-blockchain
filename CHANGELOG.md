@@ -4,6 +4,11 @@ No version has been released yet. Release 0.1.0 will contain everything below. E
 accompany, newest first. Entries before EN 0.9.19 name some folders as they were called then, and
 [`LEGACY-NUMBERS.md`](LEGACY-NUMBERS.md#folders) translates the names.
 
+## With EN 0.9.28
+
+* The article states the authors' contributions and the funding, and describes the use of AI tools more fully (§3.5 and
+  Acknowledgments). The text of the companion is unchanged; its page header shows the current version.
+
 ## With EN 0.9.27
 
 * Every passage that relies on the base paper is compared with its published version 8. The article and the companion now use
