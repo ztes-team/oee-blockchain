@@ -1,0 +1,19 @@
+n events x precede z, all before the decision; the rule asks for every x, and only the auditor may see z
+  n = 1: a = 1, b = 1, total [1]
+  n = 2: a = 2, b = 1, total [2]
+  n = 3: a = 3, b = 1, total [3]
+  n = 4: a = 4, b = 1, total [4]
+  n = 5: a = 5, b = 1, total [5]
+  n = 6: a = 6, b = 1, total [6]
+Proposition 8, confirmed admission, b streams y < x after the decision, one change G of the rule
+  b = 1, partner without the comparison of G: a = 1, b = 1, totals from 1 to 2
+  b = 1, partner with it: a = 1, b = 1, totals from 1 to 2
+  b = 2, partner without the comparison of G: a = 2, b = 2, totals from 2 to 4
+  b = 2, partner with it: a = 1, b = 2, totals from 3 to 3
+  b = 3, partner without the comparison of G: a = 3, b = 3, totals from 3 to 6
+  b = 3, partner with it: a = 1, b = 3, totals from 4 to 4
+1 data events, every case: cases 60, both decide 40, a above b 0, total above 2b 0, partial audit cheaper 8
+2 data events, every case: cases 5652, both decide 2544, a above b 0, total above 2b 0, partial audit cheaper 696
+3 data events, every case: cases 1662012, both decide 461680, a above b 1008, total above 2b 456, partial audit cheaper 148100
+4 data events, sample: cases 1678968, both decide 450360, a above b 2089, total above 2b 920, partial audit cheaper 130203
+Every part of the proposition holds in every case.
