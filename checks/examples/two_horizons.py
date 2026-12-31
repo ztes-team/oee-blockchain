@@ -9,7 +9,8 @@ full audit. The program computes every certificate from the definition. It tests
 order, actual cut, set R, verdict, part W and pair of permissions on up to three data events, and on two fixed samples with four
 events. In the second sample one event changes the rule, and the two rules may require different streams. In these cases every
 order that extends the partial order is possible (H2). Parts (i) to (iii) do not need H2, and a third sample tests them on
-arbitrary sets of possible cuts. One example shows that part (iv) needs it.
+arbitrary sets of possible cuts. One example shows that part (iv) needs it. Another shows that part (iii)
+needs the same permitted comparisons: a narrower audit costs more once an auxiliary event is no longer permitted.
 """
 import random
 import sys
@@ -162,6 +163,13 @@ def run():
     assert {basis[c] for c in family if not (c ^ p) & s} == {basis[c] for c in given_q}
     out.append(f'part (iv) needs H2: a = {a}, b = {b}, d = {d}, and a message that reveals nothing beyond the decision has the total {K[s]}')
     assert (a, b, d, K[s]) == (1, 2, 2, 2)
+    x, y, t, z = 1, 2, 4, 8                                               # x, y and t are required, z is auxiliary; all precede D
+    family = cuts(4, {(0, 3), (1, 3), (2, 3)})
+    verdict = {c: bool(c & (x | y | t)) for c in family}
+    audit = {w: certificates(4, family, {c: (verdict[c], c & w) for c in family}, 15) for w in (x | y | t, x | y)}
+    cost = [totals(certificates(4, family, verdict, 15), audit[w], t, z2)[2][t] for w, z2 in ((x | y | t, 15), (x | y, 15), (x | y, x | y | t))]
+    out.append('part (iii) needs the same permitted comparisons: the full audit costs {}, a narrower one {}, and {} without the auxiliary event'.format(*cost))
+    assert len(family) == 9 and cost == [2, 2, 3]
     out.append('Every part of the proposition holds in every case to which it applies.')
     return '\n'.join(out) + '\n'
 

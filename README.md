@@ -1,7 +1,7 @@
 # OEE Blockchain
 
 Programs, registered studies, recorded ledgers and the online companion of the article
-*Event Order and the Cost of Auditing Decisions under Evolving Rules* (manuscript EN 0.9.28).
+*Event Order and the Cost of Auditing Decisions under Evolving Rules* (manuscript EN 0.9.29).
 
 ## The subject
 

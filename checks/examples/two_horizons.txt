@@ -19,4 +19,5 @@ Proposition 8, confirmed admission, b streams y < x after the decision, one chan
 3 data events and a change of the rule, sample: cases 1126629, both decide 256529, a above b 1122, total above 2b 341, partial audit cheaper 54102, messages limited to the decision 225123
 the same without H2, sample: cases 1125819, both decide 428845, a above b 6005, total above 2b 416, partial audit cheaper 59456, messages limited to the decision 452645
 part (iv) needs H2: a = 1, b = 2, d = 2, and a message that reveals nothing beyond the decision has the total 2
+part (iii) needs the same permitted comparisons: the full audit costs 2, a narrower one 2, and 3 without the auxiliary event
 Every part of the proposition holds in every case to which it applies.

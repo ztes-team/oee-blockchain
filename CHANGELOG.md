@@ -4,6 +4,15 @@ No version has been released yet. Release 0.1.0 will contain everything below. E
 accompany, newest first. Entries before EN 0.9.19 name some folders as they were called then, and
 [`LEGACY-NUMBERS.md`](LEGACY-NUMBERS.md#folders) translates the names.
 
+## With EN 0.9.29
+
+* Corrections after the coauthors' review of EN 0.9.27. The sufficient condition for H2 in §3.2 of the article also requires
+  that the invocations stay live, as companion §S7.3 already did, and both texts require that the extract does not show the
+  verdict. The advice on narrower audits in §10.3 names its conditions: the same initial message and the same permitted sources.
+* [`checks/examples/two_horizons.py`](checks/examples/two_horizons.py) has an instance in which a narrower audit costs three
+  comparisons instead of two once an auxiliary event is no longer permitted.
+* No theorem, proof, stored result or registered design changes.
+
 ## With EN 0.9.28
 
 * The article states the authors' contributions and the funding, and describes the use of AI tools more fully (§3.5 and

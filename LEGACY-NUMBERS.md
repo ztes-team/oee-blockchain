@@ -53,6 +53,7 @@ Statements, figures and equations have kept their numbers. These were added or m
 | EN 0.9.26 | nothing has a new number |
 | EN 0.9.27 | nothing has a new number; companion Table S15 has four new rows |
 | EN 0.9.28 | nothing has a new number |
+| EN 0.9.29 | nothing has a new number |
 
 **Sections and tables in EN 0.9.20.** The executions have a section of their own, the discussion follows as §10, and results
 and examples that the main line does not use are in companion S9.
