@@ -6,7 +6,9 @@
 Python 3.10+, standard library only. The partner may receive the comparisons in Z1 and the auditor those in Z2, which
 contains Z1. The audit asks for the verdict with the cut on the streams W, a part of the required streams R; W = R is the
 full audit. The program computes every certificate from the definition. It tests all parts of the proposition for every partial
-order, actual cut, set R, verdict, part W and pair of permissions on up to three data events, and on a fixed sample with four.
+order, actual cut, set R, verdict, part W and pair of permissions on up to three data events, and on two fixed samples with four
+events. In the second sample one event changes the rule, and the two rules may require different streams. Every order that
+extends the partial order is possible (H2), as part (iv) assumes.
 """
 import random
 import sys
@@ -51,7 +53,7 @@ def totals(for_q, for_t, z1, z2):
     return a, b, {s: min(size[u] for u in t if s & ~u == 0) for s in q if size[s] == a}
 
 
-NAMES = ('cases', 'both decide', 'a above b', 'total above 2b', 'partial audit cheaper')
+NAMES = ('cases', 'both decide', 'a above b', 'total above 2b', 'partial audit cheaper', 'messages limited to the decision')
 
 
 def test(n, family, q, basis, required, actual, pairs, count):
@@ -74,6 +76,11 @@ def test(n, family, q, basis, required, actual, pairs, count):
             assert d <= b and all(max(a, b) <= k <= a + d for k in K.values())                # (ii)
             if z1 == z2:
                 assert a <= b and max(K.values()) <= 2 * b
+            for s, k in K.items():
+                after_s = {goals[w][c] for c in family if (c ^ actual) & s == 0}
+                if after_s == {goals[w][c] for c in given_q}:                                 # s reveals nothing beyond Q
+                    count['messages limited to the decision'] += 1
+                    assert k == a + d                                                         # (iv)
             count['a above b'] += a > b
             count['total above 2b'] += max(K.values()) > 2 * b
             if full:
@@ -126,6 +133,15 @@ def run():
         verdict = {b: draw.random() < 0.5 for b in sorted({c & required for c in family})}
         test(4, family, {c: verdict[c & required] for c in family}, {c: c for c in family}, required, draw.choice(family), pairs, count)
     out.append('4 data events, sample: ' + ', '.join(f'{k} {v}' for k, v in count.items()))
+    count = dict.fromkeys(NAMES, 0)
+    for _ in range(2000):                                                 # event 3 changes the rule
+        family = draw.choice(four)
+        reads = [sum(1 << i for i in range(3) if draw.random() < 0.7) for _ in range(2)]
+        basis = {c: c & reads[c >> 3] for c in family}
+        verdict = {x: draw.random() < 0.5 for x in sorted({(c >> 3, basis[c]) for c in family})}
+        q = {c: (c >> 3, verdict[c >> 3, basis[c]]) for c in family}
+        test(4, family, q, basis, reads[0] | reads[1], draw.choice(family), pairs, count)
+    out.append('3 data events and a change of the rule, sample: ' + ', '.join(f'{k} {v}' for k, v in count.items()))
     out.append('Every part of the proposition holds in every case.')
     return '\n'.join(out) + '\n'
 
