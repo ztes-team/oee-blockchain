@@ -1,0 +1,10 @@
+{
+  "note": "[ω] Q with the acts of consent that the rule in force had read, if every history compatible with the horizon gives the same value; ⊥ otherwise, before the statement and once it is recorded",
+  "inputs": {"context": ["changes", "acts", "credits", "statements", "messages", "supplements", "found_consent"]},
+  "returns": "Finding",
+  "requires": {"statement": 1},
+  "body": {
+    "values": "[finding(cut, W, acts, credits, ['consent']) for cut in histories(changes, acts, credits, statements, messages + supplements)]",
+    "result": "values[0] if len(found_consent) == 0 and len(values) > 0 and all(v == values[0] for v in values) else None"
+  }
+}

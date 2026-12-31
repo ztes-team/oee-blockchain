@@ -1,0 +1,9 @@
+{
+  "note": "[ω] the next comparison of the plan MESSAGE, with its side of D read from the payment; ⊥ before the payment and when none is left",
+  "inputs": {"context": ["messages", "payments"]},
+  "returns": "Comparison",
+  "body": {
+    "open": "len(payments) == 1 and len(messages) < len(MESSAGE)",
+    "result": "{'stream': MESSAGE[len(messages)]['stream'], 'no': MESSAGE[len(messages)]['no'], 'before': number(payments[0]['read'], MESSAGE[len(messages)]['stream']) >= MESSAGE[len(messages)]['no']} if open else None"
+  }
+}

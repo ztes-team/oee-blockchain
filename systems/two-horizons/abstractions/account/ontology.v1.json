@@ -1,0 +1,6 @@
+{
+  "note": "[ω] the next credit of the account: K₁, then K₂; ⊥ when none is left",
+  "inputs": {"context": ["credits"]},
+  "returns": "Credit",
+  "body": {"result": "CREDITS[len(credits)] if len(credits) < len(CREDITS) else None"}
+}

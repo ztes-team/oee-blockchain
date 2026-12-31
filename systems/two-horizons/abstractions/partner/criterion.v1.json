@@ -1,0 +1,8 @@
+{
+  "note": "[τ] Q, the rule in force and its verdict: every history compatible with the horizon has this value",
+  "inputs": {"context": ["changes", "acts", "credits", "statements", "messages", "found_partner"], "candidate": {"name": "w", "type": "Finding"}},
+  "body": {
+    "values": "[finding(cut, W, acts, credits, []) for cut in histories(changes, acts, credits, statements, messages)]",
+    "result": "len(statements) == 1 and len(found_partner) == 0 and len(values) > 0 and all(v == w for v in values)"
+  }
+}

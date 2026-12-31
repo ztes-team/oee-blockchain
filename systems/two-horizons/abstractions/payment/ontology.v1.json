@@ -1,0 +1,9 @@
+{
+  "note": "[ω] the order W with the numbers of entries found in the four streams (named reads); ⊥ once it is recorded",
+  "inputs": {"context": ["payments", "changes", "acts", "credits", "statements"]},
+  "returns": "Payment",
+  "body": {
+    "read": "[{'stream': 'governor', 'no': len(changes)}, {'stream': 'consent', 'no': len(acts)}, {'stream': 'account', 'no': len(credits)}, {'stream': 'statement', 'no': len(statements)}]",
+    "result": "{'order': W, 'read': read} if len(payments) == 0 else None"
+  }
+}

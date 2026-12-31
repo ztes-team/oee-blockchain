@@ -1,0 +1,255 @@
+{
+  "executions": {
+    "A": 210,
+    "B": 126,
+    "C": 11
+  },
+  "cuts": [
+    {
+      "cut": "∅",
+      "orders": 30,
+      "rule": "d1",
+      "admitted": false,
+      "read": "account:0"
+    },
+    {
+      "cut": "G",
+      "orders": 6,
+      "rule": "d2",
+      "admitted": false,
+      "read": "consent:0 account:0"
+    },
+    {
+      "cut": "A",
+      "orders": 12,
+      "rule": "d1",
+      "admitted": false,
+      "read": "account:0"
+    },
+    {
+      "cut": "K1",
+      "orders": 12,
+      "rule": "d1",
+      "admitted": true,
+      "read": "account:1"
+    },
+    {
+      "cut": "G A",
+      "orders": 6,
+      "rule": "d2",
+      "admitted": false,
+      "read": "consent:1 account:0"
+    },
+    {
+      "cut": "G K1",
+      "orders": 6,
+      "rule": "d2",
+      "admitted": false,
+      "read": "consent:0 account:1"
+    },
+    {
+      "cut": "A C",
+      "orders": 3,
+      "rule": "d1",
+      "admitted": false,
+      "read": "account:0"
+    },
+    {
+      "cut": "A K1",
+      "orders": 12,
+      "rule": "d1",
+      "admitted": true,
+      "read": "account:1"
+    },
+    {
+      "cut": "K1 K2",
+      "orders": 3,
+      "rule": "d1",
+      "admitted": true,
+      "read": "account:2"
+    },
+    {
+      "cut": "G A C",
+      "orders": 3,
+      "rule": "d2",
+      "admitted": false,
+      "read": "consent:2 account:0"
+    },
+    {
+      "cut": "G A K1",
+      "orders": 12,
+      "rule": "d2",
+      "admitted": true,
+      "read": "consent:1 account:1"
+    },
+    {
+      "cut": "G K1 K2",
+      "orders": 3,
+      "rule": "d2",
+      "admitted": false,
+      "read": "consent:0 account:2"
+    },
+    {
+      "cut": "A C K1",
+      "orders": 6,
+      "rule": "d1",
+      "admitted": true,
+      "read": "account:1"
+    },
+    {
+      "cut": "A K1 K2",
+      "orders": 6,
+      "rule": "d1",
+      "admitted": true,
+      "read": "account:2"
+    },
+    {
+      "cut": "G A C K1",
+      "orders": 12,
+      "rule": "d2",
+      "admitted": true,
+      "read": "consent:2 account:1"
+    },
+    {
+      "cut": "G A K1 K2",
+      "orders": 12,
+      "rule": "d2",
+      "admitted": true,
+      "read": "consent:1 account:2"
+    },
+    {
+      "cut": "A C K1 K2",
+      "orders": 6,
+      "rule": "d1",
+      "admitted": true,
+      "read": "account:2"
+    },
+    {
+      "cut": "G A C K1 K2",
+      "orders": 30,
+      "rule": "d2",
+      "admitted": true,
+      "read": "consent:2 account:2"
+    },
+    {
+      "cut": "G A C K1 K2 S",
+      "orders": 30,
+      "rule": "d2",
+      "admitted": true,
+      "read": "consent:2 account:2"
+    }
+  ],
+  "one value for each cut": true,
+  "permissions": {
+    "pairs": 729,
+    "consent audit": {
+      "a above b": 25,
+      "audit only": 4311,
+      "both": 1683,
+      "cases": 13851,
+      "decision only": 152,
+      "neither": 7705,
+      "same permission": 296,
+      "some total above 2b": 25,
+      "some total equal to a + b": 15
+    },
+    "full audit": {
+      "a above b": 25,
+      "audit only": 3304,
+      "both": 1382,
+      "cases": 13851,
+      "decision only": 453,
+      "neither": 8712,
+      "same permission": 206,
+      "some total above 2b": 25,
+      "some total equal to a + b": 21
+    },
+    "exceptions": 0
+  },
+  "all events before D": {
+    "every stream for both": {
+      "a": 1,
+      "certificates for Q": [
+        "S"
+      ],
+      "consent audit": {
+        "b": 1,
+        "totals": [
+          1
+        ]
+      },
+      "full audit": {
+        "b": 1,
+        "totals": [
+          1
+        ]
+      },
+      "pairs of a cut and a certificate": 19
+    },
+    "no comparison with S": {
+      "a": 3,
+      "certificates for Q": [
+        "G A K1",
+        "G A K2",
+        "G C K1",
+        "G C K2"
+      ],
+      "consent audit": {
+        "b": 3,
+        "totals": [
+          3,
+          3,
+          4,
+          4
+        ]
+      },
+      "full audit": {
+        "b": 3,
+        "totals": [
+          3,
+          4,
+          4,
+          5
+        ]
+      },
+      "pairs of a cut and a certificate": 22
+    },
+    "S for the auditors only": {
+      "a": 3,
+      "certificates for Q": [
+        "G A K1",
+        "G A K2",
+        "G C K1",
+        "G C K2"
+      ],
+      "consent audit": {
+        "b": 1,
+        "totals": [
+          3,
+          3,
+          4,
+          4
+        ]
+      },
+      "full audit": {
+        "b": 1,
+        "totals": [
+          3,
+          4,
+          4,
+          4
+        ]
+      },
+      "pairs of a cut and a certificate": 22
+    }
+  },
+  "expected": {
+    "W1": true,
+    "W2": true,
+    "W3": true,
+    "W4": true,
+    "W5": true,
+    "W6": true,
+    "W7": true
+  }
+}

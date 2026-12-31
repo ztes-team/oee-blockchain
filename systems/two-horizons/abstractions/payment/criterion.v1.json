@@ -1,0 +1,5 @@
+{
+  "note": "[τ] d1: a free number, cover and the owner's signature; the number of credits read is correct",
+  "inputs": {"context": ["payments", "credits"], "candidate": {"name": "p", "type": "Payment"}},
+  "body": {"result": "covered(p['order'], credits, payments) and number(p['read'], 'account') == len(credits)"}
+}

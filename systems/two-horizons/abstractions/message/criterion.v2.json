@@ -1,0 +1,5 @@
+{
+  "note": "[τ] a true comparison on a stream that the partner may see under the wider permission",
+  "inputs": {"context": ["payments"], "candidate": {"name": "m", "type": "Comparison"}},
+  "body": {"result": "len(payments) == 1 and m['stream'] in PARTNER_MAY_2 and m['no'] >= 1 and m['before'] == (number(payments[0]['read'], m['stream']) >= m['no'])"}
+}

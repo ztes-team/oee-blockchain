@@ -1,0 +1,138 @@
+part,regime,cut,audit,a,b,message,supplement,total,partner_decides_after,audit_decides_after,waits_until_then,findings_equal_the_record,events
+B,every stream for both,K1,consent audit,2,2,G K1,∅,2,2,2,True,True,34
+B,every stream for both,K1,full audit,2,3,G K1,K2,3,2,3,True,True,36
+B,every stream for both,A K1,consent audit,2,2,G K1,∅,2,2,2,True,True,34
+B,every stream for both,A K1,full audit,2,3,G K1,K2,3,2,3,True,True,36
+B,every stream for both,K1 K2,consent audit,2,2,G K1,∅,2,2,2,True,True,34
+B,every stream for both,K1 K2,consent audit,2,2,G K2,∅,2,2,2,True,True,35
+B,every stream for both,K1 K2,full audit,2,2,G K1,K2,3,2,3,True,True,36
+B,every stream for both,K1 K2,full audit,2,2,G K2,∅,2,2,2,True,True,35
+B,every stream for both,G A K1,consent audit,3,4,G A K1,C,4,3,4,True,True,36
+B,every stream for both,G A K1,full audit,3,5,G A K1,C K2,5,3,5,True,True,38
+B,every stream for both,A C K1,consent audit,2,2,G K1,∅,2,2,2,True,True,34
+B,every stream for both,A C K1,full audit,2,3,G K1,K2,3,2,3,True,True,36
+B,every stream for both,A K1 K2,consent audit,2,2,G K1,∅,2,2,2,True,True,34
+B,every stream for both,A K1 K2,consent audit,2,2,G K2,∅,2,2,2,True,True,35
+B,every stream for both,A K1 K2,full audit,2,2,G K1,K2,3,2,3,True,True,36
+B,every stream for both,A K1 K2,full audit,2,2,G K2,∅,2,2,2,True,True,35
+B,every stream for both,G A C K1,consent audit,3,3,G A K1,C,4,3,4,True,True,36
+B,every stream for both,G A C K1,consent audit,3,3,G C K1,∅,3,3,3,True,True,35
+B,every stream for both,G A C K1,full audit,3,4,G A K1,C K2,5,3,5,True,True,38
+B,every stream for both,G A C K1,full audit,3,4,G C K1,K2,4,3,4,True,True,37
+B,every stream for both,G A K1 K2,consent audit,3,4,G A K1,C,4,3,4,True,True,36
+B,every stream for both,G A K1 K2,consent audit,3,4,G A K2,C,4,3,4,True,True,37
+B,every stream for both,G A K1 K2,full audit,3,4,G A K1,C K2,5,3,5,True,True,38
+B,every stream for both,G A K1 K2,full audit,3,4,G A K2,C,4,3,4,True,True,37
+B,every stream for both,A C K1 K2,consent audit,2,2,G K1,∅,2,2,2,True,True,34
+B,every stream for both,A C K1 K2,consent audit,2,2,G K2,∅,2,2,2,True,True,35
+B,every stream for both,A C K1 K2,full audit,2,2,G K1,K2,3,2,3,True,True,36
+B,every stream for both,A C K1 K2,full audit,2,2,G K2,∅,2,2,2,True,True,35
+B,every stream for both,G A C K1 K2,consent audit,3,3,G A K1,C,4,3,4,True,True,36
+B,every stream for both,G A C K1 K2,consent audit,3,3,G A K2,C,4,3,4,True,True,37
+B,every stream for both,G A C K1 K2,consent audit,3,3,G C K1,∅,3,3,3,True,True,35
+B,every stream for both,G A C K1 K2,consent audit,3,3,G C K2,∅,3,3,3,True,True,36
+B,every stream for both,G A C K1 K2,full audit,3,3,G A K1,C K2,5,3,5,True,True,38
+B,every stream for both,G A C K1 K2,full audit,3,3,G A K2,C,4,3,4,True,True,37
+B,every stream for both,G A C K1 K2,full audit,3,3,G C K1,K2,4,3,4,True,True,37
+B,every stream for both,G A C K1 K2,full audit,3,3,G C K2,∅,3,3,3,True,True,36
+B,every stream for both,G A C K1 K2 S,consent audit,1,1,S,∅,1,1,1,True,True,34
+B,every stream for both,G A C K1 K2 S,full audit,1,1,S,∅,1,1,1,True,True,34
+B,no comparison with S,K1,consent audit,2,2,G K1,∅,2,2,2,True,True,34
+B,no comparison with S,K1,full audit,2,3,G K1,K2,3,2,3,True,True,36
+B,no comparison with S,A K1,consent audit,2,2,G K1,∅,2,2,2,True,True,34
+B,no comparison with S,A K1,full audit,2,3,G K1,K2,3,2,3,True,True,36
+B,no comparison with S,K1 K2,consent audit,2,2,G K1,∅,2,2,2,True,True,34
+B,no comparison with S,K1 K2,consent audit,2,2,G K2,∅,2,2,2,True,True,35
+B,no comparison with S,K1 K2,full audit,2,2,G K1,K2,3,2,3,True,True,36
+B,no comparison with S,K1 K2,full audit,2,2,G K2,∅,2,2,2,True,True,35
+B,no comparison with S,G A K1,consent audit,3,4,G A K1,C,4,3,4,True,True,36
+B,no comparison with S,G A K1,full audit,3,5,G A K1,C K2,5,3,5,True,True,38
+B,no comparison with S,A C K1,consent audit,2,2,G K1,∅,2,2,2,True,True,34
+B,no comparison with S,A C K1,full audit,2,3,G K1,K2,3,2,3,True,True,36
+B,no comparison with S,A K1 K2,consent audit,2,2,G K1,∅,2,2,2,True,True,34
+B,no comparison with S,A K1 K2,consent audit,2,2,G K2,∅,2,2,2,True,True,35
+B,no comparison with S,A K1 K2,full audit,2,2,G K1,K2,3,2,3,True,True,36
+B,no comparison with S,A K1 K2,full audit,2,2,G K2,∅,2,2,2,True,True,35
+B,no comparison with S,G A C K1,consent audit,3,3,G A K1,C,4,3,4,True,True,36
+B,no comparison with S,G A C K1,consent audit,3,3,G C K1,∅,3,3,3,True,True,35
+B,no comparison with S,G A C K1,full audit,3,4,G A K1,C K2,5,3,5,True,True,38
+B,no comparison with S,G A C K1,full audit,3,4,G C K1,K2,4,3,4,True,True,37
+B,no comparison with S,G A K1 K2,consent audit,3,4,G A K1,C,4,3,4,True,True,36
+B,no comparison with S,G A K1 K2,consent audit,3,4,G A K2,C,4,3,4,True,True,37
+B,no comparison with S,G A K1 K2,full audit,3,4,G A K1,C K2,5,3,5,True,True,38
+B,no comparison with S,G A K1 K2,full audit,3,4,G A K2,C,4,3,4,True,True,37
+B,no comparison with S,A C K1 K2,consent audit,2,2,G K1,∅,2,2,2,True,True,34
+B,no comparison with S,A C K1 K2,consent audit,2,2,G K2,∅,2,2,2,True,True,35
+B,no comparison with S,A C K1 K2,full audit,2,2,G K1,K2,3,2,3,True,True,36
+B,no comparison with S,A C K1 K2,full audit,2,2,G K2,∅,2,2,2,True,True,35
+B,no comparison with S,G A C K1 K2,consent audit,3,3,G A K1,C,4,3,4,True,True,36
+B,no comparison with S,G A C K1 K2,consent audit,3,3,G A K2,C,4,3,4,True,True,37
+B,no comparison with S,G A C K1 K2,consent audit,3,3,G C K1,∅,3,3,3,True,True,35
+B,no comparison with S,G A C K1 K2,consent audit,3,3,G C K2,∅,3,3,3,True,True,36
+B,no comparison with S,G A C K1 K2,full audit,3,3,G A K1,C K2,5,3,5,True,True,38
+B,no comparison with S,G A C K1 K2,full audit,3,3,G A K2,C,4,3,4,True,True,37
+B,no comparison with S,G A C K1 K2,full audit,3,3,G C K1,K2,4,3,4,True,True,37
+B,no comparison with S,G A C K1 K2,full audit,3,3,G C K2,∅,3,3,3,True,True,36
+B,no comparison with S,G A C K1 K2 S,consent audit,3,3,G A K1,C,4,3,4,True,True,36
+B,no comparison with S,G A C K1 K2 S,consent audit,3,3,G A K2,C,4,3,4,True,True,37
+B,no comparison with S,G A C K1 K2 S,consent audit,3,3,G C K1,∅,3,3,3,True,True,35
+B,no comparison with S,G A C K1 K2 S,consent audit,3,3,G C K2,∅,3,3,3,True,True,36
+B,no comparison with S,G A C K1 K2 S,full audit,3,3,G A K1,C K2,5,3,5,True,True,38
+B,no comparison with S,G A C K1 K2 S,full audit,3,3,G A K2,C,4,3,4,True,True,37
+B,no comparison with S,G A C K1 K2 S,full audit,3,3,G C K1,K2,4,3,4,True,True,37
+B,no comparison with S,G A C K1 K2 S,full audit,3,3,G C K2,∅,3,3,3,True,True,36
+B,S for the auditors only,K1,consent audit,2,2,G K1,∅,2,2,2,True,True,34
+B,S for the auditors only,K1,full audit,2,3,G K1,K2,3,2,3,True,True,36
+B,S for the auditors only,A K1,consent audit,2,2,G K1,∅,2,2,2,True,True,34
+B,S for the auditors only,A K1,full audit,2,3,G K1,K2,3,2,3,True,True,36
+B,S for the auditors only,K1 K2,consent audit,2,2,G K1,∅,2,2,2,True,True,34
+B,S for the auditors only,K1 K2,consent audit,2,2,G K2,∅,2,2,2,True,True,35
+B,S for the auditors only,K1 K2,full audit,2,2,G K1,K2,3,2,3,True,True,36
+B,S for the auditors only,K1 K2,full audit,2,2,G K2,∅,2,2,2,True,True,35
+B,S for the auditors only,G A K1,consent audit,3,4,G A K1,C,4,3,4,True,True,36
+B,S for the auditors only,G A K1,full audit,3,5,G A K1,C K2,5,3,5,True,True,38
+B,S for the auditors only,A C K1,consent audit,2,2,G K1,∅,2,2,2,True,True,34
+B,S for the auditors only,A C K1,full audit,2,3,G K1,K2,3,2,3,True,True,36
+B,S for the auditors only,A K1 K2,consent audit,2,2,G K1,∅,2,2,2,True,True,34
+B,S for the auditors only,A K1 K2,consent audit,2,2,G K2,∅,2,2,2,True,True,35
+B,S for the auditors only,A K1 K2,full audit,2,2,G K1,K2,3,2,3,True,True,36
+B,S for the auditors only,A K1 K2,full audit,2,2,G K2,∅,2,2,2,True,True,35
+B,S for the auditors only,G A C K1,consent audit,3,3,G A K1,C,4,3,4,True,True,36
+B,S for the auditors only,G A C K1,consent audit,3,3,G C K1,∅,3,3,3,True,True,35
+B,S for the auditors only,G A C K1,full audit,3,4,G A K1,C K2,5,3,5,True,True,38
+B,S for the auditors only,G A C K1,full audit,3,4,G C K1,K2,4,3,4,True,True,37
+B,S for the auditors only,G A K1 K2,consent audit,3,4,G A K1,C,4,3,4,True,True,36
+B,S for the auditors only,G A K1 K2,consent audit,3,4,G A K2,C,4,3,4,True,True,37
+B,S for the auditors only,G A K1 K2,full audit,3,4,G A K1,C K2,5,3,5,True,True,38
+B,S for the auditors only,G A K1 K2,full audit,3,4,G A K2,C,4,3,4,True,True,37
+B,S for the auditors only,A C K1 K2,consent audit,2,2,G K1,∅,2,2,2,True,True,34
+B,S for the auditors only,A C K1 K2,consent audit,2,2,G K2,∅,2,2,2,True,True,35
+B,S for the auditors only,A C K1 K2,full audit,2,2,G K1,K2,3,2,3,True,True,36
+B,S for the auditors only,A C K1 K2,full audit,2,2,G K2,∅,2,2,2,True,True,35
+B,S for the auditors only,G A C K1 K2,consent audit,3,3,G A K1,C,4,3,4,True,True,36
+B,S for the auditors only,G A C K1 K2,consent audit,3,3,G A K2,C,4,3,4,True,True,37
+B,S for the auditors only,G A C K1 K2,consent audit,3,3,G C K1,∅,3,3,3,True,True,35
+B,S for the auditors only,G A C K1 K2,consent audit,3,3,G C K2,∅,3,3,3,True,True,36
+B,S for the auditors only,G A C K1 K2,full audit,3,3,G A K1,C K2,5,3,5,True,True,38
+B,S for the auditors only,G A C K1 K2,full audit,3,3,G A K2,C,4,3,4,True,True,37
+B,S for the auditors only,G A C K1 K2,full audit,3,3,G C K1,K2,4,3,4,True,True,37
+B,S for the auditors only,G A C K1 K2,full audit,3,3,G C K2,∅,3,3,3,True,True,36
+B,S for the auditors only,G A C K1 K2 S,consent audit,3,1,G A K1,C,4,3,4,True,True,36
+B,S for the auditors only,G A C K1 K2 S,consent audit,3,1,G A K2,C,4,3,4,True,True,37
+B,S for the auditors only,G A C K1 K2 S,consent audit,3,1,G C K1,∅,3,3,3,True,True,35
+B,S for the auditors only,G A C K1 K2 S,consent audit,3,1,G C K2,∅,3,3,3,True,True,36
+B,S for the auditors only,G A C K1 K2 S,full audit,3,1,G A K1,S,4,3,4,True,True,37
+B,S for the auditors only,G A C K1 K2 S,full audit,3,1,G A K2,C,4,3,4,True,True,37
+B,S for the auditors only,G A C K1 K2 S,full audit,3,1,G C K1,K2,4,3,4,True,True,37
+B,S for the auditors only,G A C K1 K2 S,full audit,3,1,G C K2,∅,3,3,3,True,True,36
+C,"account withheld from the partner, then permitted",K1,,,,G A C K1,,,4,,True,True,36
+C,"account withheld from the partner, then permitted",A K1,,,,G A C K1,,,4,,True,True,36
+C,"account withheld from the partner, then permitted",K1 K2,,,,G A C K1,,,4,,True,True,36
+C,"account withheld from the partner, then permitted",G A K1,,,,G A C K1,,,4,,True,True,36
+C,"account withheld from the partner, then permitted",A C K1,,,,G A C K1,,,4,,True,True,36
+C,"account withheld from the partner, then permitted",A K1 K2,,,,G A C K1,,,4,,True,True,36
+C,"account withheld from the partner, then permitted",G A C K1,,,,G A C K1,,,4,,True,True,36
+C,"account withheld from the partner, then permitted",G A K1 K2,,,,G A C K1,,,4,,True,True,36
+C,"account withheld from the partner, then permitted",A C K1 K2,,,,G A C K1,,,4,,True,True,36
+C,"account withheld from the partner, then permitted",G A C K1 K2,,,,G A C K1,,,4,,True,True,36
+C,"account withheld from the partner, then permitted",G A C K1 K2 S,,,,G A C K1,,,4,,True,True,36

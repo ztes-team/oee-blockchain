@@ -1,0 +1,8 @@
+{
+  "note": "[τ] Q with everything that the rule in force had read: every history compatible with the horizon has this value",
+  "inputs": {"context": ["changes", "acts", "credits", "statements", "messages", "supplements", "found_all"], "candidate": {"name": "w", "type": "Finding"}},
+  "body": {
+    "values": "[finding(cut, W, acts, credits, ['consent', 'account']) for cut in histories(changes, acts, credits, statements, messages + supplements)]",
+    "result": "len(statements) == 1 and len(found_all) == 0 and len(values) > 0 and all(v == w for v in values)"
+  }
+}

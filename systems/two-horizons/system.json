@@ -1,0 +1,62 @@
+{
+  "system": "two-horizons",
+  "title": "A payment, the partner that accepts it and the auditors that examine it",
+  "abstractions": ["governor", "consent", "account", "statement", "payment", "message", "partner", "supplement", "consent_auditor", "auditor", "privacy"],
+  "types": {
+    "Entry": {"record": {"stream": "text", "no": "integer"}},
+    "Act": {"record": {"act": "text", "kind": "text", "order": "integer", "by": "text"}},
+    "Credit": {"record": {"no": "integer", "amount": "integer"}},
+    "Statement": {"record": {"cites": {"list": "Entry"}, "signed": "boolean"}},
+    "Order": {"record": {"no": "integer", "amount": "integer", "to": "text", "sig_owner": "boolean"}},
+    "Payment": {"record": {"order": "Order", "read": {"list": "Entry"}}},
+    "Comparison": {"record": {"stream": "text", "no": "integer", "before": "boolean"}},
+    "Finding": {"record": {"rule": "integer", "admitted": "boolean", "read": {"list": "Entry"}}},
+    "Change": {"record": {"by": "text", "specifications": {"list": "specification"}}}
+  },
+  "constants": {
+    "W": {"no": 1, "amount": 30, "to": "c", "sig_owner": true},
+    "ACTS": [
+      {"act": "A", "kind": "grant", "order": 1, "by": "payee"},
+      {"act": "C", "kind": "grant", "order": 1, "by": "payee"}
+    ],
+    "CREDITS": [{"no": 1, "amount": 40}, {"no": 2, "amount": 20}],
+    "GOV": "governor-1",
+    "D2": {"$specifications": ["payment/criterion.v2"]},
+    "MESSAGE": [{"stream": "governor", "no": 1}, {"stream": "consent", "no": 1}, {"stream": "account", "no": 1}],
+    "SUPPLEMENT": [{"stream": "consent", "no": 2}, {"stream": "account", "no": 2}],
+    "PARTNER_MAY": ["governor", "consent", "account"],
+    "AUDITOR_MAY": ["governor", "consent", "account", "statement"],
+    "PARTNER_MAY_2": ["governor", "consent", "account", "statement"],
+    "WIDEN": false,
+    "DPO": "data-protection-1",
+    "WIDER": {"$specifications": ["message/criterion.v2"]}
+  },
+  "bindings": {
+    "changes": {"note": "the change of the payment rule, once recorded", "from": "governor", "select": "all", "type": "json"},
+    "acts": {"note": "the signed acts for the order, in the order of the register", "from": "consent", "select": "all", "type": "Act"},
+    "credits": {"note": "the credits of the payer's account", "from": "account", "select": "all", "type": "Credit"},
+    "statements": {"note": "the statement that closes the period", "from": "statement", "select": "all", "type": "Statement"},
+    "payments": {"note": "the admitted payment with its reads", "from": "payment", "select": "all", "type": "Payment"},
+    "messages": {"note": "the comparisons sent to the partner", "from": "message", "select": "all", "type": "Comparison"},
+    "supplements": {"note": "the further comparisons sent to the auditors", "from": "supplement", "select": "all", "type": "Comparison"},
+    "widenings": {"note": "the change of the permission, once recorded", "from": "privacy", "select": "all", "type": "json"},
+    "found_partner": {"note": "what the partner has established", "from": "partner", "select": "all", "type": "Finding"},
+    "found_consent": {"note": "what the audit of the consent has established", "from": "consent_auditor", "select": "all", "type": "Finding"},
+    "found_all": {"note": "what the full audit has established", "from": "auditor", "select": "all", "type": "Finding"}
+  },
+  "plan": [
+    {"phase": 1},
+    {"phase": 2},
+    {"phase": 3}
+  ],
+  "expect": {
+    "events": 38,
+    "states": {"partner": "wait", "consent_auditor": "wait", "auditor": "wait", "privacy": "wait"},
+    "values": {
+      "partner": [{"rule": 2, "admitted": true, "read": []}],
+      "consent_auditor": [{"rule": 2, "admitted": true, "read": [{"stream": "consent", "no": 1}]}],
+      "auditor": [{"rule": 2, "admitted": true, "read": [{"stream": "consent", "no": 1}, {"stream": "account", "no": 1}]}],
+      "privacy": []
+    }
+  }
+}

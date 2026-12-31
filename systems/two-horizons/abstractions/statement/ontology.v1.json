@@ -1,0 +1,9 @@
+{
+  "note": "[ω] S: the statement that closes the period, once every other entry is recorded; ⊥ before and afterwards",
+  "inputs": {"context": ["changes", "acts", "credits", "statements"]},
+  "returns": "Statement",
+  "body": {
+    "closed": "len(changes) == 1 and len(acts) == len(ACTS) and len(credits) == len(CREDITS)",
+    "result": "{'cites': [{'stream': 'governor', 'no': 1}, {'stream': 'consent', 'no': len(acts)}, {'stream': 'account', 'no': len(credits)}], 'signed': True} if closed and len(statements) == 0 else None"
+  }
+}

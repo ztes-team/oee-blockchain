@@ -1,0 +1,10 @@
+{
+  "note": "[ω] Q, the rule in force and its verdict, if every history compatible with the horizon gives the same value; ⊥ otherwise, before the statement and once it is recorded",
+  "inputs": {"context": ["changes", "acts", "credits", "statements", "messages", "found_partner"]},
+  "returns": "Finding",
+  "requires": {"statement": 1},
+  "body": {
+    "values": "[finding(cut, W, acts, credits, []) for cut in histories(changes, acts, credits, statements, messages)]",
+    "result": "values[0] if len(found_partner) == 0 and len(values) > 0 and all(v == values[0] for v in values) else None"
+  }
+}

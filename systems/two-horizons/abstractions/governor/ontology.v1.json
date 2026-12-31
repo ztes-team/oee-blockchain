@@ -1,0 +1,6 @@
+{
+  "note": "[ω] G: the event that puts d2 in force; ⊥ once it is recorded",
+  "inputs": {"context": ["changes"]},
+  "returns": "Change",
+  "body": {"result": "{'by': GOV, 'specifications': D2} if len(changes) == 0 else None"}
+}

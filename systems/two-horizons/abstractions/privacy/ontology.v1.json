@@ -1,0 +1,6 @@
+{
+  "note": "[ω] the event that widens the permission of the partner, if WIDEN is set; ⊥ otherwise and afterwards",
+  "inputs": {"context": ["widenings"]},
+  "returns": "Change",
+  "body": {"result": "{'by': DPO, 'specifications': WIDER} if WIDEN and len(widenings) == 0 else None"}
+}

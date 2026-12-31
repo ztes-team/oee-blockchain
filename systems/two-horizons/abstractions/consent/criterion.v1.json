@@ -1,0 +1,5 @@
+{
+  "note": "[τ] the act is the next one of the register, for the order W, signed by the payee",
+  "inputs": {"context": ["acts"], "candidate": {"name": "w", "type": "Act"}},
+  "body": {"result": "len(acts) < len(ACTS) and w == ACTS[len(acts)] and w['order'] == W['no'] and w['by'] == 'payee'"}
+}

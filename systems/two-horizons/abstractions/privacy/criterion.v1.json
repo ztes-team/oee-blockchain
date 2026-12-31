@@ -1,0 +1,8 @@
+{
+  "note": "[τ] the data protection authority puts the wider permission in force, once",
+  "inputs": {"context": ["widenings"], "candidate": {"name": "w", "type": "Change"}},
+  "body": {
+    "carried": "[(s['abstraction'], s['role'], s['version']) for s in w['specifications']]",
+    "result": "w['by'] == DPO and len(widenings) == 0 and carried == [('message', 'criterion', 2)]"
+  }
+}

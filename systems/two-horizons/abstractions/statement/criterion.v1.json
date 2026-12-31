@@ -1,0 +1,9 @@
+{
+  "note": "[τ] one signed statement that cites the last entry of each of the three streams, all of them recorded",
+  "inputs": {"context": ["changes", "acts", "credits", "statements"], "candidate": {"name": "w", "type": "Statement"}},
+  "body": {
+    "last": "[{'stream': 'governor', 'no': len(changes)}, {'stream': 'consent', 'no': len(acts)}, {'stream': 'account', 'no': len(credits)}]",
+    "closed": "len(changes) == 1 and len(acts) == len(ACTS) and len(credits) == len(CREDITS)",
+    "result": "len(statements) == 0 and closed and w['signed'] and w['cites'] == last"
+  }
+}

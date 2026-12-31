@@ -1,0 +1,5 @@
+{
+  "note": "[τ] the credit is the next one of the account",
+  "inputs": {"context": ["credits"], "candidate": {"name": "w", "type": "Credit"}},
+  "body": {"result": "len(credits) < len(CREDITS) and w == CREDITS[len(credits)]"}
+}

@@ -1,0 +1,9 @@
+{
+  "note": "[ω] the next comparison of the plan SUPPLEMENT, with its side of D read from the payment; ⊥ before the payment and when none is left",
+  "inputs": {"context": ["supplements", "payments"]},
+  "returns": "Comparison",
+  "body": {
+    "open": "len(payments) == 1 and len(supplements) < len(SUPPLEMENT)",
+    "result": "{'stream': SUPPLEMENT[len(supplements)]['stream'], 'no': SUPPLEMENT[len(supplements)]['no'], 'before': number(payments[0]['read'], SUPPLEMENT[len(supplements)]['stream']) >= SUPPLEMENT[len(supplements)]['no']} if open else None"
+  }
+}
